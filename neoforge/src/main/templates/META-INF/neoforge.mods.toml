@@ -1,0 +1,66 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+logoFile="logo.png"
+license="${mod_license}"
+issueTrackerURL="${mod_issues_url}"
+
+[[mods]]
+modId="ae2"
+version="${mod_version}"
+displayName="${mod_name}"
+description="${mod_description}"
+authors="${mod_authors}"
+credits="${mod_credits}"
+displayURL="${mod_homepage_url}"
+
+[[mixins]]
+config="ae2.mixins.json"
+
+[[dependencies.ae2]]
+    modId="neoforge"
+    type="REQUIRED"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.ae2]]
+    modId="minecraft"
+    type="REQUIRED"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.ae2]]
+    modId="guideme"
+    type="REQUIRED"
+    versionRange="[${guideme_version},)"
+    side="BOTH"
+
+[[dependencies.ae2]]
+    modId="emi"
+    type="OPTIONAL"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ae2]]
+    modId="theoneprobe"
+    type="OPTIONAL"
+    versionRange="${top_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ae2]]
+    modId="jade"
+    type="OPTIONAL"
+    versionRange="${jade_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+
+# VanillaFix caused us grief in the past
+# https://github.com/AppliedEnergistics/Applied-Energistics-2/issues/8034
+# https://github.com/AppliedEnergistics/Applied-Energistics-2/issues/7539
+[[dependencies.ae2]]
+    modId="vanillafix"
+    type="discouraged"
+    reason="VanillaFix breaks some NeoForge features that AE2 depends on. Do not report AE2 bugs if VanillaFix is present."

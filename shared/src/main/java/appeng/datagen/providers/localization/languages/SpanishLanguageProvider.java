@@ -1,0 +1,1378 @@
+package appeng.datagen.providers.localization.languages;
+
+import net.minecraft.data.PackOutput;
+
+import appeng.core.AppEng;
+import appeng.datagen.providers.localization.AE2LanguageOrder;
+import appeng.datagen.providers.localization.OrderedLanguageProvider;
+
+/**
+ * Spanish: the texts are those of Spain, and each other variant only lists what it says differently.
+ */
+public class SpanishLanguageProvider extends OrderedLanguageProvider {
+    public static final String SPAIN = "es_es";
+    public static final String MEXICO = "es_mx";
+
+    private final String locale;
+
+    public SpanishLanguageProvider(PackOutput output, String locale) {
+        super(output, AppEng.MOD_ID, locale, AE2LanguageOrder.ORDER);
+        this.locale = locale;
+    }
+
+    @Override
+    protected void addTranslations() {
+        addSpain();
+        if (locale.equals(MEXICO)) {
+            changeForMexico();
+        }
+    }
+
+    private void addSpain() {
+        // Creative tabs
+        add("gui.ae2.CreativeTab", "Applied Energistics 2");
+        add("gui.ae2.CreativeTabFacades", "Applied Energistics 2 - Fachadas");
+
+        // Materials
+        add("item.ae2.certus_quartz_crystal", "Cristal de cuarzo certus");
+        add("item.ae2.charged_certus_quartz_crystal", "Cristal de cuarzo certus cargado");
+        add("item.ae2.certus_quartz_dust", "Polvo de cuarzo certus");
+
+        add("item.ae2.fluix_crystal", "Cristal de fluix");
+        add("item.ae2.fluix_dust", "Polvo de fluix");
+        add("item.ae2.fluix_pearl", "Perla de fluix");
+
+        add("item.ae2.silicon", "Silicio");
+        add("item.ae2.sky_dust", "Polvo de piedra del cielo");
+        add("item.ae2.ender_dust", "Polvo de ender");
+
+        add("item.ae2.matter_ball", "Bola de materia");
+        add("item.ae2.singularity", "Singularidad");
+        add("item.ae2.quantum_entangled_singularity", "Singularidad cuántica entrelazada");
+
+        add("item.ae2.formation_core", "Núcleo de formación");
+        add("item.ae2.annihilation_core", "Núcleo de aniquilación");
+        add("item.ae2.wireless_receiver", "Receptor inalámbrico");
+        add("item.ae2.wireless_booster", "Potenciador inalámbrico");
+
+        // Inscriber presses, printed circuits and processors
+        add("item.ae2.silicon_press", "Prensa de inscripción de silicio");
+        add("item.ae2.logic_processor_press", "Prensa de inscripción lógica");
+        add("item.ae2.calculation_processor_press", "Prensa de inscripción de cálculo");
+        add("item.ae2.engineering_processor_press", "Prensa de inscripción de ingeniería");
+        add("item.ae2.name_press", "Prensa de inscripción de nombre");
+
+        add("item.ae2.printed_silicon", "Silicio impreso");
+        add("item.ae2.printed_logic_processor", "Circuito lógico impreso");
+        add("item.ae2.printed_calculation_processor", "Circuito de cálculo impreso");
+        add("item.ae2.printed_engineering_processor", "Circuito de ingeniería impreso");
+
+        add("item.ae2.logic_processor", "Procesador lógico");
+        add("item.ae2.calculation_processor", "Procesador de cálculo");
+        add("item.ae2.engineering_processor", "Procesador de ingeniería");
+
+        // Cables
+        add("item.ae2.quartz_fiber", "Fibra de cuarzo");
+        add("item.ae2.cable_anchor", "Anclaje de cable");
+        add("item.ae2.facade", "Fachada de cable");
+        add("block.ae2.cable_bus", "Cable y/o bus AE2");
+
+        add("item.ae2.fluix_glass_cable", "Cable ME de cristal de fluix");
+        add("item.ae2.black_glass_cable", "Cable ME de cristal negro");
+        add("item.ae2.blue_glass_cable", "Cable ME de cristal azul");
+        add("item.ae2.brown_glass_cable", "Cable ME de cristal marrón");
+        add("item.ae2.cyan_glass_cable", "Cable ME de cristal cian");
+        add("item.ae2.gray_glass_cable", "Cable ME de cristal gris");
+        add("item.ae2.green_glass_cable", "Cable ME de cristal verde");
+        add("item.ae2.light_blue_glass_cable", "Cable ME de cristal azul claro");
+        add("item.ae2.light_gray_glass_cable", "Cable ME de cristal gris claro");
+        add("item.ae2.lime_glass_cable", "Cable ME de cristal verde lima");
+        add("item.ae2.magenta_glass_cable", "Cable ME de cristal magenta");
+        add("item.ae2.orange_glass_cable", "Cable ME de cristal naranja");
+        add("item.ae2.pink_glass_cable", "Cable ME de cristal rosa");
+        add("item.ae2.purple_glass_cable", "Cable ME de cristal morado");
+        add("item.ae2.red_glass_cable", "Cable ME de cristal rojo");
+        add("item.ae2.white_glass_cable", "Cable ME de cristal blanco");
+        add("item.ae2.yellow_glass_cable", "Cable ME de cristal amarillo");
+
+        add("item.ae2.fluix_covered_cable", "Cable ME cubierto de fluix");
+        add("item.ae2.black_covered_cable", "Cable ME cubierto negro");
+        add("item.ae2.blue_covered_cable", "Cable ME cubierto azul");
+        add("item.ae2.brown_covered_cable", "Cable ME cubierto marrón");
+        add("item.ae2.cyan_covered_cable", "Cable ME cubierto cian");
+        add("item.ae2.gray_covered_cable", "Cable ME cubierto gris");
+        add("item.ae2.green_covered_cable", "Cable ME cubierto verde");
+        add("item.ae2.light_blue_covered_cable", "Cable ME cubierto azul claro");
+        add("item.ae2.light_gray_covered_cable", "Cable ME cubierto gris claro");
+        add("item.ae2.lime_covered_cable", "Cable ME cubierto verde lima");
+        add("item.ae2.magenta_covered_cable", "Cable ME cubierto magenta");
+        add("item.ae2.orange_covered_cable", "Cable ME cubierto naranja");
+        add("item.ae2.pink_covered_cable", "Cable ME cubierto rosa");
+        add("item.ae2.purple_covered_cable", "Cable ME cubierto morado");
+        add("item.ae2.red_covered_cable", "Cable ME cubierto rojo");
+        add("item.ae2.white_covered_cable", "Cable ME cubierto blanco");
+        add("item.ae2.yellow_covered_cable", "Cable ME cubierto amarillo");
+
+        add("item.ae2.fluix_smart_cable", "Cable ME inteligente de fluix");
+        add("item.ae2.black_smart_cable", "Cable ME inteligente negro");
+        add("item.ae2.blue_smart_cable", "Cable ME inteligente azul");
+        add("item.ae2.brown_smart_cable", "Cable ME inteligente marrón");
+        add("item.ae2.cyan_smart_cable", "Cable ME inteligente cian");
+        add("item.ae2.gray_smart_cable", "Cable ME inteligente gris");
+        add("item.ae2.green_smart_cable", "Cable ME inteligente verde");
+        add("item.ae2.light_blue_smart_cable", "Cable ME inteligente azul claro");
+        add("item.ae2.light_gray_smart_cable", "Cable ME inteligente gris claro");
+        add("item.ae2.lime_smart_cable", "Cable ME inteligente verde lima");
+        add("item.ae2.magenta_smart_cable", "Cable ME inteligente magenta");
+        add("item.ae2.orange_smart_cable", "Cable ME inteligente naranja");
+        add("item.ae2.pink_smart_cable", "Cable ME inteligente rosa");
+        add("item.ae2.purple_smart_cable", "Cable ME inteligente morado");
+        add("item.ae2.red_smart_cable", "Cable ME inteligente rojo");
+        add("item.ae2.white_smart_cable", "Cable ME inteligente blanco");
+        add("item.ae2.yellow_smart_cable", "Cable ME inteligente amarillo");
+
+        add("item.ae2.fluix_covered_dense_cable", "Cable ME denso cubierto de fluix");
+        add("item.ae2.black_covered_dense_cable", "Cable ME denso cubierto negro");
+        add("item.ae2.blue_covered_dense_cable", "Cable ME denso cubierto azul");
+        add("item.ae2.brown_covered_dense_cable", "Cable ME denso cubierto marrón");
+        add("item.ae2.cyan_covered_dense_cable", "Cable ME denso cubierto cian");
+        add("item.ae2.gray_covered_dense_cable", "Cable ME denso cubierto gris");
+        add("item.ae2.green_covered_dense_cable", "Cable ME denso cubierto verde");
+        add("item.ae2.light_blue_covered_dense_cable", "Cable ME denso cubierto azul claro");
+        add("item.ae2.light_gray_covered_dense_cable", "Cable ME denso cubierto gris claro");
+        add("item.ae2.lime_covered_dense_cable", "Cable ME denso cubierto verde lima");
+        add("item.ae2.magenta_covered_dense_cable", "Cable ME denso cubierto magenta");
+        add("item.ae2.orange_covered_dense_cable", "Cable ME denso cubierto naranja");
+        add("item.ae2.pink_covered_dense_cable", "Cable ME denso cubierto rosa");
+        add("item.ae2.purple_covered_dense_cable", "Cable ME denso cubierto morado");
+        add("item.ae2.red_covered_dense_cable", "Cable ME denso cubierto rojo");
+        add("item.ae2.white_covered_dense_cable", "Cable ME denso cubierto blanco");
+        add("item.ae2.yellow_covered_dense_cable", "Cable ME denso cubierto amarillo");
+
+        add("item.ae2.fluix_smart_dense_cable", "Cable ME denso inteligente de fluix");
+        add("item.ae2.black_smart_dense_cable", "Cable ME denso inteligente negro");
+        add("item.ae2.blue_smart_dense_cable", "Cable ME denso inteligente azul");
+        add("item.ae2.brown_smart_dense_cable", "Cable ME denso inteligente marrón");
+        add("item.ae2.cyan_smart_dense_cable", "Cable ME denso inteligente cian");
+        add("item.ae2.gray_smart_dense_cable", "Cable ME denso inteligente gris");
+        add("item.ae2.green_smart_dense_cable", "Cable ME denso inteligente verde");
+        add("item.ae2.light_blue_smart_dense_cable", "Cable ME denso inteligente azul claro");
+        add("item.ae2.light_gray_smart_dense_cable", "Cable ME denso inteligente gris claro");
+        add("item.ae2.lime_smart_dense_cable", "Cable ME denso inteligente verde lima");
+        add("item.ae2.magenta_smart_dense_cable", "Cable ME denso inteligente magenta");
+        add("item.ae2.orange_smart_dense_cable", "Cable ME denso inteligente naranja");
+        add("item.ae2.pink_smart_dense_cable", "Cable ME denso inteligente rosa");
+        add("item.ae2.purple_smart_dense_cable", "Cable ME denso inteligente morado");
+        add("item.ae2.red_smart_dense_cable", "Cable ME denso inteligente rojo");
+        add("item.ae2.white_smart_dense_cable", "Cable ME denso inteligente blanco");
+        add("item.ae2.yellow_smart_dense_cable", "Cable ME denso inteligente amarillo");
+
+        // Cable parts
+        add("item.ae2.cable_energy_acceptor", "Aceptador de energía");
+        add("item.ae2.cable_interface", "Interfaz ME");
+        add("item.ae2.cable_pattern_provider", "Proveedor de patrones ME");
+
+        add("item.ae2.import_bus", "Bus de importación ME");
+        add("item.ae2.export_bus", "Bus de exportación ME");
+        add("item.ae2.storage_bus", "Bus de almacenamiento ME");
+        add("item.ae2.toggle_bus", "Bus de conmutación ME");
+        add("item.ae2.inverted_toggle_bus", "Bus de conmutación invertida ME");
+
+        add("item.ae2.formation_plane", "Plano de formación ME");
+        add("item.ae2.annihilation_plane", "Plano de aniquilación ME");
+
+        add("item.ae2.level_emitter", "Emisor de nivel ME");
+        add("item.ae2.energy_level_emitter", "Emisor de nivel de energía ME");
+
+        add("item.ae2.monitor", "Panel iluminado brillante");
+        add("item.ae2.semi_dark_monitor", "Panel iluminado");
+        add("item.ae2.dark_monitor", "Panel iluminado oscuro");
+        add("item.ae2.storage_monitor", "Monitor de almacenamiento ME");
+        add("item.ae2.conversion_monitor", "Monitor de conversión ME");
+
+        add("item.ae2.terminal", "Terminal ME");
+        add("item.ae2.crafting_terminal", "Terminal de fabricación ME");
+        add("item.ae2.pattern_encoding_terminal", "Terminal de codificación de patrones ME");
+        add("item.ae2.pattern_access_terminal", "Terminal de acceso a patrones ME");
+
+        add("item.ae2.me_p2p_tunnel", "Túnel punto a punto ME");
+        add("item.ae2.item_p2p_tunnel", "Túnel punto a punto de objetos");
+        add("item.ae2.fluid_p2p_tunnel", "Túnel punto a punto de fluidos");
+        add("item.ae2.fe_p2p_tunnel", "Túnel punto a punto de energía");
+        add("item.ae2.redstone_p2p_tunnel", "Túnel punto a punto de redstone");
+        add("item.ae2.light_p2p_tunnel", "Túnel punto a punto de luz");
+
+        // Network blocks
+        add("block.ae2.controller", "Controlador ME");
+        add("block.ae2.drive", "Unidad ME");
+        add("block.ae2.chest", "Cofre ME");
+        add("block.ae2.interface", "Interfaz ME");
+        add("block.ae2.pattern_provider", "Proveedor de patrones ME");
+        add("block.ae2.io_port", "Puerto de E/S ME");
+        add("block.ae2.wireless_access_point", "Punto de acceso inalámbrico ME");
+
+        add("block.ae2.quantum_ring", "Anillo cuántico ME");
+        add("block.ae2.quantum_link", "Cámara de enlace cuántico ME");
+
+        add("block.ae2.spatial_pylon", "Pilón espacial");
+        add("block.ae2.spatial_io_port", "Puerto de E/S espacial");
+        add("block.ae2.spatial_anchor", "Anclaje espacial");
+
+        add("block.ae2.energy_acceptor", "Aceptador de energía");
+        add("block.ae2.energy_cell", "Celda de energía");
+        add("block.ae2.dense_energy_cell", "Celda de energía densa");
+        add("block.ae2.creative_energy_cell", "Celda de energía creativa");
+        add("block.ae2.vibration_chamber", "Cámara de vibración");
+        add("block.ae2.crystal_resonance_generator", "Generador de resonancia de cristal");
+
+        // Crafting CPU blocks
+        add("block.ae2.crafting_unit", "Unidad de fabricación");
+        add("block.ae2.crafting_accelerator", "Unidad de coprocesamiento de fabricación");
+        add("block.ae2.crafting_monitor", "Monitor de fabricación");
+        add("block.ae2.matrix_frame", "Marco de matriz");
+
+        add("block.ae2.1k_crafting_storage", "Almacenamiento de fabricación de 1k");
+        add("block.ae2.4k_crafting_storage", "Almacenamiento de fabricación de 4k");
+        add("block.ae2.16k_crafting_storage", "Almacenamiento de fabricación de 16k");
+        add("block.ae2.64k_crafting_storage", "Almacenamiento de fabricación de 64k");
+        add("block.ae2.256k_crafting_storage", "Almacenamiento de fabricación de 256k");
+
+        // Machines
+        add("block.ae2.inscriber", "Prensador");
+        add("block.ae2.charger", "Cargador");
+        add("block.ae2.crank", "Manivela de madera");
+        add("block.ae2.molecular_assembler", "Ensamblador molecular");
+        add("block.ae2.growth_accelerator", "Acelerador de crecimiento");
+        add("block.ae2.condenser", "Condensador de materia");
+        add("block.ae2.cell_workbench", "Banco de trabajo de celdas");
+
+        // Storage components and cells
+        add("item.ae2.cell_component_1k", "Componente de almacenamiento ME de 1k");
+        add("item.ae2.cell_component_4k", "Componente de almacenamiento ME de 4k");
+        add("item.ae2.cell_component_16k", "Componente de almacenamiento ME de 16k");
+        add("item.ae2.cell_component_64k", "Componente de almacenamiento ME de 64k");
+        add("item.ae2.cell_component_256k", "Componente de almacenamiento ME de 256k");
+
+        add("item.ae2.item_cell_housing", "Carcasa de celda de objetos ME");
+        add("item.ae2.item_storage_cell_1k", "Celda de almacenamiento de objetos ME de 1k");
+        add("item.ae2.item_storage_cell_4k", "Celda de almacenamiento de objetos ME de 4k");
+        add("item.ae2.item_storage_cell_16k", "Celda de almacenamiento de objetos ME de 16k");
+        add("item.ae2.item_storage_cell_64k", "Celda de almacenamiento de objetos ME de 64k");
+        add("item.ae2.item_storage_cell_256k", "Celda de almacenamiento de objetos ME de 256k");
+
+        add("item.ae2.fluid_cell_housing", "Carcasa de celda de fluidos ME");
+        add("item.ae2.fluid_storage_cell_1k", "Celda de almacenamiento de fluidos ME de 1k");
+        add("item.ae2.fluid_storage_cell_4k", "Celda de almacenamiento de fluidos ME de 4k");
+        add("item.ae2.fluid_storage_cell_16k", "Celda de almacenamiento de fluidos ME de 16k");
+        add("item.ae2.fluid_storage_cell_64k", "Celda de almacenamiento de fluidos ME de 64k");
+        add("item.ae2.fluid_storage_cell_256k", "Celda de almacenamiento de fluidos ME de 256k");
+
+        add("item.ae2.portable_item_cell_1k", "Celda de objetos portátil de 1k");
+        add("item.ae2.portable_item_cell_4k", "Celda de objetos portátil de 4k");
+        add("item.ae2.portable_item_cell_16k", "Celda de objetos portátil de 16k");
+        add("item.ae2.portable_item_cell_64k", "Celda de objetos portátil de 64k");
+        add("item.ae2.portable_item_cell_256k", "Celda de objetos portátil de 256k");
+
+        add("item.ae2.portable_fluid_cell_1k", "Celda de fluidos portátil de 1k");
+        add("item.ae2.portable_fluid_cell_4k", "Celda de fluidos portátil de 4k");
+        add("item.ae2.portable_fluid_cell_16k", "Celda de fluidos portátil de 16k");
+        add("item.ae2.portable_fluid_cell_64k", "Celda de fluidos portátil de 64k");
+        add("item.ae2.portable_fluid_cell_256k", "Celda de fluidos portátil de 256k");
+
+        add("item.ae2.spatial_cell_component_2", "Componente espacial de 2³");
+        add("item.ae2.spatial_cell_component_16", "Componente espacial de 16³");
+        add("item.ae2.spatial_cell_component_128", "Componente espacial de 128³");
+        add("item.ae2.spatial_storage_cell_2", "Celda de almacenamiento espacial de 2³");
+        add("item.ae2.spatial_storage_cell_16", "Celda de almacenamiento espacial de 16³");
+        add("item.ae2.spatial_storage_cell_128", "Celda de almacenamiento espacial de 128³");
+
+        add("item.ae2.creative_storage_cell", "Celda de almacenamiento ME creativa");
+        add("item.ae2.view_cell", "Celda de vista");
+
+        // Upgrade cards
+        add("item.ae2.basic_card", "Tarjeta básica");
+        add("item.ae2.advanced_card", "Tarjeta avanzada");
+
+        add("item.ae2.redstone_card", "Tarjeta de redstone");
+        add("item.ae2.capacity_card", "Tarjeta de capacidad");
+        add("item.ae2.void_card", "Tarjeta de destrucción de desbordamiento");
+        add("item.ae2.fuzzy_card", "Tarjeta difusa");
+        add("item.ae2.speed_card", "Tarjeta de aceleración");
+        add("item.ae2.inverter_card", "Tarjeta inversora");
+        add("item.ae2.crafting_card", "Tarjeta de fabricación");
+        add("item.ae2.equal_distribution_card", "Tarjeta de distribución equitativa");
+        add("item.ae2.energy_card", "Tarjeta de energía");
+
+        // Patterns
+        add("item.ae2.blank_pattern", "Patrón en blanco");
+        add("item.ae2.crafting_pattern", "Patrón de fabricación");
+        add("item.ae2.processing_pattern", "Patrón de procesamiento");
+        add("item.ae2.smithing_table_pattern", "Patrón de mesa de herrería");
+        add("item.ae2.stonecutting_pattern", "Patrón de cortapiedras");
+
+        // Tools
+        add("item.ae2.guide", "Guía");
+        add("item.ae2.meteorite_compass", "Brújula de meteoritos");
+        add("item.ae2.memory_card", "Tarjeta de memoria");
+        add("item.ae2.network_tool", "Herramienta de red");
+
+        add("item.ae2.wireless_terminal", "Terminal inalámbrica");
+        add("item.ae2.wireless_crafting_terminal", "Terminal de fabricación inalámbrica");
+
+        add("item.ae2.charged_staff", "Bastón cargado");
+        add("item.ae2.entropy_manipulator", "Manipulador de entropía");
+        add("item.ae2.color_applicator", "Aplicador de color");
+        add("item.ae2.matter_cannon", "Cañón de materia");
+
+        add("item.ae2.certus_quartz_wrench", "Llave inglesa de cuarzo certus");
+        add("item.ae2.certus_quartz_cutting_knife", "Cuchillo de corte de cuarzo certus");
+        add("item.ae2.certus_quartz_sword", "Espada de cuarzo certus");
+        add("item.ae2.certus_quartz_shovel", "Pala de cuarzo certus");
+        add("item.ae2.certus_quartz_pickaxe", "Pico de cuarzo certus");
+        add("item.ae2.certus_quartz_axe", "Hacha de cuarzo certus");
+        add("item.ae2.certus_quartz_hoe", "Azada de cuarzo certus");
+
+        add("item.ae2.nether_quartz_wrench", "Llave inglesa de cuarzo del Nether");
+        add("item.ae2.nether_quartz_cutting_knife", "Cuchillo de corte de cuarzo del Nether");
+        add("item.ae2.nether_quartz_sword", "Espada de cuarzo del Nether");
+        add("item.ae2.nether_quartz_shovel", "Pala de cuarzo del Nether");
+        add("item.ae2.nether_quartz_pickaxe", "Pico de cuarzo del Nether");
+        add("item.ae2.nether_quartz_axe", "Hacha de cuarzo del Nether");
+        add("item.ae2.nether_quartz_hoe", "Azada de cuarzo del Nether");
+
+        add("item.ae2.fluix_upgrade_smithing_template", "Mejora de fluix");
+        add("item.ae2.fluix_sword", "Espada de fluix");
+        add("item.ae2.fluix_shovel", "Pala de fluix");
+        add("item.ae2.fluix_pickaxe", "Pico de fluix");
+        add("item.ae2.fluix_axe", "Hacha de fluix");
+        add("item.ae2.fluix_hoe", "Azada de fluix");
+
+        // Paint balls
+        add("item.ae2.black_paint_ball", "Bola de pintura negra");
+        add("item.ae2.blue_paint_ball", "Bola de pintura azul");
+        add("item.ae2.brown_paint_ball", "Bola de pintura marrón");
+        add("item.ae2.cyan_paint_ball", "Bola de pintura cian");
+        add("item.ae2.gray_paint_ball", "Bola de pintura gris");
+        add("item.ae2.green_paint_ball", "Bola de pintura verde");
+        add("item.ae2.light_blue_paint_ball", "Bola de pintura azul claro");
+        add("item.ae2.light_gray_paint_ball", "Bola de pintura gris claro");
+        add("item.ae2.lime_paint_ball", "Bola de pintura verde lima");
+        add("item.ae2.magenta_paint_ball", "Bola de pintura magenta");
+        add("item.ae2.orange_paint_ball", "Bola de pintura naranja");
+        add("item.ae2.pink_paint_ball", "Bola de pintura rosa");
+        add("item.ae2.purple_paint_ball", "Bola de pintura morada");
+        add("item.ae2.red_paint_ball", "Bola de pintura roja");
+        add("item.ae2.white_paint_ball", "Bola de pintura blanca");
+        add("item.ae2.yellow_paint_ball", "Bola de pintura amarilla");
+
+        add("item.ae2.black_lumen_paint_ball", "Bola de pintura luminosa negra");
+        add("item.ae2.blue_lumen_paint_ball", "Bola de pintura luminosa azul");
+        add("item.ae2.brown_lumen_paint_ball", "Bola de pintura luminosa marrón");
+        add("item.ae2.cyan_lumen_paint_ball", "Bola de pintura luminosa cian");
+        add("item.ae2.gray_lumen_paint_ball", "Bola de pintura luminosa gris");
+        add("item.ae2.green_lumen_paint_ball", "Bola de pintura luminosa verde");
+        add("item.ae2.light_blue_lumen_paint_ball", "Bola de pintura luminosa azul claro");
+        add("item.ae2.light_gray_lumen_paint_ball", "Bola de pintura luminosa gris claro");
+        add("item.ae2.lime_lumen_paint_ball", "Bola de pintura luminosa verde lima");
+        add("item.ae2.magenta_lumen_paint_ball", "Bola de pintura luminosa magenta");
+        add("item.ae2.orange_lumen_paint_ball", "Bola de pintura luminosa naranja");
+        add("item.ae2.pink_lumen_paint_ball", "Bola de pintura luminosa rosa");
+        add("item.ae2.purple_lumen_paint_ball", "Bola de pintura luminosa morada");
+        add("item.ae2.red_lumen_paint_ball", "Bola de pintura luminosa roja");
+        add("item.ae2.white_lumen_paint_ball", "Bola de pintura luminosa blanca");
+        add("item.ae2.yellow_lumen_paint_ball", "Bola de pintura luminosa amarilla");
+
+        // World blocks
+        add("block.ae2.flawless_budding_quartz", "Brotador de cuarzo certus impecable");
+        add("block.ae2.flawed_budding_quartz", "Brotador de cuarzo certus defectuoso");
+        add("block.ae2.chipped_budding_quartz", "Brotador de cuarzo certus astillado");
+        add("block.ae2.damaged_budding_quartz", "Brotador de cuarzo certus dañado");
+
+        add("block.ae2.small_quartz_bud", "Brote de cuarzo certus pequeño");
+        add("block.ae2.medium_quartz_bud", "Brote de cuarzo certus mediano");
+        add("block.ae2.large_quartz_bud", "Brote de cuarzo certus grande");
+        add("block.ae2.quartz_cluster", "Cúmulo de cuarzo certus");
+
+        add("block.ae2.mysterious_cube", "Cubo misterioso");
+        add("block.ae2.not_so_mysterious_cube", "Cubo no tan misterioso");
+        add("block.ae2.sky_stone_chest", "Cofre de piedra del cielo");
+        add("block.ae2.smooth_sky_stone_chest", "Cofre de piedra del cielo lisa");
+        add("block.ae2.sky_stone_tank", "Tanque de piedra del cielo");
+
+        add("block.ae2.quartz_fixture", "Accesorio de cuarzo cargado");
+        add("block.ae2.light_detector", "Accesorio de detección de luz");
+        add("block.ae2.tiny_tnt", "Dinamita diminuta");
+        add("block.ae2.paint", "Pintura");
+
+        // Building blocks
+        add("block.ae2.quartz_glass", "Cristal de cuarzo");
+        add("block.ae2.quartz_vibrant_glass", "Cristal de cuarzo vibrante");
+
+        add("block.ae2.fluix_block", "Bloque de fluix");
+        add("block.ae2.fluix_slab", "Losa de fluix");
+        add("block.ae2.fluix_stairs", "Escaleras de fluix");
+        add("block.ae2.fluix_wall", "Muro de fluix");
+
+        add("block.ae2.quartz_block", "Bloque de cuarzo certus");
+        add("block.ae2.quartz_slab", "Losa de cuarzo certus");
+        add("block.ae2.quartz_stairs", "Escaleras de cuarzo certus");
+        add("block.ae2.quartz_wall", "Muro de cuarzo certus");
+
+        add("block.ae2.cut_quartz_block", "Bloque de cuarzo certus cortado");
+        add("block.ae2.cut_quartz_slab", "Losa de cuarzo certus cortado");
+        add("block.ae2.cut_quartz_stairs", "Escaleras de cuarzo certus cortado");
+        add("block.ae2.cut_quartz_wall", "Muro de cuarzo certus cortado");
+
+        add("block.ae2.smooth_quartz_block", "Bloque de cuarzo certus liso");
+        add("block.ae2.smooth_quartz_slab", "Losa de cuarzo certus liso");
+        add("block.ae2.smooth_quartz_stairs", "Escaleras de cuarzo certus liso");
+        add("block.ae2.smooth_quartz_wall", "Muro de cuarzo certus liso");
+
+        add("block.ae2.quartz_bricks", "Ladrillos de cuarzo certus");
+        add("block.ae2.quartz_brick_slab", "Losa de ladrillos de cuarzo certus");
+        add("block.ae2.quartz_brick_stairs", "Escaleras de ladrillos de cuarzo certus");
+        add("block.ae2.quartz_brick_wall", "Muro de ladrillos de cuarzo certus");
+
+        add("block.ae2.chiseled_quartz_block", "Bloque de cuarzo certus cincelado");
+        add("block.ae2.chiseled_quartz_slab", "Losa de cuarzo certus cincelado");
+        add("block.ae2.chiseled_quartz_stairs", "Escaleras de cuarzo certus cincelado");
+        add("block.ae2.chiseled_quartz_wall", "Muro de cuarzo certus cincelado");
+
+        add("block.ae2.quartz_pillar", "Pilar de cuarzo certus");
+        add("block.ae2.quartz_pillar_slab", "Losa de pilar de cuarzo certus");
+        add("block.ae2.quartz_pillar_stairs", "Escaleras de pilar de cuarzo certus");
+        add("block.ae2.quartz_pillar_wall", "Muro de pilar de cuarzo certus");
+
+        add("block.ae2.sky_stone_block", "Piedra del cielo");
+        add("block.ae2.sky_stone_slab", "Losa de piedra del cielo");
+        add("block.ae2.sky_stone_stairs", "Escaleras de piedra del cielo");
+        add("block.ae2.sky_stone_wall", "Muro de piedra del cielo");
+
+        add("block.ae2.smooth_sky_stone_block", "Bloque de piedra del cielo lisa");
+        add("block.ae2.smooth_sky_stone_slab", "Losa de piedra del cielo lisa");
+        add("block.ae2.smooth_sky_stone_stairs", "Escaleras de piedra del cielo lisa");
+        add("block.ae2.smooth_sky_stone_wall", "Muro de piedra del cielo lisa");
+
+        add("block.ae2.sky_stone_brick", "Ladrillos de piedra del cielo");
+        add("block.ae2.sky_stone_brick_slab", "Losa de ladrillos de piedra del cielo");
+        add("block.ae2.sky_stone_brick_stairs", "Escaleras de ladrillos de piedra del cielo");
+        add("block.ae2.sky_stone_brick_wall", "Muro de ladrillos de piedra del cielo");
+
+        add("block.ae2.sky_stone_small_brick", "Ladrillos pequeños de piedra del cielo");
+        add("block.ae2.sky_stone_small_brick_slab", "Losa de ladrillos pequeños de piedra del cielo");
+        add("block.ae2.sky_stone_small_brick_stairs", "Escaleras de ladrillos pequeños de piedra del cielo");
+        add("block.ae2.sky_stone_small_brick_wall", "Muro de ladrillos pequeños de piedra del cielo");
+
+        // Internal and development items
+        add("item.ae2.missing_content", "Contenido faltante");
+        add("item.ae2.wrapped_generic_stack", "Stack genérico envuelto");
+
+        add("item.ae2.debug_card", "Dev.DebugCard");
+        add("item.ae2.debug_replicator_card", "Dev.ReplicatorCard");
+        add("item.ae2.debug_eraser", "Dev.Eraser");
+        add("item.ae2.debug_meteorite_placer", "Dev.MeteoritePlacer");
+
+        add("block.ae2.debug_cube_gen", "Dev.CubeGen");
+        add("block.ae2.debug_energy_gen", "Dev.EnergyGen");
+        add("block.ae2.debug_item_gen", "Dev.ItemGen");
+        add("block.ae2.debug_phantom_node", "Dev.PhantomNode");
+
+        // GUI: screen titles
+        add("gui.ae2.MEChest", "Cofre ME");
+        add("gui.ae2.Drive", "Unidad ME");
+        add("gui.ae2.Interface", "Interfaz ME");
+        add("gui.ae2.Interfaces", "Interfaces ME");
+        add("gui.ae2.CraftingInterface", "Proveedor de patrones ME");
+        add("gui.ae2.IOPort", "Puerto de E/S ME");
+        add("gui.ae2.Wireless", "Punto de acceso inalámbrico");
+        add("gui.ae2.QuantumLinkChamber", "Cámara de enlace cuántico");
+
+        add("gui.ae2.ImportBus", "Bus de importación ME");
+        add("gui.ae2.ExportBus", "Bus de exportación ME");
+        add("gui.ae2.IOBuses", "Bus de importación/exportación ME");
+        add("gui.ae2.StorageBus", "Bus de almacenamiento");
+        add("gui.ae2.FormationPlane", "Plano de formación");
+        add("gui.ae2.LevelEmitter", "Emisor de nivel ME");
+        add("gui.ae2.EnergyLevelEmitter", "Emisor de nivel de energía ME");
+
+        add("gui.ae2.ImportBusFluids", "Bus de importación de fluidos ME");
+        add("gui.ae2.ExportBusFluids", "Bus de exportación de fluidos ME");
+        add("gui.ae2.StorageBusFluids", "Bus de almacenamiento de fluidos");
+
+        add("gui.ae2.Inscriber", "Prensador");
+        add("gui.ae2.MolecularAssembler", "Ensamblador molecular");
+        add("gui.ae2.Condenser", "Condensador de materia");
+        add("gui.ae2.VibrationChamber", "Cámara de vibración");
+        add("gui.ae2.CellWorkbench", "Banco de trabajo de celdas");
+        add("gui.ae2.SkyChest", "Cofre de piedra del cielo");
+        add("gui.ae2.SpatialIOPort", "Puerto de E/S espacial");
+        add("gui.ae2.SpatialAnchor", "Anclaje espacial");
+
+        add("gui.ae2.Terminal", "Terminal");
+        add("gui.ae2.CraftingTerminal", "Terminal de fabricación");
+        add("gui.ae2.PatternEncoding", "Codificación de patrones");
+        add("gui.ae2.PatternAccessTerminal", "Terminal de acceso a patrones");
+        add("gui.ae2.PatternAccessTerminalShort", "Term. de acc. a patrones");
+        add("gui.ae2.WirelessTerminal", "Terminal inalámbrica");
+        add("gui.ae2.WirelessTerminals", "Terminales inalámbricas");
+        add("gui.ae2.PortableCell", "Celda portátil");
+        add("gui.ae2.PortableCells", "Celdas portátiles");
+        add("gui.ae2.StorageCells", "Celdas de almacenamiento ME");
+
+        add("gui.ae2.NetworkTool", "Herramienta de red");
+        add("gui.ae2.UpgradeToolbelt", "Cinturón de mejoras");
+        add("gui.ae2.QuartzCuttingKnife", "Cuchillo de corte de cuarzo");
+        add("gui.ae2.QuartzTools", "Herramientas de cuarzo");
+        add("gui.ae2.Priority", "Prioridad");
+        add("gui.ae2.PriorityInsertionHint", "Inserción: Prioridad más alta primero");
+        add("gui.ae2.PriorityExtractionHint", "Extracción: Prioridad más baja primero");
+
+        // GUI: buttons and words used in several screens
+        add("gui.ae2.Next", "Siguiente");
+        add("gui.ae2.Start", "Iniciar");
+        add("gui.ae2.Cancel", "Cancelar");
+        add("gui.ae2.Suspend", "Suspender");
+        add("gui.ae2.Resume", "Reanudar");
+        add("gui.ae2.Set", "Establecer");
+        add("gui.ae2.Clean", "Limpiar");
+        add("gui.ae2.Config", "Configuración");
+        add("gui.ae2.Yes", "Sí");
+        add("gui.ae2.No", "No");
+        add("gui.tooltips.ae2.On", "Encendido");
+        add("gui.tooltips.ae2.Off", "Apagado");
+
+        add("gui.ae2.And", "y");
+        add("gui.ae2.Or", "o");
+        add("gui.ae2.Of", "de");
+        add("gui.ae2.With", "con");
+        add("gui.ae2.Nothing", "Nada");
+        add("gui.ae2.Empty", "Vacío");
+        add("gui.ae2.Blank", "Vacío");
+        add("gui.ae2.Deprecated", "Obsoleto");
+        add("gui.tooltips.ae2.NoSuchMessage", "No existe tal mensaje");
+
+        add("gui.ae2.Items", "Objetos");
+        add("gui.ae2.Fluids", "Fluidos");
+        add("gui.ae2.Types", "Tipos");
+        add("gui.ae2.Stored", "Almacenado");
+        add("gui.ae2.StoredItems", "Objetos almacenados");
+        add("gui.ae2.StoredFluids", "Fluidos almacenados");
+        add("gui.ae2.Stores", "Almacena");
+        add("gui.tooltips.ae2.Amount", "Cantidad: %d");
+
+        add("gui.ae2.SelectAmount", "Seleccionar cantidad");
+        add("gui.ae2.InvalidNumber", "Por favor, introduce un número o una expresión matemática, por ejemplo: 3*4");
+        add("gui.ae2.NumberNonInteger", "Debe ser un número entero");
+        add("gui.ae2.NumberLessThanMinValue", "Por favor, introduce un número mayor o igual a %s");
+        add("gui.ae2.NumberGreaterThanMaxValue", "Por favor, introduce un número menor o igual a %s");
+
+        add("gui.tooltips.ae2.LeftClick", "Clic izquierdo");
+        add("gui.tooltips.ae2.RightClick", "Clic derecho");
+        add("gui.tooltips.ae2.MiddleClick", "Clic central");
+        add("gui.tooltips.ae2.MouseButton", "Botón %d del ratón");
+        add("gui.tooltips.ae2.SetAction", "%s: Establecer %s");
+        add("gui.tooltips.ae2.StoreAction", "%s: Almacenar %s");
+        add("gui.tooltips.ae2.ModifyAmountAction", "%s: Modificar cantidad");
+        add("gui.ae2.PressShiftForFullList", "Pulsa [Shift] para ver la lista completa");
+
+        add("gui.tooltips.ae2.OpenGuide", "Abrir guía");
+        add("gui.tooltips.ae2.OpenGuideDetail", "Obtén ayuda de la guía de AE2");
+        add("gui.tooltips.ae2.Clear", "Borrar");
+        add("gui.tooltips.ae2.ClearSettings", "Borrar configuración/ajustes");
+
+        add("gui.tooltips.ae2.DurationFormatDays", "%sd");
+        add("gui.tooltips.ae2.DurationFormatHours", "%sh");
+        add("gui.tooltips.ae2.DurationFormatMinutes", "%sm");
+        add("gui.tooltips.ae2.DurationFormatSeconds", "%ss");
+        add("gui.ae2.ETAFormat", "HH:mm:ss");
+
+        add("gui.tooltips.ae2.SideAny", "cualquier lado");
+        add("gui.tooltips.ae2.SideTop", "arriba");
+        add("gui.tooltips.ae2.SideBottom", "abajo");
+        add("gui.tooltips.ae2.SideFront", "el frente");
+        add("gui.tooltips.ae2.SideBack", "atrás");
+        add("gui.tooltips.ae2.SideLeft", "la izquierda");
+        add("gui.tooltips.ae2.SideRight", "la derecha");
+        add("gui.tooltips.ae2.CanInsertFrom", "Se puede insertar desde %s");
+        add("gui.tooltips.ae2.CanExtractFrom", "Se puede extraer desde %s");
+
+        add("gui.ae2.units.appliedenergistics", "AE");
+        add("gui.ae2.units.fe", "FE");
+        add("gui.tooltips.ae2.PowerUnits", "Unidades de energía");
+
+        add("gui.ae2.Fluix", "Fluix");
+        add("gui.ae2.Lumen", "Luminoso");
+        add("gui.ae2.Black", "Negro");
+        add("gui.ae2.Blue", "Azul");
+        add("gui.ae2.Brown", "Marrón");
+        add("gui.ae2.Cyan", "Cian");
+        add("gui.ae2.Gray", "Gris");
+        add("gui.ae2.Green", "Verde");
+        add("gui.ae2.LightBlue", "Azul claro");
+        add("gui.ae2.LightGray", "Gris claro");
+        add("gui.ae2.Lime", "Verde lima");
+        add("gui.ae2.Magenta", "Magenta");
+        add("gui.ae2.Orange", "Naranja");
+        add("gui.ae2.Pink", "Rosa");
+        add("gui.ae2.Purple", "Morado");
+        add("gui.ae2.Red", "Rojo");
+        add("gui.ae2.White", "Blanco");
+        add("gui.ae2.Yellow", "Amarillo");
+
+        // GUI: settings buttons
+        add("gui.tooltips.ae2.RedstoneMode", "Modo de redstone");
+        add("gui.tooltips.ae2.AlwaysActive", "Siempre activo");
+        add("gui.tooltips.ae2.ActiveWithoutSignal", "Activo sin señal");
+        add("gui.tooltips.ae2.ActiveWithSignal", "Activo con señal");
+        add("gui.tooltips.ae2.ActiveOnPulse", "Activar una vez por pulso");
+
+        add("gui.tooltips.ae2.LevelType", "Tipo de nivel");
+        add("gui.tooltips.ae2.LevelType_Item", "Objeto");
+        add("gui.tooltips.ae2.LevelType_Energy", "Energía");
+        add("gui.tooltips.ae2.EmitLevelsBelow", "Emitir cuando los niveles estén por debajo del límite.");
+        add("gui.tooltips.ae2.EmitLevelAbove", "Emitir cuando los niveles sean iguales o superiores al límite.");
+
+        add("gui.tooltips.ae2.EmitterMode", "Modo de emisor de fabricación");
+        add("gui.tooltips.ae2.CraftViaRedstone", "Emitir redstone para fabricar el objeto.");
+        add("gui.tooltips.ae2.EmitWhenCrafting", "Emitir redstone mientras el objeto se está fabricando.");
+
+        add("gui.tooltips.ae2.Craft", "Comportamiento de fabricación");
+        add("gui.tooltips.ae2.CraftOnly", "No usar objetos almacenados, solo fabricar objetos mientras se exporta.");
+        add("gui.tooltips.ae2.CraftEither", "Usar objetos almacenados o fabricar objetos mientras se exporta.");
+
+        add("gui.tooltips.ae2.FuzzyMode", "Comparación difusa");
+        add("gui.tooltips.ae2.FZIgnoreAll", "Coincidir con cualquiera");
+        add("gui.tooltips.ae2.FZPercent_25", "Separar por daño al 25%");
+        add("gui.tooltips.ae2.FZPercent_50", "Separar por daño al 50%");
+        add("gui.tooltips.ae2.FZPercent_75", "Separar por daño al 75%");
+        add("gui.tooltips.ae2.FZPercent_99", "Separar objetos dañados");
+
+        add("gui.tooltips.ae2.IOMode", "Modo de entrada/salida");
+        add("gui.tooltips.ae2.Read", "Solo extraer");
+        add("gui.tooltips.ae2.Write", "Solo insertar");
+        add("gui.tooltips.ae2.ReadWrite", "Bidireccional");
+
+        add("gui.tooltips.ae2.FilterOnExtract", "Operaciones filtradas");
+        add("gui.tooltips.ae2.FilterOnExtractEnabled", "Filtrar en inserción y extracción.");
+        add("gui.tooltips.ae2.FilterOnExtractDisabled", "Filtrar solo en inserción.");
+
+        add("gui.tooltips.ae2.ReportInaccessibleItems", "Reportar objetos inaccesibles");
+        add("gui.tooltips.ae2.ReportInaccessibleItemsYes", "Sí: Los objetos que no se pueden extraer serán visibles.");
+        add("gui.tooltips.ae2.ReportInaccessibleItemsNo", "No: Solo se mostrarán los objetos extraíbles.");
+        add("gui.tooltips.ae2.ReportInaccessibleFluids", "Reportar fluidos inaccesibles");
+        add("gui.tooltips.ae2.ReportInaccessibleFluidsYes", "Sí: Los fluidos que no se pueden extraer serán visibles.");
+        add("gui.tooltips.ae2.ReportInaccessibleFluidsNo", "No: Solo se mostrarán los fluidos extraíbles.");
+
+        add("gui.tooltips.ae2.PartitionStorage", "Particionar almacenamiento");
+        add("gui.tooltips.ae2.PartitionStorageHint",
+                "Configura la partición según los objetos almacenados actualmente.");
+        add("gui.ae2.CopyMode", "Modo de copia");
+        add("gui.ae2.CopyModeDesc",
+                "Controla si el contenido del panel de configuración se borra cuando retiras la celda.");
+
+        add("gui.tooltips.ae2.BlockPlacement", "Colocación de bloques");
+        add("gui.tooltips.ae2.BlockPlacementYes", "Los bloques se colocarán como bloque.");
+        add("gui.tooltips.ae2.BlockPlacementNo", "Los bloques se soltarán como objeto.");
+
+        add("gui.tooltips.ae2.SchedulingMode", "Modo de programación");
+        add("gui.tooltips.ae2.SchedulingModeDefault",
+                "Exporta el primer objeto hasta que la red esté vacía, luego intenta con los siguientes.");
+        add("gui.tooltips.ae2.SchedulingModeRoundRobin", "Exporta los objetos por turnos.");
+        add("gui.tooltips.ae2.SchedulingModeRandom", "Exporta objetos en modo aleatorio.");
+
+        add("gui.tooltips.ae2.InterfaceBlockingMode", "Modo de bloqueo");
+        add("gui.tooltips.ae2.Blocking",
+                "No empujar los ingredientes de fabricación si el inventario contiene una entrada de patrón.");
+        add("gui.tooltips.ae2.NonBlocking", "Ignorar el contenido del inventario de destino.");
+        add("gui.tooltips.ae2.InterfaceCraftingMode", "Modo de fabricación");
+        add("gui.tooltips.ae2.InterfaceSetStockAmount", "Establecer cantidad a almacenar");
+
+        add("gui.tooltips.ae2.LockCraftingMode", "Bloquear fabricación");
+        add("gui.tooltips.ae2.LockCraftingModeNone", "Nunca");
+        add("gui.tooltips.ae2.LockCraftingWhileRedstoneHigh", "Con señal de redstone");
+        add("gui.tooltips.ae2.LockCraftingWhileRedstoneLow", "Sin señal de redstone");
+        add("gui.tooltips.ae2.LockCraftingUntilRedstonePulse", "Hasta que se reciba un pulso de redstone");
+        add("gui.tooltips.ae2.LockCraftingUntilResultReturned",
+                "Hasta que se devuelva el resultado primario de fabricación");
+        add("gui.ae2.CraftingLockIsLocked", "Fabricación bloqueada");
+        add("gui.ae2.CraftingLockIsUnlocked", "Fabricación desbloqueada");
+
+        add("gui.tooltips.ae2.TransferDirection", "Dirección de transferencia");
+        add("gui.tooltips.ae2.TransferToStorageCell", "Transferir datos a la celda de almacenamiento");
+        add("gui.tooltips.ae2.TransferToNetwork", "Transferir datos a la red");
+
+        add("gui.tooltips.ae2.OperationMode", "Modo de operación");
+        add("gui.tooltips.ae2.MoveWhenEmpty", "Mover a salida cuando esté vacío.");
+        add("gui.tooltips.ae2.MoveWhenWorkIsDone", "Mover a salida cuando el trabajo esté hecho.");
+        add("gui.tooltips.ae2.MoveWhenFull", "Mover a salida cuando esté lleno.");
+
+        add("gui.tooltips.ae2.CondenserOutput", "Condensador ME - Salida");
+        add("gui.tooltips.ae2.Trash", "Destruir objetos");
+        add("gui.tooltips.ae2.MatterBalls", "Condensar en bolas de materia\n%s por objeto");
+        add("gui.tooltips.ae2.Singularity", "Condensar en singularidades\n%s por objeto");
+
+        add("gui.tooltips.ae2.InscriberSideness", "Modo de acceso de automatización");
+        add("gui.tooltips.ae2.InscriberSidenessSeparate",
+                "La automatización puede acceder a ranuras desde lados específicos. Se puede extraer de las ranuras superior e inferior.");
+        add("gui.tooltips.ae2.InscriberSidenessCombined",
+                "La automatización puede acceder a cualquier ranura desde cualquier lado. No se puede extraer de las ranuras de entrada.");
+        add("gui.tooltips.ae2.AutoExport", "Auto-exportar");
+        add("gui.tooltips.ae2.AutoExportOn",
+                "Los objetos producidos se auto-exportarán a través de cualquier lado de extracción.");
+        add("gui.tooltips.ae2.AutoExportOff", "Los objetos producidos no se auto-exportarán.");
+        add("gui.tooltips.ae2.InscriberBufferSize", "Tamaño de stack de ranuras de entrada");
+        add("gui.tooltips.ae2.InscriberBufferHigh", "Stackear a 64");
+        add("gui.tooltips.ae2.InscriberBufferLow", "Stackear a 4");
+        add("gui.tooltips.ae2.InscriberBufferVeryLow", "Stackear a 1");
+
+        add("gui.tooltips.ae2.OverlayMode", "Modo de superposición");
+        add("gui.tooltips.ae2.OverlayModeYes", "Muestra el área cargada dentro del mundo.");
+        add("gui.tooltips.ae2.OverlayModeNo", "El área cargada está oculta.");
+
+        add("gui.ae2.TransparentFacades", "Fachadas transparentes");
+        add("gui.ae2.TransparentFacadesHint",
+                "Controla la visibilidad de las fachadas mientras la herramienta de red está en tu acceso rápido.");
+
+        // GUI: terminals
+        add("gui.tooltips.ae2.SortBy", "Ordenar por");
+        add("gui.tooltips.ae2.ItemName", "Nombre de objeto");
+        add("gui.tooltips.ae2.NumberOfItems", "Número de objetos");
+        add("gui.tooltips.ae2.Mod", "Mod");
+        add("gui.tooltips.ae2.SortOrder", "Orden de clasificación");
+        add("gui.tooltips.ae2.Ascending", "Ascendente");
+        add("gui.tooltips.ae2.Descending", "Descendente");
+
+        add("gui.tooltips.ae2.View", "Ver");
+        add("gui.tooltips.ae2.StoredItems", "Objetos almacenados");
+        add("gui.tooltips.ae2.StoredCraftable", "Almacenado / Fabricable");
+        add("gui.tooltips.ae2.Craftable", "Fabricable");
+        add("gui.tooltips.ae2.TypeFilter", "Filtrar tipos");
+        add("gui.ae2.ConfigureVisibleTypes", "Configurar tipos visibles");
+        add("gui.ae2.ConfigureImportedTypes", "Configurar tipos importados");
+        add("gui.ae2.TerminalViewCellsTooltip", "Celdas de vista");
+
+        add("gui.tooltips.ae2.TerminalStyle", "Estilo de terminal");
+        add("gui.tooltips.ae2.TerminalStyle_Small", "Terminal centrada pequeña");
+        add("gui.tooltips.ae2.TerminalStyle_Medium", "Terminal centrada mediana");
+        add("gui.tooltips.ae2.TerminalStyle_Tall", "Terminal centrada alta");
+        add("gui.tooltips.ae2.TerminalStyle_Full", "Terminal de altura completa");
+
+        add("gui.ae2.TerminalSettingsTitle", "Configuración de la terminal");
+        add("gui.tooltips.ae2.TerminalSettings", "Configuración de la terminal");
+        add("gui.ae2.TerminalSettingsPinAutoCraftedItems",
+                "Fijar objetos fabricados automáticamente en la primera fila");
+        add("gui.ae2.TerminalSettingsNotifyForFinishedJobs",
+                "Notificar sobre trabajos de fabricación finalizados (requiere terminal inalámbrica)");
+        add("gui.ae2.TerminalSettingsClearGridOnClose",
+                "Borrar automáticamente la cuadrícula de la terminal al cerrar (si es aplicable)");
+
+        add("gui.ae2.SearchPlaceholder", "Buscar...");
+        add("gui.ae2.SearchTooltip", "Buscar en nombre");
+        add("gui.ae2.SearchTooltipModId", "Usa @ para buscar por mod (@ae2)");
+        add("gui.ae2.SearchTooltipItemId", "Usa * para buscar por id (*cell)");
+        add("gui.ae2.SearchTooltipTag", "Usa # para buscar por etiquetas (#ingot)");
+        add("gui.ae2.SearchTooltipToolTips", "Usa $ para buscar en descripciones ($looting)");
+
+        add("gui.ae2.SearchSettingsTitle", "Configuración de búsqueda");
+        add("gui.tooltips.ae2.SearchSettingsTooltip", "Mostrar configuración de búsqueda");
+        add("gui.ae2.SearchSettingsUseInternalSearch", "Usar AE");
+        add("gui.ae2.SearchSettingsUseExternalSearch", "Usar %s");
+        add("gui.ae2.SearchSettingsAutoFocus", "Auto-enfocar al abrir");
+        add("gui.ae2.SearchSettingsRememberSearch", "Recordar última búsqueda");
+        add("gui.ae2.SearchSettingsClearExternal", "Limpiar búsqueda de %s al abrir");
+        add("gui.ae2.SearchSettingsSyncWithExternal", "Sincronizar con búsqueda de %s");
+        add("gui.ae2.SearchSettingsReplaceWithExternal", "Reemplazar con búsqueda de %s");
+
+        add("gui.tooltips.ae2.FilterMode", "Modo de filtro de búsqueda");
+        add("gui.tooltips.ae2.FilterModeClear", "Borrar en cada apertura.");
+        add("gui.tooltips.ae2.FilterModeKeep", "Restaurar filtro de búsqueda anterior.");
+        add("gui.tooltips.ae2.InventoryTweaks", "Ajustes de inventario");
+        add("gui.tooltips.ae2.TrashController", "Eliminación al pulsar Shift / Espacio.");
+
+        add("gui.tooltips.ae2.StoredAmount", "Almacenado: %s");
+        add("gui.tooltips.ae2.RequestableAmount", "Solicitable: %s");
+        add("gui.tooltips.ae2.Serial", "Serie: %d");
+        add("gui.ae2.ShowingOf", "Mostrando %d de %d");
+
+        add("gui.tooltips.ae2.Stash", "Almacenar objetos");
+        add("gui.tooltips.ae2.StashDesc", "Devolver objetos en la cuadrícula de fabricación al almacenamiento de red.");
+        add("gui.tooltips.ae2.StashToPlayer", "Tomar objetos");
+        add("gui.tooltips.ae2.StashToPlayerDesc",
+                "Devolver objetos en la cuadrícula de fabricación al inventario del jugador.");
+
+        add("gui.tooltips.ae2.InterfaceTerminalDisplayMode", "Modo de visualización");
+        add("gui.tooltips.ae2.ShowAllProviders", "Mostrar todos los proveedores de patrones");
+        add("gui.tooltips.ae2.ShowVisibleProviders", "Mostrar proveedores de patrones visibles");
+        add("gui.tooltips.ae2.ShowNonFullProviders", "Mostrar proveedores de patrones visibles con ranuras vacías");
+        add("gui.ae2.PatternAccessTerminalHint", "Mostrar u ocultar en la terminal de acceso a patrones.");
+        add("gui.ae2.AttachedTo", "Adjunto a: %s");
+        add("gui.ae2.Unattached", "No adjunto");
+        add("gui.ae2.AdjacentToDifferentMachines", "Adyacente a diferentes máquinas");
+
+        // GUI: autocrafting
+        add("gui.ae2.AutoCrafting", "Auto-fabricación");
+        add("gui.ae2.CraftingPlan", "Plan de fabricación - %s");
+        add("gui.ae2.PartialPlan", "Plan parcial (ingredientes faltantes)");
+        add("gui.ae2.CraftingStatus", "Estado de fabricación");
+        add("gui.ae2.CraftingCPUs", "CPUs de fabricación");
+        add("gui.ae2.CPUs", "CPU");
+        add("gui.ae2.SelectedCraftingCPU", "CPU de fabricación: %s");
+        add("gui.ae2.NoCraftingCPUs", "No hay CPUs de fabricación disponibles");
+        add("gui.ae2.NoCraftingJobs", "No hay trabajos de fabricación activos");
+        add("gui.ae2.Automatic", "Automático");
+
+        add("gui.ae2.CalculatingWait", "Calculando, por favor, espera...");
+        add("gui.ae2.BytesUsed", "%s bytes usados");
+        add("gui.ae2.ConfirmCraftCpuStatus", "Almacenamiento: %s : Coprocesadores: %s");
+        add("gui.ae2.ConfirmCraftNoCpu", "Almacenamiento: N/A : Coprocesadores: N/A");
+
+        add("gui.ae2.FromStorage", "Disponible: %s");
+        add("gui.ae2.Missing", "Faltante: %s");
+        add("gui.ae2.ToCraft", "Para fabricar: %s");
+        add("gui.ae2.Crafting", "Fabricando: %s");
+        add("gui.ae2.Scheduled", "Programado: %s");
+
+        add("gui.tooltips.ae2.CpuSelectionMode", "Modo de auto-selección de CPU");
+        add("gui.tooltips.ae2.CpuSelectionModeAny", "Para solicitudes de jugadores o automatización");
+        add("gui.tooltips.ae2.CpuSelectionModePlayersOnly", "Solo para solicitudes de jugadores");
+        add("gui.tooltips.ae2.CpuSelectionModeAutomationOnly", "Solo para solicitudes de automatización");
+
+        add("gui.tooltips.ae2.CpuStatusStorage", "%s de almacenamiento");
+        add("gui.tooltips.ae2.CpuStatusCoProcessor", "%s Coprocesador");
+        add("gui.tooltips.ae2.CpuStatusCoProcessors", "%s Coprocesadores");
+        add("gui.tooltips.ae2.CpuStatusCrafting", "Fabricando %s");
+        add("gui.tooltips.ae2.CpuStatusCraftedIn", "Se fabricó %s en %s");
+
+        add("gui.ae2.CraftErrorIncompletePlan", "Un plan incompleto no se puede enviar.");
+        add("gui.ae2.CraftErrorMissingIngredient", "Algunos ingredientes no se pudieron extraer de la red.");
+        add("gui.ae2.CraftErrorCpuBusy", "La CPU seleccionada ya está trabajando en otro trabajo.");
+        add("gui.ae2.CraftErrorCpuOffline", "La CPU seleccionada está desconectada.");
+        add("gui.ae2.CraftErrorCpuTooSmall", "La CPU seleccionada no tiene suficiente almacenamiento.");
+        add("gui.ae2.CraftErrorNoCpuFound", "No hay CPUs de fabricación en la red.");
+        add("gui.ae2.CraftErrorNoSuitableCpu", "Ninguna de las CPUs de fabricación es adecuada para este trabajo.");
+        add("gui.ae2.CraftErrorNoSuitableCpuBusy", "Ocupadas: %d");
+        add("gui.ae2.CraftErrorNoSuitableCpuOffline", "Desconectadas: %d");
+        add("gui.ae2.CraftErrorNoSuitableCpuTooSmall", "Demasiado pequeñas: %d");
+        add("gui.ae2.CraftErrorNoSuitableCpuExcluded", "Excluidas: %d");
+        add("gui.ae2.CraftErrorReplan", "Replanear");
+        add("gui.ae2.CraftErrorRetry", "Reintentar");
+
+        add("gui.ae2.ToastCraftingJobFinishedTitle", "Fabricación automática completa");
+        add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
+
+        // GUI: patterns
+        add("gui.ae2.Patterns", "Patrones");
+        add("gui.ae2.CraftingPattern", "Patrones de fabricación");
+        add("gui.ae2.ProcessingPattern", "Patrones de procesamiento");
+        add("gui.ae2.SmithingTablePattern", "Patrones de mesa de herrería");
+        add("gui.ae2.StonecuttingPattern", "Patrones de cortapiedras");
+        add("gui.ae2.Encoded", "Codificado");
+        add("gui.ae2.InvalidPattern", "Patrón inválido");
+
+        add("gui.ae2.Crafts", "Fabrica");
+        add("gui.ae2.Produces", "Produce");
+        add("gui.ae2.PatternTooltipSubstitutions", "Sustituye objetos alternativos");
+        add("gui.ae2.PatternTooltipFluidSubstitutions", "Usa fluidos directamente");
+
+        add("gui.tooltips.ae2.Encode", "Codificar patrón");
+        add("gui.tooltips.ae2.EncodeDescription",
+                "Escribir el patrón introducido en el patrón codificado actual, o en un patrón en blanco disponible.");
+        add("gui.tooltips.ae2.CycleProcessingOutput", "Ciclar salidas");
+        add("gui.tooltips.ae2.CycleProcessingOutputTooltip", "Cambiar la salida primaria de este patrón");
+
+        add("gui.ae2.PatternEncoding.primary_processing_result_tooltip", "Resultado de procesamiento primario");
+        add("gui.ae2.PatternEncoding.primary_processing_result_hint",
+                "Puede ser solicitado a través del sistema de fabricación automatizado.");
+        add("gui.ae2.PatternEncoding.secondary_processing_result_tooltip", "Resultado de procesamiento secundario");
+        add("gui.ae2.PatternEncoding.secondary_processing_result_hint",
+                "No puede ser solicitado directamente a través del sistema de fabricación automatizado, pero se utilizará antes de los objetos almacenados en recetas de múltiples pasos.");
+
+        add("gui.tooltips.ae2.SubstitutionsOn", "Sustituciones habilitadas");
+        add("gui.tooltips.ae2.SubstitutionsDescEnabled", "Haz clic para evitar objetos alternativos en la receta.");
+        add("gui.tooltips.ae2.SubstitutionsOff", "Sustituciones deshabilitadas");
+        add("gui.tooltips.ae2.SubstitutionsDescDisabled", "Haz clic para permitir objetos alternativos en la receta.");
+        add("gui.tooltips.ae2.FluidSubstitutions", "Sustituciones de fluidos");
+        add("gui.tooltips.ae2.FluidSubstitutionsDescEnabled",
+                "Intentar usar fluidos en lugar de objetos.\nLos ingredientes sustituibles están marcados en verde.");
+        add("gui.tooltips.ae2.FluidSubstitutionsDescDisabled", "No usar fluidos.");
+
+        add("gui.ae2.ReturnInventory", "Inventario de retorno");
+
+        // GUI: storage cells and upgrades
+        add("gui.ae2.MENetworkStorage", "Almacenamiento de red ME");
+        add("gui.ae2.ExternalStorage", "Almacenamiento externo (%s)");
+        add("gui.ae2.CantStoreItems", "¡No se pueden almacenar contenidos!");
+        add("gui.ae2.CantFitInsideStorageCell", "Este objeto no cabe en otras celdas de almacenamiento");
+        add("gui.ae2.IncompatibleWithCell", "Incompatible con la celda");
+
+        add("gui.ae2.Partitioned", "Particionado");
+        add("gui.ae2.Included", "Incluido");
+        add("gui.ae2.Excluded", "Excluido");
+        add("gui.ae2.Precise", "Preciso");
+        add("gui.ae2.Fuzzy", "Difuso");
+
+        add("gui.ae2.Unformatted", "Sin formato");
+        add("gui.ae2.SerialNumber", "Número de serie: %s");
+        add("gui.ae2.StoredSize", "Tamaño almacenado: %dx%dx%d");
+        add("gui.ae2.SpatialCapacity", "Capacidad: %dx%dx%d");
+
+        add("gui.ae2.StorageCellTooltipUpgrades", "Mejoras:");
+        add("gui.ae2.CompatibleUpgrades", "Mejoras compatibles:");
+        add("gui.ae2.CompatibleUpgrade", "%s (%s)");
+        add("gui.tooltips.ae2.SupportedBy", "Soportado por:");
+
+        // GUI: network, energy, wireless and spatial IO
+        add("gui.ae2.NetworkDetails", "Detalles de la red (%d canales)");
+        add("gui.ae2.ChannelEnergyDrain", "Drenaje pasivo del canal: %s");
+        add("gui.ae2.EnergyDrain", "Drenaje pasivo: %s");
+        add("gui.ae2.EnergyGenerationCapacity", "Capacidad de generación: %s");
+        add("gui.ae2.PowerInputRate", "Generación de energía: %s");
+        add("gui.ae2.PowerUsageRate", "Uso de energía: %s");
+        add("gui.ae2.StoredEnergy", "Energía almacenada");
+        add("gui.ae2.Installed", "Instalado: %s");
+        add("gui.ae2.NoChannel", "Canal faltante");
+        add("gui.ae2.OutOfPower", "Sin energía");
+
+        add("gui.ae2.Linked", "Vinculado");
+        add("gui.ae2.Unlinked", "No vinculado");
+        add("gui.ae2.WirelessRange", "Alcance: %s m");
+        add("gui.tooltips.ae2.LinkWirelessTerminal", "Vincular terminales inalámbricas aquí");
+        add("gui.tooltips.ae2.PlaceWirelessBooster", "Aumenta el alcance con potenciadores inalámbricos");
+        add("gui.ae2.InvalidSingularity", "Singularidad inválida");
+
+        add("gui.ae2.StoredPower", "Energía almacenada: %s");
+        add("gui.ae2.MaxPower", "Energía máxima: %s");
+        add("gui.ae2.RequiredPower", "Energía requerida: %s");
+        add("gui.ae2.Efficiency", "Eficiencia: %s%%");
+        add("gui.ae2.SCSSize", "Tamaño de la ECE: %sx%sx%s");
+        add("gui.ae2.SCSInvalid", "Tamaño de la ECE: inválido");
+
+        add("gui.ae2.SpatialAnchorStatistics", "Estadísticas de red");
+        add("gui.ae2.SpatialAnchorUsedPower", "Uso de energía: %s");
+        add("gui.ae2.SpatialAnchorLoadedChunks", "Chunks cargados: %s");
+        add("gui.ae2.SpatialAnchorAll", "Abarcando: %d chunks en %d mundos");
+        add("gui.ae2.SpatialAnchorAllLoaded", "Cargando: %d chunks en %d mundos");
+
+        // Item tooltips and recipe hints
+        add("gui.ae2.MysteriousQuote", "\"A través de otros nos convertimos a nosotros mismos.\"");
+        add("gui.ae2.NotSoMysteriousQuote", "\"Hasta ahora, no importa cuán cerca.\"");
+        add("gui.tooltips.ae2.DoesntDespawn", "Este objeto no se desvanecerá.");
+
+        add("gui.ae2.CanBeEnchanted", "Puede ser encantado");
+        add("gui.ae2.IncreasedEnergyUseFromEnchants", "Los encantamientos aumentan el uso de energía");
+        add("gui.ae2.IntrinsicEnchant", "Siempre tiene al menos %s");
+        add("gui.ae2.TankBucketCapacity", "Puede almacenar hasta %d cubos");
+        add("gui.ae2.TankAmount", "Cantidad: %d");
+        add("gui.ae2.TankCapacity", "Capacidad: %d");
+
+        add("gui.ae2.Facade", "Fachada (%s)");
+        add("gui.ae2.FacadeCrafting", "Fabricación de fachadas");
+        add("gui.ae2.PutAFluixBlock", "Pon un bloque de fluix aquí");
+        add("gui.ae2.PutAQuartzTool", "Pon un arma o herramienta de cuarzo aquí");
+
+        add("gui.ae2.P2PAttunementEnergy", "Almacenamiento de energía portátil (es decir, baterías)");
+        add("gui.ae2.P2PAttunementFluid", "Almacenamiento de fluidos portátil (es decir, tanques, cubos)");
+        add("gui.ae2.OCTunnel", "OpenComputers");
+        add("gui.ae2.PressureTunnel", "Presión");
+
+        add("gui.ae2.InWorldCrafting", "Fabricación en el mundo de AE2");
+        add("gui.ae2.CertusQuartzObtain",
+                "El cuarzo certus se obtiene al cultivar los diversos bloques de brotador de cuarzo certus, que se pueden encontrar en meteoritos o fabricar a partir de bloques de cuarzo certus normales.");
+        add("gui.ae2.inWorldCraftingPresses",
+                "Las prensas de fabricación se obtienen al romper un cubo misterioso. Los cubos misteriosos están en el centro de los meteoritos que se pueden encontrar alrededor del mundo. Se pueden localizar usando una brújula de meteoritos.");
+        add("gui.ae2.inWorldSingularity",
+                "Para crear, deja caer 1 singularidad y 1 polvo de ender y causa una explosión dentro del alcance de los objetos.");
+        add("gui.ae2.TransformTypeExplode", "Explosión");
+        add("gui.ae2.TransformTypeThrowInFluid", "Arrojar en %s");
+
+        add("gui.ae2.OfSecondOutput", "%1$d%% de probabilidad de segunda salida.");
+        add("gui.ae2.NoSecondOutput", "Sin salida secundaria");
+        add("gui.ae2.MultipleOutputs", "%1$d%% segunda salida, %2$d%% tercera salida.");
+
+        // Chat and action bar messages
+        add("chat.ae2.LoadedSettings", "Configuración del dispositivo cargada desde la tarjeta de memoria.");
+        add("chat.ae2.SavedSettings", "Configuración actual del dispositivo copiada a la tarjeta de memoria.");
+        add("chat.ae2.ResetSettings", "Nueva configuración de dispositivo creada y copiada a la tarjeta de memoria.");
+        add("chat.ae2.SettingCleared", "Tarjeta de memoria borrada.");
+        add("chat.ae2.InvalidMachine", "No se pudo cargar la configuración de un dispositivo incompatible.");
+        add("chat.ae2.InvalidMachinePartiallyRestored", "Configuración cargada parcialmente: %s.");
+        add("chat.ae2.MissingUpgrades", "No hay suficientes %s para restaurar las mejoras (faltan %d).");
+        add("chat.ae2.MissingBlankPatterns",
+                "No hay suficientes patrones en blanco para restaurar los patrones (faltan %d).");
+        add("gui.ae2.RestoredGenericSettingConfigInv", "inventario de configuración");
+        add("gui.ae2.RestoredGenericSettingPriority", "prioridad");
+        add("gui.ae2.RestoredGenericSettingSettings", "configuración");
+        add("gui.ae2.RestoredGenericSettingUpgrades", "mejoras");
+
+        add("exported_setting.ae2.exported_config_inv", "Filtro");
+        add("exported_setting.ae2.exported_custom_name", "Nombre personalizado");
+        add("exported_setting.ae2.exported_level_emitter_value", "Valor del emisor de nivel");
+        add("exported_setting.ae2.exported_p2p_frequency", "Frecuencia punto a punto");
+        add("exported_setting.ae2.exported_p2p_type", "Tipo punto a punto");
+        add("exported_setting.ae2.exported_patterns", "Patrones");
+        add("exported_setting.ae2.exported_priority", "Prioridad");
+        add("exported_setting.ae2.exported_push_direction", "Dirección de empuje");
+        add("exported_setting.ae2.exported_settings", "Configuración");
+        add("exported_setting.ae2.exported_upgrades", "Mejoras");
+
+        add("chat.ae2.MaxUpgradesInstalled", "La capacidad de mejora de esta máquina ha sido alcanzada.");
+        add("chat.ae2.MaxUpgradesOfTypeInstalled", "No se pueden instalar más tarjetas de mejora de este tipo.");
+        add("chat.ae2.UnsupportedUpgrade", "Esta mejora no es compatible con esta máquina.");
+        add("chat.ae2.OnlyEmptyCellsCanBeDisassembled",
+                "Solo se pueden desensamblar las celdas de almacenamiento vacías.");
+        add("chat.ae2.ChestCannotReadStorageCell", "El cofre ME no puede leer la celda de almacenamiento.");
+        add("chat.ae2.CraftingCpuBusy", "¡Esta CPU de fabricación está ocupada!");
+        add("chat.ae2.AmmoDepleted", "Munición agotada.");
+        add("chat.ae2.isNowLocked", "El monitor ahora está bloqueado.");
+        add("chat.ae2.isNowUnlocked", "El monitor ahora está desbloqueado.");
+        add("chat.ae2.FacadePropertySelected", "Ahora se está recorriendo la propiedad '%s'.");
+        add("chat.ae2.FacadePropertyWrapped",
+                "Se ha vuelto al primer valor de '%s'. Puedes cambiar las propiedades golpeando la fachada.");
+
+        add("chat.ae2.DeviceNotLinked", "El dispositivo no está vinculado.");
+        add("chat.ae2.LinkedNetworkNotFound", "No se pudo encontrar la red vinculada");
+        add("chat.ae2.OutOfRange", "Fuera de alcance inalámbrico.");
+        add("chat.ae2.DeviceNotPowered", "El dispositivo tiene poca energía.");
+        add("chat.ae2.MachineNotPowered", "La máquina no está alimentada.");
+        add("chat.ae2.CommunicationError", "Error de comunicación con la red.");
+        add("chat.ae2.UnknownHotkey", "Tecla de acceso rápido desconocida: ");
+        add("ae2.permission_denied", "Careces de permisos para acceder a esto.");
+
+        add("chat.ae2.NoSpatialIOLevel", "Falta el nivel de E/S espacial: %s");
+        add("chat.ae2.NoSpatialIOPlots", "No hay parcelas de E/S espacial.");
+        add("chat.ae2.NotInSpatialStorageLevel", "Debe estar dentro del nivel de almacenamiento espacial.");
+        add("chat.ae2.NotStorageCell",
+                "¡Los objetos de celda de almacenamiento no implementan la interfaz de celda de almacenamiento!");
+        add("chat.ae2.Plot", "Parcela");
+        add("chat.ae2.PlotID", "ID de parcela");
+        add("chat.ae2.PlotNotFound", "Parcela no encontrada: %d");
+        add("chat.ae2.PlotNotFoundForCurrentPosition", "No se pudo encontrar una parcela para la posición actual.");
+        add("chat.ae2.ClickToShowDetails", "Haz clic para mostrar detalles");
+        add("chat.ae2.ClickToTeleport", "Haz clic para teletransportarte a la parcela");
+        add("chat.ae2.Origin", "Origen");
+        add("chat.ae2.Size", "Tamaño");
+        add("chat.ae2.Owner", "Propietario");
+        add("chat.ae2.PlayerConnected", "%s [Conectado]");
+        add("chat.ae2.PlayerDisconnected", "%s [Desconectado]");
+        add("chat.ae2.MinecraftProfile", "Perfil de Minecraft (%s)");
+        add("chat.ae2.UnknownAE2Player", "Jugador de AE2 desconocido (%s)");
+        add("chat.ae2.Unknown", "Desconocido");
+        add("chat.ae2.RegionFile", "Archivo de región");
+        add("chat.ae2.LastTransition", "Última transición:");
+        add("chat.ae2.LastTransitionUnknown", "Última transición desconocida");
+        add("chat.ae2.NoLastTransition", "Esta parcela no tiene una última transición conocida.");
+        add("chat.ae2.Source", "Fuente");
+        add("chat.ae2.SourceLink", "%s - %s a %s");
+        add("chat.ae2.When", "Cuándo");
+
+        add("chat.ae2.ChannelModeCurrent", "Modo de canal actual: %s");
+        add("chat.ae2.ChannelModeSet", "Modo de canal establecido en %s. Se actualizaron %d redes.");
+        add("chat.ae2.CompassTestSection", "Sección [y=%d-%d] %d: %b");
+        add("chat.ae2.TestWorldNotInCreativeMode", "El comando solo se puede usar en modo creativo.");
+        add("chat.ae2.TestWorldNotInSuperflat", "¡Un mundo de prueba solo se puede configurar en un mundo superplano!");
+        add("chat.ae2.TestWorldSetupComplete", "Configuración del mundo de prueba completada en %s");
+        add("chat.ae2.TestWorldSetupFailed", "La configuración del mundo de prueba falló: %s");
+        add("chat.ae2.SpecialThanks", "Agradecimientos especiales a %s");
+
+        // Commands
+        add("commands.ae2.usage",
+                "Comandos proporcionados por Applied Energistics 2 - usa /ae2 list para una lista, y /ae2 help _____ para ayuda con un comando.");
+        add("commands.ae2.permissions", "No tienes permisos adecuados para ejecutar este comando.");
+        add("commands.ae2.ChunkLoggerOn", "El registro de chunks ahora está activado");
+        add("commands.ae2.ChunkLoggerOff", "El registro de chunks ahora está desactivado");
+
+        // Jade (block information)
+        add("waila.ae2.DeviceOnline", "Dispositivo en línea");
+        add("waila.ae2.DeviceOffline", "Dispositivo sin conexión");
+        add("waila.ae2.DeviceMissingChannel", "Dispositivo sin canal");
+        add("waila.ae2.NetworkBooting", "Red iniciándose");
+        add("waila.ae2.Channels", "%1$d Canales");
+        add("waila.ae2.ChannelsOf", "%1$d de %2$d Canales");
+        add("waila.ae2.ErrorControllerConflict", "Error: Conflicto de controlador");
+        add("waila.ae2.ErrorNestedP2PTunnel", "Error: Túnel punto a punto anidado");
+        add("waila.ae2.ErrorTooManyChannels", "Error: Demasiados canales");
+
+        add("waila.ae2.P2PUnlinked", "No vinculado");
+        add("waila.ae2.P2PInputOneOutput", "Vinculado (lado de entrada)");
+        add("waila.ae2.P2PInputManyOutputs", "Vinculado (lado de entrada) - %d Salidas");
+        add("waila.ae2.P2POutput", "Vinculado (lado de salida)");
+        add("waila.ae2.P2PFrequency", "Frecuencia: %s");
+        add("waila.ae2.P2PMECarriedChannels", "Canales transportados: %d");
+
+        add("waila.ae2.CraftingLockedByRedstoneSignal", "Bloqueado por señal de redstone");
+        add("waila.ae2.CraftingLockedByLackOfRedstoneSignal", "Bloqueado por falta de señal de redstone");
+        add("waila.ae2.CraftingLockedUntilPulse", "Esperando pulso de redstone para desbloquear");
+        add("waila.ae2.CraftingLockedUntilResult", "Esperando %s (%d) para desbloquear");
+
+        add("waila.ae2.Charged", "%d%% cargado");
+        add("waila.ae2.Stored", "Almacenado: %s / %s");
+        add("waila.ae2.Contains", "Contiene: %s");
+        add("waila.ae2.Crafting", "Fabricando: %s");
+        add("waila.ae2.Showing", "Mostrando");
+        add("waila.ae2.Locked", "Bloqueado");
+        add("waila.ae2.Unlocked", "Desbloqueado");
+        add("waila.ae2.Suppressed", "Suprimido");
+        add("waila.ae2.EnchantedWith", "Encantado con:");
+
+        add("config.jade.plugin_ae2.charger", "Cargador de AE2");
+        add("config.jade.plugin_ae2.crafting_monitor", "Monitor de fabricación de AE2");
+        add("config.jade.plugin_ae2.debug", "Información de depuración de AE2");
+        add("config.jade.plugin_ae2.grid_node_state", "Estado de red de AE2");
+        add("config.jade.plugin_ae2.part_icon", "Icono de parte de AE2");
+        add("config.jade.plugin_ae2.part_mod_name", "Nombre del mod de AE2");
+        add("config.jade.plugin_ae2.part_name", "Nombre de parte de AE2");
+        add("config.jade.plugin_ae2.part_tooltip", "Información sobre parte de AE2");
+        add("config.jade.plugin_ae2.pattern_provider", "Proveedor de patrones de AE2");
+        add("config.jade.plugin_ae2.power_storage", "Estado de energía de AE2");
+
+        // The One Probe (block information)
+        add("theoneprobe.ae2.device_online", "Dispositivo en línea");
+        add("theoneprobe.ae2.device_offline", "Dispositivo sin conexión");
+        add("theoneprobe.ae2.device_missing_channel", "Dispositivo sin canal");
+        add("theoneprobe.ae2.channels", "%1$d Canales");
+        add("theoneprobe.ae2.channels_of", "%1$d de %2$d Canales");
+        add("theoneprobe.ae2.nested_p2p_tunnel", "Error: Túnel punto a punto anidado");
+
+        add("theoneprobe.ae2.p2p_unlinked", "No vinculado");
+        add("theoneprobe.ae2.p2p_input_one_output", "Vinculado (lado de entrada)");
+        add("theoneprobe.ae2.p2p_input_many_outputs", "Vinculado (lado de entrada) - %d Salidas");
+        add("theoneprobe.ae2.p2p_output", "Vinculado (lado de salida)");
+        add("theoneprobe.ae2.p2p_frequency", "Frecuencia: %1$s");
+
+        add("theoneprobe.ae2.stored_energy", "%1$d / %2$d");
+        add("theoneprobe.ae2.contains", "Contiene");
+        add("theoneprobe.ae2.crafting", "Fabricando: %1$s");
+        add("theoneprobe.ae2.showing", "Mostrando");
+        add("theoneprobe.ae2.locked", "Bloqueado");
+        add("theoneprobe.ae2.unlocked", "Desbloqueado");
+
+        // JEI, REI and EMI (recipe viewers)
+        add("ae2.emi_integration.category_charger", "Cargador");
+        add("ae2.emi_integration.category_condenser", "Condensador");
+        add("ae2.emi_integration.category_entropy_manipulator", "Manipulador de entropía");
+        add("ae2.emi_integration.category_inscriber", "Prensador");
+
+        add("ae2.rei_jei_integration.transform_category", "Transformación en el mundo");
+        add("ae2.rei_jei_integration.submerge_in", "Sumergir en");
+        add("ae2.rei_jei_integration.explosion", "Explosión");
+        add("ae2.rei_jei_integration.consumed", "Consumido");
+        add("ae2.rei_jei_integration.flowing_fluid_name", "%s (fluyendo)");
+        add("ae2.rei_jei_integration.right_click", "Clic derecho");
+        add("ae2.rei_jei_integration.shift_right_click", "Shift + clic derecho");
+
+        add("ae2.rei_jei_integration.charger_required_power", "%d vueltas o %d AE");
+        add("ae2.rei_jei_integration.crank_description",
+                "Conecta la manivela a un cargador para alimentarlo manualmente.");
+        add("ae2.rei_jei_integration.entropy_manipulator_heat", "Calentar (%d AE)");
+        add("ae2.rei_jei_integration.entropy_manipulator_cool", "Enfriar (%d AE)");
+
+        add("ae2.rei_jei_integration.p2p_tunnel_attunement", "Sintonización del túnel punto a punto");
+        add("ae2.rei_jei_integration.p2p_api_attunement", "Sintoniza con cualquiera:");
+        add("ae2.rei_jei_integration.p2p_tag_attunement", "Sintoniza con cualquier objeto mostrado");
+
+        add("ae2.rei_jei_integration.certus_quartz_growth", "Crecimiento de cuarzo certus");
+        add("ae2.rei_jei_integration.quartz_buds_grow_on_budding_quartz",
+                "Los brotes de cuarzo crecen en el brotador de cuarzo.");
+        add("ae2.rei_jei_integration.buds_drop_dust_when_not_fully_grown",
+                "Un brote de cuarzo suelta polvo cuando no está completamente crecido.");
+        add("ae2.rei_jei_integration.fully_grown_buds_drop_crystals",
+                "Un brote de cuarzo completamente crecido suelta cristales.");
+        add("ae2.rei_jei_integration.fortune_applies", "Se puede aplicar el encantamiento de fortuna");
+        add("ae2.rei_jei_integration.imperfect_budding_quartz_decays",
+                "El brotador de cuarzo imperfecto tiene una probabilidad de descomponerse cuando crecen los brotes.");
+        add("ae2.rei_jei_integration.decay_chance", "%d%% de probabilidad");
+        add("ae2.rei_jei_integration.budding_quartz_decays_when_broken",
+                "El brotador de cuarzo se descompone cuando se rompe.");
+        add("ae2.rei_jei_integration.silk_touch_prevents_decay_for_imperfect",
+                "El toque de seda evita la descomposición del brotador de cuarzo imperfecto.");
+        add("ae2.rei_jei_integration.spatial_io_never_causes_any_decay", "La E/S espacial nunca causa descomposición.");
+        add("ae2.rei_jei_integration.budding_quartz_creation_and_worldgen",
+                "El brotador de cuarzo se puede encontrar en meteoritos, o regenerarse usando cuarzo cargado en agua.");
+        add("ae2.rei_jei_integration.flawless_budding_quartz_description",
+                "El brotador de cuarzo impecable nunca se descompone al crecer los brotes. Solo se puede encontrar en meteoritos.");
+        add("ae2.rei_jei_integration.crystal_growth_accelerators_effect",
+                "Los aceleradores de crecimiento de cristales alimentados aceleran el crecimiento del brotador de cuarzo adyacente.");
+
+        add("ae2.rei_jei_integration.encode_pattern", "Codificar patrón");
+        add("ae2.rei_jei_integration.move_items", "Mover objetos");
+        add("ae2.rei_jei_integration.has_encoded_ingredients", "Los elementos resaltados ya son fabricables");
+        add("ae2.rei_jei_integration.missing_items", "Se omitirán los objetos faltantes");
+        add("ae2.rei_jei_integration.will_craft", "Fabricará objetos no disponibles");
+        add("ae2.rei_jei_integration.ctrl_click_to_craft", "CTRL + clic para fabricar objetos no disponibles");
+        add("ae2.rei_jei_integration.requires_processing_mode", "Requiere modo de procesamiento");
+        add("ae2.rei_jei_integration.recipe_too_large", "Receta más grande que 3x3");
+        add("ae2.rei_jei_integration.incompatible_recipe", "Receta incompatible");
+        add("ae2.rei_jei_integration.missing_id", "No se puede identificar la receta");
+        add("ae2.rei_jei_integration.no_items", "No se encontraron objetos compatibles");
+        add("ae2.rei_jei_integration.no_output", "La receta no tiene salida");
+
+        // Advancements
+        add("achievement.ae2.Root", "Applied Energistics");
+        add("achievement.ae2.Root.desc",
+                "Cuando un cofre simplemente no es suficiente. Consigue cobre para comenzar tu aventura en AE2.");
+        add("achievement.ae2.Compass", "Cazador de meteoritos");
+        add("achievement.ae2.Compass.desc", "Crea una brújula de meteoritos");
+        add("achievement.ae2.Presses", "Tecnología desconocida");
+        add("achievement.ae2.Presses.desc", "Encuentra todas las prensas de procesador");
+        add("achievement.ae2.Charger", "¡Es hora de cargar!");
+        add("achievement.ae2.Charger.desc", "Crea un cargador");
+        add("achievement.ae2.ChargedQuartz", "Electrizante");
+        add("achievement.ae2.ChargedQuartz.desc", "Carga un cuarzo con un cargador");
+        add("achievement.ae2.Fluix", "Antinatural");
+        add("achievement.ae2.Fluix.desc", "Crea cristales de fluix");
+        add("achievement.ae2.CrystalGrowthAccelerator", "Acelerador es un eufemismo");
+        add("achievement.ae2.CrystalGrowthAccelerator.desc", "Crea un acelerador de crecimiento de cristales");
+
+        add("achievement.ae2.GlassCable", "Conexión de energía de fluix");
+        add("achievement.ae2.GlassCable.desc", "Crea un cable ME de cristal");
+        add("achievement.ae2.Facade", "Estética de red");
+        add("achievement.ae2.Facade.desc", "Crea una fachada de cable");
+        add("achievement.ae2.Controller", "Central de redes");
+        add("achievement.ae2.Controller.desc", "Crea un controlador");
+        add("achievement.ae2.Networking1", "Aprendiz de red");
+        add("achievement.ae2.Networking1.desc", "Alcanza 8 canales usando dispositivos en una red.");
+        add("achievement.ae2.Networking2", "Ingeniero de red");
+        add("achievement.ae2.Networking2.desc", "Alcanza 128 canales usando dispositivos en una red.");
+        add("achievement.ae2.Networking3", "Administrador de red");
+        add("achievement.ae2.Networking3.desc", "Alcanza 2048 canales usando dispositivos en una red.");
+        add("achievement.ae2.NetworkTool", "Diagnóstico de red");
+        add("achievement.ae2.NetworkTool.desc", "Crea una herramienta de red");
+        add("achievement.ae2.P2P", "Redes punto a punto");
+        add("achievement.ae2.P2P.desc", "Crea un túnel punto a punto");
+        add("achievement.ae2.QNB", "Túnel cuántico");
+        add("achievement.ae2.QNB.desc", "Crea un enlace cuántico");
+        add("achievement.ae2.Recursive", "Redes recursivas");
+        add("achievement.ae2.Recursive.desc", "Coloca un bus de almacenamiento en una interfaz.");
+
+        add("achievement.ae2.StorageCell", "Mejor que los cofres");
+        add("achievement.ae2.StorageCell.desc", "Crea una celda de almacenamiento");
+        add("achievement.ae2.PortableCell", "Nómada de almacenamiento");
+        add("achievement.ae2.PortableCell.desc", "Crea una celda portátil");
+        add("achievement.ae2.StorageBus", "Potencial ilimitado");
+        add("achievement.ae2.StorageBus.desc", "Crea un bus de almacenamiento");
+        add("achievement.ae2.IOPort", "Intercambio de celdas de almacenamiento");
+        add("achievement.ae2.IOPort.desc", "Crea un puerto de E/S");
+        add("achievement.ae2.SpatialIO", "Coordinación espacial");
+        add("achievement.ae2.SpatialIO.desc", "Crea un puerto de E/S espacial");
+        add("achievement.ae2.SpatialIOExplorer", "Para ir audazmente");
+        add("achievement.ae2.SpatialIOExplorer.desc", "Haz que te almacenen en una celda de almacenamiento espacial");
+
+        add("achievement.ae2.CraftingTerminal", "Una mesa (mucho) más grande");
+        add("achievement.ae2.CraftingTerminal.desc", "Crea una terminal de fabricación");
+        add("achievement.ae2.PatternTerminal", "Maestro de la fabricación");
+        add("achievement.ae2.PatternTerminal.desc", "Crea una terminal de codificación de patrones");
+        add("achievement.ae2.CraftingCPU", "Próxima generación de fabricación");
+        add("achievement.ae2.CraftingCPU.desc", "Crea una unidad de fabricación");
+
+        // Key bindings
+        add("key.ae2.category", "Applied Energistics 2");
+        add("key.ae2.guide", "Abrir guía para objetos");
+        add("key.ae2.wireless_terminal", "Abrir terminal inalámbrica");
+        add("key.ae2.portable_item_cell", "Abrir celda de objetos portátil");
+        add("key.ae2.portable_fluid_cell", "Abrir celda de fluidos portátil");
+        add("key.ae2.part_placement_opposite", "Colocar partes en el lado opuesto");
+        add("key.ae2.mouse_wheel_item_modifier", "Modificador para objetos de rueda de ratón");
+        add("key.toggle_focus.desc", "Alternar el enfoque del cuadro de búsqueda");
+
+        // Entities, dimension, deaths and statistics
+        add("entity.ae2.tiny_tnt_primed", "Dinamita diminuta activada");
+        add("entity.minecraft.villager.ae2.fluix_researcher", "Investigador de fluix");
+
+        add("biome.ae2.spatial_storage", "Almacenamiento espacial");
+        add("dimension.ae2.spatial_storage", "Almacenamiento espacial");
+
+        add("death.attack.matter_cannon", "%1$s fue disparado por %2$s");
+        add("death.attack.matter_cannon.item", "%1$s fue disparado por %2$s usando %3$s");
+
+        add("stat.ae2.items_inserted", "Objetos añadidos al almacenamiento ME");
+        add("stat.ae2.items_extracted", "Objetos extraídos del almacenamiento ME");
+    }
+
+    private void changeForMexico() {
+        // Cables
+        replace("item.ae2.fluix_glass_cable", "Cable ME de vidrio de fluix");
+        replace("item.ae2.black_glass_cable", "Cable ME de vidrio negro");
+        replace("item.ae2.blue_glass_cable", "Cable ME de vidrio azul");
+        replace("item.ae2.brown_glass_cable", "Cable ME de vidrio café");
+        replace("item.ae2.cyan_glass_cable", "Cable ME de vidrio cian");
+        replace("item.ae2.gray_glass_cable", "Cable ME de vidrio gris");
+        replace("item.ae2.green_glass_cable", "Cable ME de vidrio verde");
+        replace("item.ae2.light_blue_glass_cable", "Cable ME de vidrio azul claro");
+        replace("item.ae2.light_gray_glass_cable", "Cable ME de vidrio gris claro");
+        replace("item.ae2.lime_glass_cable", "Cable ME de vidrio verde lima");
+        replace("item.ae2.magenta_glass_cable", "Cable ME de vidrio magenta");
+        replace("item.ae2.orange_glass_cable", "Cable ME de vidrio naranja");
+        replace("item.ae2.pink_glass_cable", "Cable ME de vidrio rosa");
+        replace("item.ae2.purple_glass_cable", "Cable ME de vidrio morado");
+        replace("item.ae2.red_glass_cable", "Cable ME de vidrio rojo");
+        replace("item.ae2.white_glass_cable", "Cable ME de vidrio blanco");
+        replace("item.ae2.yellow_glass_cable", "Cable ME de vidrio amarillo");
+
+        replace("item.ae2.brown_covered_cable", "Cable ME cubierto café");
+
+        replace("item.ae2.brown_smart_cable", "Cable ME inteligente café");
+
+        replace("item.ae2.brown_covered_dense_cable", "Cable ME denso cubierto café");
+
+        replace("item.ae2.brown_smart_dense_cable", "Cable ME denso inteligente café");
+
+        // Paint balls
+        replace("item.ae2.brown_paint_ball", "Bola de pintura café");
+
+        replace("item.ae2.brown_lumen_paint_ball", "Bola de pintura luminosa café");
+
+        // Building blocks
+        replace("block.ae2.quartz_glass", "Vidrio de cuarzo");
+        replace("block.ae2.quartz_vibrant_glass", "Vidrio de cuarzo vibrante");
+
+        replace("block.ae2.fluix_wall", "Pared de fluix");
+
+        replace("block.ae2.quartz_wall", "Pared de cuarzo certus");
+
+        replace("block.ae2.cut_quartz_wall", "Pared de cuarzo certus cortado");
+
+        replace("block.ae2.smooth_quartz_wall", "Pared de cuarzo certus liso");
+
+        replace("block.ae2.quartz_brick_wall", "Pared de ladrillos de cuarzo certus");
+
+        replace("block.ae2.chiseled_quartz_wall", "Pared de cuarzo certus grabado");
+
+        replace("block.ae2.quartz_pillar_wall", "Pared de pilar de cuarzo certus");
+
+        replace("block.ae2.sky_stone_wall", "Pared de piedra del cielo");
+
+        replace("block.ae2.smooth_sky_stone_wall", "Pared de piedra del cielo lisa");
+
+        replace("block.ae2.sky_stone_brick_wall", "Pared de ladrillos de piedra del cielo");
+
+        replace("block.ae2.sky_stone_small_brick_wall", "Pared de ladrillos pequeños de piedra del cielo");
+
+        // GUI: buttons and words used in several screens
+        replace("gui.ae2.Brown", "Café");
+
+        // Item tooltips and recipe hints
+        replace("gui.ae2.TankBucketCapacity", "Puede almacenar hasta %d cubetas");
+
+        replace("gui.ae2.P2PAttunementFluid", "Almacenamiento de fluidos portátil (es decir, tanques, cubetas)");
+
+        // Other words Minecraft uses in Mexico
+        replace("block.ae2.chiseled_quartz_block", "Bloque de cuarzo certus grabado");
+        replace("block.ae2.chiseled_quartz_slab", "Losa de cuarzo certus grabado");
+        replace("block.ae2.chiseled_quartz_stairs", "Escaleras de cuarzo certus grabado");
+        replace("gui.tooltips.ae2.MouseButton", "Botón %d del mouse");
+        replace("key.ae2.mouse_wheel_item_modifier", "Modificador para objetos de rueda de mouse");
+        replace("achievement.ae2.GlassCable.desc", "Crea un cable ME de vidrio");
+        replace("death.attack.matter_cannon", "%1$s fue disparado/a por %2$s");
+        replace("death.attack.matter_cannon.item", "%1$s fue disparado/a por %2$s con su %3$s");
+        replace("block.ae2.quartz_cluster", "Racimo de cuarzo certus");
+        replace("block.ae2.tiny_tnt", "TNT diminuta");
+        replace("entity.ae2.tiny_tnt_primed", "TNT diminuta activada");
+        replace("gui.ae2.InvalidNumber", "Por favor, ingresa un número o una expresión matemática, por ejemplo: 3*4");
+        replace("gui.ae2.NumberGreaterThanMaxValue", "Por favor, ingresa un número menor o igual a %s");
+        replace("gui.ae2.NumberLessThanMinValue", "Por favor, ingresa un número mayor o igual a %s");
+        replace("gui.tooltips.ae2.EncodeDescription",
+                "Escribir el patrón ingresado en el patrón codificado actual, o en un patrón en blanco disponible.");
+        replace("gui.ae2.PressShiftForFullList", "Presiona [Shift] para ver la lista completa");
+        replace("gui.tooltips.ae2.TrashController", "Eliminación al presionar Shift / Espacio.");
+    }
+}

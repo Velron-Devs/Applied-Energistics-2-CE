@@ -1,0 +1,62 @@
+// Applied by each loader module. Compiles common/'s sources and resources
+// into the loader's own jar: a mod ships as one jar per loader, with the
+// shared code inside it rather than beside it.
+plugins {
+    id 'multiloader-common'
+}
+
+configurations {
+    commonJava {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    commonResources {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+dependencies {
+    // Lets the IDE see common/'s classes from the loader module. The build
+    // itself compiles the sources below, not this jar.
+    compileOnly(project(':common')) {
+        attributes {
+            attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'common')
+        }
+    }
+    commonJava project(path: ':common', configuration: 'commonJava')
+    commonResources project(path: ':common', configuration: 'commonResources')
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn(configurations.commonJava)
+    source(configurations.commonJava)
+}
+
+tasks.named('processResources', ProcessResources) {
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources)
+}
+
+tasks.named('javadoc', Javadoc) {
+    dependsOn(configurations.commonJava)
+    source(configurations.commonJava)
+}
+
+tasks.named('sourcesJar', Jar) {
+    dependsOn(configurations.commonJava)
+    from(configurations.commonJava)
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources)
+}
+
+// shared/: AE2's own code. It still uses loader classes, so common/ cannot
+// compile it; each loader compiles it as if it were its own instead. A class
+// the loaders need to differ in lives in each loader module under the same
+// name. What no longer needs a loader moves on to common/.
+sourceSets.main {
+    java.srcDir(rootProject.file('shared/src/main/java'))
+    resources.srcDir(rootProject.file('shared/src/main/resources'))
+    // Written by :neoforge:runData, and shipped by every loader.
+    resources.srcDir(rootProject.file('shared/src/generated/resources'))
+}

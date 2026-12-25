@@ -1,0 +1,236 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+}
+
+def shared = rootProject.file('shared')
+def guidebook = rootProject.file('guidebook')
+
+neoForge {
+    version = neo_version
+
+    // The same file common/ compiles with (see common/build.gradle).
+    accessTransformers.from(new File(shared, 'src/main/resources/META-INF/accesstransformer.cfg').absolutePath)
+    validateAccessTransformers = true
+
+    if (project.hasProperty('parchment_mappings_version')) {
+        parchment {
+            mappingsVersion = parchment_mappings_version
+            minecraftVersion = parchment_minecraft_version
+        }
+    }
+
+    runs {
+        configureEach {
+            // No IntelliJ "Application" run configurations: those launch the
+            // game outside Gradle, so after a clean they lose
+            // clientRunVmArgs.txt and need :neoforge:prepareClientRun by
+            // hand. The runs are started as Gradle tasks instead
+            // (:neoforge:runClient, runServer...), as Fabric's are, which
+            // prepare everything themselves.
+            disableIdeRun()
+            systemProperty 'appeng.tests', 'true'
+            // The guide reloads as the files in guidebook/ are saved.
+            systemProperty 'guideme.ae2.guide.sources', guidebook.absolutePath
+            logLevel = org.slf4j.event.Level.INFO
+        }
+
+        // run/<minecraft>/<loader>/<side> at the root, as in fabric/: run/
+        // is not in git, so every branch shares it, and versions and loaders
+        // must never mix mods or worlds.
+        client {
+            client()
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/client")
+        }
+
+        // Straight into the world of the game tests.
+        gametestWorld {
+            client()
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/client")
+            programArguments.addAll('--username', 'AE2Dev', '--quickPlaySingleplayer', 'GametestWorld')
+        }
+
+        // Straight into the guide.
+        guide {
+            client()
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/client")
+            systemProperty 'guideme.showOnStartup', 'ae2:guide'
+        }
+
+        // Exports the guide as a website into neoforge/build/guide, and exits.
+        guideexport {
+            client()
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/guideexport")
+            systemProperty 'appeng.runGuideExportAndExit', 'true'
+            systemProperty 'appeng.guideExportFolder', file('build/guide').absolutePath
+        }
+
+        // To join from the client run, set online-mode=false in its
+        // server.properties: the client run has no account.
+        server {
+            server()
+            programArgument '--nogui'
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/server")
+        }
+
+        // ./gradlew :neoforge:runData writes into shared/src/generated/resources,
+        // which ships in both loaders' jars. So keep new NeoForge-only data
+        // out of it: Fabric ignores a recipe's neoforge:conditions and loads
+        // the recipe regardless.
+        data {
+            data()
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/data")
+            programArguments.addAll('--mod', mod_id, '--all',
+                    '--output', new File(shared, 'src/generated/resources/').absolutePath,
+                    '--existing', new File(shared, 'src/main/resources/').absolutePath)
+        }
+
+        // Runs AE2's game tests and exits: ./gradlew :neoforge:runGameTestServer
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/gametest")
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
+}
+
+sourceSets {
+    // Checks run by the build itself (validateResources below).
+    buildtools
+}
+
+configurations {
+    // For mods the dev runs need but the published jar must not depend on (a
+    // recipe viewer, a mod to test compatibility with), as in the MDK. Unlike
+    // runtimeOnly, nothing here ends up in the published metadata. Loom has the
+    // same built in on Fabric (localRuntime, and modLocalRuntime on 1.21.x).
+    localRuntime
+    // Only for exporting the guide, and not shipped.
+    guideExportOnly
+    compileClasspath.extendsFrom guideExportOnly
+    runtimeClasspath.extendsFrom localRuntime, guideExportOnly
+    additionalRuntimeClasspath.extendsFrom guideExportOnly
+    buildtoolsImplementation.extendsFrom compileClasspath
+}
+
+dependencies {
+    guideExportOnly "org.bytedeco:ffmpeg-platform:${ffmpeg_version}"
+
+    implementation "org.appliedenergistics:guideme:${guideme_version}"
+
+    // The mods AE2 integrates with.
+    compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+    compileOnly "mcp.mobius.waila:wthit-api:neo-${wthit_version}"
+    compileOnly "curse.maven:jade-324717:${jade_file_id}"
+    compileOnly "mcjty.theoneprobe:theoneprobe:${top_version}"
+
+    // The ones the dev runs load: see gradle.properties.
+    switch (runtime_itemlist_mod) {
+        case 'emi':
+            localRuntime "dev.emi:emi-neoforge:${emi_version}"
+            break
+        case 'rei':
+            localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+            break
+    }
+    switch (runtime_tooltip_mod) {
+        case 'wthit':
+            localRuntime "mcp.mobius.waila:wthit:neo-${wthit_version}"
+            break
+        case 'jade':
+            localRuntime "curse.maven:jade-324717:${jade_file_id}"
+            break
+        case 'top':
+            localRuntime "mcjty.theoneprobe:theoneprobe:${top_version}"
+            break
+    }
+    if (runtime_curio == 'true') {
+        localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    }
+    if (runtime_athena == 'true') {
+        localRuntime "curse.maven:athena-841890:${athena_file_id}"
+    }
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation platform("org.assertj:assertj-bom:${assertj_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.assertj:assertj-core'
+    testImplementation 'com.google.guava:guava-testlib:21.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.12.0'
+    testImplementation "net.neoforged:testframework:${neo_version}"
+
+    buildtoolsImplementation 'de.siegmar:fastcsv:2.1.0'
+    buildtoolsImplementation 'com.google.code.gson:gson:2.8.9'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll('-Xmaxerrs', '9999')
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    systemProperty 'guideme.ae2.guide.sources', guidebook.absolutePath
+}
+
+// The guide's pages ship inside the mod; GuideME shows them.
+tasks.named('jar', Jar) {
+    from(guidebook) {
+        into "assets/${mod_id}/ae2guide"
+    }
+}
+
+// Fails on names in guidebook/ that Minecraft would refuse to load.
+def validateResources = tasks.register('validateResources', JavaExec) {
+    group = 'verification'
+    description = 'Checks that the guide only uses file names Minecraft accepts.'
+    classpath = sourceSets.buildtools.runtimeClasspath
+    mainClass = 'ValidateResourceIds'
+    workingDir rootProject.projectDir
+    args 'guidebook'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+tasks.named('check') { dependsOn validateResources }
+
+// What addons compile against: only appeng.api, in the javadoc too.
+def publicApi = { PatternFilterable spec ->
+    spec.exclude '**/*Internal.*', '**/*Internal$*.*'
+    spec.include 'appeng/api/**'
+}
+
+tasks.named('javadoc', Javadoc) {
+    classpath = sourceSets.main.compileClasspath + sourceSets.main.output
+    publicApi(it)
+}
+
+// Classes and sources in one jar.
+def apiJar = tasks.register('apiJar', Jar) {
+    group = 'build'
+    description = "Builds the jar with AE2's public API."
+    archiveClassifier = 'api'
+    from sourceSets.main.output
+    from sourceSets.main.allJava
+    publicApi(it)
+}
+tasks.named('assemble') { dependsOn apiJar }
+publishing.publications.named('mavenJava') { artifact apiJar }
+
+// Regenerates neoforge.mods.toml on every IDE sync, as the MDK does.
+neoForge.ideSyncTask tasks.named('generateModMetadata')
+
+// The mcgradleconventions loader attribute (see multiloader-common.gradle)
+// on ModDevGradle's jar-in-jar configurations too.
+sourceSets.configureEach { markLoader(it.getTaskName(null, 'jarJar')) }

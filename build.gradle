@@ -1,0 +1,50 @@
+// Plugin versions live here once; the modules apply them without one.
+plugins {
+    // The Loom for the obfuscated versions (up to 1.21.11): it maps
+    // Minecraft and remaps the jar to intermediary. The unobfuscated
+    // versions use net.fabricmc.fabric-loom. Since 1.19 Loom runs only on
+    // Java 25, so Gradle's daemon does too (gradle/gradle-daemon-jvm.properties),
+    // while the mod is still compiled for java_version. Kept current: Loom
+    // refuses dependencies built with a newer Loom than itself.
+    // Versions: https://maven.fabricmc.net/net/fabricmc/fabric-loom-remap/net.fabricmc.fabric-loom-remap.gradle.plugin/maven-metadata.xml
+    id 'net.fabricmc.fabric-loom-remap' version '1.20.2' apply false
+    // Versions: https://projects.neoforged.net/neoforged/moddevgradle
+    id 'net.neoforged.moddev' version '2.0.151' apply false
+    id 'com.diffplug.spotless' version '8.12.0'
+}
+
+// ./gradlew wrapper --gradle-version <version> keeps the -bin distribution,
+// as in the MDK: -all only adds Gradle's own sources and docs, a much larger
+// download for every clone and every CI run. Dependabot keeps it as it is.
+tasks.named('wrapper', Wrapper) {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+// AE2's code style, for every module: ./gradlew spotlessApply fixes it, and
+// check (so build too) fails without it. The Eclipse and Biome versions are
+// the ones AE2 formats with, so nothing moves on its own.
+repositories {
+    mavenCentral()
+}
+
+spotless {
+    java {
+        target '*/src/*/java/appeng/**/*.java'
+
+        endWithNewline()
+        leadingTabsToSpaces()
+        removeUnusedImports()
+        toggleOffOn()
+        eclipse('4.29').configFile 'codeformat/codeformat.xml'
+        importOrderFile 'codeformat/ae2.importorder'
+        forbidWildcardImports()
+    }
+
+    json {
+        target '*/src/*/resources/**/*.json'
+        targetExclude '*/src/generated/resources/**'
+        biome('1.2.0').downloadDir(file('.gradle/biome').absolutePath)
+        leadingTabsToSpaces(2)
+        endWithNewline()
+    }
+}

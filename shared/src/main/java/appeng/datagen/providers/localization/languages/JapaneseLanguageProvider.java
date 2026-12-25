@@ -1,0 +1,1240 @@
+package appeng.datagen.providers.localization.languages;
+
+import net.minecraft.data.PackOutput;
+
+import appeng.core.AppEng;
+import appeng.datagen.providers.localization.AE2LanguageOrder;
+import appeng.datagen.providers.localization.OrderedLanguageProvider;
+
+public class JapaneseLanguageProvider extends OrderedLanguageProvider {
+    public JapaneseLanguageProvider(PackOutput output) {
+        super(output, AppEng.MOD_ID, "ja_jp", AE2LanguageOrder.ORDER);
+    }
+
+    @Override
+    protected void addTranslations() {
+        // Creative tabs
+        add("gui.ae2.CreativeTab", "Applied Energistics 2");
+        add("gui.ae2.CreativeTabFacades", "Applied Energistics 2 - 外装");
+
+        // Materials
+        add("item.ae2.certus_quartz_crystal", "ケルタスクォーツの水晶");
+        add("item.ae2.charged_certus_quartz_crystal", "チャージ済みケルタスクォーツの水晶");
+        add("item.ae2.certus_quartz_dust", "ケルタスクォーツダスト");
+
+        add("item.ae2.fluix_crystal", "フルーシュの水晶");
+        add("item.ae2.fluix_dust", "フルーシュダスト");
+        add("item.ae2.fluix_pearl", "フルーシュパール");
+
+        add("item.ae2.silicon", "シリコン");
+        add("item.ae2.sky_dust", "スカイストーンダスト");
+        add("item.ae2.ender_dust", "エンダーダスト");
+
+        add("item.ae2.matter_ball", "マターボール");
+        add("item.ae2.singularity", "シンギュラリティ");
+        add("item.ae2.quantum_entangled_singularity", "量子もつれシンギュラリティ");
+
+        add("item.ae2.formation_core", "形成コア");
+        add("item.ae2.annihilation_core", "消滅コア");
+        add("item.ae2.wireless_receiver", "無線受信機");
+        add("item.ae2.wireless_booster", "無線ブースター");
+
+        // Inscriber presses, printed circuits and processors
+        add("item.ae2.silicon_press", "シリコン基盤の金型");
+        add("item.ae2.logic_processor_press", "論理回路の金型");
+        add("item.ae2.calculation_processor_press", "演算回路の金型");
+        add("item.ae2.engineering_processor_press", "情報処理回路の金型");
+        add("item.ae2.name_press", "名称の金型");
+
+        add("item.ae2.printed_silicon", "シリコン基板");
+        add("item.ae2.printed_logic_processor", "論理回路");
+        add("item.ae2.printed_calculation_processor", "演算回路");
+        add("item.ae2.printed_engineering_processor", "情報処理回路");
+
+        add("item.ae2.logic_processor", "論理プロセッサ");
+        add("item.ae2.calculation_processor", "演算プロセッサ");
+        add("item.ae2.engineering_processor", "情報処理プロセッサ");
+
+        // Cables
+        add("item.ae2.quartz_fiber", "クォーツファイバー");
+        add("item.ae2.cable_anchor", "ケーブルアンカー");
+        add("item.ae2.facade", "外装ケーブル");
+        add("block.ae2.cable_bus", "AE2ケーブルまたはバス");
+
+        add("item.ae2.fluix_glass_cable", "フルーシュのMEガラスケーブル");
+        add("item.ae2.black_glass_cable", "黒色のMEガラスケーブル");
+        add("item.ae2.blue_glass_cable", "青色のMEガラスケーブル");
+        add("item.ae2.brown_glass_cable", "茶色のMEガラスケーブル");
+        add("item.ae2.cyan_glass_cable", "青緑色のMEガラスケーブル");
+        add("item.ae2.gray_glass_cable", "灰色のMEガラスケーブル");
+        add("item.ae2.green_glass_cable", "緑色のMEガラスケーブル");
+        add("item.ae2.light_blue_glass_cable", "空色のMEガラスケーブル");
+        add("item.ae2.light_gray_glass_cable", "薄灰色のMEガラスケーブル");
+        add("item.ae2.lime_glass_cable", "黄緑色のMEガラスケーブル");
+        add("item.ae2.magenta_glass_cable", "赤紫色のMEガラスケーブル");
+        add("item.ae2.orange_glass_cable", "橙色のMEガラスケーブル");
+        add("item.ae2.pink_glass_cable", "桃色のMEガラスケーブル");
+        add("item.ae2.purple_glass_cable", "紫色のMEガラスケーブル");
+        add("item.ae2.red_glass_cable", "赤色のMEガラスケーブル");
+        add("item.ae2.white_glass_cable", "白色のMEガラスケーブル");
+        add("item.ae2.yellow_glass_cable", "黄色のMEガラスケーブル");
+
+        add("item.ae2.fluix_covered_cable", "フルーシュのMEカバーケーブル");
+        add("item.ae2.black_covered_cable", "黒色のMEカバーケーブル");
+        add("item.ae2.blue_covered_cable", "青色のMEカバーケーブル");
+        add("item.ae2.brown_covered_cable", "茶色のMEカバーケーブル");
+        add("item.ae2.cyan_covered_cable", "青緑色のMEカバーケーブル");
+        add("item.ae2.gray_covered_cable", "灰色のMEカバーケーブル");
+        add("item.ae2.green_covered_cable", "緑色のMEカバーケーブル");
+        add("item.ae2.light_blue_covered_cable", "空色のMEカバーケーブル");
+        add("item.ae2.light_gray_covered_cable", "薄灰色のMEカバーケーブル");
+        add("item.ae2.lime_covered_cable", "黄緑色のMEカバーケーブル");
+        add("item.ae2.magenta_covered_cable", "赤紫色のMEカバーケーブル");
+        add("item.ae2.orange_covered_cable", "橙色のMEカバーケーブル");
+        add("item.ae2.pink_covered_cable", "桃色のMEカバーケーブル");
+        add("item.ae2.purple_covered_cable", "紫色のMEカバーケーブル");
+        add("item.ae2.red_covered_cable", "赤色のMEカバーケーブル");
+        add("item.ae2.white_covered_cable", "白色のMEカバーケーブル");
+        add("item.ae2.yellow_covered_cable", "黄色のMEカバーケーブル");
+
+        add("item.ae2.fluix_smart_cable", "フルーシュのMEスマートケーブル");
+        add("item.ae2.black_smart_cable", "黒色のMEスマートケーブル");
+        add("item.ae2.blue_smart_cable", "青色のMEスマートケーブル");
+        add("item.ae2.brown_smart_cable", "茶色のMEスマートケーブル");
+        add("item.ae2.cyan_smart_cable", "青緑色のMEスマートケーブル");
+        add("item.ae2.gray_smart_cable", "灰色のMEスマートケーブル");
+        add("item.ae2.green_smart_cable", "緑色のMEスマートケーブル");
+        add("item.ae2.light_blue_smart_cable", "空色のMEスマートケーブル");
+        add("item.ae2.light_gray_smart_cable", "薄灰色のMEスマートケーブル");
+        add("item.ae2.lime_smart_cable", "黄緑色のMEスマートケーブル");
+        add("item.ae2.magenta_smart_cable", "赤紫色のMEスマートケーブル");
+        add("item.ae2.orange_smart_cable", "橙色のMEスマートケーブル");
+        add("item.ae2.pink_smart_cable", "桃色のMEスマートケーブル");
+        add("item.ae2.purple_smart_cable", "紫色のMEスマートケーブル");
+        add("item.ae2.red_smart_cable", "赤色のMEスマートケーブル");
+        add("item.ae2.white_smart_cable", "白色のMEスマートケーブル");
+        add("item.ae2.yellow_smart_cable", "黄色のMEスマートケーブル");
+
+        add("item.ae2.fluix_covered_dense_cable", "フルーシュのME高密度カバーケーブル");
+        add("item.ae2.black_covered_dense_cable", "黒色のME高密度カバーケーブル");
+        add("item.ae2.blue_covered_dense_cable", "青色のME高密度カバーケーブル");
+        add("item.ae2.brown_covered_dense_cable", "茶色のME高密度カバーケーブル");
+        add("item.ae2.cyan_covered_dense_cable", "青緑色のME高密度カバーケーブル");
+        add("item.ae2.gray_covered_dense_cable", "灰色のME高密度カバーケーブル");
+        add("item.ae2.green_covered_dense_cable", "緑色のME高密度カバーケーブル");
+        add("item.ae2.light_blue_covered_dense_cable", "空色のME高密度カバーケーブル");
+        add("item.ae2.light_gray_covered_dense_cable", "薄灰色のME高密度カバーケーブル");
+        add("item.ae2.lime_covered_dense_cable", "黄緑色のME高密度カバーケーブル");
+        add("item.ae2.magenta_covered_dense_cable", "赤紫色のME高密度カバーケーブル");
+        add("item.ae2.orange_covered_dense_cable", "橙色のME高密度カバーケーブル");
+        add("item.ae2.pink_covered_dense_cable", "桃色のME高密度カバーケーブル");
+        add("item.ae2.purple_covered_dense_cable", "紫色のME高密度カバーケーブル");
+        add("item.ae2.red_covered_dense_cable", "赤色のME高密度カバーケーブル");
+        add("item.ae2.white_covered_dense_cable", "白色のME高密度カバーケーブル");
+        add("item.ae2.yellow_covered_dense_cable", "黄色のME高密度カバーケーブル");
+
+        add("item.ae2.fluix_smart_dense_cable", "フルーシュのME高密度スマートケーブル");
+        add("item.ae2.black_smart_dense_cable", "黒色のME高密度スマートケーブル");
+        add("item.ae2.blue_smart_dense_cable", "青色のME高密度スマートケーブル");
+        add("item.ae2.brown_smart_dense_cable", "茶色のME高密度スマートケーブル");
+        add("item.ae2.cyan_smart_dense_cable", "青緑色のME高密度スマートケーブル");
+        add("item.ae2.gray_smart_dense_cable", "灰色のME高密度スマートケーブル");
+        add("item.ae2.green_smart_dense_cable", "緑色のME高密度スマートケーブル");
+        add("item.ae2.light_blue_smart_dense_cable", "空色のME高密度スマートケーブル");
+        add("item.ae2.light_gray_smart_dense_cable", "薄灰色のME高密度スマートケーブル");
+        add("item.ae2.lime_smart_dense_cable", "黄緑色のME高密度スマートケーブル");
+        add("item.ae2.magenta_smart_dense_cable", "赤紫色のME高密度スマートケーブル");
+        add("item.ae2.orange_smart_dense_cable", "橙色のME高密度スマートケーブル");
+        add("item.ae2.pink_smart_dense_cable", "桃色のME高密度スマートケーブル");
+        add("item.ae2.purple_smart_dense_cable", "紫色のME高密度スマートケーブル");
+        add("item.ae2.red_smart_dense_cable", "赤色のME高密度スマートケーブル");
+        add("item.ae2.white_smart_dense_cable", "白色のME高密度スマートケーブル");
+        add("item.ae2.yellow_smart_dense_cable", "黄色のME高密度スマートケーブル");
+
+        // Cable parts
+        add("item.ae2.cable_energy_acceptor", "エネルギーアクセプター");
+        add("item.ae2.cable_interface", "MEインターフェース");
+        add("item.ae2.cable_pattern_provider", "MEパターンプロバイダー");
+
+        add("item.ae2.import_bus", "MEインポートバス");
+        add("item.ae2.export_bus", "MEエクスポートバス");
+        add("item.ae2.storage_bus", "MEストレージバス");
+        add("item.ae2.toggle_bus", "MEトグルバス");
+        add("item.ae2.inverted_toggle_bus", "ME反転トグルバス");
+
+        add("item.ae2.formation_plane", "ME形成プレーン");
+        add("item.ae2.annihilation_plane", "ME消滅プレーン");
+
+        add("item.ae2.level_emitter", "MEレベルエミッター");
+        add("item.ae2.energy_level_emitter", "MEエネルギーレベルエミッター");
+
+        add("item.ae2.monitor", "明るい照明パネル");
+        add("item.ae2.semi_dark_monitor", "照明パネル");
+        add("item.ae2.dark_monitor", "暗い照明パネル");
+        add("item.ae2.storage_monitor", "MEストレージモニター");
+        add("item.ae2.conversion_monitor", "ME変換モニター");
+
+        add("item.ae2.terminal", "MEターミナル");
+        add("item.ae2.crafting_terminal", "MEクラフトターミナル");
+        add("item.ae2.pattern_encoding_terminal", "MEパターンエンコーディングターミナル");
+        add("item.ae2.pattern_access_terminal", "MEパターンアクセスターミナル");
+
+        add("item.ae2.me_p2p_tunnel", "ME P2Pトンネル");
+        add("item.ae2.item_p2p_tunnel", "アイテムP2Pトンネル");
+        add("item.ae2.fluid_p2p_tunnel", "流体P2Pトンネル");
+        add("item.ae2.fe_p2p_tunnel", "エネルギーP2Pトンネル");
+        add("item.ae2.redstone_p2p_tunnel", "レッドストーンP2Pトンネル");
+        add("item.ae2.light_p2p_tunnel", "ライトP2Pトンネル");
+
+        // Network blocks
+        add("block.ae2.controller", "MEコントローラー");
+        add("block.ae2.drive", "MEドライブ");
+        add("block.ae2.chest", "MEチェスト");
+        add("block.ae2.interface", "MEインターフェース");
+        add("block.ae2.pattern_provider", "MEパターンプロバイダー");
+        add("block.ae2.io_port", "ME入出力ポート");
+        add("block.ae2.wireless_access_point", "ME無線アクセスポイント");
+
+        add("block.ae2.quantum_ring", "ME量子リング");
+        add("block.ae2.quantum_link", "ME量子リンク室");
+
+        add("block.ae2.spatial_pylon", "空間標識");
+        add("block.ae2.spatial_io_port", "空間入出力ポート");
+        add("block.ae2.spatial_anchor", "空間アンカー");
+
+        add("block.ae2.energy_acceptor", "エネルギーアクセプター");
+        add("block.ae2.energy_cell", "エネルギーセル");
+        add("block.ae2.dense_energy_cell", "濃縮エネルギーセル");
+        add("block.ae2.creative_energy_cell", "クリエイティブエネルギーセル");
+        add("block.ae2.vibration_chamber", "火力発電機");
+        add("block.ae2.crystal_resonance_generator", "水晶共振発生器");
+
+        // Crafting CPU blocks
+        add("block.ae2.crafting_unit", "クラフトユニット");
+        add("block.ae2.crafting_accelerator", "並列クラフトユニット");
+        add("block.ae2.crafting_monitor", "クラフトモニター");
+        add("block.ae2.matrix_frame", "マトリックスフレーム");
+
+        add("block.ae2.1k_crafting_storage", "1k クラフトストレージ");
+        add("block.ae2.4k_crafting_storage", "4k クラフトストレージ");
+        add("block.ae2.16k_crafting_storage", "16k クラフトストレージ");
+        add("block.ae2.64k_crafting_storage", "64k クラフトストレージ");
+        add("block.ae2.256k_crafting_storage", "256k クラフトストレージ");
+
+        // Machines
+        add("block.ae2.inscriber", "刻印機");
+        add("block.ae2.charger", "チャージャー");
+        add("block.ae2.crank", "木のクランク");
+        add("block.ae2.molecular_assembler", "分子組立機");
+        add("block.ae2.growth_accelerator", "成長加速器");
+        add("block.ae2.condenser", "マターコンデンサー");
+        add("block.ae2.cell_workbench", "セル作業台");
+
+        // Storage components and cells
+        add("item.ae2.cell_component_1k", "1k MEストレージコンポーネント");
+        add("item.ae2.cell_component_4k", "4k MEストレージコンポーネント");
+        add("item.ae2.cell_component_16k", "16k MEストレージコンポーネント");
+        add("item.ae2.cell_component_64k", "64k MEストレージコンポーネント");
+        add("item.ae2.cell_component_256k", "256k MEストレージコンポーネント");
+
+        add("item.ae2.item_cell_housing", "MEアイテムセル筐体");
+        add("item.ae2.item_storage_cell_1k", "1k MEアイテムストレージセル");
+        add("item.ae2.item_storage_cell_4k", "4k MEアイテムストレージセル");
+        add("item.ae2.item_storage_cell_16k", "16k MEアイテムストレージセル");
+        add("item.ae2.item_storage_cell_64k", "64k MEアイテムストレージセル");
+        add("item.ae2.item_storage_cell_256k", "256k MEアイテムストレージセル");
+
+        add("item.ae2.fluid_cell_housing", "ME流体セル筐体");
+        add("item.ae2.fluid_storage_cell_1k", "1k ME流体ストレージセル");
+        add("item.ae2.fluid_storage_cell_4k", "4k ME流体ストレージセル");
+        add("item.ae2.fluid_storage_cell_16k", "16k ME流体ストレージセル");
+        add("item.ae2.fluid_storage_cell_64k", "64k ME流体ストレージセル");
+        add("item.ae2.fluid_storage_cell_256k", "256k ME流体ストレージセル");
+
+        add("item.ae2.portable_item_cell_1k", "ポータブルセル");
+        add("item.ae2.portable_item_cell_4k", "4k ポータブルアイテムセル");
+        add("item.ae2.portable_item_cell_16k", "16k ポータブルアイテムセル");
+        add("item.ae2.portable_item_cell_64k", "64k ポータブルアイテムセル");
+        add("item.ae2.portable_item_cell_256k", "256k ポータブルアイテムセル");
+
+        add("item.ae2.portable_fluid_cell_1k", "1k ポータブル流体セル");
+        add("item.ae2.portable_fluid_cell_4k", "4k ポータブル流体セル");
+        add("item.ae2.portable_fluid_cell_16k", "16k ポータブル流体セル");
+        add("item.ae2.portable_fluid_cell_64k", "64k ポータブル流体セル");
+        add("item.ae2.portable_fluid_cell_256k", "256k ポータブル流体セル");
+
+        add("item.ae2.spatial_cell_component_2", "2³ 空間コンポーネント");
+        add("item.ae2.spatial_cell_component_16", "16³ 空間コンポーネント");
+        add("item.ae2.spatial_cell_component_128", "128³ 空間コンポーネント");
+        add("item.ae2.spatial_storage_cell_2", "2³ 空間ストレージセル");
+        add("item.ae2.spatial_storage_cell_16", "16³ 空間ストレージセル");
+        add("item.ae2.spatial_storage_cell_128", "128³ 空間ストレージセル");
+
+        add("item.ae2.creative_storage_cell", "クリエイティブMEストレージセル");
+        add("item.ae2.view_cell", "表示セル");
+
+        // Upgrade cards
+        add("item.ae2.basic_card", "基本カード");
+        add("item.ae2.advanced_card", "上級カード");
+
+        add("item.ae2.redstone_card", "レッドストーンカード");
+        add("item.ae2.capacity_card", "容量カード");
+        add("item.ae2.void_card", "オーバーフロー破棄カード");
+        add("item.ae2.fuzzy_card", "ファジーカード");
+        add("item.ae2.speed_card", "加速カード");
+        add("item.ae2.inverter_card", "反転カード");
+        add("item.ae2.crafting_card", "クラフトカード");
+        add("item.ae2.equal_distribution_card", "等分配カード");
+        add("item.ae2.energy_card", "エネルギーカード");
+
+        // Patterns
+        add("item.ae2.blank_pattern", "空のパターン");
+        add("item.ae2.crafting_pattern", "クラフトパターン");
+        add("item.ae2.processing_pattern", "処理パターン");
+        add("item.ae2.smithing_table_pattern", "鍛冶台パターン");
+        add("item.ae2.stonecutting_pattern", "石切台パターン");
+
+        // Tools
+        add("item.ae2.guide", "ガイド");
+        add("item.ae2.meteorite_compass", "隕石コンパス");
+        add("item.ae2.memory_card", "メモリーカード");
+        add("item.ae2.network_tool", "ネットワークツール");
+
+        add("item.ae2.wireless_terminal", "無線ターミナル");
+        add("item.ae2.wireless_crafting_terminal", "無線クラフトターミナル");
+
+        add("item.ae2.charged_staff", "チャージ済みのスタッフ");
+        add("item.ae2.entropy_manipulator", "エントロピーマニュピレーター");
+        add("item.ae2.color_applicator", "染料塗布器");
+        add("item.ae2.matter_cannon", "マターキャノン");
+
+        add("item.ae2.certus_quartz_wrench", "ケルタスクォーツのレンチ");
+        add("item.ae2.certus_quartz_cutting_knife", "ケルタスクォーツのナイフ");
+        add("item.ae2.certus_quartz_sword", "ケルタスクォーツの剣");
+        add("item.ae2.certus_quartz_shovel", "ケルタスクォーツのシャベル");
+        add("item.ae2.certus_quartz_pickaxe", "ケルタスクォーツのピッケル");
+        add("item.ae2.certus_quartz_axe", "ケルタスクォーツの斧");
+        add("item.ae2.certus_quartz_hoe", "ケルタスクォーツのクワ");
+
+        add("item.ae2.nether_quartz_wrench", "ネザークォーツのレンチ");
+        add("item.ae2.nether_quartz_cutting_knife", "ネザークォーツのナイフ");
+        add("item.ae2.nether_quartz_sword", "ネザークォーツの剣");
+        add("item.ae2.nether_quartz_shovel", "ネザークォーツのシャベル");
+        add("item.ae2.nether_quartz_pickaxe", "ネザークォーツのピッケル");
+        add("item.ae2.nether_quartz_axe", "ネザークォーツの斧");
+        add("item.ae2.nether_quartz_hoe", "ネザークォーツのクワ");
+
+        add("item.ae2.fluix_upgrade_smithing_template", "フルーシュ強化");
+        add("item.ae2.fluix_sword", "フルーシュの剣");
+        add("item.ae2.fluix_shovel", "フルーシュのシャベル");
+        add("item.ae2.fluix_pickaxe", "フルーシュのツルハシ");
+        add("item.ae2.fluix_axe", "フルーシュの斧");
+        add("item.ae2.fluix_hoe", "フルーシュのクワ");
+
+        // Paint balls
+        add("item.ae2.black_paint_ball", "黒色のペイントボール");
+        add("item.ae2.blue_paint_ball", "青色のペイントボール");
+        add("item.ae2.brown_paint_ball", "茶色のペイントボール");
+        add("item.ae2.cyan_paint_ball", "青緑色のペイントボール");
+        add("item.ae2.gray_paint_ball", "灰色のペイントボール");
+        add("item.ae2.green_paint_ball", "緑色のペイントボール");
+        add("item.ae2.light_blue_paint_ball", "空色のペイントボール");
+        add("item.ae2.light_gray_paint_ball", "薄灰色のペイントボール");
+        add("item.ae2.lime_paint_ball", "黄緑色のペイントボール");
+        add("item.ae2.magenta_paint_ball", "赤紫色のペイントボール");
+        add("item.ae2.orange_paint_ball", "橙色のペイントボール");
+        add("item.ae2.pink_paint_ball", "桃色のペイントボール");
+        add("item.ae2.purple_paint_ball", "紫色のペイントボール");
+        add("item.ae2.red_paint_ball", "赤色のペイントボール");
+        add("item.ae2.white_paint_ball", "白色のペイントボール");
+        add("item.ae2.yellow_paint_ball", "黄色のペイントボール");
+
+        add("item.ae2.black_lumen_paint_ball", "黒色の輝くペイントボール");
+        add("item.ae2.blue_lumen_paint_ball", "青色の輝くペイントボール");
+        add("item.ae2.brown_lumen_paint_ball", "茶色の輝くペイントボール");
+        add("item.ae2.cyan_lumen_paint_ball", "青緑色の輝くペイントボール");
+        add("item.ae2.gray_lumen_paint_ball", "灰色の輝くペイントボール");
+        add("item.ae2.green_lumen_paint_ball", "緑色の輝くペイントボール");
+        add("item.ae2.light_blue_lumen_paint_ball", "空色の輝くペイントボール");
+        add("item.ae2.light_gray_lumen_paint_ball", "薄灰色の輝くペイントボール");
+        add("item.ae2.lime_lumen_paint_ball", "黄緑色の輝くペイントボール");
+        add("item.ae2.magenta_lumen_paint_ball", "赤紫色の輝くペイントボール");
+        add("item.ae2.orange_lumen_paint_ball", "橙色の輝くペイントボール");
+        add("item.ae2.pink_lumen_paint_ball", "桃色の輝くペイントボール");
+        add("item.ae2.purple_lumen_paint_ball", "紫色の輝くペイントボール");
+        add("item.ae2.red_lumen_paint_ball", "赤色の輝くペイントボール");
+        add("item.ae2.white_lumen_paint_ball", "白色の輝くペイントボール");
+        add("item.ae2.yellow_lumen_paint_ball", "黄色の輝くペイントボール");
+
+        // World blocks
+        add("block.ae2.flawless_budding_quartz", "完璧な芽生えたケルタスクォーツ");
+        add("block.ae2.flawed_budding_quartz", "傷ついた芽生えたケルタスクォーツ");
+        add("block.ae2.chipped_budding_quartz", "欠けた芽生えたケルタスクォーツ");
+        add("block.ae2.damaged_budding_quartz", "壊れかけの芽生えたケルタスクォーツ");
+
+        add("block.ae2.small_quartz_bud", "小さなケルタスクォーツの芽");
+        add("block.ae2.medium_quartz_bud", "中くらいのケルタスクォーツの芽");
+        add("block.ae2.large_quartz_bud", "大きなケルタスクォーツの芽");
+        add("block.ae2.quartz_cluster", "ケルタスクォーツの塊");
+
+        add("block.ae2.mysterious_cube", "神秘的なキューブ");
+        add("block.ae2.not_so_mysterious_cube", "それほど神秘的ではないキューブ");
+        add("block.ae2.sky_stone_chest", "スカイストーンチェスト");
+        add("block.ae2.smooth_sky_stone_chest", "スカイストーンブロックチェスト");
+        add("block.ae2.sky_stone_tank", "スカイストーンのタンク");
+
+        add("block.ae2.quartz_fixture", "チャージ済みケルタスクォーツ電灯");
+        add("block.ae2.light_detector", "光検知器");
+        add("block.ae2.tiny_tnt", "極小TNT");
+        add("block.ae2.paint", "ペイント");
+
+        // Building blocks
+        add("block.ae2.quartz_glass", "クォーツガラス");
+        add("block.ae2.quartz_vibrant_glass", "彩光クォーツガラス");
+
+        add("block.ae2.fluix_block", "フルーシュブロック");
+        add("block.ae2.fluix_slab", "フルーシュのハーフブロック");
+        add("block.ae2.fluix_stairs", "フルーシュの階段");
+        add("block.ae2.fluix_wall", "フルーシュの塀");
+
+        add("block.ae2.quartz_block", "ケルタスクォーツブロック");
+        add("block.ae2.quartz_slab", "ケルタスクォーツのハーフブロック");
+        add("block.ae2.quartz_stairs", "ケルタスクォーツの階段");
+        add("block.ae2.quartz_wall", "ケルタスクォーツの塀");
+
+        add("block.ae2.cut_quartz_block", "切り込み入りのケルタスクォーツブロック");
+        add("block.ae2.cut_quartz_slab", "切り込み入りのケルタスクォーツのハーフブロック");
+        add("block.ae2.cut_quartz_stairs", "切り込み入りのケルタスクォーツの階段");
+        add("block.ae2.cut_quartz_wall", "切り込み入りのケルタスクォーツの塀");
+
+        add("block.ae2.smooth_quartz_block", "滑らかなケルタスクォーツブロック");
+        add("block.ae2.smooth_quartz_slab", "滑らかなケルタスクォーツのハーフブロック");
+        add("block.ae2.smooth_quartz_stairs", "滑らかなケルタスクォーツの階段");
+        add("block.ae2.smooth_quartz_wall", "滑らかなケルタスクォーツの塀");
+
+        add("block.ae2.quartz_bricks", "ケルタスクォーツレンガ");
+        add("block.ae2.quartz_brick_slab", "ケルタスクォーツレンガのハーフブロック");
+        add("block.ae2.quartz_brick_stairs", "ケルタスクォーツレンガの階段");
+        add("block.ae2.quartz_brick_wall", "ケルタスクォーツレンガの塀");
+
+        add("block.ae2.chiseled_quartz_block", "模様入りのケルタスクォーツブロック");
+        add("block.ae2.chiseled_quartz_slab", "模様入りのケルタスクォーツのハーフブロック");
+        add("block.ae2.chiseled_quartz_stairs", "模様入りのケルタスクォーツの階段");
+        add("block.ae2.chiseled_quartz_wall", "模様入りのケルタスクォーツの塀");
+
+        add("block.ae2.quartz_pillar", "ケルタスクォーツの柱ブロック");
+        add("block.ae2.quartz_pillar_slab", "ケルタスクォーツの柱のハーフブロック");
+        add("block.ae2.quartz_pillar_stairs", "ケルタスクォーツの柱の階段");
+        add("block.ae2.quartz_pillar_wall", "ケルタスクォーツの柱の塀");
+
+        add("block.ae2.sky_stone_block", "スカイストーン");
+        add("block.ae2.sky_stone_slab", "スカイストーンのハーフブロック");
+        add("block.ae2.sky_stone_stairs", "スカイストーンの階段");
+        add("block.ae2.sky_stone_wall", "スカイストーンの塀");
+
+        add("block.ae2.smooth_sky_stone_block", "スカイストーンブロック");
+        add("block.ae2.smooth_sky_stone_slab", "スカイストーンブロックのハーフブロック");
+        add("block.ae2.smooth_sky_stone_stairs", "スカイストーンブロックの階段");
+        add("block.ae2.smooth_sky_stone_wall", "スカイストーンブロックの塀");
+
+        add("block.ae2.sky_stone_brick", "スカイストーンレンガ");
+        add("block.ae2.sky_stone_brick_slab", "スカイストーンレンガのハーフブロック");
+        add("block.ae2.sky_stone_brick_stairs", "スカイストーンレンガの階段");
+        add("block.ae2.sky_stone_brick_wall", "スカイストーンレンガの塀");
+
+        add("block.ae2.sky_stone_small_brick", "スカイストーン小レンガ");
+        add("block.ae2.sky_stone_small_brick_slab", "スカイストーン小レンガのハーフブロック");
+        add("block.ae2.sky_stone_small_brick_stairs", "スカイストーン小レンガの階段");
+        add("block.ae2.sky_stone_small_brick_wall", "スカイストーン小レンガの塀");
+
+        // Internal and development items
+        add("item.ae2.missing_content", "コンテンツがありません");
+        add("item.ae2.wrapped_generic_stack", "ラップされた汎用スタック");
+
+        add("item.ae2.debug_card", "開発用デバッグカード");
+        add("item.ae2.debug_replicator_card", "開発用レプリケーターカード");
+        add("item.ae2.debug_eraser", "開発用イレーサー");
+        add("item.ae2.debug_meteorite_placer", "開発用隕石プレーサー");
+
+        add("block.ae2.debug_cube_gen", "開発用キューブジェネレーター");
+        add("block.ae2.debug_energy_gen", "開発用エネルギージェネレーター");
+        add("block.ae2.debug_item_gen", "開発用アイテムジェネレーター");
+        add("block.ae2.debug_phantom_node", "開発用ファントムノード");
+
+        // GUI: screen titles
+        add("gui.ae2.MEChest", "MEチェスト");
+        add("gui.ae2.Drive", "MEドライブ");
+        add("gui.ae2.Interface", "MEインターフェース");
+        add("gui.ae2.Interfaces", "MEインターフェース");
+        add("gui.ae2.CraftingInterface", "MEパターンプロバイダー");
+        add("gui.ae2.IOPort", "ME入出力ポート");
+        add("gui.ae2.Wireless", "無線アクセスポイント");
+        add("gui.ae2.QuantumLinkChamber", "量子リンク室");
+
+        add("gui.ae2.ImportBus", "MEインポートバス");
+        add("gui.ae2.ExportBus", "MEエクスポートバス");
+        add("gui.ae2.IOBuses", "MEインポート/エクスポートバス");
+        add("gui.ae2.StorageBus", "ストレージバス");
+        add("gui.ae2.FormationPlane", "形成プレーン");
+        add("gui.ae2.LevelEmitter", "MEレベルエミッター");
+        add("gui.ae2.EnergyLevelEmitter", "MEエネルギーレベルエミッター");
+
+        add("gui.ae2.ImportBusFluids", "ME流体インポートバス");
+        add("gui.ae2.ExportBusFluids", "ME流体エクスポートバス");
+        add("gui.ae2.StorageBusFluids", "流体ストレージバス");
+
+        add("gui.ae2.Inscriber", "刻印機");
+        add("gui.ae2.MolecularAssembler", "分子組立機");
+        add("gui.ae2.Condenser", "マターコンデンサー");
+        add("gui.ae2.VibrationChamber", "火力発電機");
+        add("gui.ae2.CellWorkbench", "セル作業台");
+        add("gui.ae2.SkyChest", "スカイストーンチェスト");
+        add("gui.ae2.SpatialIOPort", "空間入出力ポート");
+        add("gui.ae2.SpatialAnchor", "空間アンカー");
+
+        add("gui.ae2.Terminal", "ターミナル");
+        add("gui.ae2.CraftingTerminal", "クラフトターミナル");
+        add("gui.ae2.PatternEncoding", "パターンエンコーディング");
+        add("gui.ae2.PatternAccessTerminal", "パターンアクセスターミナル");
+        add("gui.ae2.PatternAccessTerminalShort", "パターンAのターミナル");
+        add("gui.ae2.WirelessTerminal", "無線ターミナル");
+        add("gui.ae2.WirelessTerminals", "無線ターミナル");
+        add("gui.ae2.PortableCell", "ポータブルセル");
+        add("gui.ae2.PortableCells", "ポータブルセル");
+        add("gui.ae2.StorageCells", "MEストレージセル");
+
+        add("gui.ae2.NetworkTool", "ネットワークツール");
+        add("gui.ae2.UpgradeToolbelt", "ツールベルトをアップグレード");
+        add("gui.ae2.QuartzCuttingKnife", "クォーツナイフ");
+        add("gui.ae2.QuartzTools", "クォーツの道具");
+        add("gui.ae2.Priority", "優先度");
+        add("gui.ae2.PriorityInsertionHint", "挿入: 優先度の高い順");
+        add("gui.ae2.PriorityExtractionHint", "取り出し: 優先度の低い順");
+
+        // GUI: buttons and words used in several screens
+        add("gui.ae2.Next", "次");
+        add("gui.ae2.Start", "スタート");
+        add("gui.ae2.Cancel", "キャンセル");
+        add("gui.ae2.Set", "設定");
+        add("gui.ae2.Clean", "消去");
+        add("gui.ae2.Config", "コンフィグ");
+        add("gui.ae2.Yes", "はい");
+        add("gui.ae2.No", "いいえ");
+        add("gui.tooltips.ae2.On", "オン");
+        add("gui.tooltips.ae2.Off", "オフ");
+
+        add("gui.ae2.And", "と");
+        add("gui.ae2.Or", "または");
+        add("gui.ae2.Of", "の");
+        add("gui.ae2.With", "と");
+        add("gui.ae2.Nothing", "無し");
+        add("gui.ae2.Empty", "空");
+        add("gui.ae2.Blank", "空");
+        add("gui.ae2.Deprecated", "非推奨");
+        add("gui.tooltips.ae2.NoSuchMessage", "そのようなメッセージはありません");
+
+        add("gui.ae2.Items", "アイテム");
+        add("gui.ae2.Fluids", "流体");
+        add("gui.ae2.Types", "タイプ");
+        add("gui.ae2.Stored", "保管済み");
+        add("gui.ae2.StoredItems", "保管済みアイテム");
+        add("gui.ae2.StoredFluids", "保管済み流体");
+        add("gui.ae2.Stores", "保管");
+        add("gui.tooltips.ae2.Amount", "数量: %d");
+
+        add("gui.ae2.SelectAmount", "数量を選択");
+        add("gui.ae2.InvalidNumber", "数値または数式を入力してください。例: 3*4");
+        add("gui.ae2.NumberNonInteger", "整数でなければなりません");
+        add("gui.ae2.NumberLessThanMinValue", "%s以上の数値を入力してください");
+        add("gui.ae2.NumberGreaterThanMaxValue", "%s以下の数値を入力してください");
+
+        add("gui.tooltips.ae2.LeftClick", "左クリック");
+        add("gui.tooltips.ae2.RightClick", "右クリック");
+        add("gui.tooltips.ae2.MiddleClick", "中クリック");
+        add("gui.tooltips.ae2.MouseButton", "マウス %d");
+        add("gui.tooltips.ae2.SetAction", "%s: %sを設定");
+        add("gui.tooltips.ae2.StoreAction", "%s: %sを格納");
+        add("gui.tooltips.ae2.ModifyAmountAction", "%s: 数量の変更");
+        add("gui.ae2.PressShiftForFullList", "[Shift] を押して全リストを表示");
+
+        add("gui.tooltips.ae2.OpenGuide", "ガイドを開く");
+        add("gui.tooltips.ae2.OpenGuideDetail", "AE2ガイドからヘルプを入手");
+        add("gui.tooltips.ae2.Clear", "消去");
+        add("gui.tooltips.ae2.ClearSettings", "設定の削除");
+
+        add("gui.tooltips.ae2.DurationFormatDays", "%s日");
+        add("gui.tooltips.ae2.DurationFormatHours", "%s時間");
+        add("gui.tooltips.ae2.DurationFormatMinutes", "%s分");
+        add("gui.tooltips.ae2.DurationFormatSeconds", "%s秒");
+        add("gui.ae2.ETAFormat", "HH:mm:ss");
+
+        add("gui.tooltips.ae2.SideAny", "どの辺でも");
+        add("gui.tooltips.ae2.SideTop", "上");
+        add("gui.tooltips.ae2.SideBottom", "下");
+        add("gui.tooltips.ae2.SideFront", "前");
+        add("gui.tooltips.ae2.SideBack", "後");
+        add("gui.tooltips.ae2.SideLeft", "左");
+        add("gui.tooltips.ae2.SideRight", "右");
+        add("gui.tooltips.ae2.CanInsertFrom", "%sから挿入可能");
+        add("gui.tooltips.ae2.CanExtractFrom", "%sから抽出可能");
+
+        add("gui.ae2.units.appliedenergistics", "AE");
+        add("gui.ae2.units.fe", "FE");
+        add("gui.tooltips.ae2.PowerUnits", "電力ユニット");
+
+        add("gui.ae2.Fluix", "フルーシュ");
+        add("gui.ae2.Lumen", "ルーメン");
+        add("gui.ae2.Black", "黒色");
+        add("gui.ae2.Blue", "青色");
+        add("gui.ae2.Brown", "茶色");
+        add("gui.ae2.Cyan", "空色");
+        add("gui.ae2.Gray", "灰色");
+        add("gui.ae2.Green", "緑色");
+        add("gui.ae2.LightBlue", "空色");
+        add("gui.ae2.LightGray", "薄灰色");
+        add("gui.ae2.Lime", "黄緑色");
+        add("gui.ae2.Magenta", "赤紫色");
+        add("gui.ae2.Orange", "橙色");
+        add("gui.ae2.Pink", "桃色");
+        add("gui.ae2.Purple", "紫色");
+        add("gui.ae2.Red", "赤色");
+        add("gui.ae2.White", "白色");
+        add("gui.ae2.Yellow", "黄色");
+
+        // GUI: settings buttons
+        add("gui.tooltips.ae2.RedstoneMode", "レッドストーンモード");
+        add("gui.tooltips.ae2.AlwaysActive", "常に有効");
+        add("gui.tooltips.ae2.ActiveWithoutSignal", "信号無しで有効");
+        add("gui.tooltips.ae2.ActiveWithSignal", "信号有りで有効");
+        add("gui.tooltips.ae2.ActiveOnPulse", "信号ごとに1回有効");
+
+        add("gui.tooltips.ae2.LevelType", "レベルタイプ");
+        add("gui.tooltips.ae2.LevelType_Item", "アイテム");
+        add("gui.tooltips.ae2.LevelType_Energy", "エネルギー");
+        add("gui.tooltips.ae2.EmitLevelsBelow", "レベルが制限以下の場合に放出します。");
+        add("gui.tooltips.ae2.EmitLevelAbove", "レベルが制限以上の場合に放出します。");
+
+        add("gui.tooltips.ae2.EmitterMode", "クラフトエミッターモード");
+        add("gui.tooltips.ae2.CraftViaRedstone", "アイテムをクラフトしたときレッドストーン出力。");
+        add("gui.tooltips.ae2.EmitWhenCrafting", "アイテムのクラフト中にレッドストーンを放出します。");
+
+        add("gui.tooltips.ae2.Craft", "クラフト動作");
+        add("gui.tooltips.ae2.CraftOnly", "エクスポート中は、ストックされたアイテムを使用せず、クラフトアイテムのみを使用してください。");
+        add("gui.tooltips.ae2.CraftEither", "エクスポート中にストックされたアイテムまたはクラフトアイテムを使用します。");
+
+        add("gui.tooltips.ae2.FuzzyMode", "ファジー比較");
+        add("gui.tooltips.ae2.FZIgnoreAll", "いずれかに一致");
+        add("gui.tooltips.ae2.FZPercent_25", "ダメージを25%に分割");
+        add("gui.tooltips.ae2.FZPercent_50", "ダメージを50%に分割");
+        add("gui.tooltips.ae2.FZPercent_75", "ダメージを75%に分割");
+        add("gui.tooltips.ae2.FZPercent_99", "壊れたアイテムを分割");
+
+        add("gui.tooltips.ae2.IOMode", "入力/出力モード");
+        add("gui.tooltips.ae2.Read", "抽出のみ");
+        add("gui.tooltips.ae2.Write", "挿入のみ");
+        add("gui.tooltips.ae2.ReadWrite", "双方向");
+
+        add("gui.tooltips.ae2.FilterOnExtract", "フィルタされた操作");
+        add("gui.tooltips.ae2.FilterOnExtractEnabled", "挿入と抽出をフィルタリングします。");
+        add("gui.tooltips.ae2.FilterOnExtractDisabled", "挿入時のみフィルタリングします。");
+
+        add("gui.tooltips.ae2.ReportInaccessibleItems", "アクセスできないアイテムの報告");
+        add("gui.tooltips.ae2.ReportInaccessibleItemsYes", "はい: 抽出できないアイテムが表示されます。");
+        add("gui.tooltips.ae2.ReportInaccessibleItemsNo", "いいえ: 抽出可能なアイテムのみが表示されます。");
+        add("gui.tooltips.ae2.ReportInaccessibleFluids", "アクセスできない流体の報告");
+        add("gui.tooltips.ae2.ReportInaccessibleFluidsYes", "はい: 抽出できない流体が表示されます。");
+        add("gui.tooltips.ae2.ReportInaccessibleFluidsNo", "いいえ: 抽出可能な流体のみが表示されます。");
+
+        add("gui.tooltips.ae2.PartitionStorage", "パーティションストレージ");
+        add("gui.tooltips.ae2.PartitionStorageHint", "現在保存されているアイテムに基づいてパーティションを構成します。");
+        add("gui.ae2.CopyMode", "コピーモード");
+        add("gui.ae2.CopyModeDesc", "セルを削除するときに構成ペインの内容をクリアするかどうかをコントロールします。");
+
+        add("gui.tooltips.ae2.BlockPlacement", "ブロックの設置");
+        add("gui.tooltips.ae2.BlockPlacementYes", "ブロックとして設置されます。");
+        add("gui.tooltips.ae2.BlockPlacementNo", "アイテムとしてドロップします。");
+
+        add("gui.tooltips.ae2.SchedulingMode", "スケジュールモード");
+        add("gui.tooltips.ae2.SchedulingModeDefault", "ネットワークが空になるまで最初のアイテムを出力し、次のアイテムを試します。");
+        add("gui.tooltips.ae2.SchedulingModeRoundRobin", "エクスポートにラウンドロビンモードを使います。");
+        add("gui.tooltips.ae2.SchedulingModeRandom", "エクスポートにランダムモードを使います。");
+
+        add("gui.tooltips.ae2.InterfaceBlockingMode", "ブロックモード");
+        add("gui.tooltips.ae2.Blocking", "インベントリにアイテムが含まれている場合、クラフトアイテムを送信しないでください。");
+        add("gui.tooltips.ae2.NonBlocking", "ターゲットインベントリの内容を無視します。");
+        add("gui.tooltips.ae2.InterfaceCraftingMode", "クラフトモード");
+        add("gui.tooltips.ae2.InterfaceSetStockAmount", "ストック数を設定");
+
+        add("gui.tooltips.ae2.LockCraftingMode", "クラフトをロック");
+        add("gui.tooltips.ae2.LockCraftingModeNone", "一切なし");
+        add("gui.tooltips.ae2.LockCraftingWhileRedstoneHigh", "レッドストーン信号あり");
+        add("gui.tooltips.ae2.LockCraftingWhileRedstoneLow", "レッドストーン信号なし");
+        add("gui.tooltips.ae2.LockCraftingUntilRedstonePulse", "レッドストーン信号が受信されるまで");
+        add("gui.tooltips.ae2.LockCraftingUntilResultReturned", "一次クラフト結果が出るまで");
+        add("gui.ae2.CraftingLockIsLocked", "クラフトはロックされています");
+        add("gui.ae2.CraftingLockIsUnlocked", "クラフトがアンロックされました");
+
+        add("gui.tooltips.ae2.TransferDirection", "転送方向");
+        add("gui.tooltips.ae2.TransferToStorageCell", "ストレージセルへのデータ転送");
+        add("gui.tooltips.ae2.TransferToNetwork", "ネットワークへのデータ転送");
+
+        add("gui.tooltips.ae2.OperationMode", "演算モード");
+        add("gui.tooltips.ae2.MoveWhenEmpty", "空の場合は出力に移行します。");
+        add("gui.tooltips.ae2.MoveWhenWorkIsDone", "作業が完了したら出力に移行します。");
+        add("gui.tooltips.ae2.MoveWhenFull", "いっぱいになったら出力に移行します。");
+
+        add("gui.tooltips.ae2.CondenserOutput", "MEコンデンサー - 出力");
+        add("gui.tooltips.ae2.Trash", "アイテムを消去");
+        add("gui.tooltips.ae2.MatterBalls", "マターボールへの凝縮\\nアイテムごとに%s個");
+        add("gui.tooltips.ae2.Singularity", "シンギュラリティへの凝縮\nアイテムごとに%s個");
+
+        add("gui.tooltips.ae2.InscriberSideness", "自動化アクセスモード");
+        add("gui.tooltips.ae2.InscriberSidenessSeparate", "自動化は特定の側面からスロットにアクセスできます。上部と下部のスロットは抽出できます。");
+        add("gui.tooltips.ae2.InscriberSidenessCombined", "自動化はどの辺からでも任意のスロットにアクセスできます。入力スロットは抽出できません。");
+        add("gui.tooltips.ae2.AutoExport", "自動エクスポート");
+        add("gui.tooltips.ae2.AutoExportOn", "生産されたアイテムは、任意の抽出側を通じて自動的にエクスポートされます。");
+        add("gui.tooltips.ae2.AutoExportOff", "生成されたアイテムは自動エクスポートされません。");
+        add("gui.tooltips.ae2.InscriberBufferSize", "入力スロットスタックサイズ");
+        add("gui.tooltips.ae2.InscriberBufferHigh", "64までスタック");
+        add("gui.tooltips.ae2.InscriberBufferLow", "4までスタック");
+        add("gui.tooltips.ae2.InscriberBufferVeryLow", "1までスタック");
+
+        add("gui.tooltips.ae2.OverlayMode", "オーバーレイモード");
+        add("gui.tooltips.ae2.OverlayModeYes", "ワールド内に読み込まれた領域を表示します。");
+        add("gui.tooltips.ae2.OverlayModeNo", "読み込まれた領域は非表示になります。");
+
+        add("gui.ae2.TransparentFacades", "透明な外装");
+        add("gui.ae2.TransparentFacadesHint", "ネットワークツールが手持ちにあるときに、外装の可視性を制御します。");
+
+        // GUI: terminals
+        add("gui.tooltips.ae2.SortBy", "並び替え");
+        add("gui.tooltips.ae2.ItemName", "アイテム名");
+        add("gui.tooltips.ae2.NumberOfItems", "アイテムの数");
+        add("gui.tooltips.ae2.Mod", "Mod");
+        add("gui.tooltips.ae2.SortOrder", "ソート順");
+        add("gui.tooltips.ae2.Ascending", "昇順");
+        add("gui.tooltips.ae2.Descending", "降順");
+
+        add("gui.tooltips.ae2.View", "表示");
+        add("gui.tooltips.ae2.StoredItems", "保管済みアイテム");
+        add("gui.tooltips.ae2.StoredCraftable", "保管済み / クラフト可能");
+        add("gui.tooltips.ae2.Craftable", "クラフト可能");
+        add("gui.tooltips.ae2.TypeFilter", "フィルタータイプ");
+        add("gui.ae2.ConfigureVisibleTypes", "表示されるタイプを設定");
+        add("gui.ae2.ConfigureImportedTypes", "インポートされたタイプの設定");
+        add("gui.ae2.TerminalViewCellsTooltip", "表示セル");
+
+        add("gui.tooltips.ae2.TerminalStyle", "ターミナルスタイル");
+        add("gui.tooltips.ae2.TerminalStyle_Small", "ウインドウターミナル小");
+        add("gui.tooltips.ae2.TerminalStyle_Medium", "中");
+        add("gui.tooltips.ae2.TerminalStyle_Tall", "ウインドウターミナル大");
+        add("gui.tooltips.ae2.TerminalStyle_Full", "最大");
+
+        add("gui.ae2.TerminalSettingsTitle", "ターミナル設定");
+        add("gui.tooltips.ae2.TerminalSettings", "ターミナル設定");
+        add("gui.ae2.TerminalSettingsPinAutoCraftedItems", "自動クラフトアイテムを最初の列にピンで固定する");
+        add("gui.ae2.TerminalSettingsNotifyForFinishedJobs", "完了したクラフトを通知する(無線ターミナルが必要)");
+        add("gui.ae2.TerminalSettingsClearGridOnClose", "終了時にターミナルグリッドを自動的に消去する(該当する場合)");
+
+        add("gui.ae2.SearchPlaceholder", "検索...");
+        add("gui.ae2.SearchTooltip", "名前で検索");
+        add("gui.ae2.SearchTooltipModId", "@を使ってMod名で検索する (@ae2)");
+        add("gui.ae2.SearchTooltipItemId", "*を使ってID名で検索する (*cell)");
+        add("gui.ae2.SearchTooltipTag", "#を使ってタグで検索する (#ingot)");
+        add("gui.ae2.SearchTooltipToolTips", "$を使ってツールチップを検索する ($looting)");
+
+        add("gui.ae2.SearchSettingsTitle", "検索設定");
+        add("gui.tooltips.ae2.SearchSettingsTooltip", "検索設定を表示");
+        add("gui.ae2.SearchSettingsUseInternalSearch", "AEを使用");
+        add("gui.ae2.SearchSettingsUseExternalSearch", "%sを使用");
+        add("gui.ae2.SearchSettingsAutoFocus", "開いた時に自動フォーカス");
+        add("gui.ae2.SearchSettingsRememberSearch", "最後の検索を記憶");
+        add("gui.ae2.SearchSettingsClearExternal", "開いた時に%sの検索をクリア");
+        add("gui.ae2.SearchSettingsSyncWithExternal", "%sの検索と同期");
+        add("gui.ae2.SearchSettingsReplaceWithExternal", "%sの検索に置換");
+
+        add("gui.tooltips.ae2.FilterMode", "検索フィルターモード");
+        add("gui.tooltips.ae2.FilterModeClear", "開いたときに消去します。");
+        add("gui.tooltips.ae2.FilterModeKeep", "以前の検索フィルターを復元します。");
+        add("gui.tooltips.ae2.InventoryTweaks", "インベントリの調整");
+        add("gui.tooltips.ae2.TrashController", "Shift / スペースによる削除です。");
+
+        add("gui.tooltips.ae2.StoredAmount", "蓄電量: %s");
+        add("gui.tooltips.ae2.RequestableAmount", "要求可能: %s");
+        add("gui.tooltips.ae2.Serial", "シリアル: %d");
+        add("gui.ae2.ShowingOf", "%2$d件中%1$d件を表示中");
+
+        add("gui.tooltips.ae2.Stash", "保管済みアイテム");
+        add("gui.tooltips.ae2.StashDesc", "クラフトグリッド上のアイテムをネットワークストレージに戻します。");
+        add("gui.tooltips.ae2.StashToPlayer", "アイテムを取得");
+        add("gui.tooltips.ae2.StashToPlayerDesc", "クラフトグリッド上のアイテムをプレイヤーのインベントリに戻します。");
+
+        add("gui.tooltips.ae2.InterfaceTerminalDisplayMode", "表示モード");
+        add("gui.tooltips.ae2.ShowAllProviders", "すべてのパターンプロバイダーを表示");
+        add("gui.tooltips.ae2.ShowVisibleProviders", "見えるパターンプロバイダーを表示");
+        add("gui.tooltips.ae2.ShowNonFullProviders", "空のスロットを持つ見えるパターンプロバイダーを表示");
+        add("gui.ae2.PatternAccessTerminalHint", "パターンアクセスターミナルで表示/非表示を切り替えます。");
+        add("gui.ae2.AttachedTo", "アタッチ: %s");
+        add("gui.ae2.Unattached", "添付なし");
+        add("gui.ae2.AdjacentToDifferentMachines", "異なるマシンに隣接しています");
+
+        // GUI: autocrafting
+        add("gui.ae2.AutoCrafting", "自動クラフト");
+        add("gui.ae2.CraftingPlan", "クラフト計画 - %s");
+        add("gui.ae2.PartialPlan", "不完全な計画(材料不足)");
+        add("gui.ae2.CraftingStatus", "クラフト状況");
+        add("gui.ae2.CraftingCPUs", "クラフトCPU");
+        add("gui.ae2.CPUs", "CPU");
+        add("gui.ae2.SelectedCraftingCPU", "クラフトCPU: %s");
+        add("gui.ae2.NoCraftingCPUs", "クラフトCPUが有効ではありません");
+        add("gui.ae2.NoCraftingJobs", "有効なクラフトジョブはありません");
+        add("gui.ae2.Automatic", "自動");
+
+        add("gui.ae2.CalculatingWait", "計算中 しばらくお待ち下さい...");
+        add("gui.ae2.BytesUsed", "%s バイト使用済み");
+        add("gui.ae2.ConfirmCraftCpuStatus", "ストレージ: %s : 並列プロセッサ: %s");
+        add("gui.ae2.ConfirmCraftNoCpu", "ストレージ: N/A : 並列プロセッサ: N/A");
+
+        add("gui.ae2.FromStorage", "有効: %s");
+        add("gui.ae2.Missing", "不足: %s");
+        add("gui.ae2.ToCraft", "クラフトへ: %s");
+        add("gui.ae2.Crafting", "クラフト: %s");
+        add("gui.ae2.Scheduled", "予約済み: %s");
+
+        add("gui.tooltips.ae2.CpuSelectionMode", "CPU自動選択モード");
+        add("gui.tooltips.ae2.CpuSelectionModeAny", "プレイヤーまたは自動化のリクエストに対応");
+        add("gui.tooltips.ae2.CpuSelectionModePlayersOnly", "プレイヤーのリクエストのみ");
+        add("gui.tooltips.ae2.CpuSelectionModeAutomationOnly", "自動化によるリクエストのみ");
+
+        add("gui.tooltips.ae2.CpuStatusStorage", "%s ストレージ");
+        add("gui.tooltips.ae2.CpuStatusCoProcessor", "%s 並列プロセッサ");
+        add("gui.tooltips.ae2.CpuStatusCoProcessors", "%s 並列プロセッサ");
+        add("gui.tooltips.ae2.CpuStatusCrafting", "%sをクラフト中");
+        add("gui.tooltips.ae2.CpuStatusCraftedIn", "%s 個を %s でクラフト");
+
+        add("gui.ae2.CraftErrorIncompletePlan", "不完全な計画は提出できません。");
+        add("gui.ae2.CraftErrorMissingIngredient", "ネットワークから一部の成分を抽出できませんでした。");
+        add("gui.ae2.CraftErrorCpuBusy", "選択したCPUはすでに他のジョブで使用されています。");
+        add("gui.ae2.CraftErrorCpuOffline", "選択したCPUはオフラインです。");
+        add("gui.ae2.CraftErrorCpuTooSmall", "選択したCPUのストレージが不足しています。");
+        add("gui.ae2.CraftErrorNoCpuFound", "ネットワーク上にクラフトCPUがありません。");
+        add("gui.ae2.CraftErrorNoSuitableCpu", "このジョブに適したクラフトCPUはありません。");
+        add("gui.ae2.CraftErrorNoSuitableCpuBusy", "%dがビジー");
+        add("gui.ae2.CraftErrorNoSuitableCpuOffline", "%dがオフライン");
+        add("gui.ae2.CraftErrorNoSuitableCpuTooSmall", "%dが小さすぎる");
+        add("gui.ae2.CraftErrorNoSuitableCpuExcluded", "%dが除外済み");
+        add("gui.ae2.CraftErrorReplan", "再計画");
+        add("gui.ae2.CraftErrorRetry", "再試行");
+
+        add("gui.ae2.ToastCraftingJobFinishedTitle", "自動クラフトが完了しました");
+        add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
+
+        // GUI: patterns
+        add("gui.ae2.Patterns", "パターン");
+        add("gui.ae2.CraftingPattern", "クラフトパターン");
+        add("gui.ae2.ProcessingPattern", "処理パターン");
+        add("gui.ae2.SmithingTablePattern", "鍛冶台パターン");
+        add("gui.ae2.StonecuttingPattern", "石切台パターン");
+        add("gui.ae2.Encoded", "エンコード済み");
+        add("gui.ae2.InvalidPattern", "無効なパターン");
+
+        add("gui.ae2.Crafts", "クラフト");
+        add("gui.ae2.Produces", "クリエイト");
+        add("gui.ae2.PatternTooltipSubstitutions", "代替アイテムを代用");
+        add("gui.ae2.PatternTooltipFluidSubstitutions", "直接流体を使用");
+
+        add("gui.tooltips.ae2.Encode", "エンコードパターン");
+        add("gui.tooltips.ae2.EncodeDescription", "入力したパターンを現在のエンコードされたパターン、または利用可能な空のパターンに書き込みます。");
+        add("gui.tooltips.ae2.CycleProcessingOutput", "サイクル出力");
+        add("gui.tooltips.ae2.CycleProcessingOutputTooltip", "このパターンのプライマリ出力を変更する");
+
+        add("gui.ae2.PatternEncoding.primary_processing_result_tooltip", "一次処理結果");
+        add("gui.ae2.PatternEncoding.primary_processing_result_hint", "自動クラフトシステムでリクエストできます。");
+        add("gui.ae2.PatternEncoding.secondary_processing_result_tooltip", "二次処理結果");
+        add("gui.ae2.PatternEncoding.secondary_processing_result_hint",
+                "自動クラフトシステムを通じて直接リクエストすることはできませんが、複数ステップのレシピでは保存されたアイテムの前に使用されます。");
+
+        add("gui.tooltips.ae2.SubstitutionsOn", "置換有効");
+        add("gui.tooltips.ae2.SubstitutionsDescEnabled", "クリックでレシピの代替アイテムの使用を許可しない");
+        add("gui.tooltips.ae2.SubstitutionsOff", "置換無効");
+        add("gui.tooltips.ae2.SubstitutionsDescDisabled", "クリックでレシピの代替アイテムの使用を許可");
+        add("gui.tooltips.ae2.FluidSubstitutions", "流体置換");
+        add("gui.tooltips.ae2.FluidSubstitutionsDescEnabled", "アイテムの代わりに流体を使用してみてください。\n代用可能な材料は緑色でマークされています。");
+        add("gui.tooltips.ae2.FluidSubstitutionsDescDisabled", "流体を使用しません。");
+
+        add("gui.ae2.ReturnInventory", "インベントリを返す");
+
+        // GUI: storage cells and upgrades
+        add("gui.ae2.MENetworkStorage", "MEネットワークストレージ");
+        add("gui.ae2.ExternalStorage", "外部ストレージ (%s)");
+        add("gui.ae2.CantStoreItems", "コンテンツを保存できません！");
+        add("gui.ae2.CantFitInsideStorageCell", "このアイテムは他のストレージセルに収まりません");
+        add("gui.ae2.IncompatibleWithCell", "セルと互換性がありません");
+
+        add("gui.ae2.Partitioned", "仕切られた");
+        add("gui.ae2.Included", "付属済み");
+        add("gui.ae2.Excluded", "除外済み");
+        add("gui.ae2.Precise", "正確");
+        add("gui.ae2.Fuzzy", "あいまい");
+
+        add("gui.ae2.Unformatted", "書式なし");
+        add("gui.ae2.SerialNumber", "シリアル番号: %s");
+        add("gui.ae2.StoredSize", "保管済みサイズ: %dx%dx%d");
+        add("gui.ae2.SpatialCapacity", "容量: %dx%dx%d");
+
+        add("gui.ae2.StorageCellTooltipUpgrades", "アップグレード:");
+        add("gui.ae2.CompatibleUpgrades", "互換性のあるアップグレード:");
+        add("gui.ae2.CompatibleUpgrade", "%s (%s)");
+        add("gui.tooltips.ae2.SupportedBy", "対応:");
+
+        // GUI: network, energy, wireless and spatial IO
+        add("gui.ae2.NetworkDetails", "ネットワークの詳細 (%dチャンネル)");
+        add("gui.ae2.ChannelEnergyDrain", "チャンネル受動排出: %s");
+        add("gui.ae2.EnergyDrain", "受動排出: %s");
+        add("gui.ae2.EnergyGenerationCapacity", "生成能力: %s");
+        add("gui.ae2.PowerInputRate", "エネルギー充電率: %s");
+        add("gui.ae2.PowerUsageRate", "エネルギー使用率: %s");
+        add("gui.ae2.StoredEnergy", "蓄積エネルギー");
+        add("gui.ae2.Installed", "インストール済み: %s");
+        add("gui.ae2.NoChannel", "チャンネルがありません");
+        add("gui.ae2.OutOfPower", "電力不足");
+
+        add("gui.ae2.Linked", "リンク済み");
+        add("gui.ae2.Unlinked", "リンクされてない");
+        add("gui.ae2.WirelessRange", "範囲: %sm");
+        add("gui.tooltips.ae2.LinkWirelessTerminal", "無線ターミナルをここにリンク");
+        add("gui.tooltips.ae2.PlaceWirelessBooster", "無線ブースターで範囲を拡大");
+        add("gui.ae2.InvalidSingularity", "無効なシンギュラリティ");
+
+        add("gui.ae2.StoredPower", "充電済み電力: %s");
+        add("gui.ae2.MaxPower", "最大電力: %s");
+        add("gui.ae2.RequiredPower", "必要な電力: %s");
+        add("gui.ae2.Efficiency", "効率: %s%%");
+        add("gui.ae2.SCSSize", "SCSサイズ: %sx%sx%s");
+        add("gui.ae2.SCSInvalid", "SCSサイズ: 無効");
+
+        add("gui.ae2.SpatialAnchorStatistics", "ネットワーク統計");
+        add("gui.ae2.SpatialAnchorUsedPower", "エネルギー使用率: %s");
+        add("gui.ae2.SpatialAnchorLoadedChunks", "読込済みチャンク数: %s");
+        add("gui.ae2.SpatialAnchorAll", "スパニング中: %2$dつのワールドに%1$dつのチャンク");
+        add("gui.ae2.SpatialAnchorAllLoaded", "読み込み中: %2$dつのワールドに%1$dつのチャンク");
+
+        // Item tooltips and recipe hints
+        add("gui.ae2.MysteriousQuote", "「他者を通して自分自身になる。」");
+        add("gui.ae2.NotSoMysteriousQuote", "「ここまで、どんなに近くても。」");
+        add("gui.tooltips.ae2.DoesntDespawn", "このアイテムはデスポーンしません。");
+
+        add("gui.ae2.CanBeEnchanted", "エンチャント可能");
+        add("gui.ae2.IncreasedEnergyUseFromEnchants", "エンチャントはエネルギー消費量を増やします");
+        add("gui.ae2.IntrinsicEnchant", "常に少なくとも%sがあります");
+        add("gui.ae2.TankBucketCapacity", "最大%d個のバケツを保存できます");
+        add("gui.ae2.TankAmount", "数量: %d");
+        add("gui.ae2.TankCapacity", "容量: %d");
+
+        add("gui.ae2.Facade", "外装 (%s)");
+        add("gui.ae2.FacadeCrafting", "外装クラフト中");
+        add("gui.ae2.PutAFluixBlock", "ここにフルーシュブロックを設置する");
+        add("gui.ae2.PutAQuartzTool", "ここにクォーツの武器または道具を設置する");
+
+        add("gui.ae2.P2PAttunementEnergy", "ポータブルエネルギーストレージ(＝バッテリー)");
+        add("gui.ae2.P2PAttunementFluid", "ポータブル流体ストレージ(＝タンク、バケツ)");
+        add("gui.ae2.OCTunnel", "OpenComputers");
+        add("gui.ae2.PressureTunnel", "圧力");
+
+        add("gui.ae2.InWorldCrafting", "AE2のワールド内のクラフト");
+        add("gui.ae2.CertusQuartzObtain",
+                "ケルタスクォーツは、隕石から見つかる様々なケルタスクォーツブロック、または通常のケルタスクォーツブロックからクラフトされる芽生えたケルタスクォーツブロックによって成長します。");
+        add("gui.ae2.inWorldCraftingPresses",
+                "クラフトの金型は神秘的なキューブを破壊することで入手できます。ワールドの至る所にある隕石の中心に神秘的なキューブがあります。それらは隕石コンパスを使用して見つけることができます。");
+        add("gui.ae2.inWorldSingularity", "作成するにはシンギュラリティ1つとエンダーダスト1つを置いて、爆発に巻き込ませてください。");
+        add("gui.ae2.TransformTypeExplode", "爆発");
+        add("gui.ae2.TransformTypeThrowInFluid", "%sに投げる");
+
+        add("gui.ae2.OfSecondOutput", "2番目の出力率 %1$d%%。");
+        add("gui.ae2.NoSecondOutput", "2番目の出力無し");
+        add("gui.ae2.MultipleOutputs", "2番目 %1$d%%、3番目の出力率 %2$d%%。");
+
+        // Chat and action bar messages
+        add("chat.ae2.LoadedSettings", "メモリーカードからデバイス構成を読み込みました。");
+        add("chat.ae2.SavedSettings", "現在のデバイス構成をメモリーカードにコピーしました。");
+        add("chat.ae2.ResetSettings", "新しいデバイス構成が作成され、メモリーカードにコピーされました。");
+        add("chat.ae2.SettingCleared", "メモリーカードを消去しました。");
+        add("chat.ae2.InvalidMachine", "互換性のないデバイスから設定を読み込めませんでした。");
+        add("chat.ae2.InvalidMachinePartiallyRestored", "部分的に読み込まれた設定: %s.");
+        add("chat.ae2.MissingUpgrades", "アップグレードを復元するために%s(%d)が足りません。");
+        add("chat.ae2.MissingBlankPatterns", "パターンを復元するのに十分な空白パターン(%d)がありません。");
+        add("gui.ae2.RestoredGenericSettingConfigInv", "コンフィグインベントリ");
+        add("gui.ae2.RestoredGenericSettingPriority", "優先度");
+        add("gui.ae2.RestoredGenericSettingSettings", "設定");
+        add("gui.ae2.RestoredGenericSettingUpgrades", "アップグレード");
+
+        add("exported_setting.ae2.exported_config_inv", "フィルター");
+        add("exported_setting.ae2.exported_custom_name", "カスタム名");
+        add("exported_setting.ae2.exported_level_emitter_value", "レベルエミッター値");
+        add("exported_setting.ae2.exported_p2p_frequency", "P2P周波数");
+        add("exported_setting.ae2.exported_p2p_type", "P2Pタイプ");
+        add("exported_setting.ae2.exported_patterns", "パターン");
+        add("exported_setting.ae2.exported_priority", "優先度");
+        add("exported_setting.ae2.exported_push_direction", "送信方向");
+        add("exported_setting.ae2.exported_settings", "設定");
+        add("exported_setting.ae2.exported_upgrades", "アップグレード");
+
+        add("chat.ae2.MaxUpgradesInstalled", "このマシンのアップグレード容量に達しました。");
+        add("chat.ae2.MaxUpgradesOfTypeInstalled", "これ以上このタイプのアップグレードカードをインストールできません。");
+        add("chat.ae2.UnsupportedUpgrade", "このアップグレードはこのマシンではサポートされていません。");
+        add("chat.ae2.OnlyEmptyCellsCanBeDisassembled", "分解できるのは空のストレージセルのみです。");
+        add("chat.ae2.ChestCannotReadStorageCell", "MEチェストがストレージセルを読み込めません。");
+        add("chat.ae2.CraftingCpuBusy", "このクラフトCPUはビジー状態です！");
+        add("chat.ae2.AmmoDepleted", "弾薬がなくなりました。");
+        add("chat.ae2.isNowLocked", "モニターはロックされました。");
+        add("chat.ae2.isNowUnlocked", "モニターのロックが解除されました。");
+        add("chat.ae2.FacadePropertySelected", "現在、プロパティ'%s'を循環しています。");
+        add("chat.ae2.FacadePropertyWrapped", "'%s' の最初の値に覆い隠されされました。外装を押すことでプロパティを変更できます。");
+
+        add("chat.ae2.DeviceNotLinked", "デバイスはリンクされていません。");
+        add("chat.ae2.LinkedNetworkNotFound", "リンクされたネットワークが見つかりません");
+        add("chat.ae2.OutOfRange", "無線が範囲外です。");
+        add("chat.ae2.DeviceNotPowered", "デバイスの電力が低下しています。");
+        add("chat.ae2.MachineNotPowered", "マシンの電源が入っていません。");
+        add("chat.ae2.CommunicationError", "ネットワークとの通信中にエラーが発生しました。");
+        add("chat.ae2.UnknownHotkey", "不明なホットキー: ");
+        add("ae2.permission_denied", "アクセスする権限がありません。");
+
+        add("chat.ae2.NoSpatialIOLevel", "空間入出力レベルが不足しています: %s");
+        add("chat.ae2.NoSpatialIOPlots", "空間入出力プロットはありません。");
+        add("chat.ae2.NotInSpatialStorageLevel", "空間ストレージレベル内に収める必要があります。");
+        add("chat.ae2.NotStorageCell", "ストレージセルアイテムはストレージセルインターフェースを実装していません！");
+        add("chat.ae2.Plot", "プロット");
+        add("chat.ae2.PlotID", "プロットID");
+        add("chat.ae2.PlotNotFound", "プロットが見つかりません: %d");
+        add("chat.ae2.PlotNotFoundForCurrentPosition", "現在の位置のプロットが見つかりませんでした。");
+        add("chat.ae2.ClickToShowDetails", "クリックして詳細表示");
+        add("chat.ae2.ClickToTeleport", "クリックしてプロットにテレポート");
+        add("chat.ae2.Origin", "原点");
+        add("chat.ae2.Size", "サイズ");
+        add("chat.ae2.Owner", "所有者");
+        add("chat.ae2.PlayerConnected", "%s [接続しました]");
+        add("chat.ae2.PlayerDisconnected", "%s [切断しました]");
+        add("chat.ae2.MinecraftProfile", "マインクラフトプロファイル (%s)");
+        add("chat.ae2.UnknownAE2Player", "不明なAE2プレイヤー (%s)");
+        add("chat.ae2.Unknown", "不明");
+        add("chat.ae2.RegionFile", "リージョンファイル");
+        add("chat.ae2.LastTransition", "最終遷移:");
+        add("chat.ae2.LastTransitionUnknown", "最終遷移は不明");
+        add("chat.ae2.NoLastTransition", "このプロットには最後に認識された遷移がありません。");
+        add("chat.ae2.Source", "起点");
+        add("chat.ae2.SourceLink", "%s - %s から %s");
+        add("chat.ae2.When", "日時");
+
+        add("chat.ae2.ChannelModeCurrent", "現在のチャンネルモード: %s");
+        add("chat.ae2.ChannelModeSet", "チャンネルモードが%sに設定されました。%d個のグリッドが更新されました。");
+        add("chat.ae2.CompassTestSection", "セクション [y=%d-%d] %d: %b");
+        add("chat.ae2.TestWorldNotInCreativeMode", "コマンドはクリエイティブモードでのみ使用できます。");
+        add("chat.ae2.TestWorldNotInSuperflat", "テストワールドはスーパーフラットワールドでのみ設定できます。");
+        add("chat.ae2.TestWorldSetupComplete", "テストワールドのセットアップが %sで完了しました");
+        add("chat.ae2.TestWorldSetupFailed", "テストワールドのセットアップに失敗しました: %s");
+        add("chat.ae2.SpecialThanks", "スペシャルサンクス: %s");
+
+        // Commands
+        add("commands.ae2.usage", "Applied Energistics 2によるコマンド - /ae2 list でリストを表示、/ae2 help _____ でヘルプを表示。");
+        add("commands.ae2.permissions", "このコマンドを実行するための権限がありません。");
+        add("commands.ae2.ChunkLoggerOn", "チャンクロギング: オン");
+        add("commands.ae2.ChunkLoggerOff", "チャンクロギング: オフ");
+
+        // Jade (block information)
+        add("waila.ae2.DeviceOnline", "デバイスオンライン");
+        add("waila.ae2.DeviceOffline", "デバイスオフライン");
+        add("waila.ae2.DeviceMissingChannel", "デバイスのチャンネル未探知");
+        add("waila.ae2.NetworkBooting", "ネットワーク起動中");
+        add("waila.ae2.Channels", "%1$dチャンネル");
+        add("waila.ae2.ChannelsOf", "%1$d / %2$dチャンネル");
+        add("waila.ae2.ErrorControllerConflict", "エラー: コントローラーの競合");
+        add("waila.ae2.ErrorNestedP2PTunnel", "エラー: ネストされたP2Pトンネル");
+        add("waila.ae2.ErrorTooManyChannels", "エラー: チャンネルが多すぎます");
+
+        add("waila.ae2.P2PUnlinked", "リンクされてない");
+        add("waila.ae2.P2PInputOneOutput", "リンク済み(入力側)");
+        add("waila.ae2.P2PInputManyOutputs", "リンク済み(入力側) - 出力: %d");
+        add("waila.ae2.P2POutput", "リンク済み(出力側)");
+        add("waila.ae2.P2PFrequency", "周波数: %s");
+        add("waila.ae2.P2PMECarriedChannels", "配送済みチャンネル: %d");
+
+        add("waila.ae2.CraftingLockedByRedstoneSignal", "レッドストーン信号でロックされました");
+        add("waila.ae2.CraftingLockedByLackOfRedstoneSignal", "レッドストーン信号不足によりロックされています");
+        add("waila.ae2.CraftingLockedUntilPulse", "レッドストーン信号のロック解除を待機中");
+        add("waila.ae2.CraftingLockedUntilResult", "%s(%d)のロック解除を待機中");
+
+        add("waila.ae2.Charged", "%d%% チャージ済み");
+        add("waila.ae2.Stored", "保管済み: %s / %s");
+        add("waila.ae2.Contains", "含まれるもの: %s");
+        add("waila.ae2.Crafting", "クラフト中: %s");
+        add("waila.ae2.Showing", "表示中");
+        add("waila.ae2.Locked", "ロックされた");
+        add("waila.ae2.Unlocked", "解錠された");
+        add("waila.ae2.Suppressed", "抑制されました");
+        add("waila.ae2.EnchantedWith", "エンチャント対象:");
+
+        add("config.jade.plugin_ae2.charger", "AE2チャージャー");
+        add("config.jade.plugin_ae2.crafting_monitor", "AE2クラフトモニター");
+        add("config.jade.plugin_ae2.debug", "AE2デバッグ情報");
+        add("config.jade.plugin_ae2.grid_node_state", "AE2ネットワーク状態");
+        add("config.jade.plugin_ae2.part_icon", "AE2パートアイコン");
+        add("config.jade.plugin_ae2.part_mod_name", "AE2 MOD名");
+        add("config.jade.plugin_ae2.part_name", "AE2パーツ名");
+        add("config.jade.plugin_ae2.part_tooltip", "AE2パーツツールチップ");
+        add("config.jade.plugin_ae2.pattern_provider", "AE2パターンプロバイダー");
+        add("config.jade.plugin_ae2.power_storage", "AE2電力状態");
+
+        // The One Probe (block information)
+        add("theoneprobe.ae2.device_online", "デバイスオンライン");
+        add("theoneprobe.ae2.device_offline", "デバイスオフライン");
+        add("theoneprobe.ae2.device_missing_channel", "デバイスのチャンネル未探知");
+        add("theoneprobe.ae2.channels", "%1$dチャンネル");
+        add("theoneprobe.ae2.channels_of", "%1$d / %2$dチャンネル");
+        add("theoneprobe.ae2.nested_p2p_tunnel", "エラー: ネストされたP2Pトンネル");
+
+        add("theoneprobe.ae2.p2p_unlinked", "リンクされてない");
+        add("theoneprobe.ae2.p2p_input_one_output", "リンク済み(入力側)");
+        add("theoneprobe.ae2.p2p_input_many_outputs", "リンク済み(入力側) - 出力: %d");
+        add("theoneprobe.ae2.p2p_output", "リンク済み(出力側)");
+        add("theoneprobe.ae2.p2p_frequency", "周波数: %1$s");
+
+        add("theoneprobe.ae2.stored_energy", "%1$d / %2$d");
+        add("theoneprobe.ae2.contains", "含まれる");
+        add("theoneprobe.ae2.crafting", "クラフト中: %1$s");
+        add("theoneprobe.ae2.showing", "表示中");
+        add("theoneprobe.ae2.locked", "ロックされた");
+        add("theoneprobe.ae2.unlocked", "解錠された");
+
+        // JEI, REI and EMI (recipe viewers)
+        add("ae2.emi_integration.category_charger", "チャージャー");
+        add("ae2.emi_integration.category_condenser", "コンデンサー");
+        add("ae2.emi_integration.category_entropy_manipulator", "エントロピーマニュピレーター");
+        add("ae2.emi_integration.category_inscriber", "刻印機");
+
+        add("ae2.rei_jei_integration.transform_category", "ワールド内での変換");
+        add("ae2.rei_jei_integration.submerge_in", "浸す");
+        add("ae2.rei_jei_integration.explosion", "爆発");
+        add("ae2.rei_jei_integration.consumed", "消費");
+        add("ae2.rei_jei_integration.flowing_fluid_name", "%s (フローリング)");
+        add("ae2.rei_jei_integration.right_click", "右クリック");
+        add("ae2.rei_jei_integration.shift_right_click", "Shift+右クリック");
+
+        add("ae2.rei_jei_integration.charger_required_power", "%d回転または%dAE");
+        add("ae2.rei_jei_integration.crank_description", "手動で給電するにはチャージャーへクランクを接続します。");
+        add("ae2.rei_jei_integration.entropy_manipulator_heat", "加熱 (%d AE)");
+        add("ae2.rei_jei_integration.entropy_manipulator_cool", "冷却 (%d AE)");
+
+        add("ae2.rei_jei_integration.p2p_tunnel_attunement", "P2Pトンネルの適合");
+        add("ae2.rei_jei_integration.p2p_api_attunement", "あらゆるものに適合します:");
+        add("ae2.rei_jei_integration.p2p_tag_attunement", "表示された任意のアイテムに適合します");
+
+        add("ae2.rei_jei_integration.certus_quartz_growth", "ケルタスクォーツの成長度");
+        add("ae2.rei_jei_integration.quartz_buds_grow_on_budding_quartz", "クォーツの芽は芽生えたクォーツで成長します。");
+        add("ae2.rei_jei_integration.buds_drop_dust_when_not_fully_grown", "クォーツの芽は完全に成長していない場合、ダストを落とします。");
+        add("ae2.rei_jei_integration.fully_grown_buds_drop_crystals", "完全に成長したクォーツの芽は水晶をドロップします。");
+        add("ae2.rei_jei_integration.fortune_applies", "幸運のエンチャントが適用されます");
+        add("ae2.rei_jei_integration.imperfect_budding_quartz_decays", "不完全な芽生えたクォーツは、芽が成長すると劣化する可能性があります。");
+        add("ae2.rei_jei_integration.decay_chance", "%d%%の確率");
+        add("ae2.rei_jei_integration.budding_quartz_decays_when_broken", "芽生えたクォーツは破壊すると劣化します。");
+        add("ae2.rei_jei_integration.silk_touch_prevents_decay_for_imperfect", "シルクタッチは不完全な芽生えたクォーツの劣化を防ぎます。");
+        add("ae2.rei_jei_integration.spatial_io_never_causes_any_decay", "空間入出力によって劣化が発生することはありません。");
+        add("ae2.rei_jei_integration.budding_quartz_creation_and_worldgen",
+                "芽生えたクォーツは隕石で見つけられるか、水中でチャージ済みクォーツを使用して再生成できます。");
+        add("ae2.rei_jei_integration.flawless_budding_quartz_description",
+                "芽が成長しても、完璧な芽生えたクオーツは決して劣化しません。これは隕石の中でのみ見つけることができます。");
+        add("ae2.rei_jei_integration.crystal_growth_accelerators_effect", "電力を供給した水晶成長加速器は、隣接する芽生えたクォーツの成長を加速させます。");
+
+        add("ae2.rei_jei_integration.encode_pattern", "エンコードパターン");
+        add("ae2.rei_jei_integration.move_items", "アイテムを移動");
+        add("ae2.rei_jei_integration.has_encoded_ingredients", "ハイライトされた要素はすでにクラフト可能");
+        add("ae2.rei_jei_integration.missing_items", "不足しているアイテムはスキップされます");
+        add("ae2.rei_jei_integration.will_craft", "使用できないアイテムをクラフトします");
+        add("ae2.rei_jei_integration.ctrl_click_to_craft", "使用不可アイテムをクラフトするにはCTRLを押しながらクリック");
+        add("ae2.rei_jei_integration.requires_processing_mode", "処理モードが必要です");
+        add("ae2.rei_jei_integration.recipe_too_large", "レシピが3x3より大きいです");
+        add("ae2.rei_jei_integration.incompatible_recipe", "互換性のないレシピ");
+        add("ae2.rei_jei_integration.missing_id", "レシピを特定できません");
+        add("ae2.rei_jei_integration.no_items", "互換性のあるアイテムが見つかりませんでした");
+        add("ae2.rei_jei_integration.no_output", "レシピには出力がありません");
+
+        // Advancements
+        add("achievement.ae2.Root", "Applied Energistics");
+        add("achievement.ae2.Root.desc", "チェストだけでは物足りないとき、銅を獲得してAE2の冒険を始めよう。");
+        add("achievement.ae2.Compass", "隕石ハンター");
+        add("achievement.ae2.Compass.desc", "隕石コンパスをクラフトする");
+        add("achievement.ae2.Presses", "未知の技術");
+        add("achievement.ae2.Presses.desc", "金型を見つける");
+        add("achievement.ae2.Charger", "充電の時間だ！");
+        add("achievement.ae2.Charger.desc", "チャージャーをクラフトする");
+        add("achievement.ae2.ChargedQuartz", "衝撃的な出会い");
+        add("achievement.ae2.ChargedQuartz.desc", "チャージャーでクォーツを充電する");
+        add("achievement.ae2.Fluix", "不自然");
+        add("achievement.ae2.Fluix.desc", "フルーシュの水晶を作成");
+        add("achievement.ae2.CrystalGrowthAccelerator", "ゆっくりな加速器");
+        add("achievement.ae2.CrystalGrowthAccelerator.desc", "水晶成長加速器をクラフトする");
+
+        add("achievement.ae2.GlassCable", "フルーシュエネルギー接続");
+        add("achievement.ae2.GlassCable.desc", "MEガラスケーブルをクラフトする");
+        add("achievement.ae2.Facade", "ネットワークの美学");
+        add("achievement.ae2.Facade.desc", "外装ケーブルをクラフトする");
+        add("achievement.ae2.Controller", "ネットワーク配電盤");
+        add("achievement.ae2.Controller.desc", "コントローラーをクラフトする");
+        add("achievement.ae2.Networking1", "ネットワーク見習い");
+        add("achievement.ae2.Networking1.desc", "ネットワークにデバイスを使って8つのチャンネルを繋ぐ。");
+        add("achievement.ae2.Networking2", "ネットワークエンジニア");
+        add("achievement.ae2.Networking2.desc", "ネットワークにデバイスを使って128のチャンネルを繋ぐ。");
+        add("achievement.ae2.Networking3", "ネットワーク管理者");
+        add("achievement.ae2.Networking3.desc", "ネットワークにデバイスを使って2048のチャンネルを繋ぐ。");
+        add("achievement.ae2.NetworkTool", "ネットワーク診断");
+        add("achievement.ae2.NetworkTool.desc", "ネットワークツールをクラフトする");
+        add("achievement.ae2.P2P", "ポイント・トゥ・ポイント・ネットワーク");
+        add("achievement.ae2.P2P.desc", "P2Pトンネルをクラフトする");
+        add("achievement.ae2.QNB", "量子トンネル");
+        add("achievement.ae2.QNB.desc", "量子リンクをクラフトする");
+        add("achievement.ae2.Recursive", "再帰的ネットワーク");
+        add("achievement.ae2.Recursive.desc", "ストレージバスにインターフェースを設置する。");
+
+        add("achievement.ae2.StorageCell", "チェストよりも優れてる");
+        add("achievement.ae2.StorageCell.desc", "ストレージセルをクラフトする");
+        add("achievement.ae2.PortableCell", "ストレージ放浪者");
+        add("achievement.ae2.PortableCell.desc", "ポータブルセルをクラフトする");
+        add("achievement.ae2.StorageBus", "無限の可能性");
+        add("achievement.ae2.StorageBus.desc", "ストレージバスをクラフトする");
+        add("achievement.ae2.IOPort", "ストレージセルシャッフル");
+        add("achievement.ae2.IOPort.desc", "入出力ポートをクラフトする");
+        add("achievement.ae2.SpatialIO", "空間座標");
+        add("achievement.ae2.SpatialIO.desc", "空間入出力ポートをクラフトする");
+        add("achievement.ae2.SpatialIOExplorer", "大胆に");
+        add("achievement.ae2.SpatialIOExplorer.desc", "空間ストレージセルに保管する");
+
+        add("achievement.ae2.CraftingTerminal", "(マジで)でかいテーブル");
+        add("achievement.ae2.CraftingTerminal.desc", "クラフトターミナルをクラフトする");
+        add("achievement.ae2.PatternTerminal", "クラフトの巨匠");
+        add("achievement.ae2.PatternTerminal.desc", "パターンターミナルをクラフトする");
+        add("achievement.ae2.CraftingCPU", "次世代クラフト");
+        add("achievement.ae2.CraftingCPU.desc", "クラフトユニットをクラフトする");
+
+        // Key bindings
+        add("key.ae2.category", "Applied Energistics 2");
+        add("key.ae2.guide", "アイテムのガイドを開く");
+        add("key.ae2.wireless_terminal", "無線ターミナルを開く");
+        add("key.ae2.portable_item_cell", "ポータブルアイテムセルを開く");
+        add("key.ae2.portable_fluid_cell", "ポータブル流体セルを開く");
+        add("key.ae2.part_placement_opposite", "反対側にパーツを置く");
+        add("key.ae2.mouse_wheel_item_modifier", "マウスホイールアイテムの追加オプション");
+        add("key.toggle_focus.desc", "検索ボックスのフォーカスの切り替え");
+
+        // Entities, dimension, deaths and statistics
+        add("entity.ae2.tiny_tnt_primed", "極小TNTが起爆");
+        add("entity.minecraft.villager.ae2.fluix_researcher", "フルーシュ研究員");
+
+        add("biome.ae2.spatial_storage", "空間ストレージ");
+
+        add("death.attack.matter_cannon", "%1$sは%2$sに撃たれた");
+        add("death.attack.matter_cannon.item", "%1$sは%3$sで%2$sに撃たれた");
+
+        add("stat.ae2.items_inserted", "アイテムをMEストレージへ追加した回数");
+        add("stat.ae2.items_extracted", "アイテムをMEストレージから取り出した回数");
+    }
+}
