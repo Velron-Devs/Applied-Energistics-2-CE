@@ -5,7 +5,7 @@
 **Applied Energistics CE** is an edition of Applied Energistics 2 for Minecraft 1.21.1 (NeoForge). It keeps the official
 networks, channels, cells, autocrafting and P2P, and adds more storage, terminals and quality of life on top.
 
-| | AE2 (official) | Applied Energistics 2 Community Edition |
+| | Applied Energistics 2 (official) | Applied Energistics 2 Community Edition |
 |---|---|---|
 | Cell sizes | 5 (1k to 256k) | 25 (1k to 256Q), with components, presses and crafting storages |
 | Cells without a type limit | No | Yes, in all 25 sizes |
