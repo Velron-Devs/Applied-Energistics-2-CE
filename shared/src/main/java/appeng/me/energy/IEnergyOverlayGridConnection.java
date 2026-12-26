@@ -35,7 +35,7 @@ import appeng.me.service.EnergyService;
  * internal use only.
  * <p/>
  * This interface is implemented by nodes that provides connections to {@link EnergyService} that are connected via the
- * {@link appeng.me.service.EnergyOverlayGrid}.
+ * {@code EnergyOverlayGrid}.
  */
 @FunctionalInterface
 @ApiStatus.Internal

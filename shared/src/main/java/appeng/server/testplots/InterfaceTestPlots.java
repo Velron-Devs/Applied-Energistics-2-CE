@@ -79,8 +79,8 @@ public class InterfaceTestPlots {
     }
 
     /**
-     * Similar to {@link TestPlots#exportBusDupeRegression(PlotBuilder)}, but tests that interface restocking will not
-     * make the same mistake.
+     * Similar to {@code TestPlots.exportBusDupeRegression}, but tests that interface restocking will not make the same
+     * mistake.
      */
     @TestPlot("interface_restock_dupe_test")
     public static void interfaceRestockDupeTest(PlotBuilder plot) {

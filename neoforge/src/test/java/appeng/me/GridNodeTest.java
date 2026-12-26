@@ -14,8 +14,8 @@ import appeng.me.service.PathingService;
 
 class GridNodeTest extends AbstractGridNodeTest {
     /**
-     * Regression test for the {@link appeng.integration.modules.wthit.GridNodeState#NETWORK_BOOTING} notification. It
-     * was previously sent before the state actually changed, causing various problems.
+     * Regression test for the {@link appeng.integration.modules.igtooltip.GridNodeState#NETWORK_BOOTING} notification.
+     * It was previously sent before the state actually changed, causing various problems.
      */
     @Test
     public void rebootNotificationIsPostedAfterGridBeginsBooting() {

@@ -95,7 +95,7 @@ public class SpatialStoragePlot {
     /**
      * Returns the AE player id of the owner of this plot, or -1 if unknown.
      *
-     * @see appeng.core.worlddata.IWorldPlayerData
+     * @see appeng.api.features.IPlayerRegistry
      */
     public int getOwner() {
         return owner;

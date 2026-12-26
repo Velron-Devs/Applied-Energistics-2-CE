@@ -23,8 +23,7 @@ public abstract class AbstractCraftingUnitModelProvider<T extends ICraftingUnitT
     }
 
     /**
-     * @return a list of any materials used for the model to be passed into
-     *         {@link CraftingCubeModel#getAdditionalTextures()}.
+     * @return a list of any materials used for the model.
      */
     public abstract List<Material> getMaterials();
 

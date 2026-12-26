@@ -171,9 +171,8 @@ public interface IPart extends ICustomCableConnection, Clearable {
      * and should not lead to immediate block notifications. Any action resulting from this notification should be
      * delayed until at least the end of tick.
      * <p/>
-     * It is the parts responsibility to only react to changes on sides that are relevant for it.
-     *
-     * @see net.minecraft.world.level.block.Block#updateShape
+     * It is the parts responsibility to only react to changes on sides that are relevant for it. See
+     * {@code Block.updateShape}.
      */
     default void onUpdateShape(Direction side) {
     }
