@@ -82,7 +82,7 @@ neoForge {
             gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/data")
             programArguments.addAll('--mod', mod_id, '--all',
                     '--output', new File(shared, 'src/generated/resources/').absolutePath,
-                    '--existing', new File(shared, 'src/main/resources/').absolutePath)
+                    '--existing', rootProject.file('common/src/main/resources/').absolutePath)
         }
 
         // Runs AE2's game tests and exits: ./gradlew :neoforge:runGameTestServer
@@ -225,7 +225,7 @@ def validateResources = tasks.register('validateResources', JavaExec) {
 tasks.named('check') { dependsOn validateResources }
 
 // What addons compile against: only appeng.api, in the javadoc too.
-def publicApi = { PatternFilterable spec ->
+def publicApi = { spec ->
     spec.exclude '**/*Internal.*', '**/*Internal$*.*'
     spec.include 'appeng/api/**'
 }
@@ -242,6 +242,7 @@ def apiJar = tasks.register('apiJar', Jar) {
     archiveClassifier = 'api'
     from sourceSets.main.output
     from sourceSets.main.allJava
+    from configurations.commonJava
     publicApi(it)
 }
 tasks.named('assemble') { dependsOn apiJar }

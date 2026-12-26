@@ -54,7 +54,8 @@ tasks.named('sourcesJar', Jar) {
 // that are not, so common/ cannot compile it; each loader compiles it as if it
 // were its own instead. A class the loaders need to differ in lives in each
 // loader module under the same name. What no longer needs those moves on to
-// common/. Each loader adds shared/src/generated/resources on its own.
+// common/. Its resources are the service files that name classes in it. Each
+// loader adds shared/src/generated/resources on its own.
 sourceSets {
     main {
         java.srcDir(rootProject.file('shared/src/main/java'))

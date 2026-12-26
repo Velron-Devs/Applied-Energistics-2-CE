@@ -11,7 +11,7 @@ the authors of the Forge and Fabric versions.
 - [AE2 Things (Fabric)](https://github.com/ProjectET/AE2Things) by ProjectET, creator of AE2 Things
 - [AE2 Things Forge](https://github.com/Technici4n/AE2Things-Forge) by Technici4n
 
-MIT License: [AE2Things.txt](shared/src/main/resources/META-INF/licenses/AE2Things.txt)
+MIT License: [AE2Things.txt](common/src/main/resources/META-INF/licenses/AE2Things.txt)
 
 ## AE2 Crystal Science
 
@@ -19,20 +19,20 @@ The certus quartz ore textures are adapted (smaller crystals) from
 [AE2 Crystal Science](https://github.com/ExtremelyFrozen/AE2-Crystal-Science), texture artist MHanHanBing.
 
 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/):
-[CertusQuartzOres.md](shared/src/main/resources/META-INF/licenses/CertusQuartzOres.md)
+[CertusQuartzOres.md](common/src/main/resources/META-INF/licenses/CertusQuartzOres.md)
 
 ## AE2 Wireless Terminal Library
 
 Wireless terminal features and textures from [AE2WTLib](https://github.com/Mari023/AE2WirelessTerminalLibrary) by Mari023.
 
-[AE2WirelessTerminalLibrary.txt](shared/src/main/resources/META-INF/licenses/AE2WirelessTerminalLibrary.txt)
+[AE2WirelessTerminalLibrary.txt](common/src/main/resources/META-INF/licenses/AE2WirelessTerminalLibrary.txt)
 
 ## AE2 Import Export Card
 
 Item textures of the import and export cards from [AE2 Import Export Card](https://github.com/starforcraft/AE2-Import-Export-Card) by
 Starforcraft.
 
-MIT License: [AE2ImportExportCard.txt](shared/src/main/resources/META-INF/licenses/AE2ImportExportCard.txt)
+MIT License: [AE2ImportExportCard.txt](common/src/main/resources/META-INF/licenses/AE2ImportExportCard.txt)
 
 ## Other thanks
 
