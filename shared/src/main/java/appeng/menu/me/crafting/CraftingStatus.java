@@ -155,8 +155,9 @@ public class CraftingStatus {
         }
 
         long elapsedTime = logic.getElapsedTimeTracker().getElapsedTime();
-        long remainingItems = logic.getElapsedTimeTracker().getRemainingItemCount();
-        long startItems = logic.getElapsedTimeTracker().getStartItemCount();
+        // The tracker only knows the overall progress, so it is given as a fraction of an arbitrary total
+        long startItems = Integer.MAX_VALUE;
+        long remainingItems = (long) (startItems - (double) logic.getElapsedTimeTracker().getProgress() * startItems);
         boolean suspended = logic.isJobSuspended();
 
         return new CraftingStatus(

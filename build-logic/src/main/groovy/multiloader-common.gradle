@@ -114,7 +114,11 @@ repositories {
             }
         }
         // Subgroups too: Fabric API lives in net.fabricmc.fabric-api.
-        filter { includeGroupAndSubgroups('net.fabricmc') }
+        // teamreborn is Team Reborn Energy, Fabric's common energy API.
+        filter {
+            includeGroupAndSubgroups('net.fabricmc')
+            includeGroup('teamreborn')
+        }
     }
     // Only where Parchment is used (up to 1.21.11). ModDevGradle adds this
     // one by itself; Loom (fabric/) needs it declared.

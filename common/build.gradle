@@ -12,7 +12,7 @@ neoForge {
     // Applied automatically if the file exists. NeoForge reads it from
     // META-INF/accesstransformer.cfg; Fabric needs the same changes as an
     // access widener (see fabric/build.gradle).
-    def at = rootProject.file('shared/src/main/resources/META-INF/accesstransformer.cfg')
+    def at = rootProject.file('neoforge/src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
         accessTransformers.from(at.absolutePath)
     }

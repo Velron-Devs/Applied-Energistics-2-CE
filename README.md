@@ -11,22 +11,33 @@ One branch per Minecraft version (`NeoFabric/1.21.1`), on the [MultiLoader NeoFa
 | Folder | What goes there |
 |---|---|
 | `common/` | Code that only needs Minecraft. It has no loader on its classpath, so using one fails to compile. New code goes here when it can. |
-| `shared/` | AE2's own code and resources. It still uses NeoForge, so each loader compiles it instead of `common/`. It shrinks as code moves to `common/`. |
-| `neoforge/` | What only NeoForge needs, the tests and the dev runs. |
+| `shared/` | AE2's code, resources and tests that are the same on both loaders, but depend on classes that are not. Each loader compiles it, instead of `common/`. It shrinks as code moves to `common/`. |
+| `neoforge/`, `fabric/` | What each loader needs its own version of. The same class is usually in both, under the same name: a change to one probably has to be made in the other too. NeoForge also has the data generators. |
 | `guidebook/` | The pages of the in-game guide, shown by [GuideME](https://github.com/AppliedEnergistics/GuideME). |
 | `build-logic/` | The Gradle plugins the modules share. |
 
-There is no `fabric/` yet: it joins when `shared/` compiles without NeoForge.
+### Fabric
+
+The Fabric code starts from [AE2: Fabricated](https://github.com/Fatin-Ishraq/ae2-fabricated), by Fatin-Ishraq, at commit [`1d5d638`](https://github.com/Fatin-Ishraq/ae2-fabricated/commit/1d5d638). Its changes to AE2's files are marked with `// FABRIC:`, and its [porting log](https://github.com/Fatin-Ishraq/ae2-fabricated/blob/main/NOTES.md) explains what replaces each NeoForge API.
+
+What it does not have yet, compared to NeoForge:
+
+- The in-game guide, since GuideME only exists for NeoForge.
+- A config screen: the settings are in `config/ae2-client.toml` and `config/ae2-common.toml`.
+- Curios and The One Probe, which have no Fabric version.
+
+Fluids are counted in Fabric's units, 81000 per bucket instead of 1000, so a world cannot move from one loader to the other.
 
 ## Building
 
 Gradle runs on Java 25 and compiles for Java 21; it downloads both if they are missing.
 
-- `./gradlew build`: the jar, in `neoforge/build/libs`, with the unit tests and the code style check.
+- `./gradlew build`: the jars, in `neoforge/build/libs` and `fabric/build/libs`, with the unit tests and the code style check.
 - `./gradlew spotlessApply`: fixes the code style.
-- `./gradlew :neoforge:runClient`, `runServer`: the game with the mod.
-- `./gradlew :neoforge:runGameTestServer`: the game tests.
-- `./gradlew :neoforge:runData`: regenerates `shared/src/generated`.
+- `./gradlew :neoforge:runClient`, `:fabric:runClient` (or `runServer`): the game with the mod.
+- `./gradlew :neoforge:runGameTestServer`, `:fabric:runGametest`: the game tests.
+- `./gradlew :fabric:runPlaytest`: opens the game, builds a small network and saves screenshots of it.
+- `./gradlew :neoforge:runData`: regenerates `shared/src/generated`, for both loaders: Fabric's build translates what only NeoForge understands.
 
 ## Translations
 
@@ -95,7 +106,12 @@ git -c merge.directoryRenames=true cherry-pick -x 67d2a9b08..upstream/1.21.1
 
 After that, replace `67d2a9b08` in this section with the last commit brought. To bring only one change, give its commit instead of the range.
 
-Git follows the files that were moved, and that option puts the new ones in `shared/` too. AE2's own build files (`build.gradle`, `buildSrc/`, its workflows) are not used here: keep this repository's when they conflict.
+Git follows the files that were moved, to `shared/` or to `neoforge/`, and that option puts the new ones next to them. Two things to check by hand:
+
+- A change to a file in `neoforge/` that `fabric/` has too: make it there as well.
+- A new file that uses NeoForge: move it to `neoforge/`, and write its Fabric version.
+
+`./gradlew build` compiles both, so it finds what is in the wrong place. AE2's own build files (`build.gradle`, `buildSrc/`, its workflows) are not used here: keep this repository's when they conflict.
 ## License
 
 * Applied Energistics 2 API
@@ -147,5 +163,7 @@ A change of the `MAJOR` version will be an API break and can lead to various cra
 An example string would be `org.appliedenergistics:appliedenergistics2:12.9.5:api` for the API only or `org.appliedenergistics:appliedenergistics2:12.9.5` for the whole mod.
 
 ## Credits
+
+The Fabric version starts from [AE2: Fabricated](https://github.com/Fatin-Ishraq/ae2-fabricated) (LGPL-3.0), by Fatin-Ishraq.
 
 Thanks to all of our [contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors)!

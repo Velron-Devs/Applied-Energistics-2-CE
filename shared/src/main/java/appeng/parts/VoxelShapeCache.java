@@ -31,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * While creation of a {@link VoxelShape} with {@link Shapes#create(AABB)} is fast enough, combining voxel shapes with
- * {@link Shapes#or(VoxelShape, VoxelShape)} or any other combination method, as well as {@link VoxelShape#simplify()}
+ * {@link Shapes#or(VoxelShape, VoxelShape)} or any other combination method, as well as {@link VoxelShape#optimize()}
  * are <b>extremely slow</b>. For example: Creating a VoxelShape for a list of 5 bounding boxes 10,000 times takes about
  * 1.7 seconds.
  *

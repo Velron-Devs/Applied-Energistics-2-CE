@@ -1,0 +1,237 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'multiloader-loader'
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+def shared = rootProject.file('shared')
+
+sourceSets {
+    // A mod that plays the game by itself and takes screenshots: see
+    // runPlaytest below. Not part of the jar.
+    playtest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${parchment_minecraft_version}:${parchment_mappings_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+
+    // Inside the jar, so players install nothing extra.
+    include(modApi("teamreborn:energy:${team_reborn_energy_version}")) {
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+
+    // The mods AE2 integrates with. The One Probe and Curios have no Fabric
+    // version.
+    modCompileOnly "dev.emi:emi-fabric:${emi_version}"
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}") {
+        exclude group: 'net.fabricmc'
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    modCompileOnly("mcp.mobius.waila:wthit-api:fabric-${wthit_version}") {
+        exclude group: 'net.fabricmc'
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    modCompileOnly "maven.modrinth:jade:${jade_fabric_version}"
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation platform("org.assertj:assertj-bom:${assertj_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.assertj:assertj-core'
+    testImplementation 'com.google.guava:guava-testlib:21.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.12.0'
+    testImplementation "net.fabricmc:fabric-loader-junit:${fabric_loader_version}"
+}
+
+// shared/src/generated is written by NeoForge's data generators
+// (:neoforge:runData). This turns the few NeoForge-only parts in it into
+// Fabric's own, so that there is a single copy of the data, and it cannot fall
+// behind. Fails on a NeoForge construct it does not know: Fabric would ignore
+// it in silence.
+def convertGeneratedData = tasks.register('convertGeneratedData', Sync) {
+    description = "Turns the generated data's NeoForge conditions and ingredients into Fabric's."
+    from(new File(shared, 'src/generated/resources')) {
+        exclude '.cache/**'
+        // Only NeoForge reads these. The gifts of the first one are in
+        // InitVillager on Fabric.
+        exclude 'data/neoforge/**', 'data/curios/**'
+    }
+    def converted = layout.buildDirectory.dir('generated/sources/convertedData')
+    into converted
+    doLast {
+        def convertCondition
+        convertCondition = { Map condition ->
+            switch (condition.type) {
+                case 'neoforge:not':
+                    def inner = convertCondition(condition.value)
+                    return inner.condition == 'fabric:not' ? inner.value : [condition: 'fabric:not', value: inner]
+                case 'neoforge:tag_empty':
+                    return [condition: 'fabric:not',
+                            value    : [condition: 'fabric:tags_populated', values: [condition.tag]]]
+                case 'neoforge:mod_loaded':
+                    return [condition: 'fabric:all_mods_loaded', values: [condition.modid]]
+                default:
+                    throw new GradleException("convertGeneratedData does not know the condition ${condition}")
+            }
+        }
+        def convert
+        convert = { node ->
+            if (node instanceof List) {
+                return node.collect { convert(it) }
+            }
+            if (!(node instanceof Map)) {
+                return node
+            }
+            def result = [:]
+            node.each { key, value ->
+                if (key == 'neoforge:conditions') {
+                    result['fabric:load_conditions'] = value.collect { convertCondition(it) }
+                } else if (key == 'type' && value == 'neoforge:difference') {
+                    result['fabric:type'] = 'fabric:difference'
+                } else {
+                    result[key] = convert(value)
+                }
+            }
+            return result
+        }
+        converted.get().dir('data').asFile.eachFileRecurse { file ->
+            if (!file.name.endsWith('.json') || !file.getText('UTF-8').contains('"neoforge:')) {
+                return
+            }
+            def json = JsonOutput.prettyPrint(JsonOutput.toJson(convert(new JsonSlurper().parse(file, 'UTF-8'))))
+            if (json.contains('"neoforge:')) {
+                throw new GradleException("${file} has something only NeoForge understands, and convertGeneratedData does not know it")
+            }
+            file.setText(json + '\n', 'UTF-8')
+        }
+    }
+}
+sourceSets.main.resources.srcDir(convertGeneratedData)
+
+def serverRunDirectory = file("../run/${minecraft_version}/fabric/server")
+
+loom {
+    // The Fabric twin of neoforge/'s META-INF/accesstransformer.cfg: a change
+    // to one usually needs the same change in the other.
+    accessWidenerPath = file("src/main/resources/${mod_id}.accesswidener")
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        "${mod_id}-playtest" {
+            sourceSet sourceSets.playtest
+        }
+    }
+
+    runs {
+        configureEach {
+            property 'appeng.tests', 'true'
+        }
+
+        // run/<minecraft>/<loader>/<side> at the root: run/ is not in git,
+        // so every branch shares it, and versions and loaders must never mix
+        // mods or worlds.
+        client {
+            client()
+            displayName = 'Fabric Client'
+            generateRunConfig = true
+            runDirectory = file("../run/${minecraft_version}/fabric/client")
+            // A fixed name, as NeoForge's run has. Without it vanilla makes
+            // one up on every launch ("Player" + 3 digits of the clock), so
+            // each run is a different player in the same world.
+            programArguments.addAll('--username', 'Dev')
+        }
+        server {
+            server()
+            displayName = 'Fabric Server'
+            generateRunConfig = true
+            runDirectory = serverRunDirectory
+            programArguments.add('--nogui')
+        }
+
+        // Runs AE2's game tests and exits: ./gradlew :fabric:runGametest
+        gametest {
+            server()
+            displayName = 'Fabric Game Tests'
+            runDirectory = file("../run/${minecraft_version}/fabric/gametest")
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/gametest/report.xml"
+        }
+
+        // Opens the game, builds a small network, takes screenshots of it and
+        // of some screens, and exits: ./gradlew :fabric:runPlaytest. They end
+        // up in run/<minecraft>/fabric/playtest/screenshots. Only some steps:
+        // -PplaytestSteps=showcase,terminal
+        playtest {
+            client()
+            displayName = 'Fabric Playtest'
+            source sourceSets.playtest
+            runDirectory = file("../run/${minecraft_version}/fabric/playtest")
+            property 'ae2.playtest', 'true'
+            property 'ae2.playtest.steps', providers.gradleProperty('playtestSteps').getOrElse('')
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll('-Xmaxerrs', '9999')
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
+
+// What addons compile against: only appeng.api, as in neoforge/.
+tasks.named('javadoc', Javadoc) {
+    classpath = sourceSets.main.compileClasspath + sourceSets.main.output
+    exclude '**/*Internal.*', '**/*Internal$*.*'
+    include 'appeng/api/**'
+}
+
+// What NeoForge's dev server does on its own, through a patch that Fabric,
+// which leaves Minecraft as it is, does not have: the EULA taken as agreed,
+// and online-mode off so the dev clients, which have no Mojang account
+// behind them, can join. Only in these runs; a real server still asks.
+// server.properties only when there is none yet, so a value changed by hand
+// stays; Minecraft fills in the rest on the first start.
+def serverEula = new File(serverRunDirectory, 'eula.txt')
+def serverProperties = new File(serverRunDirectory, 'server.properties')
+def prepareServerRun = tasks.register('prepareServerRun') {
+    description = 'Agrees to the EULA and turns online-mode off for the dev server, as NeoForge does.'
+    doLast {
+        serverEula.parentFile.mkdirs()
+        if (!serverEula.exists() || !serverEula.text.contains('eula=true')) {
+            serverEula.text = 'eula=true\n'
+        }
+        if (!serverProperties.exists()) {
+            serverProperties.text = 'online-mode=false\n'
+        }
+    }
+}
+tasks.matching { it.name == 'runServer' }.configureEach { dependsOn prepareServerRun }
+
+// No refmap: Fabric runs on intermediary names outside the dev environment,
+// and Loom 1.13+ rewrites the mixin targets (common/'s too, compiled here)
+// straight into the remapped classes instead.
+
+// The mcgradleconventions loader attribute (see multiloader-common.gradle)
+// on Loom's own configurations too: jar-in-jar (include), and the remap
+// configurations (modImplementation, modCompileOnly...), which resolve
+// dependencies of their own.
+['includeInternal', 'modCompileClasspath'].each { markLoader(it) }
+loom.remapConfigurations.configureEach { markLoader(it.name) }

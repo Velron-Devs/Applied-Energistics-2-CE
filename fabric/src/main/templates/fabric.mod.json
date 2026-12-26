@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_authors}"
+  ],
+  "contributors": [
+    "Fatin-Ishraq (AE2: Fabricated, the Fabric port this one starts from)"
+  ],
+  "contact": {
+    "homepage": "${mod_homepage_url}",
+    "sources": "${mod_sources_url}",
+    "issues": "${mod_issues_url}"
+  },
+  "license": "${mod_license}",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "server": [
+      "appeng.core.AppEngServerStartup"
+    ],
+    "client": [
+      "appeng.core.AppEngClientStartup"
+    ],
+    "emi": [
+      "appeng.integration.modules.emi.AppEngEmiPlugin"
+    ],
+    "rei_client": [
+      "appeng.integration.modules.rei.ReiPlugin"
+    ],
+    "jade": [
+      "appeng.integration.modules.jade.JadeModule"
+    ]
+  },
+  "mixins": [
+    "ae2.mixins.json"
+  ],
+  "accessWidener": "ae2.accesswidener",
+  "depends": {
+    "fabricloader": "${fabric_loader_requirement}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}"
+  },
+  "breaks": {
+    "appliedenergistics2": "*"
+  }
+}

@@ -54,3 +54,5 @@ Thumbs.db
 
 # Written by the unit tests
 /logs/
+/*/logs/
+/*/config/

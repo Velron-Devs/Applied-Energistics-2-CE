@@ -41,6 +41,5 @@ includeBuild('build-logic')
 // Minecraft only. shared/ is not a module: it is AE2's own code, compiled
 // into each loader (multiloader-loader.gradle) until it can move to common/.
 include('common')
-// fabric/ joins once shared/ no longer needs NeoForge (see README.md).
-//include('fabric')
+include('fabric')
 include('neoforge')

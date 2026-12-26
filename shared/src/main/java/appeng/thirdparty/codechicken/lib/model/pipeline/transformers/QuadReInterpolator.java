@@ -129,8 +129,6 @@ public class QuadReInterpolator implements RenderContext.QuadTransform {
 
     /**
      * Interpolates the new LightMap values for this Vertex using the others as a reference.
-     *
-     * @return The same Vertex.
      */
     public void interpLightMapFrom(MutableQuadView quad, int vertexIndex) {
         for (int e = 0; e < 2; e++) {

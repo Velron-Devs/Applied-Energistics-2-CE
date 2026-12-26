@@ -10,7 +10,7 @@ neoForge {
     version = neo_version
 
     // The same file common/ compiles with (see common/build.gradle).
-    accessTransformers.from(new File(shared, 'src/main/resources/META-INF/accesstransformer.cfg').absolutePath)
+    accessTransformers.from(file('src/main/resources/META-INF/accesstransformer.cfg').absolutePath)
     validateAccessTransformers = true
 
     if (project.hasProperty('parchment_mappings_version')) {
@@ -74,9 +74,9 @@ neoForge {
         }
 
         // ./gradlew :neoforge:runData writes into shared/src/generated/resources,
-        // which ships in both loaders' jars. So keep new NeoForge-only data
-        // out of it: Fabric ignores a recipe's neoforge:conditions and loads
-        // the recipe regardless.
+        // which ships in both loaders' jars. Fabric's build translates its
+        // NeoForge conditions and ingredients (convertGeneratedData in
+        // fabric/build.gradle), and fails on one it does not know.
         data {
             data()
             gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/data")
@@ -105,6 +105,8 @@ neoForge {
 }
 
 sourceSets {
+    // Written by runData, below.
+    main.resources.srcDir(new File(shared, 'src/generated/resources'))
     // Checks run by the build itself (validateResources below).
     buildtools
 }

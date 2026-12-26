@@ -85,7 +85,8 @@ class AECraftingPatternTest {
         builder.save(new RecipeOutput() {
             @Override
             public Advancement.Builder advancement() {
-                return Advancement.Builder.recipeAdvancement().parent(RecipeBuilder.ROOT_RECIPE_ADVANCEMENT);
+                return Advancement.Builder.recipeAdvancement()
+                        .parent(new AdvancementHolder(RecipeBuilder.ROOT_RECIPE_ADVANCEMENT, null));
             }
 
             @Override

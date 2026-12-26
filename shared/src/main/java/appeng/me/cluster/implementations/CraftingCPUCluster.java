@@ -221,12 +221,12 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
         var finalOutput = craftingLogic.getFinalJobOutput();
         if (finalOutput != null) {
             var elapsedTimeTracker = craftingLogic.getElapsedTimeTracker();
-            var progress = Math.max(
-                    0,
-                    elapsedTimeTracker.getStartItemCount() - elapsedTimeTracker.getRemainingItemCount());
+            // The tracker only knows the overall progress, so it is given as a fraction of an arbitrary total
+            long total = Integer.MAX_VALUE;
+            var progress = (long) Math.ceil((double) elapsedTimeTracker.getProgress() * total);
             return new CraftingJobStatus(
                     finalOutput,
-                    elapsedTimeTracker.getStartItemCount(),
+                    total,
                     progress,
                     elapsedTimeTracker.getElapsedTime());
         } else {

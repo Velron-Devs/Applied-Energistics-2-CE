@@ -50,13 +50,17 @@ tasks.named('sourcesJar', Jar) {
     from(configurations.commonResources)
 }
 
-// shared/: AE2's own code. It still uses loader classes, so common/ cannot
-// compile it; each loader compiles it as if it were its own instead. A class
-// the loaders need to differ in lives in each loader module under the same
-// name. What no longer needs a loader moves on to common/.
-sourceSets.main {
-    java.srcDir(rootProject.file('shared/src/main/java'))
-    resources.srcDir(rootProject.file('shared/src/main/resources'))
-    // Written by :neoforge:runData, and shipped by every loader.
-    resources.srcDir(rootProject.file('shared/src/generated/resources'))
+// shared/: AE2's own code that is the same on every loader, but uses classes
+// that are not, so common/ cannot compile it; each loader compiles it as if it
+// were its own instead. A class the loaders need to differ in lives in each
+// loader module under the same name. What no longer needs those moves on to
+// common/. Each loader adds shared/src/generated/resources on its own.
+sourceSets {
+    main {
+        java.srcDir(rootProject.file('shared/src/main/java'))
+        resources.srcDir(rootProject.file('shared/src/main/resources'))
+    }
+    test {
+        java.srcDir(rootProject.file('shared/src/test/java'))
+    }
 }

@@ -34,7 +34,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.event.level.LevelEvent;
 
 import appeng.blockentity.misc.MysteriousCubeBlockEntity;
 import appeng.core.definitions.AEBlocks;
@@ -76,10 +75,8 @@ public final class ServerCompassService {
         }
     }
 
-    public static void onLevelUnload(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof ServerLevel level) {
-            CLOSEST_METEORITE_CACHE.remove(level);
-        }
+    public static void onLevelUnload(ServerLevel level) {
+        CLOSEST_METEORITE_CACHE.remove(level);
     }
 
     @Nullable

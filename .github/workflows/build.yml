@@ -117,7 +117,7 @@ jobs:
       - name: Run game tests
         env:
           JAVA: ${{ steps.gradle_props.outputs.java_version }}
-        run: ./gradlew :neoforge:runGameTestServer "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_${JAVA}_${RUNNER_ARCH}"
+        run: ./gradlew :neoforge:runGameTestServer :fabric:runGametest "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_${JAVA}_${RUNNER_ARCH}"
 
       # shared/src/generated is committed: fails when a change to the data
       # generators was pushed without what they write.
