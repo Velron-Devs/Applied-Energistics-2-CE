@@ -40,7 +40,7 @@ registries:
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
-    target-branch: "NeoFabric/1.21.1"
+    target-branch: "Multi/1.21.1"
     schedule:
       interval: "weekly"
     commit-message:
@@ -53,7 +53,7 @@ updates:
     directory: "/"
     registries:
       - fabric-maven
-    target-branch: "NeoFabric/1.21.1"
+    target-branch: "Multi/1.21.1"
     schedule:
       interval: "weekly"
     commit-message:

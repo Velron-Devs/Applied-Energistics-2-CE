@@ -39,7 +39,7 @@ Source cells need Ars Nouveau, mana cells Botania Revived and blood cells Neo Vi
 
 ## Layout
 
-One branch per Minecraft version (`NeoFabric/1.21.1`), on the [MultiLoader NeoFabric template](https://github.com/ArrivedBog593/MultiLoader-NeoFabric-Template).
+One branch per Minecraft version (`Multi/1.21.1`), on the [MultiLoader NeoFabric template](https://github.com/ArrivedBog593/MultiLoader-NeoFabric-Template).
 
 | Folder | What goes there |
 |---|---|
@@ -181,6 +181,7 @@ Applied Energistics CE is served by [JitPack](https://jitpack.io/#Velron-Devs/Ap
 Add the repository to your gradle build file:
 
     repositories {
+        mavenCentral() // GuideME, which the whole mod needs
         maven {
             name = 'jitpack'
             url = 'https://jitpack.io'
@@ -198,13 +199,7 @@ Then add the dependency:
 `com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1:api` for the API only, or
 `com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1` for the whole mod.
 
-or add the `compileOnly` line to your existing dependencies block to your build.gradle.
-
-Replace `VERSION` with the desired one. With 1.15+ we switched to using [semver](https://semver.org/). 
-It is highly recommended following its specification and further considering an upper bound for the dependency version.
-A change of the `MAJOR` version will be an API break and can lead to various crashes. Better to inform a player about the addon not supporting the new version until it could be tested or updated.
-
-An example string would be `org.appliedenergistics:appliedenergistics2:12.9.5:api` for the API only or `org.appliedenergistics:appliedenergistics2:12.9.5` for the whole mod.
+The mod id stays `ae2`, so addons made for AE2 declare the same dependency in `neoforge.mods.toml`.
 
 ## Credits
 

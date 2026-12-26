@@ -1,6 +1,6 @@
 name: Build
 
-# One branch per Minecraft version (NeoFabric/1.21.1, NeoFabric/26.3...), each
+# One branch per Minecraft version (Multi/1.21.1, Multi/26.3...), each
 # building every loader it has. This file reads the versions from
 # gradle.properties, so it is the same on every branch, whatever its name.
 on:
