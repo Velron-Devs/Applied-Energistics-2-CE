@@ -56,7 +56,7 @@ sourceSets.configureEach {
 def versionKeys = ['minecraft_version', 'minecraft_version_range', 'java_version',
                    'neo_version', 'neo_version_range', 'loader_version_range',
                    'fabric_loader_requirement', 'fabric_api_version',
-                   'guideme_version', 'jade_version_range', 'top_version_range']
+                   'guideme_version', 'guideme_fabric_version', 'jade_version_range', 'top_version_range']
 def metadataProps = new TreeMap<String, String>(providers.gradlePropertiesPrefixedBy('mod_').get())
 versionKeys.each { key ->
     def value = providers.gradleProperty(key).orNull
@@ -143,6 +143,14 @@ repositories {
             }
         }
         filter { includeGroup('maven.modrinth') }
+    }
+    // GuideME Community Edition, from ~/.m2 (see guideme_fabric_version in
+    // gradle.properties).
+    exclusiveContent {
+        forRepository {
+            mavenLocal()
+        }
+        filter { includeModule('io.github.velron-devs', 'guideme-fabric') }
     }
     // The mods AE2 works with.
     [

@@ -13,7 +13,7 @@ One branch per Minecraft version (`NeoFabric/1.21.1`), on the [MultiLoader NeoFa
 | `common/` | Code that only needs Minecraft. It has no loader on its classpath, so using one fails to compile. New code goes here when it can. |
 | `shared/` | AE2's code, resources and tests that are the same on both loaders, but depend on classes that are not. Each loader compiles it, instead of `common/`. It shrinks as code moves to `common/`. |
 | `neoforge/`, `fabric/` | What each loader needs its own version of. The same class is usually in both, under the same name: a change to one probably has to be made in the other too. NeoForge also has the data generators. |
-| `guidebook/` | The pages of the in-game guide, shown by [GuideME](https://github.com/AppliedEnergistics/GuideME). |
+| `guidebook/` | The pages of the in-game guide, shown by GuideME: the [official one](https://github.com/AppliedEnergistics/GuideME) on NeoForge, and [its Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition) on Fabric. |
 | `build-logic/` | The Gradle plugins the modules share. |
 
 ### Fabric
@@ -22,7 +22,6 @@ The Fabric code starts from [AE2: Fabricated](https://github.com/Fatin-Ishraq/ae
 
 What it does not have yet, compared to NeoForge:
 
-- The in-game guide, since GuideME only exists for NeoForge.
 - A config screen: the settings are in `config/ae2-client.toml` and `config/ae2-common.toml`.
 - Curios and The One Probe, which have no Fabric version.
 
@@ -32,10 +31,13 @@ Fluids are counted in Fabric's units, 81000 per bucket instead of 1000, so a wor
 
 Gradle runs on Java 25 and compiles for Java 21; it downloads both if they are missing.
 
+Fabric needs GuideME Community Edition, which is not in a Maven repository yet: clone [its repository](https://github.com/Velron-Devs/GuideME-Community-Edition) and run `./gradlew :fabric:publishToMavenLocal` in it once.
+
 - `./gradlew build`: the jars, in `neoforge/build/libs` and `fabric/build/libs`, with the unit tests and the code style check.
 - `./gradlew spotlessApply`: fixes the code style.
 - `./gradlew :neoforge:runClient`, `:fabric:runClient` (or `runServer`): the game with the mod.
 - `./gradlew :neoforge:runGameTestServer`, `:fabric:runGametest`: the game tests.
+- `./gradlew :neoforge:runGuide`, `:fabric:runGuide`: the game, straight into the guide. `runGuideexport` instead saves it as a website in `build/guide` of each loader.
 - `./gradlew :fabric:runPlaytest`: opens the game, builds a small network and saves screenshots of it.
 - `./gradlew :neoforge:runData`: regenerates `shared/src/generated`, for both loaders: Fabric's build translates what only NeoForge understands.
 

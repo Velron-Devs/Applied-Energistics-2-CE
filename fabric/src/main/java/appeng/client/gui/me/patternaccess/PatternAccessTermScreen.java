@@ -48,6 +48,9 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import guideme.color.ConstantColor;
+import guideme.document.LytRect;
+import guideme.render.SimpleRenderContext;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 
 import appeng.api.config.Settings;
@@ -70,8 +73,6 @@ import appeng.core.network.serverbound.InventoryActionPacket;
 import appeng.core.network.serverbound.QuickMovePatternPacket;
 import appeng.helpers.InventoryAction;
 import appeng.menu.implementations.PatternAccessTermMenu;
-import appeng.platform.guide.GuiRenderHelper;
-import appeng.platform.guide.LytRect;
 import appeng.platform.network.PacketDistributor;
 
 public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AEBaseScreen<C> {
@@ -219,8 +220,8 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
                 } else if (row instanceof GroupHeaderRow headerRow) {
                     var group = headerRow.group;
                     if (group.icon() != null) {
-                        GuiRenderHelper.renderItem(
-                                guiGraphics,
+                        var renderContext = new SimpleRenderContext(LytRect.empty(), guiGraphics);
+                        renderContext.renderItem(
                                 group.icon().getReadOnlyStack(),
                                 GUI_PADDING_X + PATTERN_PROVIDER_NAME_MARGIN_X,
                                 GUI_PADDING_Y + GUI_HEADER_HEIGHT + i * ROW_HEIGHT,
@@ -255,19 +256,20 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
     private void renderLinkStatus(GuiGraphics guiGraphics, ILinkStatus linkStatus) {
         // Draw an overlay indicating the grid is disconnected
         if (!linkStatus.connected()) {
+            var renderContext = new SimpleRenderContext(LytRect.empty(), guiGraphics);
+
             var rect = new LytRect(
                     GUI_PADDING_X - 1,
                     GUI_HEADER_HEIGHT,
                     COLUMNS * 18,
                     visibleRows * ROW_HEIGHT);
 
-            GuiRenderHelper.fillRect(guiGraphics, rect, 0x3f000000);
+            renderContext.fillRect(rect, new ConstantColor(0x3f000000));
 
             // Draw the disconnect status on top of the grid
             var statusDescription = linkStatus.statusDescription();
             if (statusDescription != null) {
-                GuiRenderHelper.renderTextCenteredIn(guiGraphics, statusDescription.getString(), ERROR_TEXT_COLOR,
-                        rect);
+                renderContext.renderTextCenteredIn(statusDescription.getString(), ERROR_TEXT_STYLE, rect);
             }
         }
     }

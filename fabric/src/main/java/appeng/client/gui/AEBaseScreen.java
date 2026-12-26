@@ -47,20 +47,32 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import guideme.GuidesCommon;
+import guideme.PageAnchor;
+import guideme.color.SymbolicColor;
+import guideme.compiler.IdUtils;
+import guideme.document.DefaultStyles;
+import guideme.indices.ItemIndex;
+import guideme.style.ResolvedTextStyle;
+import guideme.style.TextStyle;
 
 import appeng.api.behaviors.ContainerItemStrategies;
 import appeng.api.behaviors.EmptyingAction;
+import appeng.api.implementations.menuobjects.ItemMenuHost;
+import appeng.api.parts.IPart;
 import appeng.api.stacks.GenericStack;
 import appeng.client.Point;
 import appeng.client.gui.layout.SlotGridLayout;
@@ -76,12 +88,14 @@ import appeng.client.gui.widgets.VerticalButtonBar;
 import appeng.core.AEConfig;
 import appeng.core.AELog;
 import appeng.core.AppEng;
+import appeng.core.AppEngClient;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.Tooltips;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.InventoryActionPacket;
 import appeng.core.network.serverbound.SwapSlotsPacket;
 import appeng.helpers.InventoryAction;
+import appeng.items.tools.GuideItem;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.SlotSemantic;
 import appeng.menu.SlotSemantics;
@@ -91,8 +105,6 @@ import appeng.menu.slot.DisabledSlot;
 import appeng.menu.slot.FakeSlot;
 import appeng.menu.slot.IOptionalSlot;
 import appeng.menu.slot.ResizableSlot;
-import appeng.platform.guide.GuiRenderHelper;
-import appeng.platform.guide.PageAnchor;
 import appeng.platform.network.PacketDistributor;
 import appeng.util.ConfigMenuInventory;
 
@@ -116,8 +128,12 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
      */
     private static final int MIN_TITLE_WIDTH = 40;
 
-    // FABRIC: Upstream uses a GuideME text style here; GuideME is not available on Fabric.
-    protected static final int ERROR_TEXT_COLOR = GuiRenderHelper.ERROR_TEXT_COLOR;
+    protected static final ResolvedTextStyle ERROR_TEXT_STYLE = TextStyle.builder()
+            .color(SymbolicColor.ERROR_TEXT)
+            .font(Minecraft.DEFAULT_FONT)
+            .dropShadow(true)
+            .build()
+            .mergeWith(DefaultStyles.BASE_STYLE);
 
     private final VerticalButtonBar verticalToolbar;
     private final OpenGuideButton helpButton;
@@ -1098,7 +1114,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     protected void openHelp() {
         var topic = getHelpTopic();
         if (topic != null) {
-            AppEng.instance().openGuideAtAnchor(topic);
+            GuidesCommon.openGuide(getPlayer(), GuideItem.GUIDE_ID, topic);
         } else {
             LOG.warn("No topic assigned to screen {}, but button was clicked", this);
         }
@@ -1116,16 +1132,30 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
                 helpTopic = helpTopic.substring(0, sep);
             }
             try {
-                var topicId = helpTopic.contains(":") ? ResourceLocation.parse(helpTopic)
-                        : AppEng.makeId(helpTopic);
-                return new PageAnchor(topicId, fragment);
+                return new PageAnchor(IdUtils.resolveId(helpTopic, AppEng.MOD_ID), fragment);
             } catch (Exception e) {
                 LOG.warn("Invalid helpTopic for screen {}: {}", this, helpTopic);
             }
         }
 
-        // FABRIC: Upstream looks up the help topic in the GuideME item index here. Without GuideME there is no
-        // guide index, so screens without an explicit help topic have none.
+        // Try finding the help topic automatically via the guidebook item index
+        var guide = AppEngClient.instance().getGuide();
+        var itemIndex = guide.getIndex(ItemIndex.class);
+
+        Object target = getMenu().getTarget();
+        if (target instanceof BlockEntity be) {
+            var block = be.getBlockState().getBlock();
+            var blockId = BuiltInRegistries.BLOCK.getKey(block);
+            return itemIndex.get(blockId);
+        } else if (target instanceof IPart part) {
+            var item = part.getPartItem().asItem();
+            var itemId = BuiltInRegistries.ITEM.getKey(item);
+            return itemIndex.get(itemId);
+        } else if (target instanceof ItemMenuHost<?> menuHost) {
+            var item = menuHost.getItem();
+            var itemId = BuiltInRegistries.ITEM.getKey(item);
+            return itemIndex.get(itemId);
+        }
         return null;
     }
 }

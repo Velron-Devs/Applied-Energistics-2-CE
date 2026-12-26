@@ -43,6 +43,10 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import guideme.color.ConstantColor;
+import guideme.document.LytRect;
+import guideme.render.SimpleRenderContext;
+
 import appeng.api.behaviors.ContainerItemStrategies;
 import appeng.api.client.AEKeyRendering;
 import appeng.api.config.ActionItems;
@@ -93,8 +97,6 @@ import appeng.menu.SlotSemantics;
 import appeng.menu.me.common.GridInventoryEntry;
 import appeng.menu.me.common.MEStorageMenu;
 import appeng.menu.me.crafting.CraftingStatusMenu;
-import appeng.platform.guide.GuiRenderHelper;
-import appeng.platform.guide.LytRect;
 import appeng.platform.network.PacketDistributor;
 import appeng.util.Platform;
 import appeng.util.prioritylist.IPartitionList;
@@ -463,6 +465,8 @@ public class MEStorageScreen<C extends MEStorageMenu>
     private void renderLinkStatus(GuiGraphics guiGraphics, ILinkStatus linkStatus) {
         // Draw an overlay indicating the grid is disconnected
         if (!linkStatus.connected()) {
+            var renderContext = new SimpleRenderContext(LytRect.empty(), guiGraphics);
+
             var firstSlot = style.getSlotPos(0, 0);
             var lastSlot = style.getSlotPos(rows - 1, style.getSlotsPerRow() - 1);
 
@@ -472,13 +476,12 @@ public class MEStorageScreen<C extends MEStorageMenu>
                     lastSlot.getX() + 17 - (firstSlot.getX() - 1),
                     lastSlot.getY() + 17 - (firstSlot.getY() - 1));
 
-            GuiRenderHelper.fillRect(guiGraphics, rect, 0x3f000000);
+            renderContext.fillRect(rect, new ConstantColor(0x3f000000));
 
             // Draw the disconnect status on top of the grid
             var statusDescription = linkStatus.statusDescription();
             if (statusDescription != null) {
-                GuiRenderHelper.renderTextCenteredIn(guiGraphics, statusDescription.getString(), ERROR_TEXT_COLOR,
-                        rect);
+                renderContext.renderTextCenteredIn(statusDescription.getString(), ERROR_TEXT_STYLE, rect);
             }
         }
     }

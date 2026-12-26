@@ -42,6 +42,7 @@
   "depends": {
     "fabricloader": "${fabric_loader_requirement}",
     "fabric-api": "*",
+    "guideme": ">=${guideme_fabric_version}",
     "minecraft": "${minecraft_version}",
     "java": ">=${java_version}"
   },

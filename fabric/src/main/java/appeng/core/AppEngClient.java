@@ -18,6 +18,8 @@
 
 package appeng.core;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Objects;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -43,11 +45,11 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPickBlockGatherCallback;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -57,6 +59,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
+import guideme.Guide;
+import guideme.GuidesCommon;
+import guideme.PageAnchor;
+import guideme.compiler.TagCompiler;
+import guideme.scene.ImplicitAnnotationStrategy;
+
 import appeng.api.parts.CableRenderMode;
 import appeng.blockentity.networking.CableBusTESR;
 import appeng.client.EffectType;
@@ -65,6 +73,8 @@ import appeng.client.commands.ClientCommands;
 import appeng.client.gui.me.common.PendingCraftingJobs;
 import appeng.client.gui.me.common.PinnedKeys;
 import appeng.client.gui.style.StyleManager;
+import appeng.client.guidebook.ConfigValueTagExtension;
+import appeng.client.guidebook.PartAnnotationStrategy;
 import appeng.client.render.StorageCellClientTooltipComponent;
 import appeng.client.render.crafting.CraftingMonitorRenderer;
 import appeng.client.render.crafting.MolecularAssemblerRenderer;
@@ -108,8 +118,8 @@ import appeng.init.client.InitRenderTypes;
 import appeng.init.client.InitScreens;
 import appeng.init.client.InitStackRenderHandlers;
 import appeng.items.storage.StorageCellTooltipComponent;
-import appeng.platform.guide.PageAnchor;
 import appeng.platform.network.PacketDistributor;
+import appeng.siteexport.AESiteExporter;
 import appeng.spatial.SpatialStorageDimensionIds;
 import appeng.spatial.SpatialStorageSkyProperties;
 import appeng.util.Platform;
@@ -143,6 +153,8 @@ public class AppEngClient extends AppEngBase {
             "key.ae2.part_placement_opposite", InputConstants.Type.KEYSYM,
             InputConstants.KEY_LCONTROL, "key.ae2.category");
 
+    private final Guide guide;
+
     public AppEngClient() {
         super();
         InitBuiltInModels.init();
@@ -165,6 +177,7 @@ public class AppEngClient extends AppEngBase {
 
         BlockAttackHook.install();
         RenderBlockOutlineHook.install();
+        guide = createGuide();
 
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             updateCableRenderMode();
@@ -205,6 +218,15 @@ public class AppEngClient extends AppEngBase {
             }
             dispatcher.register(builder);
         });
+    }
+
+    private Guide createGuide() {
+
+        return Guide.builder(AppEng.makeId("guide"))
+                .folder("ae2guide")
+                .extension(ImplicitAnnotationStrategy.EXTENSION_POINT, new PartAnnotationStrategy())
+                .extension(TagCompiler.EXTENSION_POINT, new ConfigValueTagExtension())
+                .build();
     }
 
     private void tickPinnedKeys(Minecraft minecraft) {
@@ -302,7 +324,18 @@ public class AppEngClient extends AppEngBase {
     private void postClientSetup(Minecraft minecraft) {
         StyleManager.initialize(minecraft.getResourceManager());
         InitStackRenderHandlers.init();
-        // FABRIC: The guide site exporter is not available (it depends on GuideME).
+
+        // Only activate the site exporter when we're not running a release version, since it'll
+        // replace blocks around spawn.
+        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+            // Automatically run the export once the client has started and then exit
+            if (Boolean.getBoolean("appeng.runGuideExportAndExit")) {
+                Path outputFolder = Paths.get(System.getProperty("appeng.guideExportFolder"));
+
+                new AESiteExporter(minecraft, outputFolder, guide)
+                        .exportOnNextTickAndExit();
+            }
+        }
     }
 
     private boolean wheelEvent(double scrollDeltaY) {
@@ -469,11 +502,10 @@ public class AppEngClient extends AppEngBase {
 
     @Override
     public void openGuideAtAnchor(PageAnchor anchor) {
-        // FABRIC: GuideME (the guidebook engine used by upstream) is NeoForge-only. Until a Fabric guide is
-        // available, tell the player instead of silently doing nothing.
-        var player = Minecraft.getInstance().player;
-        if (player != null) {
-            player.displayClientMessage(Component.translatable("gui.ae2.fabric.guide_unavailable"), false);
-        }
+        GuidesCommon.openGuide(Minecraft.getInstance().player, guide.getId(), anchor);
+    }
+
+    public Guide getGuide() {
+        return guide;
     }
 }

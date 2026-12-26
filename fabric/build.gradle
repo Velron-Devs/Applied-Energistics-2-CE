@@ -7,6 +7,7 @@ plugins {
 }
 
 def shared = rootProject.file('shared')
+def guidebook = rootProject.file('guidebook')
 
 sourceSets {
     // A mod that plays the game by itself and takes screenshots: see
@@ -31,6 +32,10 @@ dependencies {
     include(modApi("teamreborn:energy:${team_reborn_energy_version}")) {
         exclude group: 'net.fabricmc.fabric-api'
     }
+
+    modImplementation "io.github.velron-devs:guideme-fabric:${guideme_fabric_version}+mc${minecraft_version}"
+    // Only for exporting the guide, and not shipped.
+    localRuntime "org.bytedeco:ffmpeg-platform:${ffmpeg_version}"
 
     // The mods AE2 integrates with. The One Probe and Curios have no Fabric
     // version.
@@ -141,6 +146,8 @@ loom {
     runs {
         configureEach {
             property 'appeng.tests', 'true'
+            // The guide reloads as the files in guidebook/ are saved.
+            property 'guideme.ae2.guide.sources', guidebook.absolutePath
         }
 
         // run/<minecraft>/<loader>/<side> at the root: run/ is not in git,
@@ -162,6 +169,24 @@ loom {
             generateRunConfig = true
             runDirectory = serverRunDirectory
             programArguments.add('--nogui')
+        }
+
+        // Straight into the guide.
+        guide {
+            client()
+            displayName = 'Fabric Guide'
+            runDirectory = file("../run/${minecraft_version}/fabric/client")
+            programArguments.addAll('--username', 'Dev')
+            property 'guideme.showOnStartup', 'ae2:guide'
+        }
+
+        // Exports the guide as a website into fabric/build/guide, and exits.
+        guideexport {
+            client()
+            displayName = 'Fabric Guide Export'
+            runDirectory = file("../run/${minecraft_version}/fabric/guideexport")
+            property 'appeng.runGuideExportAndExit', 'true'
+            property 'appeng.guideExportFolder', file('build/guide').absolutePath
         }
 
         // Runs AE2's game tests and exits: ./gradlew :fabric:runGametest
@@ -194,6 +219,14 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('test', Test) {
     useJUnitPlatform()
+    systemProperty 'guideme.ae2.guide.sources', guidebook.absolutePath
+}
+
+// The guide's pages ship inside the mod; GuideME shows them.
+tasks.named('jar', Jar) {
+    from(guidebook) {
+        into "assets/${mod_id}/ae2guide"
+    }
 }
 
 // What addons compile against: only appeng.api, as in neoforge/.

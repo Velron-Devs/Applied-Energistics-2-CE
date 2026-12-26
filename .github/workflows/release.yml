@@ -129,6 +129,19 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      # The GuideME that fabric/ needs is not in any Maven repository yet:
+      # built here into ~/.m2, from the commit that gradle.properties'
+      # guideme_fabric_version was tested with. Goes away once it is published.
+      - name: Checkout GuideME Community Edition
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Velron-Devs/GuideME-Community-Edition
+          ref: dcfb5a50d2110fff0027a5bb71df43edb6fd2dbe
+          path: .guideme
+
+      - name: Build GuideME Community Edition
+        working-directory: .guideme
+        run: bash ./gradlew :fabric:publishToMavenLocal "$GRADLE_JDK"
       - name: Build
         run: ./gradlew build "$GRADLE_JDK"
 
