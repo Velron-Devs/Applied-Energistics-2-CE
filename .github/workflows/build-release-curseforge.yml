@@ -50,7 +50,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build
-        run: ./gradlew build
+        run: ./gradlew assemble
 
       # <mcversion>-<modversion> is the release tag; <modversion>-neoforge-<mcversion> is the tag JitPack serves
       - name: Create Tags
