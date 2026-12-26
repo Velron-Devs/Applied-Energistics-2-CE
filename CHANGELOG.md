@@ -15,5 +15,5 @@ First release of Applied Energistics CE.
 - Channel modes from x5 to x20.
 - Sky stone variants of blocks and cable parts.
 - Certus quartz ore and new meteorite config options.
-- Dark mode with its own button and textures.
+- Dark mode with its own button.
 - Updated translations and new GuideME pages.
