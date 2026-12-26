@@ -1,12 +1,6 @@
-[![Build master](https://img.shields.io/github/actions/workflow/status/AppliedEnergistics/Applied-Energistics-2/build.yml?style=flat-square&branch=master)](https://github.com/AppliedEnergistics/Applied-Energistics-2/actions?query=workflow%3A%22Build+master%22)
-[![Latest Release](https://img.shields.io/github/v/release/AppliedEnergistics/Applied-Energistics-2?style=flat-square&label=Release)](https://github.com/AppliedEnergistics/Applied-Energistics-2/releases)
-[![Latest PreRelease](https://img.shields.io/github/v/release/AppliedEnergistics/Applied-Energistics-2?include_prereleases&style=flat-square&label=Pre)](https://github.com/AppliedEnergistics/Applied-Energistics-2/releases)
+# Applied Energistics 2 CE
 
-[![Maven Central Version](https://img.shields.io/maven-central/v/org.appliedenergistics/appliedenergistics2)](https://central.sonatype.com/artifact/org.appliedenergistics/appliedenergistics2)
-
-# Applied Energistics 2
-
-## Applied Energistics CE vs. AE2
+## Applied Energistics "  CE vs. Applied Energistics 2
 
 **Applied Energistics CE** is an edition of Applied Energistics 2 for Minecraft 1.21.1 (NeoForge). It keeps the official
 networks, channels, cells, autocrafting and P2P, and adds more storage, terminals and quality of life on top.

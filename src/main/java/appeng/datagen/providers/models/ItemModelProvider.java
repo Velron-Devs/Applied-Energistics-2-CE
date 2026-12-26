@@ -147,8 +147,8 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         flatSingleLayer(AEItems.INFINITE_RANGE_CARD, "item/infinite_range_card");
         flatSingleLayer(AEItems.DIMENSIONAL_CARD, "item/dimensional_card");
         // Placeholders until the import and export cards get their own textures
-        flatSingleLayer(AEItems.IMPORT_CARD, "item/card_fuzzy");
-        flatSingleLayer(AEItems.EXPORT_CARD, "item/card_redstone");
+        flatSingleLayer(AEItems.IMPORT_CARD, "item/import_card");
+        flatSingleLayer(AEItems.EXPORT_CARD, "item/export_card");
         registerHighTiers();
         registerResourceCells();
         registerEmptyModel(AEItems.WRAPPED_GENERIC_STACK);

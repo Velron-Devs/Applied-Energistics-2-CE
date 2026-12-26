@@ -30,7 +30,7 @@ Wireless terminal features and textures from [AE2WTLib](https://github.com/Mari0
 
 ## AE2 Import Export Card
 
-Import and export cards based on [AE2 Import Export Card](https://github.com/starforcraft/AE2-Import-Export-Card) by
+Item textures of the import and export cards from [AE2 Import Export Card](https://github.com/starforcraft/AE2-Import-Export-Card) by
 Starforcraft.
 
 MIT License: [AE2ImportExportCard.txt](src/main/resources/META-INF/licenses/AE2ImportExportCard.txt)
