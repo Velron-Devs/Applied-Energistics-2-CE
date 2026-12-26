@@ -56,7 +56,9 @@ sourceSets.configureEach {
 def versionKeys = ['minecraft_version', 'minecraft_version_range', 'java_version',
                    'neo_version', 'neo_version_range', 'loader_version_range',
                    'fabric_loader_requirement', 'fabric_api_version',
-                   'guideme_version', 'guideme_fabric_version', 'jade_version_range', 'top_version_range']
+                   'guideme_version', 'guideme_fabric_version', 'jade_version_range', 'top_version_range', 'jei_version_range',
+                   'ae2_compat_version', 'sophisticatedcore_version',
+                   'sophisticatedbackpacks_version', 'sophisticatedstorage_version']
 def metadataProps = new TreeMap<String, String>(providers.gradlePropertiesPrefixedBy('mod_').get())
 versionKeys.each { key ->
     def value = providers.gradleProperty(key).orNull
@@ -160,7 +162,8 @@ repositories {
             ['CurseMaven', 'https://www.cursemaven.com', ['curse.maven']],
             ['TOP', 'https://maven.k-4u.nl/', ['mcjty.theoneprobe']],
             ['Curios', 'https://maven.theillusivec4.top/', ['top.theillusivec4.curios']],
-            ['BlameJared', 'https://maven.blamejared.com/', ['mezz.jei']]
+            ['BlameJared', 'https://maven.blamejared.com/', ['mezz.jei', 'com.hollingsworth.ars_nouveau']],
+            ['JitPack', 'https://jitpack.io', ['com.github.Modern-Mods']]
     ].each { repoName, repoUrl, groups ->
         exclusiveContent {
             forRepository {

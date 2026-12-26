@@ -57,7 +57,7 @@ import appeng.blockentity.grid.AENetworkedInvBlockEntity;
 import appeng.blockentity.inventory.AppEngCellInventory;
 import appeng.client.render.model.DriveModelData;
 import appeng.core.AELog;
-import appeng.core.definitions.AEBlocks;
+import appeng.helpers.CellFullNotifier;
 import appeng.helpers.IPriorityHost;
 import appeng.me.storage.DriveWatcher;
 import appeng.menu.ISubMenu;
@@ -73,6 +73,7 @@ public class DriveBlockEntity extends AENetworkedInvBlockEntity
 
     private final AppEngCellInventory inv = new AppEngCellInventory(this, getCellCount());
     private final DriveWatcher[] invBySlot = new DriveWatcher[getCellCount()];
+    private final CellFullNotifier cellFullNotifier = new CellFullNotifier(getCellCount());
     private boolean isCached = false;
     private int priority = 0;
     private boolean wasOnline = false;
@@ -367,11 +368,13 @@ public class DriveBlockEntity extends AENetworkedInvBlockEntity
 
                 var driveWatcher = new DriveWatcher(cell, () -> blinkCell(slot));
                 this.invBySlot[slot] = driveWatcher;
+                this.cellFullNotifier.reset(slot, cell.getStatus());
 
                 return cell.getIdleDrain();
             }
         }
 
+        this.cellFullNotifier.reset(slot, CellState.ABSENT);
         return 0;
     }
 
@@ -410,6 +413,7 @@ public class DriveBlockEntity extends AENetworkedInvBlockEntity
     }
 
     private void blinkCell(int slot) {
+        this.cellFullNotifier.update(this, slot, getCellStatus(slot), this.inv.getStackInSlot(slot));
         this.updateVisualStateIfNeeded();
     }
 
@@ -456,6 +460,6 @@ public class DriveBlockEntity extends AENetworkedInvBlockEntity
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AEBlocks.DRIVE.stack();
+        return new ItemStack(getItemFromBlockEntity());
     }
 }

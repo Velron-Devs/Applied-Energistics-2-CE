@@ -318,7 +318,8 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
             if (inv != null && isVisible(inv.container)) {
                 var icon = inv.group.icon();
                 // Keep molecular assembler iff pattern is supported by molecular assembler
-                boolean molecularAssembler = icon != null && icon.is(AEBlocks.MOLECULAR_ASSEMBLER);
+                boolean molecularAssembler = icon != null && appeng.core.definitions.SkyStoneVariants
+                        .getBase(icon.getItem()) == AEBlocks.MOLECULAR_ASSEMBLER.asItem();
                 if (molecularAssemblerPattern == molecularAssembler) {
                     targets.add(inv);
                 }

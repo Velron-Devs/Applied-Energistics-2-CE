@@ -43,11 +43,23 @@ final class KeySorters {
 
     public static final Comparator<AEKey> MOD_DESC = MOD_ASC.reversed();
 
+    public static final Comparator<AEKey> ID_ASC = Comparator
+            .comparing((AEKey key) -> key.getId().getNamespace())
+            .thenComparing(key -> key.getId().getPath());
+
+    public static final Comparator<AEKey> ID_DESC = ID_ASC.reversed();
+
+    /**
+     * Gives entries that are equal for the selected criterion a stable order.
+     */
+    public static final Comparator<AEKey> TIE_BREAKER = NAME_ASC.thenComparing(ID_ASC);
+
     public static Comparator<AEKey> getComparator(SortOrder order, SortDir dir) {
         return switch (order) {
             case NAME -> dir == SortDir.ASCENDING ? NAME_ASC : NAME_DESC;
             case MOD -> dir == SortDir.ASCENDING ? MOD_ASC : MOD_DESC;
-            case AMOUNT -> throw new UnsupportedOperationException();
+            case ID -> dir == SortDir.ASCENDING ? ID_ASC : ID_DESC;
+            case AMOUNT, CRAFTABLE, RECENT, BOOKMARKS -> throw new UnsupportedOperationException();
         };
     }
 

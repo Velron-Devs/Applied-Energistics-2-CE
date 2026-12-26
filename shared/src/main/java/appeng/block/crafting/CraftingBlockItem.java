@@ -54,7 +54,9 @@ public class CraftingBlockItem extends AEBaseBlockItem {
             var inv = player.getInventory();
             inv.placeItemBackInInventory(removedUpgrade.copyWithCount(removedUpgrade.getCount() * itemCount));
             // This is hard-coded, as this is always a base block.
-            inv.placeItemBackInInventory(AEBlocks.CRAFTING_UNIT.stack(itemCount));
+            // This is always a base block, but it keeps the style (i.e. sky stone)
+            var craftingUnit = appeng.core.definitions.SkyStoneVariants.withStyleOf(AEBlocks.CRAFTING_UNIT, this);
+            inv.placeItemBackInInventory(new ItemStack(craftingUnit, itemCount));
 
             return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
         }

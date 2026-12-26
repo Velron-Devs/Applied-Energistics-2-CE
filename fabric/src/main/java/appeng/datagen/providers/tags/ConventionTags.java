@@ -131,6 +131,20 @@ public final class ConventionTags {
     public static final TagKey<Item> COVERED_CABLE = tag("ae2:covered_cable");
     public static final TagKey<Item> COVERED_DENSE_CABLE = tag("ae2:covered_dense_cable");
     public static final TagKey<Item> SMART_DENSE_CABLE = tag("ae2:smart_dense_cable");
+    /**
+     * Tags for blocks and parts that are used as ingredients and have a sky stone variant, so both can be used.
+     */
+    public static final TagKey<Item> ENERGY_CELL = tag("ae2:energy_cell");
+    public static final TagKey<Item> DENSE_ENERGY_CELL = tag("ae2:dense_energy_cell");
+    public static final TagKey<Item> ME_CHEST = tag("ae2:me_chest");
+    public static final TagKey<Item> TERMINAL = tag("ae2:terminal");
+    public static final TagKey<Item> CRAFTING_TERMINAL = tag("ae2:crafting_terminal");
+    public static final TagKey<Item> ENERGY_ACCEPTOR = tag("ae2:energy_acceptor");
+    public static final TagKey<Item> DRIVE = tag("ae2:drive");
+    public static final TagKey<Item> IO_PORT = tag("ae2:io_port");
+    public static final TagKey<Item> STORAGE_MONITOR = tag("ae2:storage_monitor");
+    public static final TagKey<Item> CABLE_ANCHOR = tag("ae2:cable_anchor");
+    public static final TagKey<Item> SPATIAL_PYLON = tag("ae2:spatial_pylon");
     public static final TagKey<Item> ILLUMINATED_PANEL = tag("ae2:illuminated_panel");
     public static final TagKey<Item> INTERFACE = tag("ae2:interface");
     public static final TagKey<Item> PATTERN_PROVIDER = tag("ae2:pattern_provider");
@@ -190,6 +204,9 @@ public final class ConventionTags {
                     dye -> tag("c:dyes/" + dye.getSerializedName())));
 
     public static final TagKey<Item> CURIOS = tag("curios:curio");
+
+    // Items that the restock feature of the wireless terminals must not refill
+    public static final TagKey<Item> NO_RESTOCK = tag("ae2:no_restock");
 
     public static TagKey<Item> dye(DyeColor color) {
         return DYES.get(color);

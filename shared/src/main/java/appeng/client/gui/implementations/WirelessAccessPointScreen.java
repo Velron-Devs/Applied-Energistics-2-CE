@@ -18,13 +18,16 @@
 
 package appeng.client.gui.implementations;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 import appeng.client.gui.AEBaseScreen;
+import appeng.client.gui.Icon;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.CommonButtons;
 import appeng.core.localization.GuiText;
+import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.WirelessAccessPointMenu;
 import appeng.util.Platform;
 
@@ -50,8 +53,22 @@ public class WirelessAccessPointScreen extends AEBaseScreen<WirelessAccessPointM
             energyUseText = GuiText.PowerUsageRate.text(Platform.formatPowerLong(menu.getDrain(), true));
         }
 
+        if (menu.rangeCard != 0) {
+            rangeText = (menu.rangeCard == 2 ? GuiText.WirelessRangeDimensional : GuiText.WirelessRangeInfinite)
+                    .text();
+        }
+
         setTextContent("range", rangeText);
         setTextContent("energy_use", energyUseText);
+    }
+
+    @Override
+    public void drawBG(GuiGraphics guiGraphics, int offsetX, int offsetY, int mouseX, int mouseY,
+            float partialTicks) {
+        super.drawBG(guiGraphics, offsetX, offsetY, mouseX, mouseY, partialTicks);
+        for (var slot : menu.getSlots(SlotSemantics.RANGE_CARD)) {
+            Icon.SLOT_BACKGROUND.getBlitter().dest(offsetX + slot.x - 1, offsetY + slot.y - 1).blit(guiGraphics);
+        }
     }
 
 }

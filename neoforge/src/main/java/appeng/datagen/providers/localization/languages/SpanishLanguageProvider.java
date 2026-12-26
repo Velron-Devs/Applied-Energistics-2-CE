@@ -1,5 +1,8 @@
 package appeng.datagen.providers.localization.languages;
 
+import java.util.List;
+import java.util.Locale;
+
 import net.minecraft.data.PackOutput;
 
 import appeng.core.AppEng;
@@ -70,6 +73,21 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.logic_processor", "Procesador lógico");
         add("item.ae2.calculation_processor", "Procesador de cálculo");
         add("item.ae2.engineering_processor", "Procesador de ingeniería");
+
+        add("item.ae2.million_processor_press", "Prensa de inscripción Million");
+        add("item.ae2.billion_processor_press", "Prensa de inscripción Billion");
+        add("item.ae2.trillion_processor_press", "Prensa de inscripción Trillion");
+        add("item.ae2.quintillion_processor_press", "Prensa de inscripción Quintillion");
+
+        add("item.ae2.printed_million_processor", "Circuito Million impreso");
+        add("item.ae2.printed_billion_processor", "Circuito Billion impreso");
+        add("item.ae2.printed_trillion_processor", "Circuito Trillion impreso");
+        add("item.ae2.printed_quintillion_processor", "Circuito Quintillion impreso");
+
+        add("item.ae2.million_processor", "Procesador Million");
+        add("item.ae2.billion_processor", "Procesador Billion");
+        add("item.ae2.trillion_processor", "Procesador Trillion");
+        add("item.ae2.quintillion_processor", "Procesador Quintillion");
 
         // Cables
         add("item.ae2.quartz_fiber", "Fibra de cuarzo");
@@ -202,6 +220,9 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.redstone_p2p_tunnel", "Túnel punto a punto de redstone");
         add("item.ae2.light_p2p_tunnel", "Túnel punto a punto de luz");
 
+        add("item.ae2.filter_terminal", "Terminal de filtros ME");
+        add("item.ae2.drive_terminal", "Terminal de discos ME");
+
         // Network blocks
         add("block.ae2.controller", "Controlador ME");
         add("block.ae2.drive", "Unidad ME");
@@ -225,6 +246,8 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.vibration_chamber", "Cámara de vibración");
         add("block.ae2.crystal_resonance_generator", "Generador de resonancia de cristal");
 
+        add("block.ae2.replenisher", "Reponedor ME");
+
         // Crafting CPU blocks
         add("block.ae2.crafting_unit", "Unidad de fabricación");
         add("block.ae2.crafting_accelerator", "Unidad de coprocesamiento de fabricación");
@@ -236,6 +259,8 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.16k_crafting_storage", "Almacenamiento de fabricación de 16k");
         add("block.ae2.64k_crafting_storage", "Almacenamiento de fabricación de 64k");
         add("block.ae2.256k_crafting_storage", "Almacenamiento de fabricación de 256k");
+
+        addTiers("block.ae2.%s_crafting_storage", "Almacenamiento de fabricación de %s", AE2LanguageOrder.LARGE_TIERS);
 
         // Machines
         add("block.ae2.inscriber", "Prensador");
@@ -289,6 +314,45 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.creative_storage_cell", "Celda de almacenamiento ME creativa");
         add("item.ae2.view_cell", "Celda de vista");
 
+        addTiers("item.ae2.cell_component_%s", "Componente de almacenamiento ME de %s", AE2LanguageOrder.LARGE_TIERS);
+
+        addTiers("item.ae2.item_storage_cell_%s", "Celda de almacenamiento de objetos ME de %s",
+                AE2LanguageOrder.LARGE_TIERS);
+
+        addTiers("item.ae2.fluid_storage_cell_%s", "Celda de almacenamiento de fluidos ME de %s",
+                AE2LanguageOrder.LARGE_TIERS);
+
+        addTiers("item.ae2.portable_item_cell_%s", "Celda de objetos portátil de %s", AE2LanguageOrder.LARGE_TIERS);
+
+        addTiers("item.ae2.portable_fluid_cell_%s", "Celda de fluidos portátil de %s", AE2LanguageOrder.LARGE_TIERS);
+
+        addTiers("item.ae2.typeless_item_storage_cell_%s", "Celda de almacenamiento de objetos sin tipos ME de %s",
+                AE2LanguageOrder.ALL_TIERS);
+
+        addTiers("item.ae2.typeless_fluid_storage_cell_%s", "Celda de almacenamiento de fluidos sin tipos ME de %s",
+                AE2LanguageOrder.ALL_TIERS);
+
+        add("item.ae2.energy_cell_housing", "Carcasa de celda de energía ME");
+        add("item.ae2.xp_cell_housing", "Carcasa de celda de experiencia ME");
+        add("item.ae2.mana_cell_housing", "Carcasa de celda de maná ME");
+        add("item.ae2.source_cell_housing", "Carcasa de celda de Source ME");
+        add("item.ae2.blood_cell_housing", "Carcasa de celda de sangre ME");
+
+        addTiers("item.ae2.energy_storage_cell_%s", "Celda de almacenamiento de energía ME de %s",
+                AE2LanguageOrder.ALL_TIERS);
+
+        addTiers("item.ae2.xp_storage_cell_%s", "Celda de almacenamiento de experiencia ME de %s",
+                AE2LanguageOrder.ALL_TIERS);
+
+        addTiers("item.ae2.mana_storage_cell_%s", "Celda de almacenamiento de maná ME de %s",
+                AE2LanguageOrder.ALL_TIERS);
+
+        addTiers("item.ae2.source_storage_cell_%s", "Celda de almacenamiento de Source ME de %s",
+                AE2LanguageOrder.ALL_TIERS);
+
+        addTiers("item.ae2.blood_storage_cell_%s", "Celda de almacenamiento de sangre ME de %s",
+                AE2LanguageOrder.ALL_TIERS);
+
         // Upgrade cards
         add("item.ae2.basic_card", "Tarjeta básica");
         add("item.ae2.advanced_card", "Tarjeta avanzada");
@@ -302,6 +366,13 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.crafting_card", "Tarjeta de fabricación");
         add("item.ae2.equal_distribution_card", "Tarjeta de distribución equitativa");
         add("item.ae2.energy_card", "Tarjeta de energía");
+
+        add("item.ae2.infinite_range_card", "Tarjeta de alcance infinito");
+        add("item.ae2.dimensional_card", "Tarjeta dimensional");
+        add("item.ae2.quantum_bridge_card", "Tarjeta de puente cuántico");
+        add("item.ae2.magnet_card", "Tarjeta magnética");
+        add("item.ae2.import_card", "Tarjeta de importación");
+        add("item.ae2.export_card", "Tarjeta de exportación");
 
         // Patterns
         add("item.ae2.blank_pattern", "Patrón en blanco");
@@ -346,6 +417,12 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.fluix_pickaxe", "Pico de fluix");
         add("item.ae2.fluix_axe", "Hacha de fluix");
         add("item.ae2.fluix_hoe", "Azada de fluix");
+
+        add("item.ae2.wireless_pattern_encoding_terminal", "Terminal inalámbrica de codificación de patrones");
+        add("item.ae2.wireless_pattern_access_terminal", "Terminal inalámbrica de acceso a patrones");
+        add("item.ae2.wireless_filter_terminal", "Terminal inalámbrica de filtros");
+        add("item.ae2.wireless_drive_terminal", "Terminal inalámbrica de discos");
+        add("item.ae2.wireless_universal_terminal", "Terminal universal inalámbrica");
 
         // Paint balls
         add("item.ae2.black_paint_ball", "Bola de pintura negra");
@@ -403,6 +480,11 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.light_detector", "Accesorio de detección de luz");
         add("block.ae2.tiny_tnt", "Dinamita diminuta");
         add("block.ae2.paint", "Pintura");
+
+        add("block.ae2.certus_quartz_ore", "Mena de cuarzo certus");
+        add("block.ae2.deepslate_certus_quartz_ore", "Mena de cuarzo certus de pizarra profunda");
+        add("block.ae2.charged_certus_quartz_ore", "Mena de cuarzo certus cargado");
+        add("block.ae2.deepslate_charged_certus_quartz_ore", "Mena de cuarzo certus cargado de pizarra profunda");
 
         // Building blocks
         add("block.ae2.quartz_glass", "Cristal de cuarzo");
@@ -462,6 +544,70 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.sky_stone_small_brick_slab", "Losa de ladrillos pequeños de piedra del cielo");
         add("block.ae2.sky_stone_small_brick_stairs", "Escaleras de ladrillos pequeños de piedra del cielo");
         add("block.ae2.sky_stone_small_brick_wall", "Muro de ladrillos pequeños de piedra del cielo");
+
+        // Sky stone variants
+        add("block.ae2.sky_stone_cell_workbench", "Banco de trabajo de celdas de piedra del cielo");
+        add("block.ae2.sky_stone_charger", "Cargador de piedra del cielo");
+        add("block.ae2.sky_stone_condenser", "Condensador de materia de piedra del cielo");
+        add("block.ae2.sky_stone_controller", "Controlador ME de piedra del cielo");
+        add("block.ae2.sky_stone_crafting_accelerator", "Unidad de coprocesamiento de fabricación de piedra del cielo");
+        add("block.ae2.sky_stone_crafting_monitor", "Monitor de fabricación de piedra del cielo");
+        add("block.ae2.sky_stone_crafting_unit", "Unidad de fabricación de piedra del cielo");
+        add("block.ae2.sky_stone_crank", "Manivela de madera de piedra del cielo");
+        add("block.ae2.sky_stone_creative_energy_cell", "Celda de energía creativa de piedra del cielo");
+        add("block.ae2.sky_stone_crystal_resonance_generator",
+                "Generador de resonancia de cristal de piedra del cielo");
+        add("block.ae2.sky_stone_dense_energy_cell", "Celda de energía densa de piedra del cielo");
+        add("block.ae2.sky_stone_drive", "Unidad ME de piedra del cielo");
+        add("block.ae2.sky_stone_energy_acceptor", "Aceptador de energía de piedra del cielo");
+        add("block.ae2.sky_stone_energy_cell", "Celda de energía de piedra del cielo");
+        add("block.ae2.sky_stone_growth_accelerator", "Acelerador de crecimiento de piedra del cielo");
+        add("block.ae2.sky_stone_inscriber", "Prensador de piedra del cielo");
+        add("block.ae2.sky_stone_interface", "Interfaz ME de piedra del cielo");
+        add("block.ae2.sky_stone_io_port", "Puerto de E/S ME de piedra del cielo");
+        add("block.ae2.sky_stone_me_chest", "Cofre ME de piedra del cielo");
+        add("block.ae2.sky_stone_molecular_assembler", "Ensamblador molecular de piedra del cielo");
+        add("block.ae2.sky_stone_pattern_provider", "Proveedor de patrones ME de piedra del cielo");
+        add("block.ae2.sky_stone_quantum_ring", "Anillo cuántico ME de piedra del cielo");
+        add("block.ae2.sky_stone_quartz_fixture", "Accesorio de cuarzo cargado de piedra del cielo");
+        add("block.ae2.sky_stone_spatial_anchor", "Anclaje espacial de piedra del cielo");
+        add("block.ae2.sky_stone_spatial_io_port", "Puerto de E/S espacial de piedra del cielo");
+        add("block.ae2.sky_stone_spatial_pylon", "Pilón espacial de piedra del cielo");
+        add("block.ae2.sky_stone_vibration_chamber", "Cámara de vibración de piedra del cielo");
+        add("block.ae2.sky_stone_wireless_access_point", "Punto de acceso inalámbrico ME de piedra del cielo");
+
+        addTiers("block.ae2.sky_stone_%s_crafting_storage", "Almacenamiento de fabricación de %s de piedra del cielo",
+                AE2LanguageOrder.SMALL_TIERS);
+
+        add("item.ae2.sky_stone_annihilation_plane", "Plano de aniquilación ME de piedra del cielo");
+        add("item.ae2.sky_stone_cable_anchor", "Anclaje de cable de piedra del cielo");
+        add("item.ae2.sky_stone_cable_energy_acceptor", "Aceptador de energía de piedra del cielo");
+        add("item.ae2.sky_stone_cable_interface", "Interfaz ME de piedra del cielo");
+        add("item.ae2.sky_stone_cable_pattern_provider", "Proveedor de patrones ME de piedra del cielo");
+        add("item.ae2.sky_stone_conversion_monitor", "Monitor de conversión ME de piedra del cielo");
+        add("item.ae2.sky_stone_crafting_terminal", "Terminal de fabricación ME de piedra del cielo");
+        add("item.ae2.sky_stone_dark_monitor", "Panel iluminado oscuro de piedra del cielo");
+        add("item.ae2.sky_stone_energy_level_emitter", "Emisor de nivel de energía ME de piedra del cielo");
+        add("item.ae2.sky_stone_export_bus", "Bus de exportación ME de piedra del cielo");
+        add("item.ae2.sky_stone_fe_p2p_tunnel", "Túnel punto a punto de energía de piedra del cielo");
+        add("item.ae2.sky_stone_fluid_p2p_tunnel", "Túnel punto a punto de fluidos de piedra del cielo");
+        add("item.ae2.sky_stone_formation_plane", "Plano de formación ME de piedra del cielo");
+        add("item.ae2.sky_stone_import_bus", "Bus de importación ME de piedra del cielo");
+        add("item.ae2.sky_stone_inverted_toggle_bus", "Bus de conmutación invertida ME de piedra del cielo");
+        add("item.ae2.sky_stone_item_p2p_tunnel", "Túnel punto a punto de objetos de piedra del cielo");
+        add("item.ae2.sky_stone_level_emitter", "Emisor de nivel ME de piedra del cielo");
+        add("item.ae2.sky_stone_light_p2p_tunnel", "Túnel punto a punto de luz de piedra del cielo");
+        add("item.ae2.sky_stone_me_p2p_tunnel", "Túnel punto a punto ME de piedra del cielo");
+        add("item.ae2.sky_stone_monitor", "Panel iluminado brillante de piedra del cielo");
+        add("item.ae2.sky_stone_pattern_access_terminal", "Terminal de acceso a patrones ME de piedra del cielo");
+        add("item.ae2.sky_stone_pattern_encoding_terminal",
+                "Terminal de codificación de patrones ME de piedra del cielo");
+        add("item.ae2.sky_stone_redstone_p2p_tunnel", "Túnel punto a punto de redstone de piedra del cielo");
+        add("item.ae2.sky_stone_semi_dark_monitor", "Panel iluminado de piedra del cielo");
+        add("item.ae2.sky_stone_storage_bus", "Bus de almacenamiento ME de piedra del cielo");
+        add("item.ae2.sky_stone_storage_monitor", "Monitor de almacenamiento ME de piedra del cielo");
+        add("item.ae2.sky_stone_terminal", "Terminal ME de piedra del cielo");
+        add("item.ae2.sky_stone_toggle_bus", "Bus de conmutación ME de piedra del cielo");
 
         // Internal and development items
         add("item.ae2.missing_content", "Contenido faltante");
@@ -526,6 +672,14 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Priority", "Prioridad");
         add("gui.ae2.PriorityInsertionHint", "Inserción: Prioridad más alta primero");
         add("gui.ae2.PriorityExtractionHint", "Extracción: Prioridad más baja primero");
+
+        add("gui.ae2.Replenisher", "Reponedor ME");
+        add("gui.ae2.FilterTerminal", "Terminal de filtros");
+        add("gui.ae2.DriveTerminal", "Terminal de discos");
+        add("gui.ae2.WirelessSettings", "Ajustes inalámbricos");
+        add("gui.ae2.WirelessMagnetFilter", "Filtro del imán");
+        add("gui.ae2.WirelessTrash", "Papelera");
+        add("gui.ae2.InputTagTitle", "Etiquetas de fabricación");
 
         // GUI: buttons and words used in several screens
         add("gui.ae2.Next", "Siguiente");
@@ -733,6 +887,18 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.TransparentFacadesHint",
                 "Controla la visibilidad de las fachadas mientras la herramienta de red está en tu acceso rápido.");
 
+        add("gui.tooltips.ae2.ItemId", "ID del objeto");
+        add("gui.tooltips.ae2.CraftableFirst", "Fabricables primero");
+        add("gui.tooltips.ae2.RecentlyChanged", "Cambiados recientemente");
+        add("gui.tooltips.ae2.JeiBookmarksFirst", "Favoritos de JEI primero");
+        add("gui.ae2.TagFilterPlaceholder", "Filtro por etiquetas...");
+        add("gui.ae2.TagFilterTooltip",
+                "Exporta todo lo que coincida con las etiquetas, por ejemplo: c:ores/* & !c:ores/coal. Operadores: | & ! ( ) *. Ignora las ranuras de filtro.");
+        add("exported_setting.ae2.exported_tag_filter", "Filtro de etiquetas");
+        add("gui.ae2.ReplenisherKeepExcess", "Sobrante: se queda en el reponedor");
+        add("gui.ae2.ReplenisherReturnExcess", "Sobrante: vuelve a la red");
+        add("gui.ae2.ReplenisherSetAmountHint", "Clic central para indicar la cantidad");
+
         // GUI: terminals
         add("gui.tooltips.ae2.SortBy", "Ordenar por");
         add("gui.tooltips.ae2.ItemName", "Nombre de objeto");
@@ -809,6 +975,18 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Unattached", "No adjunto");
         add("gui.ae2.AdjacentToDifferentMachines", "Adyacente a diferentes máquinas");
 
+        add("gui.ae2.TerminalSettingsDarkMode", "Usar modo oscuro");
+        add("gui.ae2.TerminalPinnedEntry", "Fijado: pulsa %s o Alt + clic para quitarlo");
+        add("gui.ae2.TerminalFavoriteEntry", "Favorito: %s + clic izquierdo para quitarlo");
+        add("gui.ae2.SearchTooltipHistory", "Flecha abajo: búsquedas recientes; Tab: completar");
+        add("gui.ae2.PatternAccessAddFavorite", "Añadir a favoritos");
+        add("gui.ae2.PatternAccessRemoveFavorite", "Quitar de favoritos");
+
+        add("gui.ae2.FilterTerminalFavorite", "Marcar o quitar favorito");
+        add("gui.ae2.DriveTerminalBytes", "Bytes: %s / %s");
+        add("gui.ae2.DriveTerminalTypes", "Tipos: %s / %s");
+        add("gui.ae2.DriveTerminalFull", "Lleno");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "Auto-fabricación");
         add("gui.ae2.CraftingPlan", "Plan de fabricación - %s");
@@ -860,6 +1038,16 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Fabricación automática completa");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
 
+        add("gui.ae2.CraftForceStart", "Forzar");
+        add("gui.ae2.CraftForceStartHint",
+                "Mantén Shift para iniciar igualmente; la CPU esperará los ingredientes que faltan");
+        add("gui.ae2.CraftExportTree", "Exportar");
+        add("gui.ae2.CraftExportTreeHint", "Guardar el árbol de fabricación como imagen");
+        add("gui.ae2.CraftExportTreeSaved", "Árbol de fabricación guardado en %s");
+        add("gui.ae2.CraftExportTreeFailed", "No se pudo exportar el árbol de fabricación: %s");
+        add("gui.ae2.UsedPercentage", "Usa %s de lo almacenado");
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Suspendido");
+
         // GUI: patterns
         add("gui.ae2.Patterns", "Patrones");
         add("gui.ae2.CraftingPattern", "Patrones de fabricación");
@@ -898,6 +1086,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.ReturnInventory", "Inventario de retorno");
 
+        add("gui.ae2.InputTagHint", "Ctrl + clic: elegir etiqueta");
+        add("gui.ae2.InputTagExact", "Solo el objeto exacto");
+        add("gui.ae2.PatternTooltipTag", "Acepta la etiqueta");
+
         // GUI: storage cells and upgrades
         add("gui.ae2.MENetworkStorage", "Almacenamiento de red ME");
         add("gui.ae2.ExternalStorage", "Almacenamiento externo (%s)");
@@ -920,6 +1112,14 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.CompatibleUpgrades", "Mejoras compatibles:");
         add("gui.ae2.CompatibleUpgrade", "%s (%s)");
         add("gui.tooltips.ae2.SupportedBy", "Soportado por:");
+
+        add("gui.ae2.resource.ENERGY", "Energía");
+        add("gui.ae2.resource.XP", "Experiencia");
+        add("gui.ae2.resource.MANA", "Maná");
+        add("gui.ae2.resource.SOURCE", "Source");
+        add("gui.ae2.resource.BLOOD", "Sangre (LP)");
+        add("gui.ae2.resource.XP_CELL_HINT",
+                "Clic derecho: guarda tu experiencia. Agachado + clic derecho: la recupera.");
 
         // GUI: network, energy, wireless and spatial IO
         add("gui.ae2.NetworkDetails", "Detalles de la red (%d canales)");
@@ -952,6 +1152,29 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.SpatialAnchorLoadedChunks", "Chunks cargados: %s");
         add("gui.ae2.SpatialAnchorAll", "Abarcando: %d chunks en %d mundos");
         add("gui.ae2.SpatialAnchorAllLoaded", "Cargando: %d chunks en %d mundos");
+
+        add("gui.ae2.units.eu", "EU");
+        add("gui.tooltips.ae2.PlaceRangeCard", "Tarjeta de alcance infinito o dimensional");
+        add("gui.ae2.WirelessRangeDimensional", "Alcance: cualquier dimensión");
+        add("gui.ae2.WirelessRangeInfinite", "Alcance: ilimitado");
+
+        add("gui.ae2.WirelessCurrentTerminal", "Terminal actual: %s");
+        add("gui.ae2.WirelessSwitchTerminal", "Cambiar a %s");
+        add("gui.ae2.WirelessPickBlock", "Elegir bloque");
+        add("gui.ae2.WirelessCraftIfMissing", "Fabricar si falta");
+        add("gui.ae2.WirelessRestock", "Reposición");
+        add("gui.ae2.WirelessMagnet", "Imán");
+        add("gui.ae2.WirelessMagnetFilterShort", "Imán: recoger / a la red");
+        add("gui.ae2.WirelessPickupToNetwork", "Recoger a la red");
+        add("gui.ae2.WirelessFilterAllow", "Modo: permitir");
+        add("gui.ae2.WirelessFilterDeny", "Modo: denegar");
+        add("gui.ae2.WirelessInsertAllow", "Recogida: permitir");
+        add("gui.ae2.WirelessInsertDeny", "Recogida: denegar");
+
+        add("gui.ae2.WirelessImportEnabled", "Tarjeta de importación");
+        add("gui.ae2.WirelessExportEnabled", "Tarjeta de exportación");
+        add("gui.ae2.TransferCardImportHint", "Haz clic en las ranuras de las que importar");
+        add("gui.ae2.TransferCardExportHint", "Haz clic en una ranura para elegir su número de filtro");
 
         // Item tooltips and recipe hints
         add("gui.ae2.MysteriousQuote", "\"A través de otros nos convertimos a nosotros mismos.\"");
@@ -996,9 +1219,9 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "Tarjeta de memoria borrada.");
         add("chat.ae2.InvalidMachine", "No se pudo cargar la configuración de un dispositivo incompatible.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Configuración cargada parcialmente: %s.");
-        add("chat.ae2.MissingUpgrades", "No hay suficientes %s para restaurar las mejoras (faltan %d).");
+        add("chat.ae2.MissingUpgrades", "No hay suficientes %s para restaurar las mejoras (faltan %s).");
         add("chat.ae2.MissingBlankPatterns",
-                "No hay suficientes patrones en blanco para restaurar los patrones (faltan %d).");
+                "No hay suficientes patrones en blanco para restaurar los patrones (faltan %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "inventario de configuración");
         add("gui.ae2.RestoredGenericSettingPriority", "prioridad");
         add("gui.ae2.RestoredGenericSettingSettings", "configuración");
@@ -1045,7 +1268,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
                 "¡Los objetos de celda de almacenamiento no implementan la interfaz de celda de almacenamiento!");
         add("chat.ae2.Plot", "Parcela");
         add("chat.ae2.PlotID", "ID de parcela");
-        add("chat.ae2.PlotNotFound", "Parcela no encontrada: %d");
+        add("chat.ae2.PlotNotFound", "Parcela no encontrada: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "No se pudo encontrar una parcela para la posición actual.");
         add("chat.ae2.ClickToShowDetails", "Haz clic para mostrar detalles");
         add("chat.ae2.ClickToTeleport", "Haz clic para teletransportarte a la parcela");
@@ -1066,13 +1289,33 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Cuándo");
 
         add("chat.ae2.ChannelModeCurrent", "Modo de canal actual: %s");
-        add("chat.ae2.ChannelModeSet", "Modo de canal establecido en %s. Se actualizaron %d redes.");
+        add("chat.ae2.ChannelModeSet", "Modo de canal establecido en %s. Se actualizaron %s redes.");
         add("chat.ae2.CompassTestSection", "Sección [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "El comando solo se puede usar en modo creativo.");
         add("chat.ae2.TestWorldNotInSuperflat", "¡Un mundo de prueba solo se puede configurar en un mundo superplano!");
         add("chat.ae2.TestWorldSetupComplete", "Configuración del mundo de prueba completada en %s");
         add("chat.ae2.TestWorldSetupFailed", "La configuración del mundo de prueba falló: %s");
         add("chat.ae2.SpecialThanks", "Agradecimientos especiales a %s");
+
+        add("chat.ae2.CraftingJobFinished", "Fabricación terminada: %s x %s");
+        add("chat.ae2.CraftingMissingIngredients",
+                "No se puede iniciar la fabricación automática de %s en %s. Faltan: %s");
+        add("chat.ae2.PickBlockNoSpace", "No hay espacio para el bloque elegido.");
+        add("chat.ae2.StorageCellFull", "%s (ranura %s) de %s en %s (%s): celda llena, no quedan bytes.");
+        add("chat.ae2.StorageCellTypesFull", "%s (ranura %s) de %s en %s (%s): celda llena, no quedan tipos.");
+
+        add("chat.ae2.WirelessCurrentTerminal", "Terminal actual: %s");
+        add("chat.ae2.WirelessNoSingularity", "Falta la singularidad cuántica entrelazada.");
+        add("chat.ae2.WirelessNoQuantumBridge", "No se encontró el puente de red cuántico. ¿Está en chunks cargados?");
+        add("chat.ae2.WirelessBridgeNotPowered", "La red del puente cuántico no tiene energía.");
+        add("chat.ae2.WirelessNetworkMismatch",
+                "El puente cuántico y el punto de acceso pertenecen a redes distintas.");
+        add("chat.ae2.WirelessMagnetOff", "Imán: desactivado");
+        add("chat.ae2.WirelessMagnetInventory", "Imán: recoger al inventario");
+        add("chat.ae2.WirelessMagnetNetwork", "Imán: recoger a la red");
+        add("chat.ae2.WirelessMagnetPickupOnly", "Imán desactivado, recoger a la red");
+        add("chat.ae2.WirelessRestockOff", "Reposición: desactivada");
+        add("chat.ae2.WirelessRestockOn", "Reposición: activada");
 
         // Commands
         add("commands.ae2.usage",
@@ -1189,7 +1432,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.budding_quartz_creation_and_worldgen",
                 "El brotador de cuarzo se puede encontrar en meteoritos, o regenerarse usando cuarzo cargado en agua.");
         add("ae2.rei_jei_integration.flawless_budding_quartz_description",
-                "El brotador de cuarzo impecable nunca se descompone al crecer los brotes. Solo se puede encontrar en meteoritos.");
+                "El brotador de cuarzo impecable nunca se descompone al crecer los brotes. Se puede encontrar en meteoritos o fabricarse.");
         add("ae2.rei_jei_integration.crystal_growth_accelerators_effect",
                 "Los aceleradores de crecimiento de cristales alimentados aceleran el crecimiento del brotador de cuarzo adyacente.");
 
@@ -1274,6 +1517,16 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("key.ae2.mouse_wheel_item_modifier", "Modificador para objetos de rueda de ratón");
         add("key.toggle_focus.desc", "Alternar el enfoque del cuadro de búsqueda");
 
+        add("key.ae2.wireless_pattern_encoding_terminal", "Abrir terminal inalámbrica de codificación de patrones");
+        add("key.ae2.wireless_pattern_access_terminal", "Abrir terminal inalámbrica de acceso a patrones");
+        add("key.ae2.wireless_filter_terminal", "Abrir terminal inalámbrica de filtros");
+        add("key.ae2.wireless_drive_terminal", "Abrir terminal inalámbrica de discos");
+        add("key.ae2.wireless_restock", "Activar o desactivar la reposición");
+        add("key.ae2.wireless_magnet", "Cambiar el modo de la tarjeta magnética");
+        add("key.ae2.wireless_stow", "Guardar lo que tienes en la mano en la red ME");
+        add("key.ae2.pin_entry", "Fijar entrada de la terminal");
+        add("key.ae2.favorite_entry", "Marcar favorito (mantener y hacer clic)");
+
         // Entities, dimension, deaths and statistics
         add("entity.ae2.tiny_tnt_primed", "Dinamita diminuta activada");
         add("entity.minecraft.villager.ae2.fluix_researcher", "Investigador de fluix");
@@ -1286,6 +1539,73 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 
         add("stat.ae2.items_inserted", "Objetos añadidos al almacenamiento ME");
         add("stat.ae2.items_extracted", "Objetos extraídos del almacenamiento ME");
+
+        // Tags
+        add("tag.item.ae2.all_certus_quartz", "Todo el cuarzo certus");
+        add("tag.item.ae2.all_fluix", "Todo el fluix");
+        add("tag.item.ae2.all_nether_quartz", "Todo el cuarzo del Nether");
+        add("tag.item.ae2.all_quartz", "Todo el cuarzo");
+        add("tag.item.ae2.all_quartz_dust", "Todos los polvos de cuarzo");
+        add("tag.item.ae2.metal_ingots", "Lingotes de metal");
+        add("tag.item.ae2.inscriber_presses", "Prensas de inscripción");
+
+        add("tag.item.ae2.glass_cable", "Cables de cristal");
+        add("tag.item.ae2.covered_cable", "Cables cubiertos");
+        add("tag.item.ae2.smart_cable", "Cables inteligentes");
+        add("tag.item.ae2.covered_dense_cable", "Cables densos cubiertos");
+        add("tag.item.ae2.smart_dense_cable", "Cables densos inteligentes");
+        add("tag.item.ae2.illuminated_panel", "Paneles iluminados");
+        add("tag.item.ae2.interface", "Interfaces ME");
+        add("tag.item.ae2.pattern_provider", "Proveedores de patrones");
+
+        add("tag.item.ae2.paint_balls", "Bolas de pintura");
+        add("tag.item.ae2.lumen_paint_balls", "Bolas de pintura luminosas");
+        add("tag.item.ae2.can_remove_color", "Puede quitar el color");
+        add("tag.item.ae2.no_restock", "No se repone");
+        add("tag.item.ae2.knife", "Cuchillos de corte");
+        add("tag.item.ae2.quartz_axe", "Hachas de cuarzo");
+        add("tag.item.ae2.quartz_hoe", "Azadas de cuarzo");
+        add("tag.item.ae2.quartz_pickaxe", "Picos de cuarzo");
+        add("tag.item.ae2.quartz_shovel", "Palas de cuarzo");
+        add("tag.item.ae2.quartz_sword", "Espadas de cuarzo");
+        add("tag.item.ae2.quartz_wrench", "Llaves de cuarzo");
+
+        add("tag.item.ae2.p2p_attunements.me_p2p_tunnel", "Sintoniza P2P ME");
+        add("tag.item.ae2.p2p_attunements.item_p2p_tunnel", "Sintoniza P2P de objetos");
+        add("tag.item.ae2.p2p_attunements.fluid_p2p_tunnel", "Sintoniza P2P de fluidos");
+        add("tag.item.ae2.p2p_attunements.fe_p2p_tunnel", "Sintoniza P2P de FE");
+        add("tag.item.ae2.p2p_attunements.redstone_p2p_tunnel", "Sintoniza P2P de redstone");
+        add("tag.item.ae2.p2p_attunements.light_p2p_tunnel", "Sintoniza P2P de luz");
+
+        add("tag.item.ae2.blacklisted.annihilation_plane", "Ignorado por los planos de aniquilación");
+        add("tag.block.ae2.blacklisted.annihilation_plane", "Ignorado por los planos de aniquilación");
+        add("tag.fluid.ae2.blacklisted.annihilation_plane", "Ignorado por los planos de aniquilación");
+        add("tag.block.ae2.blacklisted.spatial", "Ignorado por el almacenamiento espacial");
+        add("tag.block.ae2.growth_acceleratable", "Se puede acelerar su crecimiento");
+        add("tag.block.ae2.whitelisted.facades", "Válido como fachada");
+
+        add("tag.item.c.dusts.certus_quartz", "Polvos de cuarzo certus");
+        add("tag.item.c.dusts.ender_pearl", "Polvos de ender");
+        add("tag.item.c.dusts.fluix", "Polvos de fluix");
+        add("tag.item.c.dusts.sky_stone", "Polvos de piedra del cielo");
+        add("tag.item.c.gems.certus_quartz", "Gemas de cuarzo certus");
+        add("tag.item.c.gems.fluix", "Cristales de fluix");
+        add("tag.item.c.ores.certus_quartz", "Menas de cuarzo certus");
+        add("tag.block.c.ores.certus_quartz", "Menas de cuarzo certus");
+        add("tag.item.c.storage_blocks.certus_quartz", "Bloques de cuarzo certus");
+        add("tag.block.c.storage_blocks.certus_quartz", "Bloques de cuarzo certus");
+        add("tag.item.c.silicon", "Silicio");
+    }
+
+    /**
+     * The same text for each size, which goes where the {@code %s} is.
+     */
+    private void addTiers(String key, String text, List<String> tiers) {
+        for (var tier : tiers) {
+            // 16k, but 16M
+            var size = tier.endsWith("k") ? tier : tier.toUpperCase(Locale.ROOT);
+            add(key.formatted(tier), text.formatted(size));
+        }
     }
 
     private void changeForMexico() {
@@ -1374,5 +1694,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
                 "Escribir el patrón ingresado en el patrón codificado actual, o en un patrón en blanco disponible.");
         replace("gui.ae2.PressShiftForFullList", "Presiona [Shift] para ver la lista completa");
         replace("gui.tooltips.ae2.TrashController", "Eliminación al presionar Shift / Espacio.");
+        replace("gui.ae2.TerminalPinnedEntry", "Fijado: presiona %s o Alt + clic para quitarlo");
+        replace("tag.item.ae2.glass_cable", "Cables de vidrio");
     }
 }

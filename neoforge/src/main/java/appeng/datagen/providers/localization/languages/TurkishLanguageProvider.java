@@ -969,8 +969,8 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "Hafıza kartı temizlendi.");
         add("chat.ae2.InvalidMachine", "Uyumsuz bir cihazdan yapılandırma yüklenemedi.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Kısmen yüklenmiş yapılandırma: %s.");
-        add("chat.ae2.MissingUpgrades", "Yükseltmeleri geri yüklemek için yeterli %s yok (eksik %d).");
-        add("chat.ae2.MissingBlankPatterns", "Şablonları geri yüklemek için yeterli boş şablon yok (eksik %d).");
+        add("chat.ae2.MissingUpgrades", "Yükseltmeleri geri yüklemek için yeterli %s yok (eksik %s).");
+        add("chat.ae2.MissingBlankPatterns", "Şablonları geri yüklemek için yeterli boş şablon yok (eksik %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "envanter yapılandırma");
         add("gui.ae2.RestoredGenericSettingPriority", "öncelik");
         add("gui.ae2.RestoredGenericSettingSettings", "ayarlar");
@@ -1011,7 +1011,7 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "Depolama hücresi öğeleri depolama hücresi arayüzünü gerçekleştirmiyor!");
         add("chat.ae2.Plot", "Arazi");
         add("chat.ae2.PlotID", "Arsa ID");
-        add("chat.ae2.PlotNotFound", "Arsa bulunamadı: %d");
+        add("chat.ae2.PlotNotFound", "Arsa bulunamadı: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "Mevcut konum için arsa bulunamadı.");
         add("chat.ae2.ClickToShowDetails", "Detayları göster");
         add("chat.ae2.ClickToTeleport", "Araziye ışınlanmak için tıklayın");
@@ -1032,7 +1032,7 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Ne zaman");
 
         add("chat.ae2.ChannelModeCurrent", "Mevcut kanal modu: %s");
-        add("chat.ae2.ChannelModeSet", "Kanal modu %s olarak ayarlandı. Güncellenen ağlar: %d.");
+        add("chat.ae2.ChannelModeSet", "Kanal modu %s olarak ayarlandı. Güncellenen ağlar: %s.");
         add("chat.ae2.CompassTestSection", "Bölüm [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Komut yalnızca yaratıcı modda kullanılabilir.");
         add("chat.ae2.TestWorldNotInSuperflat", "Bir test dünyası sadece Süperdüz dünyasında kurulabilir!");

@@ -61,6 +61,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.ResourceCells;
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.InitNetwork;
 import appeng.hooks.SkyStoneBreakSpeed;
@@ -86,6 +87,7 @@ import appeng.integration.Integrations;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.transform.TransformLogic;
+import appeng.resourcecells.ResourceCellsSetup;
 import appeng.server.AECommand;
 import appeng.server.services.ChunkLoadingService;
 import appeng.server.services.compass.ServerCompassService;
@@ -93,6 +95,8 @@ import appeng.server.testworld.GameTestPlotAdapter;
 import appeng.sounds.AppEngSounds;
 import appeng.spatial.SpatialStorageChunkGenerator;
 import appeng.spatial.SpatialStorageDimensionIds;
+import appeng.wireless.WirelessChunkLoader;
+import appeng.wireless.WirelessFeatures;
 
 /**
  * Mod functionality that is common to both dedicated server and client.
@@ -134,11 +138,13 @@ public abstract class AppEngBase implements AppEng {
         AERecipeSerializers.DR.register(modEventBus);
         InitStructures.register(modEventBus);
         AEAttachmentTypes.register(modEventBus);
+        ResourceCells.init();
 
         modEventBus.addListener(this::registerRegistries);
         modEventBus.addListener(MainCreativeTab::initExternal);
         modEventBus.addListener(InitNetwork::init);
         modEventBus.addListener(ChunkLoadingService.getInstance()::register);
+        modEventBus.addListener(WirelessChunkLoader::register);
         modEventBus.addListener(EventPriority.HIGH, InitCapabilityProviders::markProxyableCapabilities);
         modEventBus.addListener(InitCapabilityProviders::register);
         modEventBus.addListener(EventPriority.LOWEST, InitCapabilityProviders::registerGenericAdapters);
@@ -182,6 +188,7 @@ public abstract class AppEngBase implements AppEng {
         NeoForge.EVENT_BUS.addListener(this::registerCommands);
 
         NeoForge.EVENT_BUS.addListener(WrenchHook::onPlayerUseBlockEvent);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, appeng.helpers.SkyStoneVariantConversion::onUseBlock);
         NeoForge.EVENT_BUS.addListener(SkyStoneBreakSpeed::handleBreakFaster);
         NeoForge.EVENT_BUS.addListener(TransformLogic::onServerStarted);
         NeoForge.EVENT_BUS.addListener(TransformLogic::onReloadServerResources);
@@ -191,6 +198,19 @@ public abstract class AppEngBase implements AppEng {
                 ServerCompassService.onLevelUnload(level);
             }
         });
+
+        NeoForge.EVENT_BUS.addListener(WirelessFeatures::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, WirelessFeatures::onItemPickup);
+        NeoForge.EVENT_BUS.addListener(WirelessFeatures::onUseItemFinished);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, WirelessFeatures::onEntityInteract);
+        NeoForge.EVENT_BUS.addListener(WirelessFeatures::onArrowLoose);
+        NeoForge.EVENT_BUS.addListener(WirelessChunkLoader::onServerAboutToStart);
+        NeoForge.EVENT_BUS.addListener(WirelessChunkLoader::onServerStopping);
+
+        // Optional compat, the classes must not be loaded without the mod
+        if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedcore")) {
+            appeng.integration.modules.sophisticated.SophisticatedCompat.init(modEventBus);
+        }
 
         HotkeyActions.init();
     }
@@ -217,11 +237,13 @@ public abstract class AppEngBase implements AppEng {
         InitDispenserBehavior.init();
 
         InitUpgrades.init();
+        ResourceCellsSetup.init();
     }
 
     public void registerKeyTypes(Registry<AEKeyType> registry) {
         Registry.register(registry, AEKeyType.items().getId(), AEKeyType.items());
         Registry.register(registry, AEKeyType.fluids().getId(), AEKeyType.fluids());
+        ResourceCellsSetup.registerKeyTypes(registry);
     }
 
     public void registerCommands(RegisterCommandsEvent evt) {

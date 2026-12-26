@@ -3,6 +3,7 @@ package appeng.block.crafting;
 import net.minecraft.world.item.Item;
 
 import appeng.core.definitions.AEBlocks;
+import appeng.util.SaturatingMath;
 
 public enum CraftingUnitType implements ICraftingUnitType {
     UNIT(0),
@@ -12,17 +13,37 @@ public enum CraftingUnitType implements ICraftingUnitType {
     STORAGE_16K(16),
     STORAGE_64K(64),
     STORAGE_256K(256),
+    STORAGE_1M(1L << 10),
+    STORAGE_4M(4L << 10),
+    STORAGE_16M(16L << 10),
+    STORAGE_64M(64L << 10),
+    STORAGE_256M(256L << 10),
+    STORAGE_1B(1L << 20),
+    STORAGE_4B(4L << 20),
+    STORAGE_16B(16L << 20),
+    STORAGE_64B(64L << 20),
+    STORAGE_256B(256L << 20),
+    STORAGE_1T(1L << 30),
+    STORAGE_4T(4L << 30),
+    STORAGE_16T(16L << 30),
+    STORAGE_64T(64L << 30),
+    STORAGE_256T(256L << 30),
+    STORAGE_1Q(1L << 50),
+    STORAGE_4Q(4L << 50),
+    STORAGE_16Q(16L << 50),
+    STORAGE_64Q(64L << 50),
+    STORAGE_256Q(256L << 50),
     MONITOR(0);
 
-    private final int storageKb;
+    private final long storageKb;
 
-    CraftingUnitType(int storageKb) {
+    CraftingUnitType(long storageKb) {
         this.storageKb = storageKb;
     }
 
     @Override
     public long getStorageBytes() {
-        return 1024L * this.storageKb;
+        return SaturatingMath.multiply(1024, this.storageKb);
     }
 
     @Override
@@ -41,6 +62,12 @@ public enum CraftingUnitType implements ICraftingUnitType {
             case STORAGE_64K -> AEBlocks.CRAFTING_STORAGE_64K;
             case STORAGE_256K -> AEBlocks.CRAFTING_STORAGE_256K;
             case MONITOR -> AEBlocks.CRAFTING_MONITOR;
+            // The tiers above 256k are registered in a loop
+            default -> AEBlocks.HIGH_CRAFTING_STORAGE.entrySet().stream()
+                    .filter(e -> name().equalsIgnoreCase("STORAGE_" + e.getKey().namePrefix()))
+                    .findFirst()
+                    .orElseThrow()
+                    .getValue();
         };
         return definition.asItem();
     }

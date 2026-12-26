@@ -55,12 +55,15 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T
 
     private static final Logger LOG = LoggerFactory.getLogger(CraftingCPUScreen.class);
 
-    private final CraftingStatusTableRenderer table;
+    protected final CraftingStatusTableRenderer table;
 
-    private final Button cancel;
-    private final Button suspend;
+    protected final Button cancel;
+    protected final Button suspend;
 
-    private final Scrollbar scrollbar;
+    protected final Scrollbar scrollbar;
+
+    private final List<CraftingScreenExtension<CraftingCPUScreen<?>, CraftingStatusEntry>> extensions = CraftingScreenExtensions
+            .createCraftingStatus();
 
     private final SettingToggleButton<CpuSelectionMode> schedulingModeButton;
 
@@ -69,7 +72,21 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T
     public CraftingCPUScreen(T menu, Inventory playerInventory, Component title, ScreenStyle style) {
         super(menu, playerInventory, title, style);
 
-        this.table = new CraftingStatusTableRenderer(this, 9, 19);
+        this.table = new CraftingStatusTableRenderer(this, 9, 19) {
+            @Override
+            protected List<Component> getEntryDescription(CraftingStatusEntry entry) {
+                var lines = super.getEntryDescription(entry);
+                extensions.forEach(e -> e.addEntryDescription(entry, lines));
+                return lines;
+            }
+
+            @Override
+            protected List<Component> getEntryTooltip(CraftingStatusEntry entry) {
+                var lines = super.getEntryTooltip(entry);
+                extensions.forEach(e -> e.addEntryTooltip(entry, lines));
+                return lines;
+            }
+        };
 
         this.scrollbar = widgets.addScrollBar("scrollbar", Scrollbar.BIG);
 
@@ -83,6 +100,8 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T
         if (menu.allowConfiguration()) {
             this.addToLeftToolbar(this.schedulingModeButton);
         }
+
+        extensions.forEach(e -> e.init(this, widgets));
     }
 
     @Override
@@ -115,6 +134,8 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T
         scrollbar.setRange(0, this.table.getScrollableRows(size), 1);
 
         this.schedulingModeButton.set(this.menu.getSchedulingMode());
+
+        extensions.forEach(e -> e.updateBeforeRender(this));
     }
 
     private List<CraftingStatusEntry> getVisualEntries() {
@@ -136,6 +157,8 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T
         if (status != null) {
             this.table.render(guiGraphics, mouseX, mouseY, status.getEntries(), scrollbar.getCurrentScroll());
         }
+
+        extensions.forEach(e -> e.drawForeground(this, guiGraphics, offsetX, offsetY, mouseX, mouseY));
     }
 
     @org.jetbrains.annotations.Nullable

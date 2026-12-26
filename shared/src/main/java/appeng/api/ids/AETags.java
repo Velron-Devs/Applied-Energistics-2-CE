@@ -83,6 +83,9 @@ public final class AETags {
      */
     public static final TagKey<Block> GROWTH_ACCELERATABLE = blockTag("ae2:growth_acceleratable");
 
+    public static final TagKey<Item> CERTUS_QUARTZ_ORES = itemTag("c:ores/certus_quartz");
+    public static final TagKey<Block> CERTUS_QUARTZ_ORE_BLOCKS = blockTag("c:ores/certus_quartz");
+
     private static TagKey<Item> itemTag(String name) {
         return TagKey.create(Registries.ITEM, ResourceLocation.parse(name));
     }

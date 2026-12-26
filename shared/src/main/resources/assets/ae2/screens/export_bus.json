@@ -11,5 +11,13 @@
         "top": 6
       }
     }
+  },
+  "widgets": {
+    "tagFilter": {
+      "left": 8,
+      "top": 15,
+      "width": 160,
+      "height": 12
+    }
   }
 }

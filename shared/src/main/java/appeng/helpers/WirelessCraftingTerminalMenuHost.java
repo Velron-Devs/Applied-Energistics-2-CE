@@ -13,7 +13,7 @@ import appeng.api.ids.AEComponents;
 import appeng.api.inventories.ISegmentedInventory;
 import appeng.api.inventories.InternalInventory;
 import appeng.items.contents.StackDependentSupplier;
-import appeng.items.tools.powered.WirelessCraftingTerminalItem;
+import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.menu.ISubMenu;
 import appeng.menu.locator.ItemMenuHostLocator;
 import appeng.parts.reporting.CraftingTerminalPart;
@@ -21,7 +21,7 @@ import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.InternalInventoryHost;
 import appeng.util.inv.SupplierInternalInventory;
 
-public class WirelessCraftingTerminalMenuHost<T extends WirelessCraftingTerminalItem>
+public class WirelessCraftingTerminalMenuHost<T extends WirelessTerminalItem>
         extends WirelessTerminalMenuHost<T> implements ISegmentedInventory {
     private final SupplierInternalInventory<InternalInventory> craftingGrid;
 
@@ -40,7 +40,7 @@ public class WirelessCraftingTerminalMenuHost<T extends WirelessCraftingTerminal
         if (id.equals(CraftingTerminalPart.INV_CRAFTING)) {
             return craftingGrid;
         } else {
-            return null;
+            return super.getSubInventory(id);
         }
     }
 

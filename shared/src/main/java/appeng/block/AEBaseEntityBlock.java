@@ -51,6 +51,7 @@ import appeng.api.implementations.items.MemoryCardMessages;
 import appeng.block.networking.CableBusBlock;
 import appeng.blockentity.AEBaseBlockEntity;
 import appeng.blockentity.AEBaseInvBlockEntity;
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.items.tools.MemoryCardItem;
 import appeng.util.InteractionUtil;
 import appeng.util.Platform;
@@ -124,6 +125,12 @@ public abstract class AEBaseEntityBlock<T extends AEBaseBlockEntity> extends AEB
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        // Keep the block entity (and its content and grid node) when converting between the regular and sky stone
+        // variant of this block
+        if (SkyStoneVariants.areStyleVariants(state.getBlock(), newState.getBlock())) {
+            return;
+        }
+
         // Drop internal BE content
         if (!level.isClientSide() && !newState.is(state.getBlock())) {
             var be = this.getBlockEntity(level, pos);
@@ -213,7 +220,7 @@ public abstract class AEBaseEntityBlock<T extends AEBaseBlockEntity> extends AEB
             } else {
                 var savedName = heldItem.get(AEComponents.EXPORTED_SETTINGS_SOURCE);
 
-                if (this.getName().equals(savedName)) {
+                if (MemoryCardItem.getSettingsSourceName(this).equals(savedName)) {
                     blockEntity.importSettings(SettingsFrom.MEMORY_CARD, heldItem.getComponents(), player);
                     memoryCard.notifyUser(player, MemoryCardMessages.SETTINGS_LOADED);
                 } else {

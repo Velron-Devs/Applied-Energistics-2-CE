@@ -101,9 +101,20 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
     }
 
     public InterfaceLogic(IManagedGridNode gridNode, InterfaceLogicHost host, Item is, int slots) {
+        this(gridNode, host, is, slots, 1, false);
+    }
+
+    /**
+     * @param unlimitedAmounts If true, the configured and stored amounts are not limited by stack sizes or the
+     *                         registered slot capacities.
+     */
+    protected InterfaceLogic(IManagedGridNode gridNode, InterfaceLogicHost host, Item is, int slots, int upgradeSlots,
+            boolean unlimitedAmounts) {
         this.host = host;
-        this.config = ConfigInventory.configStacks(slots).changeListener(this::onConfigRowChanged).build();
+        this.config = ConfigInventory.configStacks(slots).allowOverstacking(unlimitedAmounts)
+                .changeListener(this::onConfigRowChanged).build();
         this.storage = ConfigInventory.storage(slots).slotFilter(this::isAllowedInStorageSlot)
+                .allowOverstacking(unlimitedAmounts)
                 .changeListener(this::onStorageChanged).build();
         this.mainNode = gridNode
                 .setFlags(GridFlags.REQUIRE_CHANNEL)
@@ -113,18 +124,42 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
         this.interfaceRequestSource = new InterfaceRequestSource(mainNode::getNode);
 
         gridNode.addService(ICraftingRequester.class, this);
-        this.upgrades = UpgradeInventories.forMachine(is, 1, this::onUpgradesChanged);
+        this.upgrades = UpgradeInventories.forMachine(is, upgradeSlots, this::onUpgradesChanged);
         this.craftingTracker = new MultiCraftingTracker(this, slots);
         cm = IConfigManager.builder(this::onConfigChanged)
                 .registerSetting(Settings.FUZZY_MODE, FuzzyMode.IGNORE_ALL)
                 .build();
         this.plannedWork = new GenericStack[slots];
 
-        getConfig().useRegisteredCapacities();
-        getStorage().useRegisteredCapacities();
+        if (!unlimitedAmounts) {
+            getConfig().useRegisteredCapacities();
+            getStorage().useRegisteredCapacities();
+        }
     }
 
-    private boolean isAllowedInStorageSlot(int slot, AEKey what) {
+    /**
+     * @return True if amounts exceeding the configured amount should stay in local storage.
+     */
+    protected boolean keepsExcess() {
+        return false;
+    }
+
+    /**
+     * @return The largest amount that should be requested from auto-crafting in a single job.
+     */
+    protected long getMaxCraftingRequest(AEKey what) {
+        return Long.MAX_VALUE;
+    }
+
+    /**
+     * Re-evaluates the work that needs to be done after a setting affecting it has been changed.
+     */
+    protected final void replan() {
+        updatePlan();
+        notifyNeighbors();
+    }
+
+    protected boolean isAllowedInStorageSlot(int slot, AEKey what) {
         if (slot < config.size()) {
             var configured = config.getKey(slot);
             if (configured == null || configured.equals(what)) {
@@ -299,7 +334,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
         for (int x = 0; x < plannedWork.length; x++) {
             var work = plannedWork[x];
             if (work != null) {
-                var amount = (int) work.amount();
+                var amount = work.amount();
                 didSomething = this.usePlan(x, work.what(), amount) || didSomething;
             }
         }
@@ -307,7 +342,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
         return didSomething;
     }
 
-    private boolean usePlan(int x, AEKey what, int amount) {
+    private boolean usePlan(int x, AEKey what, long amount) {
         boolean changed = tryUsePlan(x, what, amount);
 
         if (changed) {
@@ -381,7 +416,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
                 // Nothing stored, request from network
                 this.plannedWork[slot] = req;
             } else if (storedRequestEquals(req.what(), stored.what())) {
-                if (req.amount() != stored.amount()) {
+                if (req.amount() != stored.amount() && !(keepsExcess() && stored.amount() > req.amount())) {
                     // Already correct type, but incorrect amount, equilize the difference
                     this.plannedWork[slot] = new GenericStack(req.what(), req.amount() - stored.amount());
                 } else {
@@ -408,7 +443,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
     /**
      * Execute on plan made in {@link #updatePlan(int)}
      */
-    private boolean tryUsePlan(int slot, AEKey what, int amount) {
+    private boolean tryUsePlan(int slot, AEKey what, long amount) {
         var grid = mainNode.getGrid();
         if (grid == null) {
             return false;
@@ -428,7 +463,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
                 return true; // Replan
             }
 
-            var inserted = (int) StorageHelper.poweredInsert(energySrc, networkInv, what, amount,
+            var inserted = StorageHelper.poweredInsert(energySrc, networkInv, what, amount,
                     this.interfaceRequestSource);
 
             // Remove the items we just injected somewhere else into the network.
@@ -494,7 +529,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
     private boolean handleCrafting(int x, AEKey key, long amount) {
         var grid = mainNode.getGrid();
         if (grid != null && upgrades.isInstalled(AEItems.CRAFTING_CARD) && key != null) {
-            return this.craftingTracker.handleCrafting(x, key, amount,
+            return this.craftingTracker.handleCrafting(x, key, Math.min(amount, getMaxCraftingRequest(key)),
                     this.host.getBlockEntity().getLevel(),
                     grid.getCraftingService(),
                     this.actionSource);

@@ -27,6 +27,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -84,6 +86,20 @@ public class PatternProviderBlock extends AEBaseEntityBlock<PatternProviderBlock
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return InteractionResult.PASS;
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        var side = state.getValue(PUSH_DIRECTION).getDirection();
+        return super.rotate(state, rotation).setValue(PUSH_DIRECTION,
+                PushDirection.fromDirection(side == null ? null : rotation.rotate(side)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        var side = state.getValue(PUSH_DIRECTION).getDirection();
+        return super.mirror(state, mirror).setValue(PUSH_DIRECTION,
+                PushDirection.fromDirection(side == null ? null : mirror.mirror(side)));
     }
 
     public void setSide(Level level, BlockPos pos, Direction facing) {

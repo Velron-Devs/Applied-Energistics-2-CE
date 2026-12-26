@@ -62,6 +62,7 @@ public class WidgetContainer {
     private final ScreenStyle style;
     private final Map<String, AbstractWidget> widgets = new LinkedHashMap<>();
     private final Map<String, ICompositeWidget> compositeWidgets = new LinkedHashMap<>();
+    private final java.util.Set<String> selfPositioned = new java.util.HashSet<>();
     private final Map<String, ResolvedTooltipArea> tooltips = new LinkedHashMap<>();
 
     public WidgetContainer(ScreenStyle style) {
@@ -103,6 +104,17 @@ public class WidgetContainer {
         if (compositeWidgets.put(id, widget) != null) {
             throw new IllegalStateException("Duplicate id: " + id);
         }
+    }
+
+    /**
+     * Adds a composite widget which positions itself and therefore does not need an entry in the screen style.
+     */
+    void addSelfPositioned(String id, ICompositeWidget widget) {
+        Preconditions.checkState(!widgets.containsKey(id), "%s already used for widget", id);
+        if (compositeWidgets.put(id, widget) != null) {
+            throw new IllegalStateException("Duplicate id: " + id);
+        }
+        selfPositioned.add(id);
     }
 
     /**
@@ -183,8 +195,9 @@ public class WidgetContainer {
         Rect2i relativeBounds = new Rect2i(0, 0, bounds.getWidth(), bounds.getHeight());
         for (var entry : compositeWidgets.entrySet()) {
             var widget = entry.getValue();
-            var widgetStyle = style.getWidget(entry.getKey());
-            widget.setPosition(widgetStyle.resolve(relativeBounds));
+            if (!selfPositioned.contains(entry.getKey())) {
+                widget.setPosition(style.getWidget(entry.getKey()).resolve(relativeBounds));
+            }
 
             widget.populateScreen(addWidget, bounds, screen);
         }

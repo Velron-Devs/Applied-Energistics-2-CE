@@ -85,13 +85,17 @@ class EmiCondenserRecipe extends BasicEmiRecipe {
         this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_16K);
         this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_64K);
         this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_256K);
+        for (var tier : AEItems.HIGH_TIERS) {
+            this.addViableComponent(condenserOutput, viableComponents, tier.component());
+        }
         return EmiIngredient.of(viableComponents);
     }
 
     private void addViableComponent(CondenserOutput condenserOutput, List<EmiStack> viableComponents,
             ItemLike item) {
         IStorageComponent comp = (IStorageComponent) item.asItem();
-        int storage = comp.getBytes(item.asItem().getDefaultInstance()) * CondenserBlockEntity.BYTE_MULTIPLIER;
+        double storage = comp.getBytesLong(item.asItem().getDefaultInstance())
+                * (double) CondenserBlockEntity.BYTE_MULTIPLIER;
         if (storage >= condenserOutput.requiredPower) {
             viableComponents.add(EmiStack.of(item));
         }

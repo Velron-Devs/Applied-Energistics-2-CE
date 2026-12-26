@@ -60,12 +60,33 @@ public interface IBasicCellItem extends ICellWorkbenchItem {
     int getBytes(ItemStack cellItem);
 
     /**
+     * Same as {@link #getBytes(ItemStack)}, for cells with more bytes than fit into an int. AE2 only uses this method,
+     * so cells that large have to override it (and should return a clamped value from {@code getBytes}).
+     *
+     * @param cellItem item
+     * @return number of bytes
+     */
+    default long getBytesLong(ItemStack cellItem) {
+        return getBytes(cellItem);
+    }
+
+    /**
      * Determines the number of bytes used for any type included on the cell.
      *
      * @param cellItem item
      * @return number of bytes
      */
     int getBytesPerType(ItemStack cellItem);
+
+    /**
+     * Same as {@link #getBytesPerType(ItemStack)}, for values that do not fit into an int.
+     *
+     * @param cellItem item
+     * @return number of bytes
+     */
+    default long getBytesPerTypeLong(ItemStack cellItem) {
+        return getBytesPerType(cellItem);
+    }
 
     /**
      * Must be between 1 and 63, indicates how many types can be stored on this type of storage cell.

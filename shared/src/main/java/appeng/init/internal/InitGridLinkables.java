@@ -30,6 +30,11 @@ public final class InitGridLinkables {
     public static void init() {
         GridLinkables.register(AEItems.WIRELESS_TERMINAL, WirelessTerminalItem.LINKABLE_HANDLER);
         GridLinkables.register(AEItems.WIRELESS_CRAFTING_TERMINAL, WirelessTerminalItem.LINKABLE_HANDLER);
+        GridLinkables.register(AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, WirelessTerminalItem.LINKABLE_HANDLER);
+        GridLinkables.register(AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL, WirelessTerminalItem.LINKABLE_HANDLER);
+        GridLinkables.register(AEItems.WIRELESS_FILTER_TERMINAL, WirelessTerminalItem.LINKABLE_HANDLER);
+        GridLinkables.register(AEItems.WIRELESS_DRIVE_TERMINAL, WirelessTerminalItem.LINKABLE_HANDLER);
+        GridLinkables.register(AEItems.WIRELESS_UNIVERSAL_TERMINAL, WirelessTerminalItem.LINKABLE_HANDLER);
     }
 
 }

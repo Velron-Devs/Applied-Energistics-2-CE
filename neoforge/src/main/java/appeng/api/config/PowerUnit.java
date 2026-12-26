@@ -27,7 +27,8 @@ import net.minecraft.network.chat.Component;
 
 public enum PowerUnit {
     AE("gui.ae2.units.appliedenergistics", "AE"), // Native Units - AE Energy
-    FE("gui.ae2.units.fe", "FE"); // Forge Energy
+    FE("gui.ae2.units.fe", "FE"), // Forge Energy
+    EU("gui.ae2.units.eu", "EU"); // IndustrialCraft style Energy Units, only used for display
 
     /**
      * unlocalized name for the power unit.

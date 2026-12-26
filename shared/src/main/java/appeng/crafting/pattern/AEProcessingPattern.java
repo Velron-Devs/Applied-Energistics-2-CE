@@ -18,7 +18,10 @@
 
 package appeng.crafting.pattern;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import com.google.common.base.Preconditions;
@@ -27,6 +30,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -47,6 +51,11 @@ public class AEProcessingPattern implements IPatternDetails {
     private final List<GenericStack> sparseInputs, sparseOutputs;
     private final Input[] inputs;
     private final List<GenericStack> condensedOutputs;
+    private final Map<Integer, ResourceLocation> inputTags;
+    /**
+     * Maps every slot of {@link #sparseInputs} to its index in {@link #inputs}, or -1.
+     */
+    private final int[] sparseToInput;
 
     public AEProcessingPattern(AEItemKey definition) {
         this.definition = definition;
@@ -60,10 +69,17 @@ public class AEProcessingPattern implements IPatternDetails {
 
         this.sparseInputs = encodedPattern.sparseInputs();
         this.sparseOutputs = encodedPattern.sparseOutputs();
-        var condensedInputs = AEPatternHelper.condenseStacks(sparseInputs);
+        this.inputTags = PatternInputTags.get(definition);
+        var condensedInputs = PatternInputTags.condense(sparseInputs, inputTags);
         this.inputs = new Input[condensedInputs.size()];
+        this.sparseToInput = new int[sparseInputs.size()];
+        Arrays.fill(sparseToInput, -1);
         for (int i = 0; i < inputs.length; ++i) {
-            inputs[i] = new Input(condensedInputs.get(i));
+            var condensed = condensedInputs.get(i);
+            inputs[i] = new Input(condensed.stack(), condensed.tag());
+            for (int slot : condensed.slots()) {
+                sparseToInput[slot] = i;
+            }
         }
 
         // Ordering is preserved by condenseStacks
@@ -116,6 +132,10 @@ public class AEProcessingPattern implements IPatternDetails {
 
     @Override
     public void pushInputsToExternalInventory(KeyCounter[] inputHolder, PatternInputSink inputSink) {
+        if (!inputTags.isEmpty()) {
+            pushTagInputs(inputHolder, inputSink);
+            return;
+        }
         if (sparseInputs.size() == inputs.length) {
             // No compression -> no need to reorder
             IPatternDetails.super.pushInputsToExternalInventory(inputHolder, inputSink);
@@ -147,6 +167,56 @@ public class AEProcessingPattern implements IPatternDetails {
         }
     }
 
+    /**
+     * Like {@link #pushInputsToExternalInventory}, but the keys of tag inputs can differ from the encoded ones.
+     */
+    private void pushTagInputs(KeyCounter[] inputHolder, PatternInputSink inputSink) {
+        var remaining = new KeyCounter[inputHolder.length];
+        for (int i = 0; i < inputHolder.length; i++) {
+            remaining[i] = new KeyCounter();
+            remaining[i].addAll(inputHolder[i]);
+        }
+
+        // Push according to sparse input order
+        for (int slot = 0; slot < sparseInputs.size(); slot++) {
+            var sparseInput = sparseInputs.get(slot);
+            if (sparseInput == null) {
+                continue;
+            }
+
+            var available = remaining[sparseToInput[slot]];
+            var keys = new ArrayList<AEKey>();
+            for (var entry : available) {
+                keys.add(entry.getKey());
+            }
+
+            long amount = sparseInput.amount();
+            for (var key : keys) {
+                var pushed = Math.min(amount, available.get(key));
+                if (pushed > 0) {
+                    inputSink.pushInput(key, pushed);
+                    available.remove(key, pushed);
+                    amount -= pushed;
+                    if (amount == 0) {
+                        break;
+                    }
+                }
+            }
+
+            if (amount > 0) {
+                throw new RuntimeException("Missing %d of %s when pushing pattern"
+                        .formatted(amount, sparseInput.what()));
+            }
+        }
+    }
+
+    @Override
+    public PatternDetailsTooltip getTooltip(Level level, TooltipFlag flags) {
+        var tooltip = IPatternDetails.super.getTooltip(level, flags);
+        PatternInputTags.addToTooltip(tooltip, sparseInputs, inputTags);
+        return tooltip;
+    }
+
     public static PatternDetailsTooltip getInvalidPatternTooltip(ItemStack stack, Level level,
             @Nullable Exception cause, TooltipFlag flags) {
         var tooltip = new PatternDetailsTooltip(PatternDetailsTooltip.OUTPUT_TEXT_PRODUCES);
@@ -160,13 +230,19 @@ public class AEProcessingPattern implements IPatternDetails {
         return tooltip;
     }
 
-    private static class Input implements IInput {
+    private static class Input implements AEPatternInput {
         private final GenericStack[] template;
         private final long multiplier;
 
-        private Input(GenericStack stack) {
-            this.template = new GenericStack[] { new GenericStack(stack.what(), 1) };
+        @Nullable
+        private final ResourceLocation tag;
+
+        private Input(GenericStack stack, @Nullable ResourceLocation tag) {
+            var primary = new GenericStack(stack.what(), 1);
+            this.template = tag == null ? new GenericStack[] { primary }
+                    : PatternInputTags.possibleInputs(primary, tag);
             this.multiplier = stack.amount();
+            this.tag = tag;
         }
 
         @Override
@@ -181,7 +257,12 @@ public class AEProcessingPattern implements IPatternDetails {
 
         @Override
         public boolean isValid(AEKey input, Level level) {
-            return input.matches(template[0]);
+            return input.matches(template[0]) || tag != null && PatternInputTags.isTagged(input, tag);
+        }
+
+        @Override
+        public boolean acceptsOnlyPrimaryInput() {
+            return tag == null;
         }
 
         @Nullable

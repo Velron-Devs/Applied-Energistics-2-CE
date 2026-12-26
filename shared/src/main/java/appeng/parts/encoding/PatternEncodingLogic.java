@@ -18,7 +18,9 @@
 
 package appeng.parts.encoding;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -37,6 +39,7 @@ import appeng.crafting.pattern.AECraftingPattern;
 import appeng.crafting.pattern.AEProcessingPattern;
 import appeng.crafting.pattern.AESmithingTablePattern;
 import appeng.crafting.pattern.AEStonecuttingPattern;
+import appeng.crafting.pattern.PatternInputTags;
 import appeng.helpers.IPatternTerminalLogicHost;
 import appeng.util.ConfigInventory;
 import appeng.util.inv.AppEngInternalInventory;
@@ -65,6 +68,10 @@ public class PatternEncodingLogic implements InternalInventoryHost {
     private boolean isLoading = false;
     @Nullable
     private ResourceLocation stonecuttingRecipeId;
+    /**
+     * The tags chosen for input slots ("craft tags"), by index in {@link #encodedInputInv}.
+     */
+    private final Map<Integer, ResourceLocation> inputTags = new LinkedHashMap<>();
 
     public PatternEncodingLogic(IPatternTerminalLogicHost host) {
         this.host = host;
@@ -100,6 +107,7 @@ public class PatternEncodingLogic implements InternalInventoryHost {
 
     private void onEncodedInputChanged() {
         fixCraftingRecipes();
+        removeInvalidInputTags();
         saveChanges();
     }
 
@@ -124,7 +132,47 @@ public class PatternEncodingLogic implements InternalInventoryHost {
             loadStonecuttingPattern(stonecuttingPattern);
         }
 
+        if (details != null) {
+            inputTags.clear();
+            inputTags.putAll(PatternInputTags.get(details.getDefinition()));
+        }
+
         saveChanges();
+    }
+
+    public Map<Integer, ResourceLocation> getInputTags() {
+        return inputTags;
+    }
+
+    /**
+     * Sets or removes the tag of an input slot. Ignored if the key in that slot does not have the tag.
+     */
+    public void setInputTag(int slot, @Nullable ResourceLocation tag) {
+        if (slot < 0 || slot >= encodedInputInv.size()) {
+            return;
+        }
+        if (tag == null) {
+            inputTags.remove(slot);
+        } else {
+            var what = encodedInputInv.getKey(slot);
+            if (what == null || !PatternInputTags.isTagged(what, tag)) {
+                return;
+            }
+            inputTags.put(slot, tag);
+        }
+        saveChanges();
+    }
+
+    private void removeInvalidInputTags() {
+        // While loading, tags may not be available yet
+        if (isLoading || inputTags.isEmpty() || host.getLevel() == null || host.getLevel().isClientSide()) {
+            return;
+        }
+
+        inputTags.entrySet().removeIf(entry -> {
+            var what = encodedInputInv.getKey(entry.getKey());
+            return what == null || !PatternInputTags.isTagged(what, entry.getValue());
+        });
     }
 
     private void loadCraftingPattern(AECraftingPattern pattern) {
@@ -268,6 +316,19 @@ public class PatternEncodingLogic implements InternalInventoryHost {
 
             encodedInputInv.readFromChildTag(data, "encodedInputs", registries);
             encodedOutputInv.readFromChildTag(data, "encodedOutputs", registries);
+
+            inputTags.clear();
+            var tags = data.getCompound("inputTags");
+            for (var key : tags.getAllKeys()) {
+                var tag = ResourceLocation.tryParse(tags.getString(key));
+                try {
+                    var slot = Integer.parseInt(key);
+                    if (tag != null && slot >= 0 && slot < encodedInputInv.size()) {
+                        inputTags.put(slot, tag);
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            }
         } finally {
             isLoading = false;
         }
@@ -284,6 +345,11 @@ public class PatternEncodingLogic implements InternalInventoryHost {
         encodedPatternInv.writeToNBT(data, "encodedPattern", registries);
         encodedInputInv.writeToChildTag(data, "encodedInputs", registries);
         encodedOutputInv.writeToChildTag(data, "encodedOutputs", registries);
+        if (!inputTags.isEmpty()) {
+            var tags = new CompoundTag();
+            inputTags.forEach((slot, tag) -> tags.putString(String.valueOf(slot), tag.toString()));
+            data.put("inputTags", tags);
+        }
     }
 
     private void fixCraftingRecipes() {

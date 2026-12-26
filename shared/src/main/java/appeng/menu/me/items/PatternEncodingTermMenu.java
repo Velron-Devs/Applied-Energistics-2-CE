@@ -20,8 +20,11 @@ package appeng.menu.me.items;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
@@ -54,6 +57,7 @@ import appeng.client.gui.me.items.PatternEncodingTermScreen;
 import appeng.core.definitions.AEItems;
 import appeng.crafting.pattern.AECraftingPattern;
 import appeng.crafting.pattern.AEProcessingPattern;
+import appeng.crafting.pattern.PatternInputTags;
 import appeng.helpers.IPatternTerminalMenuHost;
 import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.GuiSync;
@@ -84,6 +88,7 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
     private static final String ACTION_SET_FLUID_SUBSTITUTION = "setFluidSubstitution";
     private static final String ACTION_SET_STONECUTTING_RECIPE_ID = "setStonecuttingRecipeId";
     private static final String ACTION_CYCLE_PROCESSING_OUTPUT = "cycleProcessingOutput";
+    private static final String ACTION_SET_INPUT_TAG = "setInputTag";
 
     public static final MenuType<PatternEncodingTermMenu> TYPE = MenuTypeBuilder
             .create(PatternEncodingTermMenu::new, IPatternTerminalMenuHost.class)
@@ -118,6 +123,13 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
     @GuiSync(94)
     @Nullable
     public ResourceLocation stonecuttingRecipeId;
+    /**
+     * The tags of input slots, encoded as "slot=tag" separated by ";".
+     */
+    @GuiSync(93)
+    public String inputTags = "";
+    private String parsedTagsSource = "";
+    private Map<Integer, ResourceLocation> parsedTags = Map.of();
 
     private final List<RecipeHolder<StonecutterRecipe>> stonecuttingRecipes = new ArrayList<>();
 
@@ -195,6 +207,7 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
         registerClientAction(ACTION_SET_SUBSTITUTION, Boolean.class, encodingLogic::setSubstitution);
         registerClientAction(ACTION_SET_FLUID_SUBSTITUTION, Boolean.class, encodingLogic::setFluidSubstitution);
         registerClientAction(ACTION_CYCLE_PROCESSING_OUTPUT, this::cycleProcessingOutput);
+        registerClientAction(ACTION_SET_INPUT_TAG, String.class, this::receiveInputTag);
 
         updateStonecuttingRecipes();
     }
@@ -340,12 +353,134 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
 
     @Nullable
     private ItemStack encodePattern() {
-        return switch (this.mode) {
+        var pattern = switch (this.mode) {
             case CRAFTING -> encodeCraftingPattern();
             case PROCESSING -> encodeProcessingPattern();
             case SMITHING_TABLE -> encodeSmithingTablePattern();
             case STONECUTTING -> encodeStonecuttingPattern();
         };
+        if (pattern != null) {
+            PatternInputTags.apply(pattern, getTagsToEncode());
+        }
+        return pattern;
+    }
+
+    /**
+     * The tags of the slots used by the current mode, which match the key in their slot.
+     */
+    private Map<Integer, ResourceLocation> getTagsToEncode() {
+        int slotCount = switch (this.mode) {
+            case CRAFTING -> CRAFTING_GRID_SLOTS;
+            case PROCESSING -> encodedInputsInv.size();
+            case SMITHING_TABLE -> 3;
+            case STONECUTTING -> 1;
+        };
+
+        var result = new LinkedHashMap<Integer, ResourceLocation>();
+        getInputTags().forEach((slot, tag) -> {
+            if (slot >= 0 && slot < slotCount) {
+                var what = encodedInputsInv.getKey(slot);
+                if (what != null && PatternInputTags.isTagged(what, tag)) {
+                    result.put(slot, tag);
+                }
+            }
+        });
+        return result;
+    }
+
+    public Map<Integer, ResourceLocation> getInputTags() {
+        if (isServerSide()) {
+            return encodingLogic.getInputTags();
+        }
+
+        if (!parsedTagsSource.equals(inputTags)) {
+            var result = new LinkedHashMap<Integer, ResourceLocation>();
+            for (var part : inputTags.split(";")) {
+                var separator = part.indexOf('=');
+                if (separator > 0) {
+                    result.put(Integer.parseInt(part.substring(0, separator)),
+                            ResourceLocation.parse(part.substring(separator + 1)));
+                }
+            }
+            parsedTags = result;
+            parsedTagsSource = inputTags;
+        }
+        return parsedTags;
+    }
+
+    /**
+     * @return The index of the encoded input behind the given slot, or -1 if it's not an input slot of the current
+     *         mode.
+     */
+    public int getInputIndex(@Nullable Slot slot) {
+        if (slot == null) {
+            return -1;
+        }
+        switch (this.mode) {
+            case CRAFTING -> {
+                for (int i = 0; i < craftingGridSlots.length; i++) {
+                    if (craftingGridSlots[i] == slot) {
+                        return i;
+                    }
+                }
+            }
+            case PROCESSING -> {
+                for (int i = 0; i < processingInputSlots.length; i++) {
+                    if (processingInputSlots[i] == slot) {
+                        return i;
+                    }
+                }
+            }
+            case SMITHING_TABLE -> {
+                if (slot == smithingTableTemplateSlot) {
+                    return 0;
+                } else if (slot == smithingTableBaseSlot) {
+                    return 1;
+                } else if (slot == smithingTableAdditionSlot) {
+                    return 2;
+                }
+            }
+            case STONECUTTING -> {
+                if (slot == stonecuttingInputSlot) {
+                    return 0;
+                }
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * Sets the tag of an input slot, or removes it if the tag is null.
+     */
+    public void setInputTag(int slot, @Nullable ResourceLocation tag) {
+        if (isClientSide()) {
+            sendClientAction(ACTION_SET_INPUT_TAG, slot + "=" + (tag == null ? "" : tag.toString()));
+        } else {
+            encodingLogic.setInputTag(slot, tag);
+        }
+    }
+
+    // The client is not trusted: the slot and tag are validated by the encoding logic
+    private void receiveInputTag(String value) {
+        var separator = value.indexOf('=');
+        if (separator <= 0) {
+            return;
+        }
+        int slot;
+        try {
+            slot = Integer.parseInt(value.substring(0, separator));
+        } catch (NumberFormatException e) {
+            return;
+        }
+        var tagName = value.substring(separator + 1);
+        if (tagName.isEmpty()) {
+            encodingLogic.setInputTag(slot, null);
+        } else {
+            var tag = ResourceLocation.tryParse(tagName);
+            if (tag != null) {
+                encodingLogic.setInputTag(slot, tag);
+            }
+        }
     }
 
     @Nullable
@@ -490,6 +625,9 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
             this.substitute = encodingLogic.isSubstitution();
             this.substituteFluids = encodingLogic.isFluidSubstitution();
             this.stonecuttingRecipeId = encodingLogic.getStonecuttingRecipeId();
+            this.inputTags = encodingLogic.getInputTags().entrySet().stream()
+                    .map(e -> e.getKey() + "=" + e.getValue())
+                    .collect(Collectors.joining(";"));
         }
     }
 

@@ -35,7 +35,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -46,6 +48,7 @@ import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
@@ -73,6 +76,12 @@ public class BlockDropProvider extends BlockLootSubProvider {
                 .put(AEBlocks.LARGE_QUARTZ_BUD.block(), this::quartzBud)
                 // Quartz clusters drop themselves with silk touch, and some crystals without silk touch.
                 .put(AEBlocks.QUARTZ_CLUSTER.block(), this::quartzCluster)
+                .put(AEBlocks.CERTUS_QUARTZ_ORE.block(), b -> certusOre(b, AEItems.CERTUS_QUARTZ_CRYSTAL))
+                .put(AEBlocks.DEEPSLATE_CERTUS_QUARTZ_ORE.block(), b -> certusOre(b, AEItems.CERTUS_QUARTZ_CRYSTAL))
+                .put(AEBlocks.CHARGED_CERTUS_QUARTZ_ORE.block(),
+                        b -> certusOre(b, AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED))
+                .put(AEBlocks.DEEPSLATE_CHARGED_CERTUS_QUARTZ_ORE.block(),
+                        b -> certusOre(b, AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED))
                 .build();
     }
 
@@ -91,7 +100,10 @@ public class BlockDropProvider extends BlockLootSubProvider {
     @Override
     public void generate() {
         for (var block : getKnownBlocks()) {
-            add(block, overrides.getOrDefault(block, this::defaultBuilder).apply(block));
+            // Double slabs have to drop two slabs
+            Function<Block, LootTable.Builder> fallback = block instanceof SlabBlock ? this::createSlabItemTable
+                    : this::defaultBuilder;
+            add(block, overrides.getOrDefault(block, fallback).apply(block));
         }
     }
 
@@ -121,6 +133,13 @@ public class BlockDropProvider extends BlockLootSubProvider {
                         .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4)))
                         .apply(ApplyBonusCount.addUniformBonusCount(getEnchantment(Enchantments.FORTUNE)))
                         .apply(ApplyExplosionDecay.explosionDecay()));
+    }
+
+    private LootTable.Builder certusOre(Block ore, ItemLike crystal) {
+        return createSilkTouchDispatchTable(ore, applyExplosionDecay(ore,
+                LootItem.lootTableItem(crystal)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))
+                        .apply(ApplyBonusCount.addOreBonusCount(getEnchantment(Enchantments.FORTUNE)))));
     }
 
     private LootTable.Builder mysteriousCube(Block block) {

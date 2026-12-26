@@ -50,6 +50,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -277,6 +278,13 @@ public class Platform {
 
     private static final UUID DEFAULT_FAKE_PLAYER_UUID = UUID.fromString("60C173A5-E1E6-4B87-85B1-272CE424521D");
 
+    /**
+     * @return True if the player can wear the item in the given slot.
+     */
+    public static boolean canEquip(ItemStack stack, EquipmentSlot slot, Player player) {
+        return player.getEquipmentSlotForItem(stack) == slot;
+    }
+
     public static Player getFakePlayer(ServerLevel level, @Nullable UUID playerUuid) {
         Objects.requireNonNull(level);
 
@@ -320,7 +328,7 @@ public class Platform {
     }
 
     public static boolean isSortOrderAvailable(SortOrder order) {
-        return true;
+        return order != SortOrder.BOOKMARKS || appeng.integration.abstraction.ItemListMod.hasBookmarks();
     }
 
     /**

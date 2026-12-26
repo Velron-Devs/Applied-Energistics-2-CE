@@ -132,15 +132,24 @@ dependencies {
 
     // The mods AE2 integrates with.
     compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
     compileOnly "mcp.mobius.waila:wthit-api:neo-${wthit_version}"
     compileOnly "curse.maven:jade-324717:${jade_file_id}"
     compileOnly "mcjty.theoneprobe:theoneprobe:${top_version}"
+    compileOnly("com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}") { transitive = false }
+    compileOnly "curse.maven:botania-revived-${botania_id}:${botania_file_id}"
+    compileOnly "com.github.Modern-Mods:Modern-Mekanism:${modernmekanism_version}"
+    compileOnly "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
 
     // The ones the dev runs load: see gradle.properties.
     switch (runtime_itemlist_mod) {
         case 'emi':
             localRuntime "dev.emi:emi-neoforge:${emi_version}"
+            break
+        case 'jei':
+            localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
             break
         case 'rei':
             localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
@@ -159,6 +168,14 @@ dependencies {
     }
     if (runtime_curio == 'true') {
         localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    }
+    if (runtime_modern_mekanism == 'true') {
+        localRuntime "curse.maven:modern-mekanism-${modernmekanism_id}:${modernmekanism_file_id}"
+    }
+    if (runtime_sophisticated == 'true') {
+        localRuntime "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
+        localRuntime "curse.maven:sophisticated-backpacks-${sophisticatedbackpacks_id}:${sophisticatedbackpacks_file_id}"
+        localRuntime "curse.maven:sophisticated-storage-${sophisticatedstorage_id}:${sophisticatedstorage_file_id}"
     }
     if (runtime_athena == 'true') {
         localRuntime "curse.maven:athena-841890:${athena_file_id}"

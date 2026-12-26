@@ -9,5 +9,9 @@
     "TEXTFIELD_ERROR": "#FF1900",
     "TEXTFIELD_TEXT": "#f2f2f2",
     "ERROR": "#CE2401"
+  },
+  "darkPalette": {
+    "DEFAULT_TEXT_COLOR": "#f2f2f2",
+    "MUTED_TEXT_COLOR": "#cbccd4"
   }
 }

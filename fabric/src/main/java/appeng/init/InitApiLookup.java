@@ -61,6 +61,7 @@ public final class InitApiLookup {
         RegisterPartCapabilitiesEvent.EVENT.invoker().accept(partEvent);
 
         initInterface();
+        initReplenisher();
         initPatternProvider();
         initCondenser();
         initMEChest();
@@ -105,6 +106,16 @@ public final class InitApiLookup {
             }
             return null;
         });
+    }
+
+    private static void initReplenisher() {
+        AECapabilities.GENERIC_INTERNAL_INV.registerForBlockEntity(
+                (be, context) -> be.getInterfaceLogic().getStorage(),
+                AEBlockEntities.REPLENISHER.get());
+
+        AECapabilities.ME_STORAGE.registerForBlockEntity(
+                (blockEntity, context) -> blockEntity.getInterfaceLogic().getInventory(),
+                AEBlockEntities.REPLENISHER.get());
     }
 
     private static void initInterface() {
@@ -173,9 +184,18 @@ public final class InitApiLookup {
         registerPowerStorageItem(AEItems.PORTABLE_FLUID_CELL16K);
         registerPowerStorageItem(AEItems.PORTABLE_FLUID_CELL64K);
         registerPowerStorageItem(AEItems.PORTABLE_FLUID_CELL256K);
+        for (var tier : AEItems.HIGH_TIERS) {
+            registerPowerStorageItem(tier.portableItemCell());
+            registerPowerStorageItem(tier.portableFluidCell());
+        }
         registerPowerStorageItem(AEItems.MATTER_CANNON);
         registerPowerStorageItem(AEItems.WIRELESS_TERMINAL);
         registerPowerStorageItem(AEItems.WIRELESS_CRAFTING_TERMINAL);
+        registerPowerStorageItem(AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL);
+        registerPowerStorageItem(AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL);
+        registerPowerStorageItem(AEItems.WIRELESS_FILTER_TERMINAL);
+        registerPowerStorageItem(AEItems.WIRELESS_DRIVE_TERMINAL);
+        registerPowerStorageItem(AEItems.WIRELESS_UNIVERSAL_TERMINAL);
     }
 
     private static <T extends Item & IAEItemPowerStorage> void registerPowerStorageItem(

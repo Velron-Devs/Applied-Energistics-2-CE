@@ -100,6 +100,9 @@ public class ChestBlockEntityRenderer implements BlockEntityRenderer<MEChestBloc
         VertexConsumer buffer = buffers.getBuffer(RenderType.cutout());
         // We "fake" the position here to make it use the light-value in front of the
         // drive
+        if (appeng.core.definitions.SkyStoneVariants.isSkyStoneVariant(chest.getBlockState().getBlock())) {
+            cellModel = appeng.client.render.SkyStoneModels.wrap(cellModel);
+        }
         FaceRotatingModel rotatedModel = new FaceRotatingModel(cellModel, rotation);
         blockRenderer.tesselateBlock(level, rotatedModel, chest.getBlockState(), chest.getBlockPos(), poseStack, buffer,
                 false,

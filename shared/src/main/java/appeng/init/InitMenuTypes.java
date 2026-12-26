@@ -28,7 +28,9 @@ import net.minecraft.world.inventory.MenuType;
 import appeng.menu.implementations.CellWorkbenchMenu;
 import appeng.menu.implementations.CondenserMenu;
 import appeng.menu.implementations.DriveMenu;
+import appeng.menu.implementations.DriveTerminalMenu;
 import appeng.menu.implementations.EnergyLevelEmitterMenu;
+import appeng.menu.implementations.FilterTerminalMenu;
 import appeng.menu.implementations.FormationPlaneMenu;
 import appeng.menu.implementations.IOBusMenu;
 import appeng.menu.implementations.IOPortMenu;
@@ -41,6 +43,7 @@ import appeng.menu.implementations.PatternProviderMenu;
 import appeng.menu.implementations.PriorityMenu;
 import appeng.menu.implementations.QNBMenu;
 import appeng.menu.implementations.QuartzKnifeMenu;
+import appeng.menu.implementations.ReplenisherMenu;
 import appeng.menu.implementations.SetStockAmountMenu;
 import appeng.menu.implementations.SkyChestMenu;
 import appeng.menu.implementations.SpatialAnchorMenu;
@@ -60,6 +63,13 @@ import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.networktool.NetworkStatusMenu;
 import appeng.menu.me.networktool.NetworkToolMenu;
+import appeng.menu.me.wireless.TransferCardMenu;
+import appeng.menu.me.wireless.WirelessDriveTermMenu;
+import appeng.menu.me.wireless.WirelessFilterMenu;
+import appeng.menu.me.wireless.WirelessFilterTermMenu;
+import appeng.menu.me.wireless.WirelessPatternAccessTermMenu;
+import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
+import appeng.menu.me.wireless.WirelessTrashMenu;
 
 public final class InitMenuTypes {
     private static final Map<ResourceLocation, MenuType<?>> REGISTRATION_QUEUE = new HashMap<>();
@@ -86,6 +96,7 @@ public final class InitMenuTypes {
                 IOPortMenu.TYPE,
                 InscriberMenu.TYPE,
                 InterfaceMenu.TYPE,
+                ReplenisherMenu.TYPE,
                 MEStorageMenu.TYPE,
                 MEStorageMenu.PORTABLE_FLUID_CELL_TYPE,
                 MEStorageMenu.PORTABLE_ITEM_CELL_TYPE,
@@ -95,6 +106,8 @@ public final class InitMenuTypes {
                 NetworkStatusMenu.CONTROLLER_TYPE,
                 NetworkToolMenu.TYPE,
                 PatternAccessTermMenu.TYPE,
+                FilterTerminalMenu.TYPE,
+                DriveTerminalMenu.TYPE,
                 PatternProviderMenu.TYPE,
                 PatternEncodingTermMenu.TYPE,
                 PriorityMenu.TYPE,
@@ -108,6 +121,14 @@ public final class InitMenuTypes {
                 StorageLevelEmitterMenu.TYPE,
                 VibrationChamberMenu.TYPE,
                 WirelessCraftingTermMenu.TYPE,
+                WirelessPatternEncodingTermMenu.TYPE,
+                WirelessPatternAccessTermMenu.TYPE,
+                WirelessFilterTermMenu.TYPE,
+                WirelessDriveTermMenu.TYPE,
+                WirelessFilterMenu.MAGNET_TYPE,
+                TransferCardMenu.IMPORT_TYPE,
+                TransferCardMenu.EXPORT_TYPE,
+                WirelessTrashMenu.TYPE,
                 WirelessAccessPointMenu.TYPE);
     }
 

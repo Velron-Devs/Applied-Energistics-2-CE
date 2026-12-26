@@ -28,6 +28,7 @@ import appeng.client.gui.implementations.AESubScreen;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.NumberEntryWidget;
 import appeng.core.localization.GuiText;
+import appeng.crafting.CraftingLimits;
 import appeng.menu.me.crafting.CraftAmountMenu;
 
 /**
@@ -51,7 +52,7 @@ public class CraftAmountScreen extends AEBaseScreen<CraftAmountMenu> {
 
         this.amountToCraft = widgets.addNumberEntryWidget("amountToCraft", NumberEntryType.UNITLESS);
         this.amountToCraft.setMinValue(1);
-        this.amountToCraft.setMaxValue(Integer.MAX_VALUE);
+        this.amountToCraft.setMaxValue(CraftingLimits.MAX_REQUEST_AMOUNT);
         this.amountToCraft.setLongValue(1);
         this.amountToCraft.setTextFieldStyle(style.getWidget("amountToCraftInput"));
         this.amountToCraft.setHideValidationIcon(true);
@@ -72,11 +73,11 @@ public class CraftAmountScreen extends AEBaseScreen<CraftAmountMenu> {
         }
 
         this.next.setMessage(hasShiftDown() ? GuiText.Start.text() : GuiText.Next.text());
-        this.next.active = this.amountToCraft.getIntValue().orElse(0) > 0;
+        this.next.active = this.amountToCraft.getLongValue().orElse(0) > 0;
     }
 
     private void confirm() {
-        int amount = this.amountToCraft.getIntValue().orElse(0);
+        long amount = this.amountToCraft.getLongValue().orElse(0);
         boolean craftMissingAmount = this.amountToCraft.startsWithEquals();
         if (amount <= 0) {
             return;

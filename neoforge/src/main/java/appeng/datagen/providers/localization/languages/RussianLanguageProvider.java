@@ -978,8 +978,8 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "Очищена карта памяти.");
         add("chat.ae2.InvalidMachine", "Не удалось загрузить конфигурацию с несовместимого устройства.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Частично загружена конфигурация: %s.");
-        add("chat.ae2.MissingUpgrades", "Недостаточно %s для восстановления улучшений (Не хватает %d).");
-        add("chat.ae2.MissingBlankPatterns", "Недостаточно пустых шаблонов для восстановления (Не хватает %d).");
+        add("chat.ae2.MissingUpgrades", "Недостаточно %s для восстановления улучшений (Не хватает %s).");
+        add("chat.ae2.MissingBlankPatterns", "Недостаточно пустых шаблонов для восстановления (Не хватает %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "Настройки инвентаря");
         add("gui.ae2.RestoredGenericSettingPriority", "приоритет");
         add("gui.ae2.RestoredGenericSettingSettings", "настройки");
@@ -1023,7 +1023,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "Элементы ячейки хранения не реализуют интерфейс ячейки хранения!");
         add("chat.ae2.Plot", "Участок");
         add("chat.ae2.PlotID", "Идентификатор участка");
-        add("chat.ae2.PlotNotFound", "Участок не найден: %d");
+        add("chat.ae2.PlotNotFound", "Участок не найден: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "Не удалось найти участок для текущей позиции.");
         add("chat.ae2.ClickToShowDetails", "Нажмите, чтобы просмотреть детали");
         add("chat.ae2.ClickToTeleport", "Нажмите, чтобы телепортироваться на участок");
@@ -1044,7 +1044,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Когда");
 
         add("chat.ae2.ChannelModeCurrent", "Текущий режим канала: %с");
-        add("chat.ae2.ChannelModeSet", "Режим канала установлен на %s. Обновлено %d сетей.");
+        add("chat.ae2.ChannelModeSet", "Режим канала установлен на %s. Обновлено %s сетей.");
         add("chat.ae2.CompassTestSection", "Выделение [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Команду можно использовать только в творческом режиме.");
         add("chat.ae2.TestWorldNotInSuperflat", "Тестовый мир может быть создан только в суперплоском мире!");

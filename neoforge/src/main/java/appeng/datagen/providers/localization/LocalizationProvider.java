@@ -43,6 +43,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         }
 
         addEnum(GuiText.class);
+        addEnum(appeng.resourcecells.ResourceText.class);
         addEnum(ButtonToolTips.class);
         addEnum(PlayerMessages.class);
         addEnum(InGameTooltip.class);
@@ -55,6 +56,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
 
         generateJadeLocalizations();
         generateLocalizations();
+        generateTagLocalizations();
 
         wasSaved = true;
     }
@@ -96,6 +98,58 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         super.add(key, text);
     }
 
+    private void generateTagLocalizations() {
+        add("tag.item.ae2.all_certus_quartz", "All Certus Quartz");
+        add("tag.item.ae2.all_fluix", "All Fluix");
+        add("tag.item.ae2.all_nether_quartz", "All Nether Quartz");
+        add("tag.item.ae2.all_quartz", "All Quartz");
+        add("tag.item.ae2.all_quartz_dust", "All Quartz Dusts");
+        add("tag.item.ae2.blacklisted.annihilation_plane", "Ignored by Annihilation Planes");
+        add("tag.block.ae2.blacklisted.annihilation_plane", "Ignored by Annihilation Planes");
+        add("tag.fluid.ae2.blacklisted.annihilation_plane", "Ignored by Annihilation Planes");
+        add("tag.block.ae2.blacklisted.spatial", "Ignored by Spatial Storage");
+        add("tag.block.ae2.growth_acceleratable", "Can Be Growth Accelerated");
+        add("tag.block.ae2.whitelisted.facades", "Usable as Facades");
+        add("tag.item.ae2.can_remove_color", "Can Remove Color");
+        add("tag.item.ae2.covered_cable", "Covered Cables");
+        add("tag.item.ae2.covered_dense_cable", "Dense Covered Cables");
+        add("tag.item.ae2.glass_cable", "Glass Cables");
+        add("tag.item.ae2.smart_cable", "Smart Cables");
+        add("tag.item.ae2.smart_dense_cable", "Dense Smart Cables");
+        add("tag.item.ae2.illuminated_panel", "Illuminated Panels");
+        add("tag.item.ae2.inscriber_presses", "Inscriber Presses");
+        add("tag.item.ae2.interface", "ME Interfaces");
+        add("tag.item.ae2.pattern_provider", "Pattern Providers");
+        add("tag.item.ae2.knife", "Cutting Knives");
+        add("tag.item.ae2.lumen_paint_balls", "Lumen Paint Balls");
+        add("tag.item.ae2.paint_balls", "Paint Balls");
+        add("tag.item.ae2.metal_ingots", "Metal Ingots");
+        add("tag.item.ae2.no_restock", "Never Restocked");
+        add("tag.item.ae2.p2p_attunements.fe_p2p_tunnel", "Attunes to FE P2P");
+        add("tag.item.ae2.p2p_attunements.fluid_p2p_tunnel", "Attunes to Fluid P2P");
+        add("tag.item.ae2.p2p_attunements.item_p2p_tunnel", "Attunes to Item P2P");
+        add("tag.item.ae2.p2p_attunements.light_p2p_tunnel", "Attunes to Light P2P");
+        add("tag.item.ae2.p2p_attunements.me_p2p_tunnel", "Attunes to ME P2P");
+        add("tag.item.ae2.p2p_attunements.redstone_p2p_tunnel", "Attunes to Redstone P2P");
+        add("tag.item.ae2.quartz_axe", "Quartz Axes");
+        add("tag.item.ae2.quartz_hoe", "Quartz Hoes");
+        add("tag.item.ae2.quartz_pickaxe", "Quartz Pickaxes");
+        add("tag.item.ae2.quartz_shovel", "Quartz Shovels");
+        add("tag.item.ae2.quartz_sword", "Quartz Swords");
+        add("tag.item.ae2.quartz_wrench", "Quartz Wrenches");
+        add("tag.item.c.dusts.certus_quartz", "Certus Quartz Dusts");
+        add("tag.item.c.dusts.ender_pearl", "Ender Dusts");
+        add("tag.item.c.dusts.fluix", "Fluix Dusts");
+        add("tag.item.c.dusts.sky_stone", "Sky Stone Dusts");
+        add("tag.item.c.gems.certus_quartz", "Certus Quartz Gems");
+        add("tag.item.c.gems.fluix", "Fluix Crystals");
+        add("tag.item.c.ores.certus_quartz", "Certus Quartz Ores");
+        add("tag.block.c.ores.certus_quartz", "Certus Quartz Ores");
+        add("tag.item.c.storage_blocks.certus_quartz", "Certus Quartz Blocks");
+        add("tag.block.c.storage_blocks.certus_quartz", "Certus Quartz Blocks");
+        add("tag.item.c.silicon", "Silicon");
+    }
+
     private void generateLocalizations() {
         add("ae2.permission_denied", "You lack permission to access this.");
         add("dimension.ae2.spatial_storage", "Spatial Storage");
@@ -118,9 +172,18 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("key.ae2.portable_fluid_cell", "Open Portable Fluid Cell");
         add("key.ae2.portable_item_cell", "Open Portable Item Cell");
         add("key.ae2.wireless_terminal", "Open Wireless Terminal");
+        add("key.ae2.wireless_pattern_encoding_terminal", "Open Wireless Pattern Encoding Terminal");
+        add("key.ae2.wireless_pattern_access_terminal", "Open Wireless Pattern Access Terminal");
+        add("key.ae2.wireless_filter_terminal", "Open Wireless Filter Terminal");
+        add("key.ae2.wireless_drive_terminal", "Open Wireless Drive Terminal");
+        add("key.ae2.wireless_restock", "Toggle Restock");
+        add("key.ae2.wireless_magnet", "Cycle Magnet Card Mode");
+        add("key.ae2.wireless_stow", "Stow Held Stack into ME Network");
         add("key.ae2.guide", "Open Guide for Items");
         add("key.ae2.mouse_wheel_item_modifier", "Modifier for Mouse-Wheel Items");
         add("key.ae2.part_placement_opposite", "Place Parts on Opposite Side");
+        add("key.ae2.pin_entry", "Pin Terminal Entry");
+        add("key.ae2.favorite_entry", "Mark Favorite (hold and click)");
         add("key.toggle_focus.desc", "Toggle search box focus");
         add("stat.ae2.items_extracted", "Items extracted from ME Storage");
         add("stat.ae2.items_inserted", "Items added to ME Storage");

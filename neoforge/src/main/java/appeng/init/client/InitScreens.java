@@ -36,7 +36,9 @@ import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.CellWorkbenchScreen;
 import appeng.client.gui.implementations.CondenserScreen;
 import appeng.client.gui.implementations.DriveScreen;
+import appeng.client.gui.implementations.DriveTerminalScreen;
 import appeng.client.gui.implementations.EnergyLevelEmitterScreen;
+import appeng.client.gui.implementations.FilterTerminalScreen;
 import appeng.client.gui.implementations.FormationPlaneScreen;
 import appeng.client.gui.implementations.IOBusScreen;
 import appeng.client.gui.implementations.IOPortScreen;
@@ -48,6 +50,7 @@ import appeng.client.gui.implementations.PatternProviderScreen;
 import appeng.client.gui.implementations.PriorityScreen;
 import appeng.client.gui.implementations.QNBScreen;
 import appeng.client.gui.implementations.QuartzKnifeScreen;
+import appeng.client.gui.implementations.ReplenisherScreen;
 import appeng.client.gui.implementations.SkyChestScreen;
 import appeng.client.gui.implementations.SpatialAnchorScreen;
 import appeng.client.gui.implementations.SpatialIOPortScreen;
@@ -66,13 +69,19 @@ import appeng.client.gui.me.items.PatternEncodingTermScreen;
 import appeng.client.gui.me.networktool.NetworkStatusScreen;
 import appeng.client.gui.me.networktool.NetworkToolScreen;
 import appeng.client.gui.me.patternaccess.PatternAccessTermScreen;
+import appeng.client.gui.me.wireless.TransferCardScreen;
+import appeng.client.gui.me.wireless.WirelessCraftingTermScreen;
+import appeng.client.gui.me.wireless.WirelessFilterScreen;
+import appeng.client.gui.me.wireless.WirelessTrashScreen;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.StyleManager;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.implementations.CellWorkbenchMenu;
 import appeng.menu.implementations.CondenserMenu;
 import appeng.menu.implementations.DriveMenu;
+import appeng.menu.implementations.DriveTerminalMenu;
 import appeng.menu.implementations.EnergyLevelEmitterMenu;
+import appeng.menu.implementations.FilterTerminalMenu;
 import appeng.menu.implementations.FormationPlaneMenu;
 import appeng.menu.implementations.IOBusMenu;
 import appeng.menu.implementations.IOPortMenu;
@@ -85,6 +94,7 @@ import appeng.menu.implementations.PatternProviderMenu;
 import appeng.menu.implementations.PriorityMenu;
 import appeng.menu.implementations.QNBMenu;
 import appeng.menu.implementations.QuartzKnifeMenu;
+import appeng.menu.implementations.ReplenisherMenu;
 import appeng.menu.implementations.SetStockAmountMenu;
 import appeng.menu.implementations.SkyChestMenu;
 import appeng.menu.implementations.SpatialAnchorMenu;
@@ -104,6 +114,13 @@ import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.networktool.NetworkStatusMenu;
 import appeng.menu.me.networktool.NetworkToolMenu;
+import appeng.menu.me.wireless.TransferCardMenu;
+import appeng.menu.me.wireless.WirelessDriveTermMenu;
+import appeng.menu.me.wireless.WirelessFilterMenu;
+import appeng.menu.me.wireless.WirelessFilterTermMenu;
+import appeng.menu.me.wireless.WirelessPatternAccessTermMenu;
+import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
+import appeng.menu.me.wireless.WirelessTrashMenu;
 
 /**
  * The server sends the client a menu identifier, which the client then maps onto a screen using {@link MenuScreens}.
@@ -132,6 +149,13 @@ public final class InitScreens {
         register(event, VibrationChamberMenu.TYPE, VibrationChamberScreen::new, "/screens/vibration_chamber.json");
         register(event, CondenserMenu.TYPE, CondenserScreen::new, "/screens/condenser.json");
         register(event, InterfaceMenu.TYPE, InterfaceScreen<InterfaceMenu>::new, "/screens/interface.json");
+        register(event, ReplenisherMenu.TYPE, ReplenisherScreen::new, "/screens/replenisher.json");
+        InitScreens.<FilterTerminalMenu, FilterTerminalScreen<FilterTerminalMenu>>register(
+                event, FilterTerminalMenu.TYPE, FilterTerminalScreen::new,
+                "/screens/filter_terminal.json");
+        InitScreens.<DriveTerminalMenu, DriveTerminalScreen<DriveTerminalMenu>>register(
+                event, DriveTerminalMenu.TYPE, DriveTerminalScreen::new,
+                "/screens/drive_terminal.json");
         register(event, IOBusMenu.EXPORT_TYPE, IOBusScreen::new, "/screens/export_bus.json");
         register(event, IOBusMenu.IMPORT_TYPE, IOBusScreen::new, "/screens/import_bus.json");
         register(event, IOPortMenu.TYPE, IOPortScreen::new, "/screens/io_port.json");
@@ -176,10 +200,26 @@ public final class InitScreens {
                 CraftingTermMenu.TYPE,
                 CraftingTermScreen::new,
                 "/screens/terminals/crafting_terminal.json");
-        InitScreens.<WirelessCraftingTermMenu, CraftingTermScreen<WirelessCraftingTermMenu>>register(event,
+        InitScreens.<WirelessCraftingTermMenu, WirelessCraftingTermScreen>register(event,
                 WirelessCraftingTermMenu.TYPE,
-                CraftingTermScreen::new,
-                "/screens/terminals/crafting_terminal.json");
+                WirelessCraftingTermScreen::new,
+                "/screens/wireless/crafting_terminal.json");
+        InitScreens.<WirelessPatternEncodingTermMenu, PatternEncodingTermScreen<WirelessPatternEncodingTermMenu>>register(
+                event, WirelessPatternEncodingTermMenu.TYPE, PatternEncodingTermScreen::new,
+                "/screens/terminals/pattern_encoding_terminal.json");
+        InitScreens.<WirelessPatternAccessTermMenu, PatternAccessTermScreen<WirelessPatternAccessTermMenu>>register(
+                event, WirelessPatternAccessTermMenu.TYPE, PatternAccessTermScreen::new,
+                "/screens/terminals/pattern_access_terminal.json");
+        InitScreens.<WirelessFilterTermMenu, FilterTerminalScreen<WirelessFilterTermMenu>>register(
+                event, WirelessFilterTermMenu.TYPE, FilterTerminalScreen::new,
+                "/screens/filter_terminal.json");
+        InitScreens.<WirelessDriveTermMenu, DriveTerminalScreen<WirelessDriveTermMenu>>register(
+                event, WirelessDriveTermMenu.TYPE, DriveTerminalScreen::new,
+                "/screens/drive_terminal.json");
+        register(event, WirelessFilterMenu.MAGNET_TYPE, WirelessFilterScreen::new, "/screens/wireless/filter.json");
+        register(event, TransferCardMenu.IMPORT_TYPE, TransferCardScreen::new, "/screens/wireless/transfer_card.json");
+        register(event, TransferCardMenu.EXPORT_TYPE, TransferCardScreen::new, "/screens/wireless/transfer_card.json");
+        register(event, WirelessTrashMenu.TYPE, WirelessTrashScreen::new, "/screens/wireless/trash.json");
         InitScreens.<PatternEncodingTermMenu, PatternEncodingTermScreen<PatternEncodingTermMenu>>register(event,
                 PatternEncodingTermMenu.TYPE,
                 PatternEncodingTermScreen::new,

@@ -21,6 +21,8 @@ package appeng.client.gui.me.crafting;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.network.chat.Component;
 
 import appeng.api.client.AEKeyRendering;
@@ -53,7 +55,23 @@ public class CraftConfirmTableRenderer extends AbstractTableRenderer<CraftingPla
             String amount = entry.getWhat().formatAmount(entry.getCraftAmount(), AmountFormat.SLOT);
             lines.add(GuiText.ToCraft.text(amount));
         }
+        var percentage = getUsedPercentage(entry);
+        if (percentage != null) {
+            lines.add(GuiText.UsedPercentage.text(percentage));
+        }
         return lines;
+    }
+
+    /**
+     * @return The share of the amount stored in the network that will be used, or null if nothing is used.
+     */
+    @Nullable
+    private static String getUsedPercentage(CraftingPlanSummaryEntry entry) {
+        if (entry.getStoredAmount() <= 0 || entry.getNetworkAmount() <= 0) {
+            return null;
+        }
+        double percentage = Math.min(100.0, 100.0 * entry.getStoredAmount() / entry.getNetworkAmount());
+        return percentage < 1 ? "<1%" : Math.round(percentage) + "%";
     }
 
     @Override
@@ -77,6 +95,10 @@ public class CraftConfirmTableRenderer extends AbstractTableRenderer<CraftingPla
         if (entry.getCraftAmount() > 0) {
             lines.add(GuiText.ToCraft
                     .text(entry.getWhat().formatAmount(entry.getCraftAmount(), AmountFormat.FULL)));
+        }
+        var percentage = getUsedPercentage(entry);
+        if (percentage != null) {
+            lines.add(GuiText.UsedPercentage.text(percentage));
         }
 
         return lines;

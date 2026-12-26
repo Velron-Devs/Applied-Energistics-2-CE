@@ -983,8 +983,8 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "Paramètres effacés.");
         add("chat.ae2.InvalidMachine", "Impossible de charger la configuration depuis un périphérique incompatible.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Configuration partiellement chargée : %s.");
-        add("chat.ae2.MissingUpgrades", "Pas assez de %s pour restaurer les améliorations ( %d manquant).");
-        add("chat.ae2.MissingBlankPatterns", "Pas assez de patron vide pour restaurer les patrons (%d manquant).");
+        add("chat.ae2.MissingUpgrades", "Pas assez de %s pour restaurer les améliorations ( %s manquant).");
+        add("chat.ae2.MissingBlankPatterns", "Pas assez de patron vide pour restaurer les patrons (%s manquant).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "configuration de l'inventaire");
         add("gui.ae2.RestoredGenericSettingPriority", "priorité");
         add("gui.ae2.RestoredGenericSettingSettings", "paramètres");
@@ -1032,7 +1032,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
                 "Les objets de stockage n'implémentent pas l'interface de la cellule de stockage !");
         add("chat.ae2.Plot", "Parcelle");
         add("chat.ae2.PlotID", "Numéro de la parcelle");
-        add("chat.ae2.PlotNotFound", "Parcelle introuvable : %d");
+        add("chat.ae2.PlotNotFound", "Parcelle introuvable : %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "Impossible de trouver une parcelle pour la position actuelle.");
         add("chat.ae2.ClickToShowDetails", "Cliquer pour voir les détails");
         add("chat.ae2.ClickToTeleport", "Cliquez pour vous téléporter sur le terrain");
@@ -1053,7 +1053,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Quand");
 
         add("chat.ae2.ChannelModeCurrent", "Mode de canal actuel : %s");
-        add("chat.ae2.ChannelModeSet", "Mode de canal réglé sur %s. %d Grilles mises à jour.");
+        add("chat.ae2.ChannelModeSet", "Mode de canal réglé sur %s. %s Grilles mises à jour.");
         add("chat.ae2.CompassTestSection", "Section [y=%d-%d] %d : %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "La commande ne peut être utilisée qu'en mode créatif.");
         add("chat.ae2.TestWorldNotInSuperflat", "Un monde de test ne peut être mis en place que dans un monde plat !");

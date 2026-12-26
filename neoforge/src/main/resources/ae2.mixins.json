@@ -12,7 +12,10 @@
     "ItemEntityMixin",
     "tests.StructureUtilsMixin",
     "tests.TestCommandMixin",
-    "StructureTemplateMixin"
+    "StructureRotationMixin",
+    "StructureTemplateMixin",
+    "WirelessRestockDropMixin",
+    "WirelessRestockGameModeMixin"
   ],
   "client": [
     "AbstractContainerScreenMixin",

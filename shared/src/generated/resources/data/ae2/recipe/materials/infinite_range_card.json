@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:advanced_card"
+    },
+    "b": {
+      "item": "ae2:wireless_booster"
+    },
+    "n": {
+      "item": "minecraft:nether_star"
+    },
+    "r": {
+      "item": "ae2:wireless_receiver"
+    }
+  },
+  "pattern": [
+    "bnb",
+    "rar",
+    "bnb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:infinite_range_card"
+  }
+}

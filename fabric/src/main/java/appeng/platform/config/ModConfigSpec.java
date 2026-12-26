@@ -13,13 +13,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Deque;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -220,6 +223,15 @@ public final class ModConfigSpec {
             return add(name, new EnumValue<>(defaultValue));
         }
 
+        /**
+         * @param example   Only used by NeoForge's config screen.
+         * @param validator Entries it refuses are left out.
+         */
+        public ConfigValue<List<? extends String>> defineListAllowEmpty(String name,
+                List<? extends String> defaultValue, Supplier<String> example, Predicate<Object> validator) {
+            return add(name, new StringListValue(defaultValue, validator));
+        }
+
         public ModConfigSpec build() {
             return new ModConfigSpec(List.copyOf(values));
         }
@@ -281,6 +293,36 @@ public final class ModConfigSpec {
         @Nullable
         String rangeComment() {
             return null;
+        }
+    }
+
+    private static final class StringListValue extends ConfigValue<List<? extends String>> {
+        private final Predicate<Object> validator;
+
+        StringListValue(List<? extends String> defaultValue, Predicate<Object> validator) {
+            super(defaultValue);
+            this.validator = validator;
+        }
+
+        @Override
+        protected List<? extends String> validate(List<? extends String> value) {
+            return value.stream().filter(validator).toList();
+        }
+
+        @Override
+        void setFromString(String raw) {
+            if (!raw.startsWith("[") || !raw.endsWith("]")) {
+                throw new IllegalArgumentException(raw);
+            }
+            value = validate(Arrays.stream(raw.substring(1, raw.length() - 1).split(","))
+                    .map(entry -> entry.replace("\"", "").strip())
+                    .filter(entry -> !entry.isEmpty())
+                    .toList());
+        }
+
+        @Override
+        String serialize() {
+            return value.stream().map(entry -> "\"" + entry + "\"").collect(Collectors.joining(", ", "[", "]"));
         }
     }
 

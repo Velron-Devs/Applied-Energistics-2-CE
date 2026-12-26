@@ -43,6 +43,7 @@ import appeng.integration.modules.itemlists.ItemPredicates;
 import appeng.menu.me.items.CraftingTermMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
+import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
 
@@ -73,6 +74,8 @@ public class AppEngEmiPlugin implements EmiPlugin {
         registry.addRecipeHandler(PatternEncodingTermMenu.TYPE,
                 new EmiEncodePatternHandler<>(PatternEncodingTermMenu.class));
         registry.addRecipeHandler(CraftingTermMenu.TYPE, new EmiUseCraftingRecipeHandler<>(CraftingTermMenu.class));
+        registry.addRecipeHandler(WirelessPatternEncodingTermMenu.TYPE,
+                new EmiEncodePatternHandler<>(WirelessPatternEncodingTermMenu.class));
         registry.addRecipeHandler(WirelessCraftingTermMenu.TYPE,
                 new EmiUseCraftingRecipeHandler<>(WirelessCraftingTermMenu.class));
 

@@ -84,11 +84,18 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         builtInBlockModel("crafting/16k_storage_formed");
         builtInBlockModel("crafting/64k_storage_formed");
         builtInBlockModel("crafting/256k_storage_formed");
+        for (var tier : AEBlocks.HIGH_CRAFTING_STORAGE.keySet()) {
+            builtInBlockModel("crafting/" + tier.idSuffix() + "_storage_formed");
+        }
 
         // Spatial pylon uses a normal model for the item, special model for block
         simpleBlock(AEBlocks.SPATIAL_PYLON.block(), models().getBuilder(modelPath(AEBlocks.SPATIAL_PYLON)));
         itemModels().cubeAll(modelPath(AEBlocks.SPATIAL_PYLON), makeId("block/spatial_pylon/spatial_pylon_item"));
 
+        simpleBlockAndItem(AEBlocks.CERTUS_QUARTZ_ORE);
+        simpleBlockAndItem(AEBlocks.DEEPSLATE_CERTUS_QUARTZ_ORE);
+        simpleBlockAndItem(AEBlocks.CHARGED_CERTUS_QUARTZ_ORE);
+        simpleBlockAndItem(AEBlocks.DEEPSLATE_CHARGED_CERTUS_QUARTZ_ORE);
         simpleBlockAndItem(AEBlocks.FLAWLESS_BUDDING_QUARTZ);
         simpleBlockAndItem(AEBlocks.FLAWED_BUDDING_QUARTZ);
         simpleBlockAndItem(AEBlocks.CHIPPED_BUDDING_QUARTZ);
@@ -102,6 +109,9 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         simpleBlockAndItem(AEBlocks.CONDENSER);
         simpleBlockAndItem(AEBlocks.ENERGY_ACCEPTOR);
         simpleBlockAndItem(AEBlocks.INTERFACE);
+        // TODO: Uses existing textures until the replenisher gets its own
+        simpleBlockAndItem(AEBlocks.REPLENISHER, models().cubeColumn(AEBlocks.REPLENISHER.id().getPath(),
+                AppEng.makeId("block/pattern_provider"), AppEng.makeId("block/interface")));
 
         simpleBlockAndItem(AEBlocks.DEBUG_ITEM_GEN, "block/debug/item_gen");
         simpleBlockAndItem(AEBlocks.DEBUG_PHANTOM_NODE, "block/debug/phantom_node");
@@ -115,6 +125,9 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         craftingModel(AEBlocks.CRAFTING_STORAGE_16K, "16k_storage");
         craftingModel(AEBlocks.CRAFTING_STORAGE_64K, "64k_storage");
         craftingModel(AEBlocks.CRAFTING_STORAGE_256K, "256k_storage");
+        // Placeholder textures until the tiers above 256k get their own
+        AEBlocks.HIGH_CRAFTING_STORAGE.forEach(
+                (tier, block) -> craftingModel(block, tier.idSuffix() + "_storage", "256k_storage"));
 
         simpleBlockAndItem(AEBlocks.CELL_WORKBENCH, models().cubeBottomTop(
                 modelPath(AEBlocks.CELL_WORKBENCH),
@@ -380,7 +393,11 @@ public class BlockModelProvider extends AE2BlockStateProvider {
     }
 
     private void craftingModel(BlockDefinition<?> block, String name) {
-        var blockModel = models().cubeAll("block/crafting/" + name, makeId("block/crafting/" + name));
+        craftingModel(block, name, name);
+    }
+
+    private void craftingModel(BlockDefinition<?> block, String name, String texture) {
+        var blockModel = models().cubeAll("block/crafting/" + name, makeId("block/crafting/" + texture));
         getVariantBuilder(block.block())
                 .partialState().with(AbstractCraftingUnitBlock.FORMED, false).setModels(
                         new ConfiguredModel(blockModel))

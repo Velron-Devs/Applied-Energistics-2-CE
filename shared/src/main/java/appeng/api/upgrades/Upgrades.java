@@ -97,8 +97,10 @@ public final class Upgrades {
             return 0;
         }
 
+        // Sky stone variants support the same upgrades as their base block or part
+        var baseItem = appeng.core.definitions.SkyStoneVariants.getBase(upgradableItem);
         for (var association : associations) {
-            if (association.upgradableItem() == upgradableItem.asItem()) {
+            if (association.upgradableItem() == baseItem) {
                 return association.maxCount();
             }
         }
@@ -163,7 +165,8 @@ public final class Upgrades {
      * item. Returns an empty list if there are no upgrades available for this item.
      */
     public static synchronized List<Component> getTooltipLinesForMachine(ItemLike upgradableItemLike) {
-        var upgradableItem = upgradableItemLike.asItem();
+        // Sky stone variants support the same upgrades as their base block or part
+        var upgradableItem = appeng.core.definitions.SkyStoneVariants.getBase(upgradableItemLike);
 
         var result = new ArrayList<Component>();
 

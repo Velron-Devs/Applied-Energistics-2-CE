@@ -27,6 +27,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
+import appeng.api.ids.AETags;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
@@ -70,6 +71,21 @@ public class InscriberRecipes extends AE2RecipeProvider {
                 AEItems.LOGIC_PROCESSOR,
                 Ingredient.of(ConventionTags.GOLD_INGOT));
 
+        // Processors of the storage tiers above 256k. Each one is pressed from the processor of the previous step.
+        highProcessor(consumer, "million_processor",
+                AEItems.MILLION_PROCESSOR_PRESS, AEItems.MILLION_PROCESSOR_PRINT, AEItems.MILLION_PROCESSOR,
+                Ingredient.of(AEItems.FLUIX_PEARL), AEItems.ENGINEERING_PROCESSOR);
+        highProcessor(consumer, "billion_processor",
+                AEItems.BILLION_PROCESSOR_PRESS, AEItems.BILLION_PROCESSOR_PRINT, AEItems.BILLION_PROCESSOR,
+                Ingredient.of(Items.NETHERITE_INGOT), AEItems.MILLION_PROCESSOR);
+        highProcessor(consumer, "trillion_processor",
+                AEItems.TRILLION_PROCESSOR_PRESS, AEItems.TRILLION_PROCESSOR_PRINT, AEItems.TRILLION_PROCESSOR,
+                Ingredient.of(AEItems.SINGULARITY), AEItems.BILLION_PROCESSOR);
+        highProcessor(consumer, "quintillion_processor",
+                AEItems.QUINTILLION_PROCESSOR_PRESS, AEItems.QUINTILLION_PROCESSOR_PRINT,
+                AEItems.QUINTILLION_PROCESSOR,
+                Ingredient.of(Items.NETHER_STAR), AEItems.TRILLION_PROCESSOR);
+
         // Crystal -> Dust Recipes
         InscriberRecipeBuilder.inscribe(ConventionTags.FLUIX_CRYSTAL, AEItems.FLUIX_DUST, 1)
                 .setMode(InscriberProcessType.INSCRIBE)
@@ -77,12 +93,39 @@ public class InscriberRecipes extends AE2RecipeProvider {
         InscriberRecipeBuilder.inscribe(ConventionTags.CERTUS_QUARTZ, AEItems.CERTUS_QUARTZ_DUST, 1)
                 .setMode(InscriberProcessType.INSCRIBE)
                 .save(consumer, AppEng.makeId("inscriber/certus_quartz_dust"));
+        InscriberRecipeBuilder.inscribe(AETags.CERTUS_QUARTZ_ORES, AEItems.CERTUS_QUARTZ_DUST, 2)
+                .setMode(InscriberProcessType.INSCRIBE)
+                .save(consumer, AppEng.makeId("inscriber/certus_quartz_dust_from_ore"));
         InscriberRecipeBuilder.inscribe(AEBlocks.SKY_STONE_BLOCK, AEItems.SKY_DUST, 1)
                 .setMode(InscriberProcessType.INSCRIBE)
                 .save(consumer, AppEng.makeId("inscriber/sky_stone_dust"));
         InscriberRecipeBuilder.inscribe(Items.ENDER_PEARL, AEItems.ENDER_DUST, 1)
                 .setMode(InscriberProcessType.INSCRIBE)
                 .save(consumer, AppEng.makeId("inscriber/ender_dust"));
+    }
+
+    private void highProcessor(RecipeOutput consumer,
+            String name,
+            ItemLike press,
+            ItemLike print,
+            ItemLike processor,
+            Ingredient printMaterial,
+            ItemLike previousProcessor) {
+        InscriberRecipeBuilder.inscribe(printMaterial, print, 1)
+                .setTop(Ingredient.of(press))
+                .setMode(InscriberProcessType.INSCRIBE)
+                .save(consumer, AppEng.makeId("inscriber/" + name + "_print"));
+
+        InscriberRecipeBuilder.inscribe(previousProcessor, processor, 1)
+                .setTop(Ingredient.of(print))
+                .setBottom(Ingredient.of(AEItems.SILICON_PRINT))
+                .setMode(InscriberProcessType.PRESS)
+                .save(consumer, AppEng.makeId("inscriber/" + name));
+
+        InscriberRecipeBuilder.inscribe(Items.IRON_BLOCK, press, 1)
+                .setTop(Ingredient.of(press))
+                .setMode(InscriberProcessType.INSCRIBE)
+                .save(consumer, AppEng.makeId("inscriber/" + name + "_press"));
     }
 
     private void processor(RecipeOutput consumer,

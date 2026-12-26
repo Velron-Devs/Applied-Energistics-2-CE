@@ -1,11 +1,61 @@
 {
   "parent": "ae2:main/storage_cell",
   "criteria": {
+    "pc_16b": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_16b"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "pc_16k": {
       "conditions": {
         "items": [
           {
             "items": "ae2:portable_item_cell_16k"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_16m": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_16m"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_16q": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_16q"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_16t": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_16t"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_1b": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_1b"
           }
         ]
       },
@@ -21,11 +71,91 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "pc_1m": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_1m"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_1q": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_1q"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_1t": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_1t"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_256b": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_256b"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "pc_256k": {
       "conditions": {
         "items": [
           {
             "items": "ae2:portable_item_cell_256k"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_256m": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_256m"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_256q": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_256q"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_256t": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_256t"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_4b": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_4b"
           }
         ]
       },
@@ -41,11 +171,81 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "pc_4m": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_4m"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_4q": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_4q"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_4t": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_4t"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_64b": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_64b"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "pc_64k": {
       "conditions": {
         "items": [
           {
             "items": "ae2:portable_item_cell_64k"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_64m": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_64m"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_64q": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_64q"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pc_64t": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:portable_item_cell_64t"
           }
         ]
       },
@@ -72,7 +272,27 @@
       "pc_4k",
       "pc_16k",
       "pc_64k",
-      "pc_256k"
+      "pc_256k",
+      "pc_1m",
+      "pc_4m",
+      "pc_16m",
+      "pc_64m",
+      "pc_256m",
+      "pc_1b",
+      "pc_4b",
+      "pc_16b",
+      "pc_64b",
+      "pc_256b",
+      "pc_1t",
+      "pc_4t",
+      "pc_16t",
+      "pc_64t",
+      "pc_256t",
+      "pc_1q",
+      "pc_4q",
+      "pc_16q",
+      "pc_64q",
+      "pc_256q"
     ]
   ],
   "sends_telemetry_event": true

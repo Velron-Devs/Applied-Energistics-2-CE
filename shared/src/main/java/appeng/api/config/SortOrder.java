@@ -24,5 +24,9 @@
 package appeng.api.config;
 
 public enum SortOrder {
-    NAME, AMOUNT, MOD
+    NAME, AMOUNT, MOD, ID, CRAFTABLE, RECENT,
+    /**
+     * Items bookmarked in JEI first. Only available while JEI is installed.
+     */
+    BOOKMARKS
 }

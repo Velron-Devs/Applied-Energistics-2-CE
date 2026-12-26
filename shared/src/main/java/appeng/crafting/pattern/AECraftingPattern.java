@@ -25,6 +25,8 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 import com.google.common.base.Preconditions;
@@ -33,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +45,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 
@@ -64,6 +69,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
     public static final int CRAFTING_GRID_SLOTS = CRAFTING_GRID_DIMENSION * CRAFTING_GRID_DIMENSION;
 
     private final AEItemKey definition;
+    private final Map<Integer, ResourceLocation> inputTags;
     public final boolean canSubstitute;
     public final boolean canSubstituteFluids;
     private final RecipeHolder<?> recipeHolder;
@@ -79,6 +85,28 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
      */
     @SuppressWarnings("unchecked")
     private final Map<Item, Boolean>[] isValidCache = new Map[9];
+    /**
+     * Whether the remainder of an item in a slot only depends on the item itself, and can therefore be cached for items
+     * without components. See {@link #USES_DEFAULT_REMAINDERS}.
+     */
+    private final boolean canCacheRemainders;
+
+    /**
+     * Whether a recipe class uses the default implementation of {@link Recipe#getRemainingItems}, which computes the
+     * remainder of every slot from the item in that slot alone.
+     */
+    private static final ClassValue<Boolean> USES_DEFAULT_REMAINDERS = new ClassValue<>() {
+        @Override
+        protected Boolean computeValue(Class<?> type) {
+            try {
+                // Overrides with a narrower parameter type are found too, since they generate a bridge method
+                var declaringClass = type.getMethod("getRemainingItems", RecipeInput.class).getDeclaringClass();
+                return declaringClass == Recipe.class || declaringClass == CraftingRecipe.class;
+            } catch (NoSuchMethodException e) {
+                return false;
+            }
+        }
+    };
 
     public AECraftingPattern(AEItemKey definition, Level level) {
         this.definition = definition;
@@ -91,6 +119,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
 
         this.canSubstitute = encodedPattern.canSubstitute();
         this.canSubstituteFluids = encodedPattern.canSubstituteFluids();
+        this.inputTags = PatternInputTags.get(definition);
         this.sparseInputs = getCraftingInputs(encodedPattern.inputs());
 
         // Find recipe
@@ -99,6 +128,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
             throw new IllegalArgumentException("Pattern references unknown recipe " + encodedPattern.recipeId());
         }
         this.recipe = (CraftingRecipe) recipeHolder.value();
+        this.canCacheRemainders = USES_DEFAULT_REMAINDERS.get(recipe.getClass());
 
         // Build frame and find output
         this.positionedPattern = makeCraftingInput();
@@ -114,21 +144,17 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         this.outputsArray = Collections.singletonList(Objects.requireNonNull(GenericStack.fromItemStack(this.output)));
 
         // Compress inputs
-        var condensedInputs = AEPatternHelper.condenseStacks(sparseInputs);
+        var condensedInputs = PatternInputTags.condense(sparseInputs, inputTags);
         this.inputs = new Input[condensedInputs.size()];
         for (int i = 0; i < 9; ++i) {
             sparseToCompressed[i] = -1;
         }
         for (int j = 0; j < condensedInputs.size(); ++j) {
             var condensedInput = condensedInputs.get(j);
-
-            for (int i = 0; i < 9; ++i) {
-                if (sparseInputs.get(i) != null && sparseInputs.get(i).what().equals(condensedInput.what())) {
-                    if (inputs[j] == null) {
-                        inputs[j] = new Input(i, condensedInput);
-                    }
-                    sparseToCompressed[i] = j;
-                }
+            var slots = condensedInput.slots();
+            inputs[j] = new Input(slots.get(0), condensedInput);
+            for (int slot : slots) {
+                sparseToCompressed[slot] = j;
             }
         }
     }
@@ -248,13 +274,27 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
 
     @Override
     public boolean isItemValid(int slot, AEItemKey key, Level level) {
-        if (!canSubstitute) {
+        var tag = inputTags.get(slot);
+        if (!canSubstitute && tag == null) {
             return sparseInputs.get(slot) == null && key == null
                     || sparseInputs.get(slot) != null && sparseInputs.get(slot).what().equals(key);
         }
 
         if (key == null) {
             return sparseInputs.get(slot) == null;
+        }
+
+        // Tag inputs only accept the encoded item and members of the tag which still satisfy the recipe
+        if (tag != null) {
+            if (sparseInputs.get(slot) == null) {
+                return false;
+            }
+            if (sparseInputs.get(slot).what().equals(key)) {
+                return true;
+            }
+            if (!PatternInputTags.isTagged(key, tag)) {
+                return false;
+            }
         }
 
         var result = getTestResult(slot, key);
@@ -280,7 +320,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
 
     private ItemStack getRecipeRemainder(int slot, AEItemKey key) {
         // Note: no need to call assemble again since we can assume that the item is valid!
-        // Consider making this more efficient in the future? (e.g. cache the produced remainders)
+        // The inputs cache the result where possible, see Input#getRemainingKey.
 
         // Fill frame
         var positioned = makeCraftingInputWithReplacedSlot(slot, key);
@@ -385,7 +425,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
             return ItemStack.EMPTY;
         }
 
-        if (canSubstitute && recipe.isSpecial()) {
+        if ((canSubstitute || !inputTags.isEmpty()) && recipe.isSpecial()) {
             // For special recipes, we need to test the recipe with assemble, unfortunately, since the output might
             // depend on the inputs in a way that can't be detected by changing one input at the time.
             var items = NonNullList.withSize(CRAFTING_GRID_DIMENSION * CRAFTING_GRID_DIMENSION, ItemStack.EMPTY);
@@ -542,6 +582,8 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
             tooltip.addProperty(GuiText.PatternTooltipFluidSubstitutions.text());
         }
 
+        PatternInputTags.addToTooltip(tooltip, sparseInputs, inputTags);
+
         if (flags.isAdvanced()) {
             tooltip.addProperty(Component.literal("Recipe"), Component.literal(recipeHolder.id().toString()));
         }
@@ -579,18 +621,37 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         return tooltip;
     }
 
-    private class Input implements IInput {
+    private class Input implements AEPatternInput {
         private final int slot;
         private final GenericStack[] possibleInputs;
         private final long multiplier;
+        /**
+         * Remainders of items without components, if the recipe allows caching them. This is also used by crafting
+         * calculations, which don't run on the server thread.
+         */
+        private final Map<Item, Optional<AEItemKey>> remainderCache = new ConcurrentHashMap<>();
 
-        private Input(int slot, GenericStack condensedInput) {
+        @Nullable
+        private final ResourceLocation tag;
+        /**
+         * All sparse slots that were merged into this input.
+         */
+        private final List<Integer> slots;
+
+        private Input(int slot, PatternInputTags.CondensedInput condensedInput) {
             this.slot = slot;
-            this.multiplier = condensedInput.amount();
+            this.multiplier = condensedInput.stack().amount();
+            this.tag = condensedInput.tag();
+            this.slots = condensedInput.slots();
 
-            var itemOrFluidInput = getItemOrFluidInput(slot, sparseInputs.get(slot));
+            // Tag inputs are never replaced by the fluid contained in them
+            var itemOrFluidInput = tag != null ? sparseInputs.get(slot)
+                    : getItemOrFluidInput(slot, sparseInputs.get(slot));
 
-            if (!canSubstitute) {
+            if (tag != null) {
+                this.possibleInputs = PatternInputTags.possibleInputs(new GenericStack(itemOrFluidInput.what(), 1),
+                        tag);
+            } else if (!canSubstitute) {
                 this.possibleInputs = new GenericStack[] { itemOrFluidInput };
             } else {
                 ItemStack[] matchingStacks = getRecipeIngredient(slot).getItems();
@@ -609,6 +670,12 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         }
 
         @Override
+        public boolean acceptsOnlyPrimaryInput() {
+            // See isValid, and the constructor for possibleInputs
+            return !canSubstitute && tag == null;
+        }
+
+        @Override
         public long getMultiplier() {
             return multiplier;
         }
@@ -617,6 +684,14 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         public boolean isValid(AEKey input, Level level) {
             if (input.matches(possibleInputs[0])) {
                 return true; // Exact match
+            } else if (tag != null && input instanceof AEItemKey itemKey) {
+                // Since slots with the same item are merged, the replacement has to be valid for all of them
+                for (int mergedSlot : slots) {
+                    if (!AECraftingPattern.this.isItemValid(mergedSlot, itemKey, level)) {
+                        return false;
+                    }
+                }
+                return true;
             } else if (canSubstitute() && input instanceof AEItemKey itemKey) {
                 return AECraftingPattern.this.isItemValid(slot, itemKey, level);
             } else {
@@ -627,10 +702,19 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         @Nullable
         @Override
         public AEKey getRemainingKey(AEKey template) {
-            if (template instanceof AEItemKey itemKey) {
+            if (!(template instanceof AEItemKey itemKey)) {
+                return null;
+            }
+            if (!canCacheRemainders || itemKey.hasComponents()) {
                 return AEItemKey.of(getRecipeRemainder(slot, itemKey));
             }
-            return null;
+
+            var remainder = remainderCache.get(itemKey.getItem());
+            if (remainder == null) {
+                remainder = Optional.ofNullable(AEItemKey.of(getRecipeRemainder(slot, itemKey)));
+                remainderCache.putIfAbsent(itemKey.getItem(), remainder);
+            }
+            return remainder.orElse(null);
         }
     }
 

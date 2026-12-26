@@ -126,4 +126,10 @@ public abstract class AENetworkedPoweredBlockEntity extends AEBasePoweredBlockEn
             injectExternalPower(PowerUnit.AE, CrankBlockEntity.POWER_PER_CRANK_TURN, Actionable.MODULATE);
         }
     }
+
+    @Override
+    protected void onBlockChanged() {
+        super.onBlockChanged();
+        getMainNode().setVisualRepresentation(getItemFromBlockEntity());
+    }
 }

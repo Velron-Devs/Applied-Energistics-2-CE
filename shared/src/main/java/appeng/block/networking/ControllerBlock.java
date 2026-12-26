@@ -23,8 +23,12 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -34,12 +38,15 @@ import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
+import appeng.api.util.AEColor;
+import appeng.api.util.DimensionalBlockPos;
 import appeng.block.AEBaseEntityBlock;
 import appeng.blockentity.networking.ControllerBlockEntity;
-import appeng.core.definitions.AEBlocks;
+import appeng.items.tools.powered.ColorApplicatorItem;
 import appeng.menu.MenuOpener;
 import appeng.menu.locator.MenuLocators;
 import appeng.menu.me.networktool.NetworkStatusMenu;
+import appeng.util.Platform;
 
 public class ControllerBlock extends AEBaseEntityBlock<ControllerBlockEntity> {
 
@@ -143,7 +150,35 @@ public class ControllerBlock extends AEBaseEntityBlock<ControllerBlockEntity> {
         // Do NOT query block entity:
         // - in Spatial IO movement, block entity might have been removed but block might still be there
         // - if we call getBlockEntity a new block entity will be loaded even though it has already been removed (bad!)
-        return level.getBlockState(new BlockPos(x, y, z)).is(AEBlocks.CONTROLLER.block());
+        // Regular and sky stone controllers connect to each other
+        return level.getBlockState(new BlockPos(x, y, z)).getBlock() instanceof ControllerBlock;
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack heldItem, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hit) {
+        // Let the color applicator paint the controller instead of opening the network status screen
+        if (heldItem.getItem() instanceof ColorApplicatorItem) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (heldItem.getItem() instanceof DyeItem dyeItem
+                && level.getBlockEntity(pos) instanceof ControllerBlockEntity be) {
+            if (!Platform.hasPermissions(new DimensionalBlockPos(level, pos), player)) {
+                return ItemInteractionResult.FAIL;
+            }
+
+            for (var color : AEColor.values()) {
+                if (color.dye == dyeItem.getDyeColor()) {
+                    if (!level.isClientSide && be.recolourBlock(hit.getDirection(), color, player)) {
+                        heldItem.consume(1, player);
+                    }
+                    return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                }
+            }
+        }
+
+        return super.useItemOn(heldItem, state, level, pos, player, hand, hit);
     }
 
     @Override

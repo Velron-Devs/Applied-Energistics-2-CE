@@ -965,8 +965,8 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SavedSettings", "Setări salvate cu succes.");
         add("chat.ae2.ResetSettings", "Configurația dispozitivului nou a fost creată și copiată în cardul de memorie.");
         add("chat.ae2.SettingCleared", "Cartelă de memorie ștearsă.");
-        add("chat.ae2.MissingUpgrades", "Nu este suficient %s pentru a restaura upgrade-urile (lipsesc %d).");
-        add("chat.ae2.MissingBlankPatterns", "Nu este suficient model gol pentru a restaura modele (lipsesc %d).");
+        add("chat.ae2.MissingUpgrades", "Nu este suficient %s pentru a restaura upgrade-urile (lipsesc %s).");
+        add("chat.ae2.MissingBlankPatterns", "Nu este suficient model gol pentru a restaura modele (lipsesc %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "configurare inventar");
         add("gui.ae2.RestoredGenericSettingPriority", "prioritate");
         add("gui.ae2.RestoredGenericSettingSettings", "setări");
@@ -1004,7 +1004,7 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "Elementele celulei de stocare nu implementează interfața celulară de stocare!");
         add("chat.ae2.Plot", "Loc");
         add("chat.ae2.PlotID", "ID Plot");
-        add("chat.ae2.PlotNotFound", "Plot negăsit: %d");
+        add("chat.ae2.PlotNotFound", "Plot negăsit: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "Nu s-a putut găsi un grafic pentru poziția curentă.");
         add("chat.ae2.ClickToShowDetails", "Click pentru a afișa detaliile");
         add("chat.ae2.ClickToTeleport", "Click pentru a te teleporta la grafic");
@@ -1025,7 +1025,7 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Când");
 
         add("chat.ae2.ChannelModeCurrent", "Mod canal curent: %s");
-        add("chat.ae2.ChannelModeSet", "Mod canal setat la %s. Actualizat %d grids.");
+        add("chat.ae2.ChannelModeSet", "Mod canal setat la %s. Actualizat %s grids.");
         add("chat.ae2.CompassTestSection", "Secțiunea [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Comanda poate fi folosită doar în modul creativ.");
         add("chat.ae2.TestWorldNotInSuperflat", "O lume de testare poate fi configurată doar într-o lume Superplană!");

@@ -1,0 +1,7 @@
+{
+  "type": "ae2:storage_cell_upgrade",
+  "input_cell": "ae2:item_storage_cell_4q",
+  "input_component": "ae2:cell_component_16q",
+  "result_cell": "ae2:item_storage_cell_16q",
+  "result_component": "ae2:cell_component_4q"
+}

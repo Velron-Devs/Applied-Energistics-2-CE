@@ -623,7 +623,7 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
             return;
         }
 
-        long amount = fillAll ? Long.MAX_VALUE : what.getAmountPerUnit();
+        long amount = fillAll ? Long.MAX_VALUE : appeng.resourcecells.SimpleKeyType.clickAmount(what);
         boolean filled = false;
         int maxIterations = fillAll ? MAX_CONTAINER_TRANSFER_ITERATIONS : 1;
 
@@ -680,7 +680,7 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
         }
 
         var what = content.what();
-        long amount = emptyAll ? Long.MAX_VALUE : what.getAmountPerUnit();
+        long amount = emptyAll ? Long.MAX_VALUE : appeng.resourcecells.SimpleKeyType.clickAmount(what);
         int maxIterations = emptyAll ? MAX_CONTAINER_TRANSFER_ITERATIONS : 1;
         boolean emptied = false;
 

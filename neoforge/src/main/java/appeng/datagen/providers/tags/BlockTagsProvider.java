@@ -65,6 +65,14 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
                         AEBlocks.CRAFTING_MONITOR.block(), AEBlocks.CRAFTING_UNIT.block(),
                         AEBlocks.CRAFTING_ACCELERATOR.block())
                 .addOptionalTag(ConventionTags.GLASS_BLOCK.location());
+        for (var block : AEBlocks.HIGH_CRAFTING_STORAGE.values()) {
+            tag(AETags.FACADE_BLOCK_WHITELIST).add(block.block());
+        }
+        tag(AETags.FACADE_BLOCK_WHITELIST).add(AEBlocks.SKY_STONE_CONTROLLER.block(),
+                AEBlocks.SKY_STONE_CRAFTING_STORAGE_1K.block(), AEBlocks.SKY_STONE_CRAFTING_STORAGE_4K.block(),
+                AEBlocks.SKY_STONE_CRAFTING_STORAGE_16K.block(), AEBlocks.SKY_STONE_CRAFTING_STORAGE_64K.block(),
+                AEBlocks.SKY_STONE_CRAFTING_STORAGE_256K.block(), AEBlocks.SKY_STONE_CRAFTING_MONITOR.block(),
+                AEBlocks.SKY_STONE_CRAFTING_UNIT.block(), AEBlocks.SKY_STONE_CRAFTING_ACCELERATOR.block());
         tag(AETags.GROWTH_ACCELERATABLE)
                 // TODO: Should all be in some conventional tag
                 .add(Blocks.BAMBOO_SAPLING, Blocks.BAMBOO, Blocks.SUGAR_CANE, Blocks.SUGAR_CANE, Blocks.VINE,
@@ -85,6 +93,16 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
                 .add(AEBlocks.LARGE_QUARTZ_BUD.block());
         tag(ConventionTags.CLUSTERS_BLOCKS)
                 .add(AEBlocks.QUARTZ_CLUSTER.block());
+
+        tag(AETags.CERTUS_QUARTZ_ORE_BLOCKS)
+                .add(AEBlocks.CERTUS_QUARTZ_ORE.block(),
+                        AEBlocks.DEEPSLATE_CERTUS_QUARTZ_ORE.block(),
+                        AEBlocks.CHARGED_CERTUS_QUARTZ_ORE.block(),
+                        AEBlocks.DEEPSLATE_CHARGED_CERTUS_QUARTZ_ORE.block());
+        tag(Tags.Blocks.ORES)
+                .addTag(AETags.CERTUS_QUARTZ_ORE_BLOCKS);
+        tag(BlockTags.NEEDS_IRON_TOOL)
+                .addTag(AETags.CERTUS_QUARTZ_ORE_BLOCKS);
 
         tag(ConventionTags.CERTUS_QUARTZ_STORAGE_BLOCK_BLOCK)
                 .add(AEBlocks.QUARTZ_BLOCK.block());
@@ -109,7 +127,8 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
         tag(ConventionTags.GLASS_BLOCK).add(AEBlocks.QUARTZ_GLASS.block(), AEBlocks.QUARTZ_VIBRANT_GLASS.block());
 
         // Fixtures should cause walls to have posts
-        tag(BlockTags.WALL_POST_OVERRIDE).add(AEBlocks.QUARTZ_FIXTURE.block(), AEBlocks.LIGHT_DETECTOR.block());
+        tag(BlockTags.WALL_POST_OVERRIDE).add(AEBlocks.QUARTZ_FIXTURE.block(),
+                AEBlocks.SKY_STONE_QUARTZ_FIXTURE.block(), AEBlocks.LIGHT_DETECTOR.block());
 
         addEffectiveTools();
     }

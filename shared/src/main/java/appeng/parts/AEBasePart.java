@@ -326,7 +326,7 @@ public abstract class AEBasePart
 
         if (mode == SettingsFrom.MEMORY_CARD) {
             MemoryCardItem.exportGenericSettings(this, builder);
-            builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE, getPartItem().asItem().getDescription());
+            builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE, MemoryCardItem.getSettingsSourceName(getPartItem()));
         }
     }
 
@@ -345,7 +345,8 @@ public abstract class AEBasePart
             return false;
         }
 
-        Item partItem = getPartItem().asItem();
+        // Sky stone variants share the settings of their base variant
+        Item partItem = appeng.core.definitions.SkyStoneVariants.getBase(getPartItem());
 
         // Blocks and parts share the same soul!
         if (AEParts.INTERFACE.asItem() == partItem) {
@@ -354,7 +355,7 @@ public abstract class AEBasePart
             partItem = AEBlocks.PATTERN_PROVIDER.asItem();
         }
 
-        var name = partItem.getDescription();
+        var name = MemoryCardItem.getSettingsSourceName(partItem);
 
         if (InteractionUtil.isInAlternateUseMode(player)) {
             var settings = exportSettings(SettingsFrom.MEMORY_CARD);
@@ -377,6 +378,9 @@ public abstract class AEBasePart
 
     @Override
     public boolean onUseItemOn(ItemStack heldItem, Player player, InteractionHand hand, Vec3 pos) {
+        if (appeng.helpers.SkyStoneVariantConversion.tryConvertPart(this, heldItem, player)) {
+            return true;
+        }
         if (useMemoryCard(heldItem, player)) {
             return true;
         }

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:advanced_card"
+    },
+    "c": {
+      "item": "ae2:calculation_processor"
+    },
+    "e": {
+      "item": "ae2:engineering_processor"
+    },
+    "r": {
+      "item": "minecraft:redstone_block"
+    },
+    "x": {
+      "item": "ae2:import_bus"
+    }
+  },
+  "pattern": [
+    "ere",
+    "xra",
+    "crc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:import_card"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:charged_certus_quartz_crystal"
+    },
+    "f": {
+      "item": "ae2:flawed_budding_quartz"
+    },
+    "n": {
+      "item": "minecraft:nether_star"
+    },
+    "q": {
+      "item": "ae2:quartz_block"
+    }
+  },
+  "pattern": [
+    "cnc",
+    "qfq",
+    "cqc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:flawless_budding_quartz"
+  }
+}

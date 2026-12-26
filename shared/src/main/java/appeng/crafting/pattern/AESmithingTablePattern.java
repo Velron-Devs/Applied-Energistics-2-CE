@@ -20,6 +20,7 @@ package appeng.crafting.pattern;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import com.google.common.base.Preconditions;
@@ -59,6 +60,7 @@ public class AESmithingTablePattern implements IPatternDetails, IMolecularAssemb
     private static final int ADDITION_CRAFTING_GRID_SLOT = 5;
 
     private final AEItemKey definition;
+    private final Map<Integer, ResourceLocation> inputTags;
     public final boolean canSubstitute;
     private final ResourceLocation recipeId;
     private final SmithingRecipe recipe;
@@ -83,6 +85,7 @@ public class AESmithingTablePattern implements IPatternDetails, IMolecularAssemb
         this.base = Objects.requireNonNull(AEItemKey.of(encodedPattern.base()), "base");
         this.addition = Objects.requireNonNull(AEItemKey.of(encodedPattern.addition()), "addition");
         this.canSubstitute = encodedPattern.canSubstitute();
+        this.inputTags = PatternInputTags.get(definition);
 
         // Find recipe
         this.recipeId = encodedPattern.recipeId();
@@ -197,7 +200,24 @@ public class AESmithingTablePattern implements IPatternDetails, IMolecularAssemb
             return false;
         }
 
-        if (!canSubstitute) {
+        var tag = inputTags.get(gridSlot - TEMPLATE_CRAFTING_GRID_SLOT);
+        if (tag != null) {
+            var encoded = switch (gridSlot) {
+                case TEMPLATE_CRAFTING_GRID_SLOT -> template;
+                case BASE_CRAFTING_GRID_SLOT -> base;
+                case ADDITION_CRAFTING_GRID_SLOT -> addition;
+                default -> null;
+            };
+            if (encoded == null) {
+                return false;
+            }
+            if (encoded.equals(key)) {
+                return true;
+            }
+            if (!PatternInputTags.isTagged(key, tag)) {
+                return false;
+            }
+        } else if (!canSubstitute) {
             if (gridSlot == TEMPLATE_CRAFTING_GRID_SLOT) {
                 return template.equals(key);
             } else if (gridSlot == BASE_CRAFTING_GRID_SLOT) {
@@ -282,6 +302,8 @@ public class AESmithingTablePattern implements IPatternDetails, IMolecularAssemb
     public PatternDetailsTooltip getTooltip(Level level, TooltipFlag flags) {
         var tooltip = new PatternDetailsTooltip(PatternDetailsTooltip.OUTPUT_TEXT_CRAFTS);
         tooltip.addInputsAndOutputs(this);
+        PatternInputTags.addToTooltip(tooltip, List.of(new GenericStack(template, 1), new GenericStack(base, 1),
+                new GenericStack(addition, 1)), inputTags);
         if (flags.isAdvanced()) {
             tooltip.addProperty(Component.literal("Recipe"), Component.literal(recipeId.toString()));
         }
@@ -313,10 +335,16 @@ public class AESmithingTablePattern implements IPatternDetails, IMolecularAssemb
         private final GenericStack[] possibleInputs;
         private final int gridSlot;
 
+        @Nullable
+        private final ResourceLocation tag;
+
         private Input(AEItemKey what, Ingredient recipeIngredient, int gridSlot) {
             this.gridSlot = gridSlot;
+            this.tag = inputTags.get(gridSlot - TEMPLATE_CRAFTING_GRID_SLOT);
 
-            if (!canSubstitute) {
+            if (tag != null) {
+                this.possibleInputs = PatternInputTags.possibleInputs(new GenericStack(what, 1), tag);
+            } else if (!canSubstitute) {
                 this.possibleInputs = new GenericStack[] { new GenericStack(what, 1) };
             } else {
                 ItemStack[] matchingStacks = recipeIngredient.getItems();
@@ -343,7 +371,7 @@ public class AESmithingTablePattern implements IPatternDetails, IMolecularAssemb
         public boolean isValid(AEKey input, Level level) {
             if (input.matches(possibleInputs[0])) {
                 return true; // Exact match
-            } else if (canSubstitute() && input instanceof AEItemKey itemKey) {
+            } else if ((canSubstitute() || tag != null) && input instanceof AEItemKey itemKey) {
                 return AESmithingTablePattern.this.isItemValid(gridSlot, itemKey, level);
             } else {
                 return false;

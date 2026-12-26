@@ -49,8 +49,14 @@ public class IOBusMenu extends UpgradeableMenu<IOBusPart> implements KeyTypeSele
     @GuiSync(20)
     public SyncedKeyTypes importKeyTypes = new SyncedKeyTypes();
 
+    private static final String ACTION_SET_TAG_FILTER = "setTagFilter";
+
+    @GuiSync(21)
+    public String tagFilter = "";
+
     public IOBusMenu(MenuType<?> menuType, int id, Inventory ip, IOBusPart host) {
         super(menuType, id, ip, host);
+        registerClientAction(ACTION_SET_TAG_FILTER, String.class, this::setTagFilter);
     }
 
     @Override
@@ -70,9 +76,26 @@ public class IOBusMenu extends UpgradeableMenu<IOBusPart> implements KeyTypeSele
         super.broadcastChanges();
 
         if (isServerSide()) {
+            if (getHost() instanceof ExportBusPart exportBus) {
+                tagFilter = exportBus.getTagFilter();
+            }
+
             if (getHost() instanceof KeyTypeSelectionHost selectionHost) {
                 importKeyTypes = new SyncedKeyTypes(selectionHost.getKeyTypeSelection().enabled());
             }
+        }
+    }
+
+    public boolean supportsTagFilter() {
+        return getHost() instanceof ExportBusPart;
+    }
+
+    public void setTagFilter(String filter) {
+        if (isClientSide()) {
+            this.tagFilter = filter;
+            sendClientAction(ACTION_SET_TAG_FILTER, filter);
+        } else if (getHost() instanceof ExportBusPart exportBus) {
+            exportBus.setTagFilter(filter);
         }
     }
 

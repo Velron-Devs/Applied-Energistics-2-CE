@@ -105,7 +105,12 @@ public final class InscriberTESR implements BlockEntityRenderer<InscriberBlockEn
         final float TwoPx = 2.0f / 16.0f;
         final float base = 0.4f;
 
-        final TextureAtlasSprite tas = TEXTURE_INSIDE.sprite();
+        var insideSprite = TEXTURE_INSIDE.sprite();
+        if (appeng.core.definitions.SkyStoneVariants
+                .isSkyStoneVariant(blockEntity.getBlockState().getBlock())) {
+            insideSprite = appeng.client.render.SkyStoneModels.remap(insideSprite);
+        }
+        final TextureAtlasSprite tas = insideSprite;
 
         VertexConsumer buffer = buffers.getBuffer(RenderType.solid());
 

@@ -3,7 +3,6 @@ package appeng.init;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -33,7 +32,10 @@ public class InitVillager {
     public static final ResourceLocation ID = AppEng.makeId("fluix_researcher");
 
     public static PoiType POI_TYPE = new PoiType(
-            Set.copyOf(AEBlocks.CHARGER.block().getStateDefinition().getPossibleStates()), 1, 1);
+            java.util.stream.Stream.of(AEBlocks.CHARGER, AEBlocks.SKY_STONE_CHARGER)
+                    .flatMap(charger -> charger.block().getStateDefinition().getPossibleStates().stream())
+                    .collect(java.util.stream.Collectors.toUnmodifiableSet()),
+            1, 1);
     public static final ResourceKey<PoiType> POI_KEY = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, ID);
 
     public static final VillagerProfession PROFESSION = new VillagerProfession(ID.toString(), e -> e.is(POI_KEY),

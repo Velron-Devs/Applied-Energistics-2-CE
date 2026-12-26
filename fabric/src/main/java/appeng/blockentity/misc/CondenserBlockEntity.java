@@ -102,7 +102,7 @@ public class CondenserBlockEntity extends AEBaseInvBlockEntity implements IConfi
         final ItemStack is = this.storageSlot.getStackInSlot(0);
         if (!is.isEmpty() && is.getItem() instanceof IStorageComponent sc) {
             if (sc.isStorageComponent(is)) {
-                return sc.getBytes(is) * BYTE_MULTIPLIER;
+                return sc.getBytesLong(is) * (double) BYTE_MULTIPLIER;
             }
         }
         return 0;

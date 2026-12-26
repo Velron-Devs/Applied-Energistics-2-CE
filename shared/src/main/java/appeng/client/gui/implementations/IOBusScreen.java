@@ -18,6 +18,10 @@
 
 package appeng.client.gui.implementations;
 
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -28,12 +32,14 @@ import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
 import appeng.api.util.KeyTypeSelectionHost;
 import appeng.client.gui.style.ScreenStyle;
+import appeng.client.gui.widgets.AETextField;
 import appeng.client.gui.widgets.KeyTypeSelectionButton;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.menu.implementations.IOBusMenu;
+import appeng.util.TagExpression;
 
 public class IOBusScreen extends UpgradeableScreen<IOBusMenu> {
 
@@ -41,6 +47,8 @@ public class IOBusScreen extends UpgradeableScreen<IOBusMenu> {
     private final SettingToggleButton<FuzzyMode> fuzzyMode;
     private final SettingToggleButton<YesNo> craftMode;
     private final SettingToggleButton<SchedulingMode> schedulingMode;
+    @Nullable
+    private final AETextField tagFilter;
 
     public IOBusScreen(IOBusMenu menu, Inventory playerInventory, Component title,
             ScreenStyle style) {
@@ -70,11 +78,34 @@ public class IOBusScreen extends UpgradeableScreen<IOBusMenu> {
         } else {
             this.schedulingMode = null;
         }
+
+        if (menu.supportsTagFilter()) {
+            this.tagFilter = widgets.addTextField("tagFilter");
+            this.tagFilter.setMaxLength(TagExpression.MAX_LENGTH);
+            this.tagFilter.setPlaceholder(GuiText.TagFilterPlaceholder.text());
+            this.tagFilter.setTooltipMessage(List.of(GuiText.TagFilterTooltip.text()));
+            this.tagFilter.setResponder(this::onTagFilterChanged);
+        } else {
+            this.tagFilter = null;
+        }
+    }
+
+    private void onTagFilterChanged(String value) {
+        var valid = value.isBlank() || TagExpression.parse(value) != null;
+        this.tagFilter.setTextColor(valid ? 0xFFFFFF : 0xFF5555);
+        if (!value.equals(menu.tagFilter)) {
+            menu.setTagFilter(value);
+        }
     }
 
     @Override
     protected void updateBeforeRender() {
         super.updateBeforeRender();
+
+        if (this.tagFilter != null && !this.tagFilter.isFocused()
+                && !this.tagFilter.getValue().equals(menu.tagFilter)) {
+            this.tagFilter.setValue(menu.tagFilter);
+        }
 
         this.redstoneMode.set(menu.getRedStoneMode());
         this.redstoneMode.setVisibility(menu.hasUpgrade(AEItems.REDSTONE_CARD));

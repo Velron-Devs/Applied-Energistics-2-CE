@@ -24,15 +24,21 @@ import org.apache.commons.lang3.mutable.MutableObject;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
-import appeng.api.features.HotkeyAction;
+import appeng.api.features.Locatables;
+import appeng.api.ids.AEComponents;
+import appeng.api.implementations.blockentities.IViewCellStorage;
 import appeng.api.implementations.blockentities.IWirelessAccessPoint;
 import appeng.api.implementations.menuobjects.IPortableTerminal;
 import appeng.api.implementations.menuobjects.ItemMenuHost;
+import appeng.api.inventories.ISegmentedInventory;
+import appeng.api.inventories.InternalInventory;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.security.IActionHost;
@@ -46,6 +52,7 @@ import appeng.api.util.KeyTypeSelection;
 import appeng.api.util.KeyTypeSelectionHost;
 import appeng.blockentity.networking.WirelessAccessPointBlockEntity;
 import appeng.core.AEConfig;
+import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.PlayerMessages;
 import appeng.items.contents.StackDependentSupplier;
@@ -54,9 +61,10 @@ import appeng.me.helpers.PlayerSource;
 import appeng.me.storage.NullInventory;
 import appeng.menu.ISubMenu;
 import appeng.menu.locator.ItemMenuHostLocator;
+import appeng.wireless.WirelessInventories;
 
 public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends ItemMenuHost<T>
-        implements IPortableTerminal, IActionHost, KeyTypeSelectionHost {
+        implements IPortableTerminal, IActionHost, KeyTypeSelectionHost, IViewCellStorage, ISegmentedInventory {
 
     private final BiConsumer<Player, ISubMenu> returnToMainMenu;
     @Nullable
@@ -71,14 +79,29 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
     protected double currentRemainingRange = Double.MIN_VALUE;
     private final MEStorage storage;
     private ILinkStatus linkStatus = ILinkStatus.ofDisconnected();
+    /**
+     * Node of the quantum bridge used when no access point is in range, see the quantum bridge card.
+     */
+    @Nullable
+    private IGridNode quantumNode;
+    @Nullable
+    private Component quantumError;
+    private final InternalInventory singularityInventory;
+    private final InternalInventory viewCellInventory;
 
     public WirelessTerminalMenuHost(T item, Player player, ItemMenuHostLocator locator,
             BiConsumer<Player, ISubMenu> returnToMainMenu) {
         super(item, player, locator);
         this.returnToMainMenu = returnToMainMenu;
 
-        this.storage = new SupplierStorage(new StackDependentSupplier<>(
-                this::getItemStack, this::getStorageFromStack));
+        var linkedStorage = new StackDependentSupplier<>(this::getItemStack, this::getStorageFromStack);
+        this.storage = new SupplierStorage(() -> quantumNode != null
+                ? quantumNode.getGrid().getStorageService().getInventory()
+                : linkedStorage.get());
+        this.singularityInventory = WirelessInventories.create(this::getItemStack, AEComponents.WIRELESS_SINGULARITY,
+                1, 1, player.level().isClientSide());
+        this.viewCellInventory = WirelessInventories.create(this::getItemStack, AEComponents.WIRELESS_VIEW_CELLS,
+                5, 1, player.level().isClientSide());
 
         updateConnectedAccessPoint();
         updateLinkStatus();
@@ -134,7 +157,80 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
         if (this.currentAccessPoint != null) {
             return this.currentAccessPoint.getActionableNode();
         }
+        return this.quantumNode;
+    }
+
+    public InternalInventory getSingularityInventory() {
+        return singularityInventory;
+    }
+
+    @Override
+    public InternalInventory getViewCellStorage() {
+        return viewCellInventory;
+    }
+
+    @Nullable
+    @Override
+    public InternalInventory getSubInventory(ResourceLocation id) {
         return null;
+    }
+
+    private void updateQuantumLink() {
+        this.quantumNode = null;
+        this.quantumError = null;
+
+        if (isClientSide() || this.currentAccessPoint != null
+                || !getUpgrades().isInstalled(AEItems.QUANTUM_BRIDGE_CARD)) {
+            return;
+        }
+
+        var singularity = getItemStack()
+                .getOrDefault(AEComponents.WIRELESS_SINGULARITY, ItemContainerContents.EMPTY)
+                .copyOne();
+        var frequency = singularity.get(AEComponents.ENTANGLED_SINGULARITY_ID);
+        if (frequency == null) {
+            this.quantumError = PlayerMessages.WirelessNoSingularity.text();
+            return;
+        }
+
+        var level = getPlayer().level();
+        var bridge = Locatables.quantumNetworkBridges().get(level, frequency);
+        if (bridge == null) {
+            bridge = Locatables.quantumNetworkBridges().get(level, -frequency);
+        }
+        var node = bridge != null ? bridge.getActionableNode() : null;
+        if (node == null) {
+            this.quantumError = PlayerMessages.WirelessNoQuantumBridge.text();
+            return;
+        }
+
+        var linkedGrid = getLinkedGrid(getItemStack());
+        if (linkedGrid != null && linkedGrid != node.getGrid()) {
+            this.quantumError = PlayerMessages.WirelessNetworkMismatch.text();
+        } else if (!node.getGrid().getEnergyService().isNetworkPowered()) {
+            this.quantumError = PlayerMessages.WirelessBridgeNotPowered.text();
+        } else {
+            this.quantumNode = node;
+        }
+    }
+
+    /**
+     * Charges the terminal from the network while it is connected through a quantum bridge, without draining the
+     * network below half of its capacity.
+     */
+    private void rechargeFromQuantumLink() {
+        if (quantumNode == null) {
+            return;
+        }
+        var stack = getItemStack();
+        double missing = getItem().getAEMaxPower(stack) - getItem().getAECurrentPower(stack);
+        var energy = quantumNode.getGrid().getEnergyService();
+        double spare = energy.getStoredPower() - energy.getMaxStoredPower() / 2;
+        double amount = Math.min(Math.min(missing, spare), getItem().getChargeRate(stack));
+        if (amount >= 1) {
+            var extracted = energy.extractAEPower(amount, Actionable.MODULATE, PowerMultiplier.ONE);
+            getItem().injectAEPower(stack, extracted, Actionable.MODULATE);
+        }
     }
 
     protected void updateConnectedAccessPoint() {
@@ -171,6 +267,7 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
             this.currentRemainingRange = Math.sqrt(bestSqRemainingRange);
         }
 
+        updateQuantumLink();
     }
 
     /**
@@ -182,15 +279,23 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
 
         var dc = wap.getLocation();
 
+        // Set by the card in the access point. The dimensional card includes the range of the infinite range card
+        boolean unlimited = wap instanceof WirelessAccessPointBlockEntity accessPoint && accessPoint.hasRangeCard();
+        boolean dimensional = wap instanceof WirelessAccessPointBlockEntity accessPoint
+                && accessPoint.hasDimensionalCard();
+
         if (dc.getLevel() == this.getPlayer().level()) {
             var offX = dc.getPos().getX() - this.getPlayer().getX();
             var offY = dc.getPos().getY() - this.getPlayer().getY();
             var offZ = dc.getPos().getZ() - this.getPlayer().getZ();
 
             double r = offX * offX + offY * offY + offZ * offZ;
-            if (r < rangeLimit && wap.isActive()) {
-                return new AccessPointSignal(r, rangeLimit - r);
+            if ((r < rangeLimit || unlimited) && wap.isActive()) {
+                // Beyond its range, the terminal uses no more power than at the edge of it
+                return new AccessPointSignal(Math.min(r, rangeLimit), Math.max(0, rangeLimit - r));
             }
+        } else if (dimensional && wap.isActive()) {
+            return new AccessPointSignal(rangeLimit, 0);
         }
 
         return new AccessPointSignal(Double.MAX_VALUE, Double.MIN_VALUE);
@@ -202,6 +307,7 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
     @Override
     public void tick() {
         updateConnectedAccessPoint();
+        rechargeFromQuantumLink();
         consumeIdlePower(Actionable.MODULATE);
         updateLinkStatus();
     }
@@ -213,8 +319,10 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
         // Update the link status after checking for range + power
         if (!consumeIdlePower(Actionable.SIMULATE)) {
             this.linkStatus = ILinkStatus.ofDisconnected(GuiText.OutOfPower.text());
-        } else if (currentAccessPoint != null) {
+        } else if (currentAccessPoint != null || quantumNode != null) {
             this.linkStatus = ILinkStatus.ofConnected();
+        } else if (quantumError != null) {
+            this.linkStatus = ILinkStatus.ofDisconnected(quantumError);
         } else {
             MutableObject<Component> errorHolder = new MutableObject<>();
             if (getItem().getLinkedGrid(getItemStack(), getPlayer().level(), errorHolder::setValue) == null) {
@@ -228,7 +336,9 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
 
     @Override
     protected double getPowerDrainPerTick() {
-        if (currentAccessPoint != null && currentDistanceFromGrid < Double.MAX_VALUE) {
+        if (quantumNode != null) {
+            return 22.5;
+        } else if (currentAccessPoint != null && currentDistanceFromGrid < Double.MAX_VALUE) {
             return AEConfig.instance().wireless_getDrainRate(currentDistanceFromGrid);
         } else {
             return 0.0;
@@ -246,7 +356,7 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
     }
 
     public String getCloseHotkey() {
-        return HotkeyAction.WIRELESS_TERMINAL;
+        return getItem().getHotkeyId(getItemStack());
     }
 
     @Override

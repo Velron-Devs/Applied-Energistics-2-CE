@@ -1,6 +1,7 @@
 package appeng.playtest;
 
 import java.io.File;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
@@ -15,18 +16,23 @@ import org.slf4j.LoggerFactory;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
@@ -35,10 +41,13 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 
+import appeng.api.config.Actionable;
+import appeng.api.ids.AEComponents;
 import appeng.api.parts.IPartHost;
 import appeng.api.parts.IPartItem;
 import appeng.api.parts.PartHelper;
@@ -53,7 +62,9 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.items.parts.FacadeItem;
+import appeng.items.tools.powered.UniversalTerminalItem;
 import appeng.parts.reporting.CraftingTerminalPart;
 import appeng.server.testworld.TestWorldGenerator;
 
@@ -142,6 +153,15 @@ public class Ae2Playtest implements ClientModInitializer {
         if (step("drive")) {
             drive();
         }
+        if (step("sky_stone")) {
+            skyStone();
+        }
+        if (step("wireless")) {
+            wireless();
+        }
+        if (step("recipes") && FabricLoader.getInstance().isModLoaded("jei")) {
+            recipes();
+        }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
                 plot(plot);
@@ -204,7 +224,119 @@ public class Ae2Playtest implements ClientModInitializer {
         closeScreen();
     }
 
+    /**
+     * Every sky stone variant, with its regular variant below it: blocks in the world, all of them as items.
+     */
+    private static void skyStone() {
+        onServer(srv -> {
+            var level = srv.overworld();
+            var y = level.getMinBuildHeight() + 4;
+            var x = -12;
+            for (var variant : SkyStoneVariants.getVariants()) {
+                if (variant.base().asItem() instanceof BlockItem base
+                        && variant.skyStone().asItem() instanceof BlockItem skyStone) {
+                    level.setBlockAndUpdate(new BlockPos(x, y, -20), base.getBlock().defaultBlockState());
+                    level.setBlockAndUpdate(new BlockPos(x, y + 1, -20), skyStone.getBlock().defaultBlockState());
+                    x++;
+                }
+            }
+            var parts = SkyStoneVariants.getVariants().stream()
+                    .filter(variant -> variant.base().asItem() instanceof IPartItem<?>).toList();
+            for (var i = 0; i < parts.size(); i++) {
+                var pos = new BlockPos(-12 + i, y + 3, -20);
+                PartHelper.setPart(level, pos, null, null, AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT));
+                PartHelper.setPart(level, pos, Direction.NORTH, null, (IPartItem<?>) parts.get(i).skyStone().asItem());
+                PartHelper.setPart(level, pos.above(), null, null, AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT));
+                PartHelper.setPart(level, pos.above(), Direction.NORTH, null,
+                        (IPartItem<?>) parts.get(i).base().asItem());
+            }
+            return lookFrom(srv, 0, 1.6, -31, 0, 0);
+        });
+        waitTicks(60);
+        screenshot("sky_stone");
+        onServer(srv -> lookFrom(srv, -7, 1.2, -25, 0, 0));
+        waitTicks(40);
+        screenshot("sky_stone_closeup");
+        command("gamemode survival @a");
+
+        onServer(srv -> {
+            var slot = 9;
+            for (var variant : SkyStoneVariants.getVariants()) {
+                if (slot < 36) {
+                    player(srv).getInventory().setItem(slot++, new ItemStack(variant.skyStone()));
+                }
+            }
+            return null;
+        });
+        waitTicks(10);
+        onClient(mc -> {
+            mc.setScreen(new InventoryScreen(mc.player));
+            return null;
+        });
+        waitTicks(10);
+        screenshot("sky_stone_items");
+        command("gamemode creative @a");
+        closeScreen();
+        onServer(srv -> {
+            player(srv).getInventory().clearContent();
+            return null;
+        });
+    }
+
+    /**
+     * Opens every wireless terminal, linked to an access point of the showcase network.
+     */
+    private static void wireless() {
+        onServer(Ae2Playtest::fillShowcaseNetwork);
+        var accessPoint = onServer(srv -> {
+            var level = srv.overworld();
+            var pos = new BlockPos(-5, level.getMinBuildHeight() + 5, 0);
+            level.setBlockAndUpdate(pos, AEBlocks.WIRELESS_ACCESS_POINT.block().defaultBlockState()
+                    .setValue(BlockStateProperties.FACING, Direction.UP));
+            lookFrom(srv, -5, 1.6, -4, 0, 10);
+            return GlobalPos.of(level.dimension(), pos);
+        });
+        waitTicks(40);
+        for (var terminal : List.of(AEItems.WIRELESS_CRAFTING_TERMINAL, AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL,
+                AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL, AEItems.WIRELESS_FILTER_TERMINAL,
+                AEItems.WIRELESS_DRIVE_TERMINAL, AEItems.WIRELESS_UNIVERSAL_TERMINAL)) {
+            onServer(srv -> {
+                var stack = terminal.stack();
+                if (terminal.asItem() instanceof UniversalTerminalItem) {
+                    // The crafting and the pattern encoding terminal in one
+                    stack.set(AEComponents.WIRELESS_UNIVERSAL_TERMINALS, 0b11);
+                }
+                stack.set(AEComponents.WIRELESS_LINK_TARGET, accessPoint);
+                terminal.asItem().injectAEPower(stack, Double.MAX_VALUE, Actionable.MODULATE);
+                player(srv).setItemInHand(InteractionHand.MAIN_HAND, stack);
+                return null;
+            });
+            waitTicks(10);
+            onClient(mc -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
+            waitTicks(40);
+            screenshot("gui_" + terminal.id().getPath());
+            closeScreen();
+        }
+    }
+
+    /**
+     * Every kind of recipe AE2 adds to JEI.
+     */
+    private static void recipes() {
+        for (var type : JeiPlaytestPlugin.getTypes()) {
+            onClient(mc -> {
+                mc.setScreen(new InventoryScreen(mc.player));
+                JeiPlaytestPlugin.open(type);
+                return null;
+            });
+            waitTicks(20);
+            screenshot("recipes_" + type.getUid().getPath());
+            closeScreen();
+        }
+    }
+
     private static void plot(String plot) {
+
         var startPos = onServer(srv -> buildPlot(srv, plot));
         waitTicks(100);
         screenshot("plot_" + plot);
@@ -226,7 +358,9 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     /**
-     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,plots,<plot id>}. All by default.
+     * Steps to run, from
+     * {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,sky_stone,wireless,recipes,plots,<plot id>}. All by
+     * default.
      */
     private static boolean step(String name) {
         var steps = System.getProperty("ae2.playtest.steps", "").trim();

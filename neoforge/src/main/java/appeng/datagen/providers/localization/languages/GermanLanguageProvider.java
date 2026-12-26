@@ -975,9 +975,9 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "Speicherkarte geleert.");
         add("chat.ae2.InvalidMachine", "Die Konfiguration konnte nicht von einem inkompatiblen Gerät geladen werden.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Teilweise geladene Konfiguration: %s.");
-        add("chat.ae2.MissingUpgrades", "Nicht genug %s, um Upgrades wiederherzustellen (Fehlende %d).");
+        add("chat.ae2.MissingUpgrades", "Nicht genug %s, um Upgrades wiederherzustellen (Fehlende %s).");
         add("chat.ae2.MissingBlankPatterns",
-                "Nicht genug leere Schablonen, um Schablonen wiederherzustellen (%d fehlen).");
+                "Nicht genug leere Schablonen, um Schablonen wiederherzustellen (%s fehlen).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "config inventory");
         add("gui.ae2.RestoredGenericSettingPriority", "Priorität");
         add("gui.ae2.RestoredGenericSettingSettings", "Einstellungen");
@@ -1023,7 +1023,7 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "Speicherzellenelemente implementieren die Speicherzellenschnittstelle nicht!");
         add("chat.ae2.Plot", "Areal");
         add("chat.ae2.PlotID", "Areal ID");
-        add("chat.ae2.PlotNotFound", "Areal nicht gefunden: %d");
+        add("chat.ae2.PlotNotFound", "Areal nicht gefunden: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition",
                 "Es konnte kein Areal für die aktuelle Position gefunden werden.");
         add("chat.ae2.ClickToShowDetails", "Klicke, um Details anzuzeigen");
@@ -1045,7 +1045,7 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Wann");
 
         add("chat.ae2.ChannelModeCurrent", "Aktueller Kanalmodus: %s");
-        add("chat.ae2.ChannelModeSet", "Kanalmodus auf %s gesetzt. Aktualisiert %d Raster.");
+        add("chat.ae2.ChannelModeSet", "Kanalmodus auf %s gesetzt. Aktualisiert %s Raster.");
         add("chat.ae2.CompassTestSection", "Sektion [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Befehl kann nur im Kreativmodus verwendet werden.");
         add("chat.ae2.TestWorldNotInSuperflat", "Eine Testwelt kann nur in einer Flachlandwelt aufgebaut werden!");

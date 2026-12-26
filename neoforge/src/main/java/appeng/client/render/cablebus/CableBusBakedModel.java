@@ -180,6 +180,7 @@ public class CableBusBakedModel implements IDynamicBakedModel {
                     partModelData = ModelData.EMPTY;
                 }
 
+                var skyStone = renderState.getSkyStoneSides().contains(facing);
                 for (var model : partModel.getModels()) {
                     BakedModel bakedModel = this.partModels.get(model);
 
@@ -195,9 +196,10 @@ public class CableBusBakedModel implements IDynamicBakedModel {
                     var rotator = QuadRotator.get(facing, spin);
 
                     for (var partQuad : partQuads) {
-                        emitter.fromVanilla(partQuad, null);
+                        var quad = skyStone ? appeng.client.render.SkyStoneModels.remap(partQuad) : partQuad;
+                        emitter.fromVanilla(quad, null);
                         rotator.transform(emitter);
-                        quads.add(emitter.toBakedQuad(partQuad.getSprite()));
+                        quads.add(emitter.toBakedQuad(quad.getSprite()));
                     }
                 }
             }

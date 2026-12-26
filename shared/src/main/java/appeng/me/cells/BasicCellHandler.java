@@ -24,6 +24,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
@@ -59,8 +60,16 @@ public class BasicCellHandler implements ICellHandler {
             return;
         }
 
+        var diskId = handler.getDiskUUID();
+        if (diskId != null) {
+            lines.add(Component.literal("Disk UUID: ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(diskId.toString()).withStyle(ChatFormatting.AQUA)));
+        }
         lines.add(Tooltips.bytesUsed(handler.getUsedBytes(), handler.getTotalBytes()));
-        lines.add(Tooltips.typesUsed(handler.getStoredItemTypes(), handler.getTotalItemTypes()));
+        // Typeless cells have no type limit, so like the DISKs of AE2 Things they only show their bytes
+        if (!handler.isTypeless()) {
+            lines.add(Tooltips.typesUsed(handler.getStoredItemTypes(), handler.getTotalItemTypes()));
+        }
 
         if (handler.isPreformatted()) {
             var list = (handler.getPartitionListMode() == IncludeExclude.WHITELIST ? GuiText.Included

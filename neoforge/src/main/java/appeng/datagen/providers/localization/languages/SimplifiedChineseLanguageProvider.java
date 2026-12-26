@@ -957,8 +957,8 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "内存卡已清空。");
         add("chat.ae2.InvalidMachine", "无法从不兼容的设备加载配置。");
         add("chat.ae2.InvalidMachinePartiallyRestored", "部分加载配置： %s");
-        add("chat.ae2.MissingUpgrades", "%s 不足（缺失 %d）");
-        add("chat.ae2.MissingBlankPatterns", "用于复制的空白样板不足（缺失 %d）");
+        add("chat.ae2.MissingUpgrades", "%s 不足（缺失 %s）");
+        add("chat.ae2.MissingBlankPatterns", "用于复制的空白样板不足（缺失 %s）");
         add("gui.ae2.RestoredGenericSettingConfigInv", "配置物品栏");
         add("gui.ae2.RestoredGenericSettingPriority", "优先级");
         add("gui.ae2.RestoredGenericSettingSettings", "设置");
@@ -1002,7 +1002,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "存储元件物品没有内部界面！");
         add("chat.ae2.Plot", "区域");
         add("chat.ae2.PlotID", "区域ID");
-        add("chat.ae2.PlotNotFound", "未找到区域：%d");
+        add("chat.ae2.PlotNotFound", "未找到区域：%s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "无法为当前位置找到对应的区域。");
         add("chat.ae2.ClickToShowDetails", "点击查看详细信息");
         add("chat.ae2.ClickToTeleport", "点击传送到该区域");
@@ -1023,7 +1023,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "时间");
 
         add("chat.ae2.ChannelModeCurrent", "当前频道模式：%s");
-        add("chat.ae2.ChannelModeSet", "频道模式已设置为 %s。更新了 %d 格。");
+        add("chat.ae2.ChannelModeSet", "频道模式已设置为 %s。更新了 %s 格。");
         add("chat.ae2.CompassTestSection", "选区 [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "指令仅能在创造模式下使用");
         add("chat.ae2.TestWorldNotInSuperflat", "测试世界仅在超平坦世界下启用");

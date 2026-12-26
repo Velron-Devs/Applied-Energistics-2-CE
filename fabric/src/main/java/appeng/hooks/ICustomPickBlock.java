@@ -19,4 +19,14 @@ public interface ICustomPickBlock {
             BlockPos pos,
             Player player);
 
+    /**
+     * What picking the given block gives, as NeoForge's BlockState#getCloneItemStack.
+     */
+    static ItemStack pick(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+        if (state.getBlock() instanceof ICustomPickBlock customPickBlock) {
+            return customPickBlock.getCloneItemStack(state, target, level, pos, player);
+        }
+        return state.getBlock().getCloneItemStack(level, pos, state);
+    }
+
 }

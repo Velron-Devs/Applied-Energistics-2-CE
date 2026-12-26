@@ -19,6 +19,7 @@
 package appeng.crafting.execution;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.google.common.collect.Iterables;
@@ -37,6 +38,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.crafting.inv.ICraftingInventory;
 import appeng.crafting.inv.ListCraftingInventory;
+import appeng.crafting.pattern.AEPatternInput;
 
 /**
  * Helper functions used by the CPU.
@@ -70,6 +72,38 @@ public class CraftingCpuHelper {
         }
 
         return null;
+    }
+
+    /**
+     * Extracts as much as possible of the used and missing items of a force-started plan.
+     *
+     * @return The amounts that could not be extracted and have to be waited for.
+     */
+    public static KeyCounter extractAvailableItems(ICraftingPlan plan, IGrid grid,
+            ListCraftingInventory cpuInventory, IActionSource src) {
+        var storage = grid.getStorageService().getInventory();
+
+        var wanted = new KeyCounter();
+        wanted.addAll(plan.usedItems());
+        wanted.addAll(plan.missingItems());
+
+        var shortfall = new KeyCounter();
+        for (var entry : wanted) {
+            var what = entry.getKey();
+            var toExtract = entry.getLongValue();
+            if (toExtract <= 0) {
+                continue;
+            }
+            var extracted = storage.extract(what, toExtract, Actionable.MODULATE, src);
+            if (extracted > 0) {
+                cpuInventory.insert(what, extracted, Actionable.MODULATE);
+            }
+            if (extracted < toExtract) {
+                shortfall.add(what, toExtract - extracted);
+            }
+        }
+
+        return shortfall;
     }
 
     public static CompoundTag generateLinkData(UUID craftId, boolean standalone, boolean req) {
@@ -118,9 +152,11 @@ public class CraftingCpuHelper {
                 list.add(template.key(), extracted * template.amount());
 
                 // Container items!
-                var containerItem = inputs[x].getRemainingKey(template.key());
-                if (containerItem != null) {
-                    expectedContainerItems.add(containerItem, extracted);
+                if (extracted > 0) {
+                    var containerItem = inputs[x].getRemainingKey(template.key());
+                    if (containerItem != null) {
+                        expectedContainerItems.add(containerItem, extracted);
+                    }
                 }
 
                 remainingMultiplier -= extracted;
@@ -169,6 +205,17 @@ public class CraftingCpuHelper {
             IPatternDetails.IInput input, Level level) {
         var possibleInputs = input.getPossibleInputs();
 
+        // An input that only accepts the key it was encoded with doesn't need a fuzzy search of the inventory: the only
+        // valid template is that key, and a crafting CPU's inventory can tell directly whether it has any of it.
+        if (inv instanceof ListCraftingInventory listInventory
+                && input instanceof AEPatternInput patternInput && patternInput.acceptsOnlyPrimaryInput()) {
+            var primaryInput = possibleInputs[0];
+            if (listInventory.list.get(primaryInput.what()) > 0) {
+                return List.of(new InputTemplate(primaryInput.what(), primaryInput.amount()));
+            }
+            return List.of();
+        }
+
         var substitutes = new ArrayList<InputTemplate>(possibleInputs.length);
 
         for (var stack : possibleInputs) {
@@ -184,7 +231,7 @@ public class CraftingCpuHelper {
      * Extract a whole number of templates, and return how many were extracted.
      */
     public static long extractTemplates(ICraftingInventory inv, InputTemplate template, long multiplier) {
-        long maxTotal = template.amount() * multiplier;
+        long maxTotal = Math.multiplyExact(template.amount(), multiplier);
         // Extract as much as possible.
         var extracted = inv.extract(template.key(), maxTotal, Actionable.SIMULATE);
         if (extracted == 0)

@@ -79,11 +79,18 @@ public class SpatialPylonBlockEntity extends AENetworkedBlockEntity implements I
 
     @Override
     public void setRemoved() {
-        super.setRemoved();
-        // Ensure that this block entity is marked as removed before we try to dismantle the cluster, to prevent updates
-        // to the block state.
+        // Dismantle the cluster before super.setRemoved() destroys the grid node. Destroying the node changes the grid
+        // of the other pylons, which can make them form a new cluster, i.e. when this block is being replaced by
+        // another pylon. This block entity is marked as being removed first, to prevent updates to its block state.
+        this.removing = true;
         this.disconnect(false);
+        super.setRemoved();
     }
+
+    /**
+     * Set while this block entity is being removed, but before {@link #isRemoved()} returns true.
+     */
+    private boolean removing;
 
     public void neighborChanged(BlockPos changedPos) {
         if (level instanceof ServerLevel serverLevel) {
@@ -110,7 +117,7 @@ public class SpatialPylonBlockEntity extends AENetworkedBlockEntity implements I
     }
 
     public void updateStatus(SpatialPylonCluster c) {
-        if (this.isRemoved()) {
+        if (this.isRemoved() || this.removing) {
             // Prevent updating the display, the block state or the node if the block entity was removed.
             // Otherwise, setting the block state will restore the block we just destroyed.
             // Trying to update the node just causes a crash because the node has been removed by now.

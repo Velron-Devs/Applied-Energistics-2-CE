@@ -40,6 +40,8 @@ dependencies {
     // The mods AE2 integrates with. The One Probe and Curios have no Fabric
     // version.
     modCompileOnly "dev.emi:emi-fabric:${emi_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}") {
         exclude group: 'net.fabricmc'
         exclude group: 'net.fabricmc.fabric-api'
@@ -49,6 +51,19 @@ dependencies {
         exclude group: 'net.fabricmc.fabric-api'
     }
     modCompileOnly "maven.modrinth:jade:${jade_fabric_version}"
+
+    // The ones the dev runs load: see gradle.properties.
+    switch (runtime_itemlist_mod) {
+        case 'emi':
+            modLocalRuntime "dev.emi:emi-fabric:${emi_version}"
+            break
+        case 'jei':
+            modLocalRuntime "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+            break
+        case 'rei':
+            modLocalRuntime "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
+            break
+    }
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation platform("org.assertj:assertj-bom:${assertj_version}")
@@ -78,6 +93,9 @@ def convertGeneratedData = tasks.register('convertGeneratedData', Sync) {
     def converted = layout.buildDirectory.dir('generated/sources/convertedData')
     into converted
     doLast {
+        // AE2 only works with NeoForge's version of these mods, and without
+        // them the items of these files do not exist.
+        def neoForgeOnlyMods = ['ars_nouveau', 'botania', 'neovitae']
         def convertCondition
         convertCondition = { Map condition ->
             switch (condition.type) {
@@ -117,7 +135,12 @@ def convertGeneratedData = tasks.register('convertGeneratedData', Sync) {
             if (!file.name.endsWith('.json') || !file.getText('UTF-8').contains('"neoforge:')) {
                 return
             }
-            def json = JsonOutput.prettyPrint(JsonOutput.toJson(convert(new JsonSlurper().parse(file, 'UTF-8'))))
+            def original = new JsonSlurper().parse(file, 'UTF-8')
+            if (original['neoforge:conditions'].any { it.type == 'neoforge:mod_loaded' && it.modid in neoForgeOnlyMods }) {
+                file.delete()
+                return
+            }
+            def json = JsonOutput.prettyPrint(JsonOutput.toJson(convert(original)))
             if (json.contains('"neoforge:')) {
                 throw new GradleException("${file} has something only NeoForge understands, and convertGeneratedData does not know it")
             }

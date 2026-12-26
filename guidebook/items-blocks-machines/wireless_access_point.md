@@ -37,3 +37,7 @@ Used to increase the range of the wireless access point.
 <RecipeFor id="wireless_access_point" />
 
 <RecipeFor id="wireless_booster" />
+
+# Range Cards
+
+The access point also has a slot for one [range card](range_cards.md).

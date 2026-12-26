@@ -18,6 +18,7 @@
 
 package appeng.init.client;
 
+import java.util.Locale;
 import java.util.function.Supplier;
 
 import net.fabricmc.api.EnvType;
@@ -41,6 +42,7 @@ import appeng.client.render.model.MeteoriteCompassModel;
 import appeng.client.render.tesr.spatial.SpatialPylonModel;
 import appeng.core.AppEng;
 import appeng.hooks.BuiltInModelHooks;
+import appeng.items.storage.StorageTier;
 import appeng.parts.automation.PlaneModel;
 
 @Environment(EnvType.CLIENT)
@@ -79,6 +81,11 @@ public final class InitBuiltInModels {
                 () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.STORAGE_64K)));
         addBuiltInModel("block/crafting/256k_storage_formed",
                 () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.STORAGE_256K)));
+        for (var tier : StorageTier.HIGH_TIERS) {
+            var type = CraftingUnitType.valueOf("STORAGE_" + tier.namePrefix().toUpperCase(Locale.ROOT));
+            addBuiltInModel("block/crafting/" + tier.idSuffix() + "_storage_formed",
+                    () -> new CraftingCubeModel(new CraftingUnitModelProvider(type)));
+        }
         addBuiltInModel("block/crafting/accelerator_formed",
                 () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.ACCELERATOR)));
         addBuiltInModel("block/crafting/monitor_formed",

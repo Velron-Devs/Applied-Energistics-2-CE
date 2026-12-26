@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema.json",
+  "includes": ["../terminals/crafting_terminal.json"],
+  "slots": {
+    "CRAFTING_GRID": {
+      "left": 96,
+      "bottom": 160,
+      "grid": "BREAK_AFTER_3COLS"
+    },
+    "CRAFTING_RESULT": {
+      "left": 165,
+      "bottom": 142
+    },
+    "WIRELESS_HELMET": {
+      "left": 8,
+      "bottom": 169
+    },
+    "WIRELESS_CHESTPLATE": {
+      "left": 8,
+      "bottom": 151
+    },
+    "WIRELESS_LEGGINGS": {
+      "left": 8,
+      "bottom": 133
+    },
+    "WIRELESS_BOOTS": {
+      "left": 8,
+      "bottom": 115
+    },
+    "WIRELESS_OFFHAND": {
+      "left": 73,
+      "bottom": 115
+    }
+  },
+  "text": {
+    "crafting_grid_title": {
+      "text": {
+        "translate": "gui.ae2.CraftingTerminal"
+      },
+      "position": {
+        "left": 8,
+        "bottom": 181
+      }
+    }
+  },
+  "terminalStyle": {
+    "bottom": {
+      "texture": "wtlib/guis/crafting.png",
+      "srcRect": [0, 0, 195, 184]
+    }
+  },
+  "widgets": {
+    "clearCraftingGrid": {
+      "left": 151,
+      "bottom": 161
+    },
+    "clearToPlayerInv": {
+      "left": 161,
+      "bottom": 161
+    },
+    "player": {
+      "left": 26,
+      "bottom": 168
+    }
+  }
+}

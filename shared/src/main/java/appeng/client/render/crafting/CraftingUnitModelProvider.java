@@ -50,8 +50,14 @@ public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider
             case STORAGE_16K -> textureGetter.apply(STORAGE_16K_LIGHT);
             case STORAGE_64K -> textureGetter.apply(STORAGE_64K_LIGHT);
             case STORAGE_256K -> textureGetter.apply(STORAGE_256K_LIGHT);
-            default -> throw new IllegalArgumentException(
-                    "Crafting unit type " + this.type + " does not use a light texture.");
+            default -> {
+                // Placeholder: the tiers above 256k reuse the 256k light
+                if (this.type.getStorageBytes() > 0) {
+                    yield textureGetter.apply(STORAGE_256K_LIGHT);
+                }
+                throw new IllegalArgumentException(
+                        "Crafting unit type " + this.type + " does not use a light texture.");
+            }
         };
     }
 
@@ -64,7 +70,7 @@ public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider
         return switch (type) {
             case UNIT -> new UnitBakedModel(ringCorner, ringSideHor, ringSideVer,
                     spriteGetter.apply(UNIT_BASE));
-            case ACCELERATOR, STORAGE_1K, STORAGE_4K, STORAGE_16K, STORAGE_64K, STORAGE_256K -> new LightBakedModel(
+            default -> new LightBakedModel(
                     ringCorner, ringSideHor, ringSideVer, spriteGetter.apply(LIGHT_BASE),
                     this.getLightMaterial(spriteGetter));
             case MONITOR -> new MonitorBakedModel(ringCorner, ringSideHor, ringSideVer,

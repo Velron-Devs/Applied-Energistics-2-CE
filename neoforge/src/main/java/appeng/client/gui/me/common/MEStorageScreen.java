@@ -57,6 +57,7 @@ import appeng.api.config.SortOrder;
 import appeng.api.config.ViewItems;
 import appeng.api.implementations.blockentities.IMEChest;
 import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEKey;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.stacks.AEKeyTypes;
 import appeng.api.stacks.AmountFormat;
@@ -64,11 +65,13 @@ import appeng.api.storage.AEKeyFilter;
 import appeng.api.storage.ILinkStatus;
 import appeng.api.util.IConfigManager;
 import appeng.api.util.IConfigurableObject;
+import appeng.client.ClientWorldData;
 import appeng.client.Hotkeys;
 import appeng.client.Point;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.AESubScreen;
 import appeng.client.gui.Icon;
+import appeng.client.gui.me.wireless.WirelessTerminalControls;
 import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.TerminalStyle;
@@ -84,6 +87,7 @@ import appeng.client.gui.widgets.UpgradesPanel;
 import appeng.core.AEConfig;
 import appeng.core.AELog;
 import appeng.core.AppEng;
+import appeng.core.AppEngClient;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
@@ -92,6 +96,7 @@ import appeng.core.network.bidirectional.ConfigValuePacket;
 import appeng.core.network.serverbound.MEInteractionPacket;
 import appeng.core.network.serverbound.SwitchGuisPacket;
 import appeng.helpers.InventoryAction;
+import appeng.helpers.WirelessTerminalMenuHost;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.items.storage.ViewCellItem;
 import appeng.menu.SlotSemantics;
@@ -118,6 +123,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
     private final boolean supportsViewCells;
     private TabButton craftingStatusBtn;
     private final AETextField searchField;
+    private final SearchSuggestions suggestions;
     private int rows = 0;
     private SettingToggleButton<ViewItems> viewModeToggle;
     private SettingToggleButton<SortOrder> sortByToggle;
@@ -146,6 +152,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
         updateScrollbar();
 
         this.searchField.setResponder(this::setSearchText);
+        this.suggestions = new SearchSuggestions(this.searchField, this.repo);
 
         this.imageWidth = this.style.getScreenWidth();
         this.imageHeight = this.style.getScreenHeight(0);
@@ -186,6 +193,9 @@ public class MEStorageScreen<C extends MEStorageMenu>
                 Settings.SORT_DIRECTION, getSortDir(), this::toggleServerSetting));
 
         this.addToLeftToolbar(new ActionButton(ActionItems.TERMINAL_SETTINGS, this::showSettings));
+        if (appeng.client.gui.style.Theme.isAvailable()) {
+            this.addToLeftToolbar(new DarkModeButton());
+        }
 
         appeng.api.config.TerminalStyle terminalStyle = config.getTerminalStyle();
         this.addToLeftToolbar(
@@ -194,6 +204,9 @@ public class MEStorageScreen<C extends MEStorageMenu>
         this.widgets.add("upgrades", new UpgradesPanel(
                 menu.getSlots(SlotSemantics.UPGRADE),
                 menu.getHost()));
+        if (menu.getTarget() instanceof WirelessTerminalMenuHost<?> wirelessHost) {
+            WirelessTerminalControls.createButtons(this, wirelessHost).forEach(this::addToLeftToolbar);
+        }
         if (menu.getToolbox().isPresent()) {
             this.widgets.add("toolbox", new ToolboxPanel(style, menu.getToolbox().getName()));
         }
@@ -212,6 +225,13 @@ public class MEStorageScreen<C extends MEStorageMenu>
         }
     }
 
+    /**
+     * @return True if the search suggestions cover the given position.
+     */
+    protected final boolean isOverSearchSuggestions(double x, double y) {
+        return this.suggestions.isMouseOver(x, y);
+    }
+
     private void showSettings() {
         switchToScreen(new TerminalSettingsScreen<>(this));
     }
@@ -226,6 +246,11 @@ public class MEStorageScreen<C extends MEStorageMenu>
             ClickType clickType) {
         if (entry != null) {
             AELog.debug("Clicked on grid inventory entry serial=%s, key=%s", entry.getSerial(), entry.getWhat());
+        }
+
+        // Placeholders for pinned entries which are not present in the network behave like empty slots
+        if (entry != null && entry.getSerial() == -1) {
+            entry = null;
         }
 
         // Left-Clicking on an entry that is supported by a container strategy will either fill the currently
@@ -322,10 +347,8 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     private void updateScrollbar() {
         scrollbar.setHeight(this.rows * style.getRow().getSrcHeight() - 2);
-        int totalRows = (this.repo.size() + getSlotsPerRow() - 1) / getSlotsPerRow();
-        if (repo.hasPinnedRow()) {
-            totalRows++;
-        }
+        int totalRows = (this.repo.getViewSize() + getSlotsPerRow() - 1) / getSlotsPerRow()
+                + repo.getPinnedRowCount();
         scrollbar.setRange(0, totalRows - this.rows, Math.max(1, this.rows / 6));
     }
 
@@ -361,6 +384,9 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
         super.init();
 
+        this.repo.setVisibleRows(this.rows);
+        this.repo.updateView();
+
         if (shouldAutoFocus()) {
             setInitialFocus(this.searchField);
         }
@@ -368,11 +394,18 @@ public class MEStorageScreen<C extends MEStorageMenu>
         this.updateScrollbar();
     }
 
+    private int favoritesRevision = -1;
+
     @Override
     protected void updateBeforeRender() {
         super.updateBeforeRender();
 
         repo.setPaused(hasShiftDown());
+        if (this.favoritesRevision != ClientWorldData.getFavoritesRevision()) {
+            this.favoritesRevision = ClientWorldData.getFavoritesRevision();
+            repo.refreshPins();
+            updateScrollbar();
+        }
         updateSearch();
 
         // Override the dialog title found in the screen JSON with the user-supplied name
@@ -410,7 +443,12 @@ public class MEStorageScreen<C extends MEStorageMenu>
                     GuiText.SearchTooltipModId.text(),
                     GuiText.SearchTooltipTag.text(),
                     GuiText.SearchTooltipToolTips.text(),
-                    GuiText.SearchTooltipItemId.text()));
+                    GuiText.SearchTooltipItemId.text(),
+                    GuiText.SearchTooltipHistory.text()));
+            // The tooltip would cover the suggestions
+            if (suggestions.isOpen()) {
+                this.searchField.setTooltipMessage(List.of());
+            }
 
             // Sync the search text both ways but make the direction depend on which search has the focus
             if (config.isSyncWithExternalSearch()) {
@@ -505,11 +543,34 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     public boolean mouseClicked(double xCoord, double yCoord, int btn) {
+        if (this.suggestions.mouseClicked(xCoord, yCoord, btn)) {
+            return true;
+        }
+        var onSearchField = this.searchField.isVisible() && this.searchField.isMouseOver(xCoord, yCoord);
+        if (!onSearchField) {
+            this.suggestions.close();
+        }
+
         // Right-clicking on the search field should clear it
         if (this.searchField.isMouseOver(xCoord, yCoord) && btn == 1) {
+            this.suggestions.commit();
             this.searchField.setValue("");
             setSearchText("");
             // Don't return immediately to also grab focus.
+        }
+
+        // Favorite key + right click adds a favorite, favorite key + left click removes it
+        if ((btn == 0 || btn == 1) && isFavoriteKeyDown() && menu.getCarried().isEmpty()
+                && findSlot(xCoord, yCoord) instanceof RepoSlot favoriteSlot && favoriteSlot.getEntry() != null) {
+            setFavorite(favoriteSlot.getEntry().getWhat(), btn == 1);
+            return true;
+        }
+
+        // Alt + left click pins or unpins an entry
+        if (btn == 0 && hasAltDown() && menu.getCarried().isEmpty()
+                && findSlot(xCoord, yCoord) instanceof RepoSlot pinSlot && pinSlot.getEntry() != null) {
+            togglePin(pinSlot.getEntry().getWhat());
+            return true;
         }
 
         // handler for middle mouse button crafting in survival mode
@@ -521,11 +582,24 @@ public class MEStorageScreen<C extends MEStorageMenu>
             }
         }
 
-        return super.mouseClicked(xCoord, yCoord, btn);
+        var result = super.mouseClicked(xCoord, yCoord, btn);
+        if (onSearchField && this.searchField.isFocused()) {
+            this.suggestions.open();
+        }
+        return result;
+    }
+
+    @Override
+    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        super.render(guiGraphics, mouseX, mouseY, partialTicks);
+        this.suggestions.render(guiGraphics, this.font, this.width, mouseX, mouseY);
     }
 
     @Override
     public boolean mouseScrolled(double x, double y, double deltaX, double deltaY) {
+        if (this.suggestions.isMouseOver(x, y)) {
+            return true;
+        }
         if (deltaY != 0 && hasShiftDown()) {
             if (this.findSlot(x, y) instanceof RepoSlot repoSlot) {
                 GridInventoryEntry entry = repoSlot.getEntry();
@@ -558,6 +632,8 @@ public class MEStorageScreen<C extends MEStorageMenu>
     public void removed() {
         super.removed();
         storeState();
+        this.suggestions.commit();
+        this.suggestions.close();
 
         // Mark any keys as pruneable that were pinned due to crafting, but are no longer pending
         // they will be removed the next time the screen is opened fresh
@@ -597,11 +673,12 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
         style.getBottom().dest(offsetX, y).blit(guiGraphics);
 
-        // Draw the overlay for the pinned row
-        if (repo.hasPinnedRow()) {
+        // Draw the overlay for the pinned rows
+        for (int i = 0; i < repo.getPinnedRowCount(); i++) {
             Blitter.texture("guis/terminal.png")
                     .src(0, 204, 162, 18)
-                    .dest(offsetX + 7, offsetY + style.getHeader().getSrcHeight())
+                    .dest(offsetX + 7,
+                            offsetY + style.getHeader().getSrcHeight() + i * style.getRow().getSrcHeight())
                     .blit(guiGraphics);
         }
 
@@ -661,6 +738,10 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     protected void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
+        if (this.suggestions.isMouseOver(x, y)) {
+            return;
+        }
+
         if (this.hoveredSlot instanceof RepoSlot repoSlot) {
             var carried = menu.getCarried();
             if (!carried.isEmpty()) {
@@ -715,6 +796,18 @@ public class MEStorageScreen<C extends MEStorageMenu>
                     .add(ButtonToolTips.Serial.text(entry.getSerial()).withStyle(ChatFormatting.DARK_GRAY));
         }
 
+        if (ClientWorldData.isPinned(entry.getWhat())) {
+            currentToolTip.add(GuiText.TerminalPinnedEntry
+                    .text(AppEngClient.PIN_ENTRY.getTranslatedKeyMessage())
+                    .withStyle(ChatFormatting.GOLD));
+        }
+
+        if (ClientWorldData.isFavorite(entry.getWhat())) {
+            currentToolTip.add(GuiText.TerminalFavoriteEntry
+                    .text(AppEngClient.FAVORITE_ENTRY.getTranslatedKeyMessage())
+                    .withStyle(ChatFormatting.YELLOW));
+        }
+
         // Special case to support the Item API of visual tooltip components
         if (entry.getWhat() instanceof AEItemKey itemKey) {
             var stack = itemKey.getReadOnlyStack();
@@ -732,7 +825,12 @@ public class MEStorageScreen<C extends MEStorageMenu>
             return true;
         }
 
-        return super.charTyped(character, modifiers);
+        var before = this.searchField.getValue();
+        var result = super.charTyped(character, modifiers);
+        if (this.searchField.isFocused() && !before.equals(this.searchField.getValue())) {
+            this.suggestions.userChangedText();
+        }
+        return result;
     }
 
     private boolean shouldAutoFocus() {
@@ -742,9 +840,28 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int p_keyPressed_3_) {
+        if (this.suggestions.keyPressed(keyCode)) {
+            return true;
+        }
+
         if (this.searchField.isFocused() && keyCode == GLFW.GLFW_KEY_ENTER) {
+            this.suggestions.commit();
+            this.suggestions.close();
             this.searchField.setFocused(false);
             this.setFocused(null);
+            return true;
+        }
+
+        if (!this.searchField.isFocused() && this.hoveredSlot instanceof RepoSlot repoSlot
+                && repoSlot.getEntry() != null
+                && AppEngClient.PIN_ENTRY.isActiveAndMatches(InputConstants.getKey(keyCode, scanCode))) {
+            togglePin(repoSlot.getEntry().getWhat());
+            return true;
+        }
+
+        if (!this.searchField.isFocused()
+                && getMenu().getTarget() instanceof WirelessTerminalMenuHost<?> wirelessHost
+                && WirelessTerminalControls.handleHotkey(this, wirelessHost, keyCode, scanCode)) {
             return true;
         }
 
@@ -753,7 +870,45 @@ public class MEStorageScreen<C extends MEStorageMenu>
             return true;
         }
 
-        return super.keyPressed(keyCode, scanCode, p_keyPressed_3_);
+        var result = super.keyPressed(keyCode, scanCode, p_keyPressed_3_);
+        this.suggestions.afterEdit();
+        return result;
+    }
+
+    private void togglePin(AEKey what) {
+        if (ClientWorldData.isPinned(what)) {
+            ClientWorldData.removePin(what);
+            // Also remove an automatic pin, otherwise the entry would just move to that row
+            PinnedKeys.unpin(what);
+        } else {
+            int maxPins = AEConfig.instance().getManualPinRows() * getSlotsPerRow();
+            if (ClientWorldData.getPins().size() >= maxPins) {
+                return;
+            }
+            ClientWorldData.addPin(what);
+        }
+        repo.refreshPins();
+        updateScrollbar();
+    }
+
+    private static boolean isFavoriteKeyDown() {
+        var key = AppEngClient.FAVORITE_ENTRY.getKey();
+        return key.getType() == InputConstants.Type.KEYSYM && key.getValue() != InputConstants.UNKNOWN.getValue()
+                && InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), key.getValue());
+    }
+
+    private void setFavorite(AEKey what, boolean favorite) {
+        if (favorite) {
+            int maxFavorites = AEConfig.instance().getFavoriteRows() * getSlotsPerRow();
+            if (ClientWorldData.getFavorites().size() >= maxFavorites) {
+                return;
+            }
+            ClientWorldData.addFavorite(what);
+        } else {
+            ClientWorldData.removeFavorite(what);
+        }
+        repo.refreshPins();
+        updateScrollbar();
     }
 
     private boolean isHovered() {
@@ -763,6 +918,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
     @Override
     public void containerTick() {
         this.repo.setEnabled(this.menu.getLinkStatus().connected());
+        this.suggestions.tick();
 
         if (this.supportsViewCells) {
             List<ItemStack> viewCells = this.menu.getViewCells();

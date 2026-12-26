@@ -44,6 +44,7 @@ import appeng.core.AppEng;
 import appeng.items.contents.CellConfig;
 import appeng.items.storage.StorageTier;
 import appeng.util.ConfigInventory;
+import appeng.util.SaturatingMath;
 
 public class PortableCellItem extends AbstractPortableCell implements IBasicCellItem {
 
@@ -84,11 +85,21 @@ public class PortableCellItem extends AbstractPortableCell implements IBasicCell
 
     @Override
     public int getBytes(ItemStack cellItem) {
+        return SaturatingMath.toInt(getBytesLong(cellItem));
+    }
+
+    @Override
+    public long getBytesLong(ItemStack cellItem) {
         return this.tier.bytes() / 2;
     }
 
     @Override
     public int getBytesPerType(ItemStack cellItem) {
+        return SaturatingMath.toInt(getBytesPerTypeLong(cellItem));
+    }
+
+    @Override
+    public long getBytesPerTypeLong(ItemStack cellItem) {
         return this.tier.bytes() / 128;
     }
 

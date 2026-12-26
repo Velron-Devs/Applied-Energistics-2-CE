@@ -48,26 +48,32 @@
       "faces": {
         "down": {
           "texture": "#block",
+          "tintindex": 1,
           "uv": [0, 0, 16, 16]
         },
         "east": {
           "texture": "#block",
+          "tintindex": 1,
           "uv": [0, 0, 16, 16]
         },
         "north": {
           "texture": "#block",
+          "tintindex": 1,
           "uv": [0, 0, 16, 16]
         },
         "south": {
           "texture": "#block",
+          "tintindex": 1,
           "uv": [0, 0, 16, 16]
         },
         "up": {
           "texture": "#block",
+          "tintindex": 1,
           "uv": [0, 0, 16, 16]
         },
         "west": {
           "texture": "#block",
+          "tintindex": 1,
           "uv": [0, 0, 16, 16]
         }
       },

@@ -956,8 +956,8 @@ public class CzechLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SavedSettings", "Nastavení úspěšně uloženo.");
         add("chat.ae2.ResetSettings", "Nová konfigurace zařízení byla vytvořena a zkopírována na paměťovou kartu.");
         add("chat.ae2.SettingCleared", "Nastavení promazáno.");
-        add("chat.ae2.MissingUpgrades", "Nedostatek %s pro obnovení aktualizací (chybí %d).");
-        add("chat.ae2.MissingBlankPatterns", "Nedostatek prázdného vzoru pro obnovení vzorů (chybí %d).");
+        add("chat.ae2.MissingUpgrades", "Nedostatek %s pro obnovení aktualizací (chybí %s).");
+        add("chat.ae2.MissingBlankPatterns", "Nedostatek prázdného vzoru pro obnovení vzorů (chybí %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "konfigurační inventář");
         add("gui.ae2.RestoredGenericSettingPriority", "priorita");
         add("gui.ae2.RestoredGenericSettingSettings", "nastavení");
@@ -994,7 +994,7 @@ public class CzechLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "Položky úložných článků neimplementují rozhraní úložné buňky!");
         add("chat.ae2.Plot", "Pozemek");
         add("chat.ae2.PlotID", "ID pozemku");
-        add("chat.ae2.PlotNotFound", "Pozemek nenalezen: %d");
+        add("chat.ae2.PlotNotFound", "Pozemek nenalezen: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "Nelze najít graf aktuální pozice.");
         add("chat.ae2.ClickToShowDetails", "Kliknutím zobrazíte podrobnosti");
         add("chat.ae2.ClickToTeleport", "Klikněte pro teleportování do grafu");
@@ -1015,7 +1015,7 @@ public class CzechLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Kdy");
 
         add("chat.ae2.ChannelModeCurrent", "Aktuální režim kanálu: %s");
-        add("chat.ae2.ChannelModeSet", "Režim kanálu byl nastaven na %s. Aktualizováno %d mřížek.");
+        add("chat.ae2.ChannelModeSet", "Režim kanálu byl nastaven na %s. Aktualizováno %s mřížek.");
         add("chat.ae2.CompassTestSection", "Sekce [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Příkaz lze použít pouze v kreativním režimu.");
         add("chat.ae2.TestWorldNotInSuperflat", "Testovací svět lze vytvořit pouze v Superflat světě!");

@@ -52,8 +52,10 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.ResourceCells;
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.InitNetwork;
+import appeng.helpers.SkyStoneVariantConversion;
 import appeng.hooks.ToolItemHook;
 import appeng.hooks.WrenchHook;
 import appeng.hooks.ticking.TickHandler;
@@ -72,10 +74,12 @@ import appeng.init.internal.InitGridServices;
 import appeng.init.internal.InitP2PAttunements;
 import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
+import appeng.init.worldgen.InitOres;
 import appeng.init.worldgen.InitStructures;
 import appeng.platform.network.PacketDistributor;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
+import appeng.resourcecells.ResourceCellsSetup;
 import appeng.server.AECommand;
 import appeng.server.services.ChunkLoadingService;
 import appeng.server.services.compass.ServerCompassService;
@@ -83,6 +87,7 @@ import appeng.server.testworld.GameTestPlotAdapter;
 import appeng.sounds.AppEngSounds;
 import appeng.spatial.SpatialStorageChunkGenerator;
 import appeng.spatial.SpatialStorageDimensionIds;
+import appeng.wireless.WirelessFeatures;
 
 /**
  * Mod functionality that is common to both dedicated server and client.
@@ -123,6 +128,7 @@ public abstract class AppEngBase implements AppEng {
         InitBlockEntityMoveStrategies.init();
 
         AEParts.init();
+        ResourceCells.init();
 
         registerSounds(BuiltInRegistries.SOUND_EVENT);
         AEBlocks.DR.register();
@@ -163,6 +169,10 @@ public abstract class AppEngBase implements AppEng {
 
         UseBlockCallback.EVENT.register(WrenchHook::onPlayerUseBlock);
         UseBlockCallback.EVENT.register(ToolItemHook::onPlayerUseBlock);
+        UseBlockCallback.EVENT.register(SkyStoneVariantConversion::onUseBlock);
+
+        WirelessFeatures.init();
+        InitOres.init();
 
         HotkeyActions.init();
 
@@ -190,11 +200,13 @@ public abstract class AppEngBase implements AppEng {
         InitDispenserBehavior.init();
 
         InitUpgrades.init();
+        ResourceCellsSetup.init();
     }
 
     public void registerKeyTypes(Registry<AEKeyType> registry) {
         Registry.register(registry, AEKeyType.items().getId(), AEKeyType.items());
         Registry.register(registry, AEKeyType.fluids().getId(), AEKeyType.fluids());
+        ResourceCellsSetup.registerKeyTypes(registry);
     }
 
     public void registerSounds(Registry<SoundEvent> registry) {

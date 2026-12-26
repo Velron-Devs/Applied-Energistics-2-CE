@@ -286,6 +286,11 @@
         "type": "string"
       }
     },
+    "darkPalette": {
+      "type": "object",
+      "description": "Colors used in dark mode, colors not defined here are taken from palette",
+      "additionalProperties": { "type": "string" }
+    },
     "palette": {
       "$comment": "See PaletteColor enum",
       "type": "object",
@@ -357,6 +362,14 @@
           "PLAYER_INVENTORY",
           "PLAYER_HOTBAR",
           "TOOLBOX",
+          "WIRELESS_HELMET",
+          "WIRELESS_CHESTPLATE",
+          "WIRELESS_LEGGINGS",
+          "WIRELESS_BOOTS",
+          "WIRELESS_OFFHAND",
+          "WIRELESS_FILTER_TOP",
+          "WIRELESS_FILTER_BOTTOM",
+          "WIRELESS_TRASH",
           "CONFIG",
           "UPGRADE",
           "STORAGE_CELL",

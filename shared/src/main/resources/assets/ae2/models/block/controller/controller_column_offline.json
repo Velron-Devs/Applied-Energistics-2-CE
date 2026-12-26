@@ -1,5 +1,5 @@
 {
-  "parent": "block/cube_column",
+  "parent": "ae2:block/controller/controller_column_tinted",
   "textures": {
     "side": "ae2:block/controller_column",
     "end": "ae2:block/controller"

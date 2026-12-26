@@ -32,6 +32,7 @@ import appeng.core.localization.Tooltips;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.GuiSync;
+import appeng.menu.slot.AppEngSlot;
 import appeng.menu.slot.OutputSlot;
 import appeng.menu.slot.RestrictedInputSlot;
 import appeng.util.inv.AppEngInternalInventory;
@@ -55,6 +56,9 @@ public class WirelessAccessPointMenu extends AEBaseMenu implements InternalInven
     public long range = 0;
     @GuiSync(2)
     public long drain = 0;
+    /** 0 without a card, 1 with the infinite range card, 2 with the dimensional card. */
+    @GuiSync(3)
+    public int rangeCard = 0;
 
     public WirelessAccessPointMenu(int id, Inventory ip, WirelessAccessPointBlockEntity host) {
         super(TYPE, id, ip, host);
@@ -64,6 +68,10 @@ public class WirelessAccessPointMenu extends AEBaseMenu implements InternalInven
         this.addSlot(this.boosterSlot = new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.RANGE_BOOSTER,
                 host.getInternalInventory(), 0), SlotSemantics.STORAGE);
         this.boosterSlot.setEmptyTooltip(() -> Tooltips.slotTooltip(ButtonToolTips.PlaceWirelessBooster.text()));
+
+        var cardSlot = new AppEngSlot(host.getInternalInventory(), WirelessAccessPointBlockEntity.CARD_SLOT);
+        cardSlot.setEmptyTooltip(() -> Tooltips.slotTooltip(ButtonToolTips.PlaceRangeCard.text()));
+        this.addSlot(cardSlot, SlotSemantics.RANGE_CARD);
 
         // Add a small inventory and two slots for linking items to the connected grid
         AppEngInternalInventory gridLinkingInv = new AppEngInternalInventory(this, 2);
@@ -81,6 +89,7 @@ public class WirelessAccessPointMenu extends AEBaseMenu implements InternalInven
 
         this.setRange((long) (10 * AEConfig.instance().wireless_getMaxRange(boosters)));
         this.setDrain((long) (100 * AEConfig.instance().wireless_getPowerDrain(boosters)));
+        this.rangeCard = accessPoint.hasDimensionalCard() ? 2 : accessPoint.hasRangeCard() ? 1 : 0;
 
         super.broadcastChanges();
     }

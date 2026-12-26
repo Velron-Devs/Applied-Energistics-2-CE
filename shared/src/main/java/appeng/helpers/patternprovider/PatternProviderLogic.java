@@ -746,24 +746,32 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
             return groups.iterator().next();
         }
 
+        // If nothing is adjacent, just use itself
+        var icon = this.host.getTerminalIcon();
         List<Component> tooltip = List.of();
         // If there are multiple groups, show that in the tooltip
         if (groups.size() > 1) {
             tooltip = new ArrayList<>();
             tooltip.add(GuiText.AdjacentToDifferentMachines.text().withStyle(ChatFormatting.BOLD));
+            // If all groups share the same icon use that
+            var sharedIcon = groups.iterator().next().icon();
+            var allShareIcon = sharedIcon != null;
             for (var group : groups) {
+                allShareIcon &= group.icon() != null && sharedIcon != null
+                        && sharedIcon.getItem() == group.icon().getItem();
                 tooltip.add(group.name());
                 for (var line : group.tooltip()) {
                     tooltip.add(Component.literal("  ").append(line));
                 }
             }
+            if (allShareIcon) {
+                icon = sharedIcon;
+            }
         }
 
-        // If nothing is adjacent, just use itself
-        var hostIcon = this.host.getTerminalIcon();
         return new PatternContainerGroup(
-                hostIcon,
-                hostIcon.getDisplayName(),
+                icon,
+                icon.getDisplayName(),
                 tooltip);
     }
 

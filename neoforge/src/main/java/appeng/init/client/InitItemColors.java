@@ -54,7 +54,8 @@ public final class InitItemColors {
 
     private static void init(ItemColorRegistrar registrar) {
         // I checked, the ME chest doesn't keep its color in item form
-        registrar.register(new StaticItemColor(AEColor.TRANSPARENT), AEBlocks.ME_CHEST.asItem());
+        registrar.register(new StaticItemColor(AEColor.TRANSPARENT), AEBlocks.ME_CHEST.asItem(),
+                AEBlocks.SKY_STONE_ME_CHEST.asItem());
 
         registrar.register(MemoryCardItem::getTintColor, AEItems.MEMORY_CARD);
 
@@ -70,7 +71,27 @@ public final class InitItemColors {
                 AEItems.ITEM_CELL_4K, AEItems.FLUID_CELL_4K,
                 AEItems.ITEM_CELL_16K, AEItems.FLUID_CELL_16K,
                 AEItems.ITEM_CELL_64K, AEItems.FLUID_CELL_64K,
-                AEItems.ITEM_CELL_256K, AEItems.FLUID_CELL_256K);
+                AEItems.ITEM_CELL_256K, AEItems.FLUID_CELL_256K,
+                AEItems.TYPELESS_ITEM_CELL_1K,
+                AEItems.TYPELESS_ITEM_CELL_4K,
+                AEItems.TYPELESS_ITEM_CELL_16K,
+                AEItems.TYPELESS_ITEM_CELL_64K,
+                AEItems.TYPELESS_ITEM_CELL_256K,
+                AEItems.TYPELESS_FLUID_CELL_1K,
+                AEItems.TYPELESS_FLUID_CELL_4K,
+                AEItems.TYPELESS_FLUID_CELL_16K,
+                AEItems.TYPELESS_FLUID_CELL_64K,
+                AEItems.TYPELESS_FLUID_CELL_256K);
+
+        for (var tier : AEItems.HIGH_TIERS) {
+            registrar.register(PortableCellItem::getColor, tier.portableItemCell(), tier.portableFluidCell());
+            registrar.register(BasicStorageCell::getColor, tier.itemCell(), tier.fluidCell(), tier.typelessItemCell(),
+                    tier.typelessFluidCell());
+        }
+
+        for (var cell : appeng.core.definitions.ResourceCells.CELLS) {
+            registrar.register(BasicStorageCell::getColor, cell.cell());
+        }
 
         // Automatically register colors for certain items we register
         for (ItemDefinition<?> definition : AEItems.getItems()) {

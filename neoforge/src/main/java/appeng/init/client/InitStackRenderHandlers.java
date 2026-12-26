@@ -54,6 +54,7 @@ public class InitStackRenderHandlers {
     public static void init() {
         AEKeyRendering.register(AEKeyType.items(), AEItemKey.class, new ItemKeyRenderHandler());
         AEKeyRendering.register(AEKeyType.fluids(), AEFluidKey.class, new FluidKeyRenderHandler());
+        appeng.resourcecells.client.ResourceKeyRendering.init();
     }
 
     private static class ItemKeyRenderHandler implements AEKeyRenderHandler<AEItemKey> {

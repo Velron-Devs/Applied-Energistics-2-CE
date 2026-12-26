@@ -2,7 +2,40 @@
 
 **An unofficial fork of [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2). It is not made, endorsed or supported by its team: report problems [here](https://github.com/Velron-Devs/Applied-Energistics-2-CE/issues), not to them.**
 
-It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 instead of being installed next to it.
+It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 instead of being installed next to it. Items that only this edition has are lost if a world goes back to AE2: make a backup first.
+
+## Compared to AE2
+
+| | Applied Energistics 2 (official) | Applied Energistics 2 Community Edition |
+|---|---|---|
+| Cell sizes | 5 (1k to 256k) | 25 (1k to 256Q), with components, presses and crafting storages |
+| Cells without a type limit | No | Yes, in all 25 sizes |
+| What cells can store | Items and fluids | Items, fluids, energy and XP; on NeoForge also source, mana and blood |
+| Full cell alert | No | Yes |
+| Channel modes | Default, x2, x3, x4, infinite | Default, x2 to x20, infinite |
+| Wireless terminals | Basic and crafting | Also pattern, pattern access, filter, drive and universal |
+| Filter terminal and drive terminal | No | Yes |
+| Range cards | Normal | Also infinite and dimensional |
+| Import and export cards | With an add-on | Included |
+| Favorites row in terminals | No | Yes |
+| Search history and autocomplete | No | Yes |
+| Tag selection when encoding patterns | Limited | In every recipe mode |
+| Dark mode | No | Yes |
+| Short amounts, factorial and scientific notation | Basic operations only | Yes |
+| Stock percentage in crafting confirmation | No | Yes |
+| Force a craft with missing ingredients | No | Yes |
+| Export the crafting tree as an image | No | Yes |
+| ME Replenisher (keeps stock) | No | Yes |
+| Certus quartz ores | No | 4 variants |
+| Flawless budding quartz recipe | No | Yes |
+| Meteorite options (no press cube, certus, budding or crater) | No | Yes, 4 separate options |
+| EU energy unit and colored controllers | No | Yes |
+| Sky stone variants | No | Yes |
+| Sophisticated Storage and Backpacks Remote upgrades | No | On NeoForge |
+| Loaders | NeoForge | NeoForge and Fabric |
+| Recipe viewer | EMI and REI (JEI with an add-on) | EMI, REI and JEI |
+
+Source cells need Ars Nouveau, mana cells Botania Revived and blood cells Neo Vitae.
 
 ## Layout
 
@@ -23,7 +56,10 @@ The Fabric code starts from [AE2: Fabricated](https://github.com/Fatin-Ishraq/ae
 What it does not have yet, compared to NeoForge:
 
 - A config screen: the settings are in `config/ae2-client.toml` and `config/ae2-common.toml`.
-- Curios and The One Probe, which have no Fabric version.
+- Curios and The One Probe, which have no Fabric version. Wireless terminals have to be in the inventory.
+- Source, mana and blood cells, and the remote upgrades for Sophisticated Storage and Backpacks: they are written for the NeoForge versions of those mods.
+
+Experience cells exchange experience with the tanks of other mods as a fluid tagged `c:experience`, at 20 mB per point, but only through import and export buses.
 
 Fluids are counted in Fabric's units, 81000 per bucket instead of 1000, so a world cannot move from one loader to the other.
 
@@ -95,6 +131,7 @@ Polish, for example:
 For a variant of Spanish, add its code to `SpanishLanguageProvider` with a method like `changeForMexico()`, which only lists what differs from Spain: `replace("key", "text");`, and register it in `AE2DataGenerators` like the others.
 
 To translate the guide, copy its pages to `guidebook/_pl_pl/` with the same names and folders. A page that is not there is shown in English.
+
 ## Bringing changes from AE2
 
 This repository starts from AE2's `1.21.1` branch at commit [`67d2a9b08`](https://github.com/AppliedEnergistics/Applied-Energistics-2/commit/67d2a9b08), but does not share its Git history, so AE2's changes are cherry-picked instead of merged. Every commit keeps its author, and `-x` notes which one it was.
@@ -114,6 +151,7 @@ Git follows the files that were moved, to `shared/` or to `neoforge/`, and that 
 - A new file that uses NeoForge: move it to `neoforge/`, and write its Fabric version.
 
 `./gradlew build` compiles both, so it finds what is in the wrong place. AE2's own build files (`build.gradle`, `buildSrc/`, its workflows) are not used here: keep this repository's when they conflict.
+
 ## License
 
 * Applied Energistics 2 API
@@ -167,5 +205,7 @@ An example string would be `org.appliedenergistics:appliedenergistics2:12.9.5:ap
 ## Credits
 
 The Fabric version starts from [AE2: Fabricated](https://github.com/Fatin-Ishraq/ae2-fabricated) (LGPL-3.0), by Fatin-Ishraq.
+
+What this edition adds uses work from other mods: see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 Thanks to all of our [contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors)!

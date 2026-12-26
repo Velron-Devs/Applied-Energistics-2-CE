@@ -78,6 +78,15 @@ public class MemoryCardItem extends AEBaseItem implements AEToolItem, IMemoryCar
         super(properties);
     }
 
+    /**
+     * The name stored on a memory card to identify which kind of machine its settings were exported from. Settings are
+     * only fully imported into machines with the same name. Styled variants of a machine (i.e. sky stone variants) use
+     * the name of their base variant, so settings can be copied between them.
+     */
+    public static Component getSettingsSourceName(net.minecraft.world.level.ItemLike item) {
+        return appeng.core.definitions.SkyStoneVariants.getBase(item).getDescription();
+    }
+
     public static void exportGenericSettings(Object exportFrom, DataComponentMap.Builder builder) {
         if (exportFrom instanceof IUpgradeableObject upgradeableObject) {
             builder.set(AEComponents.EXPORTED_UPGRADES, MemoryCardItem.storeUpgrades(upgradeableObject));

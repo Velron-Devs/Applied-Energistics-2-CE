@@ -79,6 +79,9 @@ public class VerticalButtonBar implements ICompositeWidget {
 
         // Align the button's right edge with the UI and account for margin
         for (Button button : buttons) {
+            if (button instanceof Refreshable refreshable) {
+                refreshable.refresh();
+            }
             if (!button.visible) {
                 continue;
             }
@@ -123,11 +126,18 @@ public class VerticalButtonBar implements ICompositeWidget {
     @Override
     public void drawBackgroundLayer(GuiGraphics guiGraphics, Rect2i bounds, Point mouse) {
         guiGraphics.blitSprite(
-                AppEng.makeId("vertical_buttons_bg"),
+                appeng.client.gui.style.Theme.resolveGuiSprite(AppEng.makeId("vertical_buttons_bg")),
                 bounds.getX() + this.bounds.getX() - 2,
                 bounds.getY() + this.bounds.getY() - 1,
                 1,
                 this.bounds.getWidth() + 1,
                 this.bounds.getHeight() + 4);
+    }
+
+    /**
+     * A button that decides by itself whether it is visible.
+     */
+    public interface Refreshable {
+        void refresh();
     }
 }

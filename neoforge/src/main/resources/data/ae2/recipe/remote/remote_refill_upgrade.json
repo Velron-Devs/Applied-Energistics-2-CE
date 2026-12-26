@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedcore"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "ae2:advanced_card" },
+    { "item": "ae2:wireless_receiver" },
+    { "item": "minecraft:dropper" }
+  ],
+  "result": { "id": "ae2:remote_refill_upgrade", "count": 1 }
+}

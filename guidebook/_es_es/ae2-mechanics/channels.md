@@ -288,4 +288,5 @@ La siguiente tabla enumera los modos disponibles tanto en el archivo de configur
 | `x2` | Todas las capacidades de canales se duplican (16 en cable normal, 64 en cable denso, las redes ad hoc admiten 16 canales) |
 | `x3` | Todas las capacidades de canales se triplican (24 en cable normal, 92 en cable denso, las redes ad hoc admiten 24 canales) |
 | `x4` | Todas las capacidades de canales se cuadruplican (32 en cable normal, 128 en cable denso, las redes ad hoc admiten 32 canales) |
+| `x5` a `x20` | Todas las capacidades de canales se multiplican por ese número (`x10` son 80 en cable normal, 320 en cable denso y 80 en redes ad hoc) |
 | `infinite` | Se eliminan todas las restricciones de canales. Los controladores siguen reduciendo *considerablemente* el consumo de energía de las redes. Los cables inteligentes solo alternan entre apagados del todo (ningún canal) y encendidos del todo (1 o más canales). |

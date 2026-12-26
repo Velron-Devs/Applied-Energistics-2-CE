@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2:network/parts/sky_stone_panels_semi_dark_monitor_alt"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_upgraded": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:sky_stone_dark_monitor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_upgraded"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:network/parts/sky_stone_panels_semi_dark_monitor_alt"
+    ]
+  }
+}

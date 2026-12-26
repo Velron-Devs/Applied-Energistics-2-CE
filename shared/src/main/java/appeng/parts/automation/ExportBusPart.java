@@ -18,6 +18,8 @@
 
 package appeng.parts.automation;
 
+import java.util.ArrayList;
+
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
@@ -25,9 +27,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 
 import appeng.api.behaviors.StackExportStrategy;
@@ -36,6 +40,7 @@ import appeng.api.config.Actionable;
 import appeng.api.config.SchedulingMode;
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
+import appeng.api.ids.AEComponents;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.crafting.ICraftingLink;
 import appeng.api.networking.crafting.ICraftingRequester;
@@ -54,6 +59,8 @@ import appeng.helpers.MultiCraftingTracker;
 import appeng.items.parts.PartModels;
 import appeng.menu.implementations.IOBusMenu;
 import appeng.parts.PartModel;
+import appeng.util.SettingsFrom;
+import appeng.util.TagExpression;
 import appeng.util.prioritylist.DefaultPriorityList;
 
 /**
@@ -80,6 +87,12 @@ public class ExportBusPart extends IOBusPart implements ICraftingRequester {
     private int nextSlot = 0;
     @Nullable
     private StackExportStrategy exportStrategy;
+    /**
+     * If not blank, the bus exports everything whose tags match this expression and ignores its filter slots.
+     */
+    private String tagFilter = "";
+    @Nullable
+    private TagExpression tagExpression;
 
     public ExportBusPart(IPartItem<?> partItem) {
         super(TickRates.ExportBus, StackWorldBehaviors.withExportStrategy(), partItem);
@@ -99,6 +112,7 @@ public class ExportBusPart extends IOBusPart implements ICraftingRequester {
         super.readFromNBT(extra, registries);
         this.craftingTracker.readFromNBT(extra);
         this.nextSlot = extra.getInt("nextSlot");
+        applyTagFilter(extra.getString("tagFilter"));
     }
 
     @Override
@@ -106,6 +120,87 @@ public class ExportBusPart extends IOBusPart implements ICraftingRequester {
         super.writeToNBT(extra, registries);
         this.craftingTracker.writeToNBT(extra);
         extra.putInt("nextSlot", this.nextSlot);
+        extra.putString("tagFilter", this.tagFilter);
+    }
+
+    public String getTagFilter() {
+        return tagFilter;
+    }
+
+    public void setTagFilter(String filter) {
+        if (filter.length() > TagExpression.MAX_LENGTH) {
+            filter = filter.substring(0, TagExpression.MAX_LENGTH);
+        }
+        if (!filter.equals(this.tagFilter)) {
+            applyTagFilter(filter);
+            getHost().markForSave();
+        }
+    }
+
+    private void applyTagFilter(String filter) {
+        this.tagFilter = filter;
+        this.tagExpression = TagExpression.parse(filter);
+    }
+
+    @Override
+    public void exportSettings(SettingsFrom mode, DataComponentMap.Builder builder) {
+        super.exportSettings(mode, builder);
+        if (mode == SettingsFrom.MEMORY_CARD && !tagFilter.isEmpty()) {
+            builder.set(AEComponents.EXPORTED_TAG_FILTER, tagFilter);
+        }
+    }
+
+    @Override
+    public void importSettings(SettingsFrom mode, DataComponentMap input, @Nullable Player player) {
+        super.importSettings(mode, input, player);
+        if (mode == SettingsFrom.MEMORY_CARD) {
+            setTagFilter(input.getOrDefault(AEComponents.EXPORTED_TAG_FILTER, ""));
+        }
+    }
+
+    /**
+     * Tag filtering mode. There is no specific item to request, so this never starts crafting jobs.
+     */
+    private boolean doTagExport(IStorageService storageService, StackTransferContext context,
+            SchedulingMode schedulingMode) {
+        if (tagExpression == null) {
+            return false; // Malformed expressions export nothing
+        }
+
+        var matches = new ArrayList<AEKey>();
+        for (var entry : storageService.getCachedInventory()) {
+            if (entry.getLongValue() > 0 && tagExpression.matches(entry.getKey())) {
+                matches.add(entry.getKey());
+            }
+        }
+
+        if (matches.isEmpty()) {
+            return false;
+        }
+
+        var start = 0;
+        if (schedulingMode == SchedulingMode.RANDOM) {
+            start = getLevel().getRandom().nextInt(matches.size());
+        } else if (schedulingMode == SchedulingMode.ROUNDROBIN) {
+            start = Math.floorMod(this.nextSlot, matches.size());
+        }
+
+        int x;
+        for (x = 0; x < matches.size() && context.hasOperationsLeft(); x++) {
+            var what = matches.get((start + x) % matches.size());
+            var transferFactor = what.getAmountPerOperation();
+            long amount = (long) context.getOperationsRemaining() * transferFactor;
+            amount = getExportStrategy().transfer(context, what, amount);
+            if (amount > 0) {
+                context.reduceOperationsRemaining(Math.max(1, amount / transferFactor));
+            }
+        }
+
+        if (context.hasDoneWork() && schedulingMode == SchedulingMode.ROUNDROBIN) {
+            this.nextSlot = (start + x) % matches.size();
+        }
+
+        return context.hasDoneWork();
     }
 
     protected final StackExportStrategy getExportStrategy() {
@@ -126,6 +221,10 @@ public class ExportBusPart extends IOBusPart implements ICraftingRequester {
         var schedulingMode = this.getConfigManager().getSetting(Settings.SCHEDULING_MODE);
 
         var context = createTransferContext(storageService, grid.getEnergyService());
+
+        if (!tagFilter.isEmpty()) {
+            return doTagExport(storageService, context, schedulingMode);
+        }
 
         int x = 0;
         for (x = 0; x < this.availableSlots() && context.hasOperationsLeft(); x++) {

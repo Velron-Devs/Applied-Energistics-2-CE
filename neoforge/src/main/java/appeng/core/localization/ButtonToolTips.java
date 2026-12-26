@@ -41,6 +41,7 @@ public enum ButtonToolTips implements LocalizationEnum {
     CpuStatusCraftedIn("Crafted %s in %s"),
     CpuStatusCrafting("Crafting %s"),
     CpuStatusStorage("%s Storage"),
+    CpuStatusSuspended("Suspended"),
     LockCraftingMode("Lock Crafting"),
     LockCraftingModeNone("Never"),
     LockCraftingWhileRedstoneHigh("With redstone signal"),
@@ -101,6 +102,10 @@ public enum ButtonToolTips implements LocalizationEnum {
     InterfaceTerminalDisplayMode("Display Mode"),
     InventoryTweaks("Inventory Tweaks"),
     ItemName("Item name"),
+    ItemId("Item ID"),
+    CraftableFirst("Craftable first"),
+    RecentlyChanged("Recently changed"),
+    JeiBookmarksFirst("JEI bookmarks first"),
     LevelType("Level Type"),
     LevelType_Energy("Energy"),
     LevelType_Item("Item"),
@@ -188,6 +193,7 @@ public enum ButtonToolTips implements LocalizationEnum {
     SupportedBy("Supported by:"),
     LinkWirelessTerminal("Link Wireless Terminals here"),
     PlaceWirelessBooster("Increase range with Wireless Boosters"),
+    PlaceRangeCard("Infinite Range or Dimensional Card"),
     ;
 
     private final String englishText;

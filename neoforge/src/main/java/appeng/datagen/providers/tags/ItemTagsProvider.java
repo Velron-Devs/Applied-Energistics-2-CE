@@ -74,6 +74,14 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         tag(ConventionTags.CLUSTERS)
                 .add(AEBlocks.QUARTZ_CLUSTER.asItem());
 
+        tag(AETags.CERTUS_QUARTZ_ORES)
+                .add(AEBlocks.CERTUS_QUARTZ_ORE.asItem(),
+                        AEBlocks.DEEPSLATE_CERTUS_QUARTZ_ORE.asItem(),
+                        AEBlocks.CHARGED_CERTUS_QUARTZ_ORE.asItem(),
+                        AEBlocks.DEEPSLATE_CHARGED_CERTUS_QUARTZ_ORE.asItem());
+        tag(Tags.Items.ORES)
+                .addTag(AETags.CERTUS_QUARTZ_ORES);
+
         tag(ConventionTags.CERTUS_QUARTZ_DUST)
                 .add(AEItems.CERTUS_QUARTZ_DUST.asItem());
         tag(ConventionTags.ENDER_PEARL_DUST)
@@ -183,6 +191,34 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
                 .add(AEParts.INTERFACE.asItem())
                 .add(AEBlocks.INTERFACE.asItem());
 
+        for (var entry : java.util.List.of(
+                java.util.Map.entry(ConventionTags.ENERGY_CELL, AEBlocks.ENERGY_CELL.asItem()),
+                java.util.Map.entry(ConventionTags.DENSE_ENERGY_CELL, AEBlocks.DENSE_ENERGY_CELL.asItem()),
+                java.util.Map.entry(ConventionTags.ME_CHEST, AEBlocks.ME_CHEST.asItem()),
+                java.util.Map.entry(ConventionTags.TERMINAL, AEParts.TERMINAL.asItem()),
+                java.util.Map.entry(ConventionTags.CRAFTING_TERMINAL, AEParts.CRAFTING_TERMINAL.asItem()),
+                java.util.Map.entry(ConventionTags.ENERGY_ACCEPTOR, AEBlocks.ENERGY_ACCEPTOR.asItem()),
+                java.util.Map.entry(ConventionTags.DRIVE, AEBlocks.DRIVE.asItem()),
+                java.util.Map.entry(ConventionTags.IO_PORT, AEBlocks.IO_PORT.asItem()),
+                java.util.Map.entry(ConventionTags.STORAGE_MONITOR, AEParts.STORAGE_MONITOR.asItem()),
+                java.util.Map.entry(ConventionTags.CABLE_ANCHOR, AEParts.CABLE_ANCHOR.asItem()),
+                java.util.Map.entry(ConventionTags.SPATIAL_PYLON, AEBlocks.SPATIAL_PYLON.asItem()))) {
+            var item = (net.minecraft.world.item.Item) entry.getValue();
+            tag(entry.getKey()).add(item,
+                    appeng.core.definitions.SkyStoneVariants.getSkyStoneVariant(item));
+        }
+
+        tag(ConventionTags.PATTERN_PROVIDER)
+                .add(AEParts.SKY_STONE_PATTERN_PROVIDER.asItem())
+                .add(AEBlocks.SKY_STONE_PATTERN_PROVIDER.asItem());
+        tag(ConventionTags.INTERFACE)
+                .add(AEParts.SKY_STONE_INTERFACE.asItem())
+                .add(AEBlocks.SKY_STONE_INTERFACE.asItem());
+        tag(ConventionTags.ILLUMINATED_PANEL)
+                .add(AEParts.SKY_STONE_MONITOR.asItem())
+                .add(AEParts.SKY_STONE_SEMI_DARK_MONITOR.asItem())
+                .add(AEParts.SKY_STONE_DARK_MONITOR.asItem());
+
         tag(ConventionTags.ILLUMINATED_PANEL)
                 .add(AEParts.MONITOR.asItem())
                 .add(AEParts.SEMI_DARK_MONITOR.asItem())
@@ -219,6 +255,11 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         tag(ConventionTags.CURIOS).add(
                 AEItems.WIRELESS_TERMINAL.asItem(),
                 AEItems.WIRELESS_CRAFTING_TERMINAL.asItem(),
+                AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL.asItem(),
+                AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL.asItem(),
+                AEItems.WIRELESS_FILTER_TERMINAL.asItem(),
+                AEItems.WIRELESS_DRIVE_TERMINAL.asItem(),
+                AEItems.WIRELESS_UNIVERSAL_TERMINAL.asItem(),
                 AEItems.PORTABLE_ITEM_CELL1K.asItem(),
                 AEItems.PORTABLE_ITEM_CELL4K.asItem(),
                 AEItems.PORTABLE_ITEM_CELL16K.asItem(),
@@ -229,8 +270,13 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
                 AEItems.PORTABLE_FLUID_CELL16K.asItem(),
                 AEItems.PORTABLE_FLUID_CELL64K.asItem(),
                 AEItems.PORTABLE_FLUID_CELL256K.asItem());
+        for (var tier : AEItems.HIGH_TIERS) {
+            tag(ConventionTags.CURIOS).add(tier.portableItemCell().asItem(), tier.portableFluidCell().asItem());
+        }
 
         tag(ConventionTags.CAN_REMOVE_COLOR).add(Items.WATER_BUCKET, Items.SNOWBALL);
+
+        tag(ConventionTags.NO_RESTOCK).addOptionalTag(ResourceLocation.parse("powah:reactors"));
 
         // Manually add tags for mods that are unlikely to do it themselves since we don't want to force users to craft
         tag(ConventionTags.WRENCH).addOptional(ResourceLocation.parse("immersiveengineering:hammer"));

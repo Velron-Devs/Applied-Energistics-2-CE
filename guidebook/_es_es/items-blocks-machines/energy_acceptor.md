@@ -8,6 +8,7 @@ categories:
 - network infrastructure
 item_ids:
 - ae2:energy_acceptor
+- ae2:cable_energy_acceptor
 ---
 
 # El aceptador de energía

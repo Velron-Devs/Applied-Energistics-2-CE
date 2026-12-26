@@ -111,7 +111,7 @@ public class CraftingTreeProcess {
 
         // request and remove inputs...
         for (var entry : this.nodes.entrySet()) {
-            entry.getKey().request(inv, entry.getValue() * times, containerItems);
+            entry.getKey().request(inv, Math.multiplyExact(entry.getValue().longValue(), times), containerItems);
         }
 
         // by now we must have succeeded, otherwise an exception would have been thrown by request() above
@@ -126,7 +126,7 @@ public class CraftingTreeProcess {
 
         // add crafting results..
         for (var out : this.details.getOutputs()) {
-            inv.insert(out.what(), out.amount() * times, Actionable.MODULATE);
+            inv.insert(out.what(), Math.multiplyExact(out.amount(), times), Actionable.MODULATE);
         }
 
         inv.addCrafting(details, times);

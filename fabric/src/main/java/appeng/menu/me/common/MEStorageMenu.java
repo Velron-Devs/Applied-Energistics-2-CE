@@ -75,6 +75,7 @@ import appeng.core.network.clientbound.MEInventoryUpdatePacket;
 import appeng.core.network.clientbound.SetLinkStatusPacket;
 import appeng.core.network.serverbound.MEInteractionPacket;
 import appeng.helpers.InventoryAction;
+import appeng.helpers.WirelessTerminalMenuHost;
 import appeng.me.helpers.ActionHostEnergySource;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.SlotSemantics;
@@ -84,6 +85,7 @@ import appeng.menu.guisync.LinkStatusAwareMenu;
 import appeng.menu.implementations.MenuTypeBuilder;
 import appeng.menu.interfaces.KeyTypeSelectionMenu;
 import appeng.menu.me.crafting.CraftAmountMenu;
+import appeng.menu.me.wireless.WirelessSlots;
 import appeng.menu.slot.AppEngSlot;
 import appeng.menu.slot.RestrictedInputSlot;
 import appeng.platform.network.PacketDistributor;
@@ -196,6 +198,9 @@ public class MEStorageMenu extends AEBaseMenu
         this.toolboxMenu = new ToolboxMenu(this);
 
         setupUpgrades(host.getUpgrades());
+        if (host instanceof WirelessTerminalMenuHost<?> wirelessHost) {
+            addSlot(WirelessSlots.singularity(wirelessHost), SlotSemantics.UPGRADE);
+        }
 
         if (bindInventory) {
             this.createPlayerInventorySlots(ip);
@@ -237,6 +242,11 @@ public class MEStorageMenu extends AEBaseMenu
             this.updateActiveCraftingJobs();
 
             for (var set : this.serverCM.getSettings()) {
+                // The universal terminal also stores the settings of its other terminals
+                if (!this.clientCM.getSettings().contains(set)) {
+                    continue;
+                }
+
                 var sideLocal = this.serverCM.getSetting(set);
                 var sideRemote = this.clientCM.getSetting(set);
 

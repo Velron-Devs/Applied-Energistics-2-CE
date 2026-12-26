@@ -1,0 +1,76 @@
+package appeng.core.definitions;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+import org.jetbrains.annotations.Nullable;
+
+import appeng.core.AppEng;
+import appeng.items.materials.MaterialItem;
+import appeng.items.storage.BasicStorageCell;
+import appeng.items.storage.StorageTier;
+import appeng.resourcecells.ResourceType;
+import appeng.resourcecells.XpStorageCell;
+
+/**
+ * Items for the single-resource storage cells. A resource whose mod is missing has no items.
+ */
+public final class ResourceCells {
+    /**
+     * Add larger tiers here; items, models, recipes and upgrades follow from this list.
+     */
+    public static final List<StorageTier> TIERS = Stream.concat(Stream.of(StorageTier.SIZE_1K, StorageTier.SIZE_4K,
+            StorageTier.SIZE_16K, StorageTier.SIZE_64K, StorageTier.SIZE_256K), StorageTier.HIGH_TIERS.stream())
+            .toList();
+
+    public record Cell(ResourceType resource, StorageTier tier, ItemDefinition<BasicStorageCell> cell) {
+    }
+
+    private static final Map<ResourceType, ItemDefinition<MaterialItem>> HOUSINGS = new EnumMap<>(ResourceType.class);
+
+    public static final List<Cell> CELLS = register();
+
+    private ResourceCells() {
+    }
+
+    /**
+     * Forces the items to be registered.
+     */
+    public static void init() {
+    }
+
+    @Nullable
+    public static ItemDefinition<MaterialItem> housing(ResourceType resource) {
+        return HOUSINGS.get(resource);
+    }
+
+    private static List<Cell> register() {
+        var cells = new ArrayList<Cell>();
+        for (var resource : ResourceType.values()) {
+            if (!resource.isAvailable()) {
+                continue;
+            }
+
+            HOUSINGS.put(resource, AEItems.item("ME " + resource.englishName() + " Cell Housing",
+                    AppEng.makeId(resource.id() + "_cell_housing"), MaterialItem::new));
+
+            for (var tier : TIERS) {
+                var kb = tier.kilobytes();
+                var bytesPerType = tier.bytes() / 128;
+                var drain = tier.idleDrain();
+                ItemDefinition<BasicStorageCell> cell = AEItems.item(
+                        tier.namePrefix() + " ME " + resource.englishName() + " Storage Cell",
+                        AppEng.makeId(resource.id() + "_storage_cell_" + tier.idSuffix()),
+                        p -> resource == ResourceType.XP
+                                ? new XpStorageCell(p.stacksTo(1), drain, kb, bytesPerType)
+                                : new BasicStorageCell(p.stacksTo(1), drain, kb, bytesPerType, 1,
+                                        resource.keyType()));
+                cells.add(new Cell(resource, tier, cell));
+            }
+        }
+        return List.copyOf(cells);
+    }
+}

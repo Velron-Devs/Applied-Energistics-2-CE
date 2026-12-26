@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "a": {
-      "item": "ae2:spatial_pylon"
+      "tag": "ae2:spatial_pylon"
     },
     "b": {
       "item": "ae2:fluix_glass_cable"

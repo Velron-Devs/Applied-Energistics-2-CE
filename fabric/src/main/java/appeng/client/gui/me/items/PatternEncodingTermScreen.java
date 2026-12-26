@@ -41,6 +41,7 @@ import appeng.client.gui.widgets.ActionButton;
 import appeng.client.gui.widgets.TabButton;
 import appeng.core.AEConfig;
 import appeng.core.localization.ButtonToolTips;
+import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.InventoryActionPacket;
@@ -80,6 +81,7 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
 
         var encodeBtn = new ActionButton(ActionItems.ENCODE, act -> menu.encode());
         widgets.add("encodePattern", encodeBtn);
+
     }
 
     @Override
@@ -95,6 +97,23 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
 
     @Override
     public boolean mouseClicked(double xCoord, double yCoord, int btn) {
+        if (isOverSearchSuggestions(xCoord, yCoord)) {
+            return super.mouseClicked(xCoord, yCoord, btn);
+        }
+
+        // Ctrl+click on an input opens the selection of its tag
+        if (btn == 0 && hasControlDown() && menu.getCarried().isEmpty()) {
+            var slot = this.findSlot(xCoord, yCoord);
+            var index = menu.getInputIndex(slot);
+            if (index != -1) {
+                var stack = GenericStack.fromItemStack(slot.getItem());
+                if (stack != null) {
+                    switchToScreen(new SelectInputTagScreen<>(this, index, stack.what()));
+                    return true;
+                }
+            }
+        }
+
         // handler for middle mouse button crafting in survival mode
         if (this.minecraft.options.keyPickItem.matchesMouse(btn)) {
             var slot = this.findSlot(xCoord, yCoord);
@@ -124,13 +143,15 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
      */
     @Override
     protected void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
-        if (this.menu.getCarried().isEmpty() && menu.canModifyAmountForSlot(this.hoveredSlot)) {
+        if (this.menu.getCarried().isEmpty() && menu.canModifyAmountForSlot(this.hoveredSlot)
+                && !isOverSearchSuggestions(x, y)) {
             var itemTooltip = new ArrayList<>(getTooltipFromContainerItem(this.hoveredSlot.getItem()));
             var unwrapped = GenericStack.fromItemStack(this.hoveredSlot.getItem());
             if (unwrapped != null) {
                 itemTooltip.add(Tooltips.getAmountTooltip(ButtonToolTips.Amount, unwrapped));
             }
             itemTooltip.add(Tooltips.getSetAmountTooltip());
+            addInputTagLines(this.hoveredSlot, itemTooltip);
             drawTooltip(guiGraphics, x, y, itemTooltip);
         } else {
             super.renderTooltip(guiGraphics, x, y);
@@ -156,6 +177,15 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
     public void renderSlot(GuiGraphics guiGraphics, Slot s) {
         super.renderSlot(guiGraphics, s);
 
+        var inputIndex = menu.getInputIndex(s);
+        if (inputIndex != -1 && s.hasItem() && menu.getInputTags().containsKey(inputIndex)) {
+            var poseStack = guiGraphics.pose();
+            poseStack.pushPose();
+            poseStack.translate(0, 0, 100);
+            StackSizeRenderer.renderSizeLabel(guiGraphics, this.font, s.x, s.y - 11, "#", false);
+            poseStack.popPose();
+        }
+
         if (shouldShowCraftableIndicatorForSlot(s)) {
             var poseStack = guiGraphics.pose();
             poseStack.pushPose();
@@ -175,7 +205,26 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
             lines.add(ButtonToolTips.Craftable.text().withStyle(ChatFormatting.DARK_GRAY));
         }
 
+        // The tooltip of processing slots adds these lines itself
+        if (hoveredSlot != null && !menu.canModifyAmountForSlot(hoveredSlot)
+                && menu.getInputIndex(hoveredSlot) != -1) {
+            lines = new ArrayList<>(lines);
+            addInputTagLines(hoveredSlot, lines);
+        }
+
         return lines;
+    }
+
+    private void addInputTagLines(Slot slot, List<Component> lines) {
+        var index = menu.getInputIndex(slot);
+        if (index == -1 || !slot.hasItem()) {
+            return;
+        }
+        var tag = menu.getInputTags().get(index);
+        if (tag != null) {
+            lines.add(GuiText.PatternTooltipTag.text().append(": #" + tag).withStyle(ChatFormatting.GOLD));
+        }
+        lines.add(GuiText.InputTagHint.text().withStyle(ChatFormatting.DARK_GRAY));
     }
 
     private boolean shouldShowCraftableIndicatorForSlot(Slot s) {

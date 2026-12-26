@@ -1,0 +1,7 @@
+{
+  "type": "ae2:storage_cell_upgrade",
+  "input_cell": "ae2:portable_fluid_cell_64k",
+  "input_component": "ae2:cell_component_16m",
+  "result_cell": "ae2:portable_fluid_cell_16m",
+  "result_component": "ae2:cell_component_64k"
+}

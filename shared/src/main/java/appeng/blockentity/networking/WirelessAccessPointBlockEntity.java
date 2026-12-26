@@ -25,15 +25,21 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import appeng.api.implementations.IPowerChannelState;
 import appeng.api.implementations.blockentities.IWirelessAccessPoint;
 import appeng.api.inventories.InternalInventory;
 import appeng.api.networking.GridFlags;
 import appeng.api.networking.IGrid;
+import appeng.api.networking.IGridNode;
 import appeng.api.networking.IGridNodeListener;
+import appeng.api.networking.ticking.IGridTickable;
+import appeng.api.networking.ticking.TickRateModulation;
+import appeng.api.networking.ticking.TickingRequest;
 import appeng.api.orientation.BlockOrientation;
 import appeng.api.orientation.RelativeSide;
 import appeng.api.util.AECableType;
@@ -42,22 +48,75 @@ import appeng.blockentity.grid.AENetworkedInvBlockEntity;
 import appeng.core.AEConfig;
 import appeng.core.definitions.AEItems;
 import appeng.util.inv.AppEngInternalInventory;
-import appeng.util.inv.filter.AEItemDefinitionFilter;
+import appeng.util.inv.filter.IAEItemFilter;
+import appeng.wireless.WirelessChunkLoader;
 
 public class WirelessAccessPointBlockEntity extends AENetworkedInvBlockEntity
-        implements IWirelessAccessPoint, IPowerChannelState {
+        implements IWirelessAccessPoint, IPowerChannelState, IGridTickable {
 
     public static final int POWERED_FLAG = 1;
     public static final int CHANNEL_FLAG = 2;
+    public static final int BOOSTER_SLOT = 0;
+    public static final int CARD_SLOT = 1;
 
-    private final AppEngInternalInventory inv = new AppEngInternalInventory(this, 1);
+    /** The boosters, and one infinite range or dimensional card. */
+    private final AppEngInternalInventory inv = new AppEngInternalInventory(this, 2);
+    private final WirelessChunkLoader chunkLoader = new WirelessChunkLoader(this);
 
     private int clientFlags = 0;
 
     public WirelessAccessPointBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState blockState) {
         super(blockEntityType, pos, blockState);
-        this.inv.setFilter(new AEItemDefinitionFilter(AEItems.WIRELESS_BOOSTER));
-        this.getMainNode().setFlags(GridFlags.REQUIRE_CHANNEL);
+        this.inv.setFilter(new IAEItemFilter() {
+            @Override
+            public boolean allowInsert(InternalInventory inv, int slot, ItemStack stack) {
+                return slot == BOOSTER_SLOT ? stack.is(AEItems.WIRELESS_BOOSTER.asItem())
+                        : stack.is(AEItems.INFINITE_RANGE_CARD.asItem())
+                                || stack.is(AEItems.DIMENSIONAL_CARD.asItem());
+            }
+        });
+        this.inv.setMaxStackSize(CARD_SLOT, 1);
+        this.getMainNode().setFlags(GridFlags.REQUIRE_CHANNEL).addService(IGridTickable.class, this);
+    }
+
+    public boolean hasRangeCard() {
+        return !this.inv.getStackInSlot(CARD_SLOT).isEmpty();
+    }
+
+    public boolean hasDimensionalCard() {
+        return this.inv.getStackInSlot(CARD_SLOT).is(AEItems.DIMENSIONAL_CARD.asItem());
+    }
+
+    /**
+     * @return True if a terminal at the given position can reach this access point, provided it is active.
+     */
+    public boolean covers(Level level, Vec3 position) {
+        if (level != getLevel()) {
+            return hasDimensionalCard();
+        }
+        double range = getRange();
+        return hasRangeCard() || Vec3.atCenterOf(getBlockPos()).distanceToSqr(position) < range * range;
+    }
+
+    public WirelessChunkLoader getChunkLoader() {
+        return chunkLoader;
+    }
+
+    @Override
+    public TickingRequest getTickingRequest(IGridNode node) {
+        return new TickingRequest(WirelessChunkLoader.INTERVAL, WirelessChunkLoader.INTERVAL, false);
+    }
+
+    @Override
+    public TickRateModulation tickingRequest(IGridNode node, int ticksSinceLastCall) {
+        chunkLoader.update();
+        return TickRateModulation.SAME;
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        chunkLoader.release();
     }
 
     @Override
@@ -125,7 +184,7 @@ public class WirelessAccessPointBlockEntity extends AENetworkedInvBlockEntity
     }
 
     private int getBoosters() {
-        final ItemStack boosters = this.inv.getStackInSlot(0);
+        final ItemStack boosters = this.inv.getStackInSlot(BOOSTER_SLOT);
         return boosters == null ? 0 : boosters.getCount();
     }
 

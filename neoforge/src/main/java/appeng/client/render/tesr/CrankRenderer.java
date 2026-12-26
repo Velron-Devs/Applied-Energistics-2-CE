@@ -64,6 +64,10 @@ public class CrankRenderer implements BlockEntityRenderer<CrankBlockEntity> {
 
         var blockState = crank.getBlockState();
         var buffer = buffers.getBuffer(RenderType.cutout());
+        if (appeng.core.definitions.SkyStoneVariants.isSkyStoneVariant(blockState.getBlock())) {
+            baseModel = appeng.client.render.SkyStoneModels.wrap(baseModel);
+            handleModel = appeng.client.render.SkyStoneModels.wrap(handleModel);
+        }
         var pos = crank.getBlockPos();
 
         // Apply GL transformations relative to the center of the block:

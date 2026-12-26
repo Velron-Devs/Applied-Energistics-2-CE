@@ -6,7 +6,7 @@
       "tag": "c:glass_blocks/cheap"
     },
     "b": {
-      "item": "ae2:drive"
+      "tag": "ae2:drive"
     },
     "c": {
       "item": "ae2:fluix_glass_cable"

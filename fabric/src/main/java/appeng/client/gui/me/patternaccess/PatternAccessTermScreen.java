@@ -59,19 +59,24 @@ import appeng.api.config.TerminalStyle;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.storage.ILinkStatus;
+import appeng.client.ClientWorldData;
 import appeng.client.gui.AEBaseScreen;
+import appeng.client.gui.me.wireless.WirelessTerminalControls;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.AETextField;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
+import appeng.client.gui.widgets.UpgradesPanel;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
 import appeng.core.network.serverbound.InventoryActionPacket;
 import appeng.core.network.serverbound.QuickMovePatternPacket;
 import appeng.helpers.InventoryAction;
+import appeng.helpers.WirelessTerminalMenuHost;
+import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.platform.network.PacketDistributor;
 
@@ -97,6 +102,13 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
      * The maximum length for the string of a text row in pixel.
      */
     private static final int TEXT_MAX_WIDTH = 155;
+
+    /**
+     * Horizontal position of the favorite star in group header rows.
+     */
+    private static final int FAVORITE_X = GUI_PADDING_X + COLUMNS * 18 - 11;
+    private static final int FAVORITE_WIDTH = 10;
+    private static final int FAVORITE_COLOR = 0xFFE0A000;
 
     /**
      * Height of a table-row in pixels.
@@ -160,9 +172,24 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
 
         this.addToLeftToolbar(showPatternProviders);
 
+        if (menu.getTarget() instanceof WirelessTerminalMenuHost<?> wirelessHost) {
+            widgets.add("upgrades", new UpgradesPanel(menu.getSlots(SlotSemantics.UPGRADE), wirelessHost));
+            WirelessTerminalControls.createButtons(this, wirelessHost).forEach(this::addToLeftToolbar);
+        }
+
         this.searchField = widgets.addTextField("search");
         this.searchField.setResponder(str -> this.refreshList());
         this.searchField.setPlaceholder(GuiText.SearchPlaceholder.text());
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (!this.searchField.isFocused()
+                && getMenu().getTarget() instanceof WirelessTerminalMenuHost<?> wirelessHost
+                && WirelessTerminalControls.handleHotkey(this, wirelessHost, keyCode, scanCode)) {
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
@@ -241,10 +268,16 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
                     }
 
                     var text = Language.getInstance().getVisualOrder(
-                            this.font.substrByWidth(displayName, TEXT_MAX_WIDTH - 10));
+                            this.font.substrByWidth(displayName, TEXT_MAX_WIDTH - 10 - FAVORITE_WIDTH));
 
                     guiGraphics.drawString(font, text, GUI_PADDING_X + PATTERN_PROVIDER_NAME_MARGIN_X + 10,
                             GUI_PADDING_Y + GUI_HEADER_HEIGHT + i * ROW_HEIGHT, textColor, false);
+
+                    var favorite = ClientWorldData.isFavoriteMachine(getFavoriteKey(group));
+                    guiGraphics.drawString(font, favorite ? "\u2605" : "\u2606", FAVORITE_X,
+                            GUI_PADDING_Y + GUI_HEADER_HEIGHT + i * ROW_HEIGHT,
+                            favorite ? FAVORITE_COLOR : textColor, false);
+
                 }
             }
         }
@@ -281,6 +314,12 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
             var hoveredLineIndex = getHoveredLineIndex(x, y);
             if (hoveredLineIndex != -1) {
                 var row = rows.get(hoveredLineIndex);
+                if (row instanceof GroupHeaderRow headerRow && isOverFavoriteStar(x)) {
+                    var favorite = ClientWorldData.isFavoriteMachine(getFavoriteKey(headerRow.group));
+                    var text = favorite ? GuiText.PatternAccessRemoveFavorite : GuiText.PatternAccessAddFavorite;
+                    guiGraphics.renderTooltip(font, text.text(), x, y);
+                    return;
+                }
                 if (row instanceof GroupHeaderRow headerRow && !headerRow.group.tooltip().isEmpty()) {
                     guiGraphics.renderTooltip(font, headerRow.group.tooltip(), Optional.empty(), x, y);
                     return;
@@ -288,6 +327,16 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
             }
         }
         super.renderTooltip(guiGraphics, x, y);
+    }
+
+    private boolean isOverFavoriteStar(int x) {
+        var relativeX = x - leftPos;
+        return relativeX >= FAVORITE_X - 1 && relativeX < FAVORITE_X + FAVORITE_WIDTH;
+    }
+
+    private static String getFavoriteKey(PatternContainerGroup group) {
+        var icon = group.icon();
+        return (icon != null ? icon.getId().toString() : "") + "|" + group.name().getString();
     }
 
     private int getHoveredLineIndex(int x, int y) {
@@ -309,6 +358,15 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
 
     @Override
     public boolean mouseClicked(double xCoord, double yCoord, int btn) {
+        if (btn == 0 && isOverFavoriteStar((int) xCoord)) {
+            var line = getHoveredLineIndex((int) xCoord, (int) yCoord);
+            if (line != -1 && rows.get(line) instanceof GroupHeaderRow headerRow) {
+                ClientWorldData.toggleFavoriteMachine(getFavoriteKey(headerRow.group));
+                this.refreshList();
+                return true;
+            }
+        }
+
         if (btn == 1 && this.searchField.isMouseOver(xCoord, yCoord)) {
             this.searchField.setValue("");
             // Don't return immediately to also grab focus.
@@ -520,7 +578,11 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
         this.groups.clear();
         this.groups.addAll(this.byGroup.keySet());
 
-        this.groups.sort(GROUP_COMPARATOR);
+        // Favorite machines are listed first
+        this.groups.sort(Comparator
+                .<PatternContainerGroup, Boolean>comparing(
+                        group -> !ClientWorldData.isFavoriteMachine(getFavoriteKey(group)))
+                .thenComparing(GROUP_COMPARATOR));
 
         this.rows.clear();
         this.rows.ensureCapacity(this.getMaxRows());
@@ -633,7 +695,8 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
      */
     private void blit(GuiGraphics guiGraphics, int offsetX, int offsetY, Rect2i srcRect) {
         var texture = AppEng.makeId("textures/guis/patternaccessterminal.png");
-        guiGraphics.blit(texture, offsetX, offsetY, srcRect.getX(), srcRect.getY(), srcRect.getWidth(),
+        guiGraphics.blit(appeng.client.gui.style.Theme.resolveTexture(texture), offsetX, offsetY, srcRect.getX(),
+                srcRect.getY(), srcRect.getWidth(),
                 srcRect.getHeight());
     }
 

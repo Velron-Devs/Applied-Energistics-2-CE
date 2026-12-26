@@ -58,6 +58,7 @@ public class AEStonecuttingPattern implements IPatternDetails, IMolecularAssembl
     private static final int CRAFTING_GRID_SLOT = 4;
 
     private final AEItemKey definition;
+    private final Map<Integer, ResourceLocation> inputTags;
     public final boolean canSubstitute;
     private final ResourceLocation recipeId;
     private final StonecutterRecipe recipe;
@@ -83,6 +84,7 @@ public class AEStonecuttingPattern implements IPatternDetails, IMolecularAssembl
 
         this.input = Objects.requireNonNull(AEItemKey.of(encodedPattern.input()));
         this.canSubstitute = encodedPattern.canSubstitute();
+        this.inputTags = PatternInputTags.get(definition);
 
         // Find recipe
         this.recipeId = encodedPattern.recipeId();
@@ -143,6 +145,7 @@ public class AEStonecuttingPattern implements IPatternDetails, IMolecularAssembl
     public PatternDetailsTooltip getTooltip(Level level, TooltipFlag flags) {
         var tooltip = new PatternDetailsTooltip(PatternDetailsTooltip.OUTPUT_TEXT_CRAFTS);
         tooltip.addInputsAndOutputs(this);
+        PatternInputTags.addToTooltip(tooltip, List.of(new GenericStack(input, 1)), inputTags);
         if (flags.isAdvanced()) {
             tooltip.addProperty(Component.literal("Recipe"), Component.literal(recipeId.toString()));
         }
@@ -178,7 +181,15 @@ public class AEStonecuttingPattern implements IPatternDetails, IMolecularAssembl
             return false;
         }
 
-        if (!canSubstitute) {
+        var tag = inputTags.get(0);
+        if (tag != null) {
+            if (input.equals(key)) {
+                return true;
+            }
+            if (!PatternInputTags.isTagged(key, tag)) {
+                return false;
+            }
+        } else if (!canSubstitute) {
             return input.equals(key);
         }
 
@@ -278,7 +289,10 @@ public class AEStonecuttingPattern implements IPatternDetails, IMolecularAssembl
         private final GenericStack[] possibleInputs;
 
         private Input() {
-            if (!canSubstitute) {
+            var tag = inputTags.get(0);
+            if (tag != null) {
+                this.possibleInputs = PatternInputTags.possibleInputs(new GenericStack(input, 1), tag);
+            } else if (!canSubstitute) {
                 this.possibleInputs = new GenericStack[] { new GenericStack(input, 1) };
             } else {
                 ItemStack[] matchingStacks = getRecipeIngredient().getItems();
@@ -305,7 +319,7 @@ public class AEStonecuttingPattern implements IPatternDetails, IMolecularAssembl
         public boolean isValid(AEKey input, Level level) {
             if (input.matches(possibleInputs[0])) {
                 return true; // Exact match
-            } else if (canSubstitute() && input instanceof AEItemKey itemKey) {
+            } else if ((canSubstitute() || inputTags.containsKey(0)) && input instanceof AEItemKey itemKey) {
                 return AEStonecuttingPattern.this.isItemValid(itemKey, level);
             } else {
                 return false;

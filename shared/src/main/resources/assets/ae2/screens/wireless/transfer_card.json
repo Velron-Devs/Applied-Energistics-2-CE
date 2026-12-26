@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema.json",
+  "includes": ["../common/common.json", "../common/player_inventory.json"],
+  "generatedBackground": {
+    "width": 220,
+    "height": 218
+  },
+  "slots": {
+    "CONFIG": {
+      "left": 30,
+      "top": 19,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "PLAYER_INVENTORY": {
+      "left": 30,
+      "bottom": 82,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "PLAYER_HOTBAR": {
+      "left": 30,
+      "bottom": 24,
+      "grid": "HORIZONTAL"
+    },
+    "WIRELESS_HELMET": {
+      "left": 8,
+      "bottom": 82
+    },
+    "WIRELESS_CHESTPLATE": {
+      "left": 8,
+      "bottom": 64
+    },
+    "WIRELESS_LEGGINGS": {
+      "left": 8,
+      "bottom": 46
+    },
+    "WIRELESS_BOOTS": {
+      "left": 8,
+      "bottom": 24
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "hint": {
+      "position": {
+        "left": 30,
+        "top": 113
+      }
+    },
+    "player_inventory_title": {
+      "text": {
+        "translate": "container.inventory"
+      },
+      "position": {
+        "left": 30,
+        "bottom": 93
+      }
+    }
+  },
+  "widgets": {
+    "back": {
+      "left": 196,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "select_inventory": {
+      "left": 197,
+      "bottom": 82,
+      "width": 16,
+      "height": 16
+    },
+    "select_hotbar": {
+      "left": 197,
+      "bottom": 24,
+      "width": 16,
+      "height": 16
+    }
+  }
+}

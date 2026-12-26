@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "${mod_id}",
-  "version": "${mod_version}",
+  "version": "${ae2_compat_version}",
   "name": "${mod_name}",
   "description": "${mod_description}",
   "authors": [
@@ -27,6 +27,9 @@
     ],
     "emi": [
       "appeng.integration.modules.emi.AppEngEmiPlugin"
+    ],
+    "jei_mod_plugin": [
+      "appeng.integration.modules.jei.AppEngJeiPlugin"
     ],
     "rei_client": [
       "appeng.integration.modules.rei.ReiPlugin"

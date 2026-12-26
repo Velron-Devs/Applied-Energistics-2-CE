@@ -18,6 +18,7 @@
 
 package appeng.worldgen.meteorite;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -83,10 +84,11 @@ public final class MeteoritePlacer {
         this.y = settings.getPos().getY();
         this.z = settings.getPos().getZ();
         this.meteoriteSize = settings.getMeteoriteRadius();
-        this.placeCrater = settings.shouldPlaceCrater();
+        boolean cratersEnabled = AEConfig.instance().isMeteoriteCraterEnabled();
+        this.placeCrater = cratersEnabled && settings.shouldPlaceCrater();
         this.craterType = settings.getCraterType();
         this.pureCrater = settings.isPureCrater();
-        this.craterLake = settings.isCraterLake();
+        this.craterLake = cratersEnabled && settings.isCraterLake();
         this.squaredMeteoriteSize = this.meteoriteSize * this.meteoriteSize;
 
         double realCrater = this.meteoriteSize * 2 + 5;
@@ -103,15 +105,23 @@ public final class MeteoritePlacer {
     }
 
     private List<BlockState> getQuartzBudList() {
-        if (AEConfig.instance().isSpawnFlawlessOnlyEnabled()) {
-            return Stream.of(AEBlocks.FLAWLESS_BUDDING_QUARTZ).map(def -> def.block().defaultBlockState()).toList();
+        var config = AEConfig.instance();
+        boolean budding = config.isMeteoriteBuddingQuartzEnabled();
+        if (config.isSpawnFlawlessOnlyEnabled()) {
+            return budding ? List.of(AEBlocks.FLAWLESS_BUDDING_QUARTZ.block().defaultBlockState()) : List.of();
         }
-        return Stream.of(
-                AEBlocks.QUARTZ_BLOCK,
-                AEBlocks.DAMAGED_BUDDING_QUARTZ,
-                AEBlocks.CHIPPED_BUDDING_QUARTZ,
-                AEBlocks.FLAWED_BUDDING_QUARTZ,
-                AEBlocks.FLAWLESS_BUDDING_QUARTZ).map(def -> def.block().defaultBlockState()).toList();
+        var blocks = new ArrayList<BlockState>();
+        if (config.isMeteoriteCertusBlocksEnabled()) {
+            blocks.add(AEBlocks.QUARTZ_BLOCK.block().defaultBlockState());
+        }
+        if (budding) {
+            Stream.of(
+                    AEBlocks.DAMAGED_BUDDING_QUARTZ,
+                    AEBlocks.CHIPPED_BUDDING_QUARTZ,
+                    AEBlocks.FLAWED_BUDDING_QUARTZ,
+                    AEBlocks.FLAWLESS_BUDDING_QUARTZ).forEach(def -> blocks.add(def.block().defaultBlockState()));
+        }
+        return blocks;
     }
 
     public void place() {
@@ -246,11 +256,16 @@ public final class MeteoritePlacer {
                         if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1 && Math.abs(dz) <= 1) {
                             if (dy == -1) {
                                 // Certus
-                                var certusIndex = random.nextInt(quartzBlocks.size());
-                                this.putter.put(level, pos, quartzBlocks.get(certusIndex));
-                                // Add a bud on top if it's not a regular certus block (index 0), and not the center.
+                                if (quartzBlocks.isEmpty()) {
+                                    this.putter.put(level, pos, skyStone);
+                                    continue;
+                                }
+                                var certus = Util.getRandom(quartzBlocks, random);
+                                this.putter.put(level, pos, certus);
+                                // Add a bud on top if it's not a regular certus block, and not the center.
                                 // (70% chance)
-                                if (certusIndex != 0 && (dx != 0 || dz != 0) && random.nextFloat() <= 0.7) {
+                                if (!certus.is(AEBlocks.QUARTZ_BLOCK.block()) && (dx != 0 || dz != 0)
+                                        && random.nextFloat() <= 0.7) {
                                     var bud = Util.getRandom(quartzBuds, random);
                                     var budState = bud.setValue(AmethystClusterBlock.FACING, Direction.UP);
                                     this.putter.put(level, pos.offset(0, 1, 0), budState);

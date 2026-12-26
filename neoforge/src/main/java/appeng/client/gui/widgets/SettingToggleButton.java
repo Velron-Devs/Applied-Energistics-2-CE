@@ -114,8 +114,8 @@ public class SettingToggleButton<T extends Enum<T>> extends IconButton {
 
             registerApp(Icon.POWER_UNIT_AE, Settings.POWER_UNITS, PowerUnit.AE, ButtonToolTips.PowerUnits,
                     PowerUnit.AE.textComponent());
-            // registerApp(Icon.POWER_UNIT_EU, Settings.POWER_UNITS, PowerUnits.EU, ButtonToolTips.PowerUnits,
-            // PowerUnits.EU.textComponent());
+            registerApp(Icon.POWER_UNIT_EU, Settings.POWER_UNITS, PowerUnit.EU, ButtonToolTips.PowerUnits,
+                    PowerUnit.EU.textComponent());
             registerApp(Icon.POWER_UNIT_RF, Settings.POWER_UNITS, PowerUnit.FE, ButtonToolTips.PowerUnits,
                     PowerUnit.FE.textComponent());
 
@@ -176,6 +176,15 @@ public class SettingToggleButton<T extends Enum<T>> extends IconButton {
             registerApp(Icon.SORT_BY_AMOUNT, Settings.SORT_BY, SortOrder.AMOUNT, ButtonToolTips.SortBy,
                     ButtonToolTips.NumberOfItems);
             registerApp(Icon.SORT_BY_MOD, Settings.SORT_BY, SortOrder.MOD, ButtonToolTips.SortBy, ButtonToolTips.Mod);
+            registerApp(Icon.SORT_BY_INVENTORY_TWEAKS, Settings.SORT_BY, SortOrder.ID, ButtonToolTips.SortBy,
+                    ButtonToolTips.ItemId);
+            registerApp(Icon.CRAFT_HAMMER, Settings.SORT_BY, SortOrder.CRAFTABLE, ButtonToolTips.SortBy,
+                    ButtonToolTips.CraftableFirst);
+            registerApp(Icon.SCHEDULING_ROUND_ROBIN, Settings.SORT_BY, SortOrder.RECENT, ButtonToolTips.SortBy,
+                    ButtonToolTips.RecentlyChanged);
+            // Placeholder icon
+            registerApp(Icon.PATTERN_ACCESS_SHOW, Settings.SORT_BY, SortOrder.BOOKMARKS, ButtonToolTips.SortBy,
+                    ButtonToolTips.JeiBookmarksFirst);
 
             registerApp(Icon.VIEW_MODE_STORED, Settings.VIEW_MODE, ViewItems.STORED, ButtonToolTips.View,
                     ButtonToolTips.StoredItems);

@@ -9,6 +9,13 @@ categories:
 item_ids:
 - ae2:wireless_terminal
 - ae2:wireless_crafting_terminal
+- ae2:wireless_pattern_encoding_terminal
+- ae2:wireless_pattern_access_terminal
+- ae2:wireless_filter_terminal
+- ae2:wireless_drive_terminal
+- ae2:wireless_universal_terminal
+- ae2:quantum_bridge_card
+- ae2:magnet_card
 ---
 
 # Wireless Terminals
@@ -71,3 +78,44 @@ The Wireless Crafting Terminal supports the following [upgrades](upgrade_cards.m
 ## Recipe
 
 <RecipeFor id="wireless_crafting_terminal" />
+
+
+# Other Wireless Terminals
+
+<Row>
+  <ItemImage id="wireless_pattern_encoding_terminal" scale="4" />
+
+  <ItemImage id="wireless_pattern_access_terminal" scale="4" />
+
+  <ItemImage id="wireless_filter_terminal" scale="4" />
+
+  <ItemImage id="wireless_drive_terminal" scale="4" />
+</Row>
+
+There are also wireless versions of the pattern encoding, pattern access, [filter and drive](management_terminals.md)
+terminals.
+
+<RecipeFor id="wireless_filter_terminal" />
+
+<RecipeFor id="wireless_drive_terminal" />
+
+# Universal Wireless Terminal
+
+<ItemImage id="wireless_universal_terminal" scale="4" />
+
+Craft two wireless terminals of different kinds together to get one terminal that switches between them, with a button that
+opens the list of installed terminals or with Shift + mouse wheel while holding it. More terminals can be added the same way.
+
+# Wireless Cards
+
+All wireless terminals accept these cards:
+
+*   <ItemLink id="quantum_bridge_card" /> keeps the terminal connected anywhere through a
+    [quantum bridge](../ae2-mechanics/quantum-bridge.md), using an entangled singularity put next to the upgrade slots
+*   <ItemLink id="magnet_card" /> pulls in nearby items, to your inventory or to the network
+*   [Import and export cards](transfer_cards.md) move things between your inventory and the network
+
+# Restock
+
+With restock enabled in the terminal settings, or with its hotkey, stacks you use up are refilled from the network.
+The hotbar shows how much of each item is left in the network.

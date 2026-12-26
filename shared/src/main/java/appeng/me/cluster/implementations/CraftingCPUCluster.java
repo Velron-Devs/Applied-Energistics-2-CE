@@ -52,6 +52,7 @@ import appeng.crafting.execution.CraftingCpuLogic;
 import appeng.me.cluster.IAECluster;
 import appeng.me.cluster.MBCalculator;
 import appeng.me.helpers.MachineSource;
+import appeng.util.SaturatingMath;
 
 public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
 
@@ -152,7 +153,7 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
             this.status.add((CraftingMonitorBlockEntity) te);
         }
         if (te.getStorageBytes() > 0) {
-            this.storage += te.getStorageBytes();
+            this.storage = SaturatingMath.add(this.storage, te.getStorageBytes());
         }
         if (te.getAcceleratorThreads() > 0) {
             if (te.getAcceleratorThreads() <= 16) {
@@ -228,7 +229,8 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
                     finalOutput,
                     total,
                     progress,
-                    elapsedTimeTracker.getElapsedTime());
+                    elapsedTimeTracker.getElapsedTime(),
+                    craftingLogic.isJobSuspended());
         } else {
             return null;
         }

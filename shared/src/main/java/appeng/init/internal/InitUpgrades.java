@@ -19,6 +19,7 @@
 package appeng.init.internal;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEBlocks;
@@ -46,6 +47,10 @@ public final class InitUpgrades {
         Upgrades.add(AEItems.FUZZY_CARD, AEParts.INTERFACE, 1, interfaceGroup);
         Upgrades.add(AEItems.FUZZY_CARD, AEBlocks.INTERFACE, 1, interfaceGroup);
 
+        // Replenisher
+        Upgrades.add(AEItems.CRAFTING_CARD, AEBlocks.REPLENISHER, 1);
+        Upgrades.add(AEItems.FUZZY_CARD, AEBlocks.REPLENISHER, 1);
+
         // IO Port!
         Upgrades.add(AEItems.SPEED_CARD, AEBlocks.IO_PORT, 3);
         Upgrades.add(AEItems.REDSTONE_CARD, AEBlocks.IO_PORT, 1);
@@ -69,9 +74,16 @@ public final class InitUpgrades {
         Upgrades.add(AEItems.CRAFTING_CARD, AEParts.EXPORT_BUS, 1, itemIoBusGroup);
 
         // Storage Cells
-        var itemCells = List.of(
+        var itemCells = Stream.concat(Stream.of(
                 AEItems.ITEM_CELL_1K, AEItems.ITEM_CELL_4K, AEItems.ITEM_CELL_16K, AEItems.ITEM_CELL_64K,
-                AEItems.ITEM_CELL_256K);
+                AEItems.ITEM_CELL_256K,
+                AEItems.TYPELESS_ITEM_CELL_1K,
+                AEItems.TYPELESS_ITEM_CELL_4K,
+                AEItems.TYPELESS_ITEM_CELL_16K,
+                AEItems.TYPELESS_ITEM_CELL_64K,
+                AEItems.TYPELESS_ITEM_CELL_256K),
+                AEItems.HIGH_TIERS.stream().flatMap(t -> Stream.of(t.itemCell(), t.typelessItemCell())))
+                .toList();
         for (var itemCell : itemCells) {
             Upgrades.add(AEItems.FUZZY_CARD, itemCell, 1, storageCellGroup);
             Upgrades.add(AEItems.INVERTER_CARD, itemCell, 1, storageCellGroup);
@@ -79,18 +91,27 @@ public final class InitUpgrades {
             Upgrades.add(AEItems.VOID_CARD, itemCell, 1, storageCellGroup);
         }
 
-        var fluidCells = List.of(
+        var fluidCells = Stream.concat(Stream.of(
                 AEItems.FLUID_CELL_1K, AEItems.FLUID_CELL_4K, AEItems.FLUID_CELL_16K, AEItems.FLUID_CELL_64K,
-                AEItems.FLUID_CELL_256K);
+                AEItems.FLUID_CELL_256K,
+                AEItems.TYPELESS_FLUID_CELL_1K,
+                AEItems.TYPELESS_FLUID_CELL_4K,
+                AEItems.TYPELESS_FLUID_CELL_16K,
+                AEItems.TYPELESS_FLUID_CELL_64K,
+                AEItems.TYPELESS_FLUID_CELL_256K),
+                AEItems.HIGH_TIERS.stream().flatMap(t -> Stream.of(t.fluidCell(), t.typelessFluidCell())))
+                .toList();
         for (var fluidCell : fluidCells) {
             Upgrades.add(AEItems.INVERTER_CARD, fluidCell, 1, storageCellGroup);
             Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, fluidCell, 1, storageCellGroup);
             Upgrades.add(AEItems.VOID_CARD, fluidCell, 1, storageCellGroup);
         }
 
-        var portableCells = List.of(
+        var portableCells = Stream.concat(Stream.of(
                 AEItems.PORTABLE_ITEM_CELL1K, AEItems.PORTABLE_ITEM_CELL4K, AEItems.PORTABLE_ITEM_CELL16K,
-                AEItems.PORTABLE_ITEM_CELL64K, AEItems.PORTABLE_ITEM_CELL256K);
+                AEItems.PORTABLE_ITEM_CELL64K, AEItems.PORTABLE_ITEM_CELL256K),
+                AEItems.HIGH_TIERS.stream().flatMap(t -> Stream.of(t.portableItemCell())))
+                .toList();
         for (var portableCell : portableCells) {
             Upgrades.add(AEItems.FUZZY_CARD, portableCell, 1, portableCellGroup);
             Upgrades.add(AEItems.INVERTER_CARD, portableCell, 1, portableCellGroup);
@@ -99,9 +120,11 @@ public final class InitUpgrades {
             Upgrades.add(AEItems.ENERGY_CARD, portableCell, 2, portableCellGroup);
         }
 
-        var portableFluidCells = List.of(
+        var portableFluidCells = Stream.concat(Stream.of(
                 AEItems.PORTABLE_FLUID_CELL1K, AEItems.PORTABLE_FLUID_CELL4K, AEItems.PORTABLE_FLUID_CELL16K,
-                AEItems.PORTABLE_FLUID_CELL64K, AEItems.PORTABLE_FLUID_CELL256K);
+                AEItems.PORTABLE_FLUID_CELL64K, AEItems.PORTABLE_FLUID_CELL256K),
+                AEItems.HIGH_TIERS.stream().flatMap(t -> Stream.of(t.portableFluidCell())))
+                .toList();
         for (var portableFluidCell : portableFluidCells) {
             Upgrades.add(AEItems.INVERTER_CARD, portableFluidCell, 1, portableCellGroup);
             Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, portableFluidCell, 1, portableCellGroup);
@@ -112,6 +135,33 @@ public final class InitUpgrades {
         // Wireless Terminals
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_CRAFTING_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_FILTER_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_DRIVE_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_UNIVERSAL_TERMINAL, 4, wirelessTerminalGroup);
+        for (var card : List.of(AEItems.QUANTUM_BRIDGE_CARD, AEItems.MAGNET_CARD, AEItems.IMPORT_CARD,
+                AEItems.EXPORT_CARD)) {
+            for (var terminal : List.of(AEItems.WIRELESS_TERMINAL, AEItems.WIRELESS_CRAFTING_TERMINAL,
+                    AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL,
+                    AEItems.WIRELESS_FILTER_TERMINAL, AEItems.WIRELESS_DRIVE_TERMINAL,
+                    AEItems.WIRELESS_UNIVERSAL_TERMINAL)) {
+                Upgrades.add(card, terminal, 1, wirelessTerminalGroup);
+            }
+        }
+
+        // Range cards of the wireless access point. Registered here for the tooltips of the cards
+        Upgrades.add(AEItems.INFINITE_RANGE_CARD, AEBlocks.WIRELESS_ACCESS_POINT, 1);
+        Upgrades.add(AEItems.DIMENSIONAL_CARD, AEBlocks.WIRELESS_ACCESS_POINT, 1);
+
+        // Import and export cards
+        for (var card : List.of(AEItems.IMPORT_CARD, AEItems.EXPORT_CARD)) {
+            Upgrades.add(AEItems.CAPACITY_CARD, card, 3);
+            Upgrades.add(AEItems.FUZZY_CARD, card, 1);
+        }
+        Upgrades.add(AEItems.INVERTER_CARD, AEItems.IMPORT_CARD, 1);
+        Upgrades.add(AEItems.CRAFTING_CARD, AEItems.EXPORT_CARD, 1);
+        Upgrades.add(AEItems.SPEED_CARD, AEItems.EXPORT_CARD, 1);
 
         // View Cell
         Upgrades.add(AEItems.FUZZY_CARD, AEItems.VIEW_CELL, 1);

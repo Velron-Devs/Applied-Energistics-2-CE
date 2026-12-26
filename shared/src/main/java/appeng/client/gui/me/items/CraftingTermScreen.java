@@ -48,6 +48,7 @@ public class CraftingTermScreen<C extends CraftingTermMenu> extends MEStorageScr
         clearToPlayerInvBtn.setHalfSize(true);
         clearToPlayerInvBtn.setDisableBackground(true);
         widgets.add("clearToPlayerInv", clearToPlayerInvBtn);
+
     }
 
     @Override

@@ -46,6 +46,13 @@ public final class AEBlockIds {
     public static final ResourceLocation LARGE_QUARTZ_BUD = id("large_quartz_bud");
     public static final ResourceLocation QUARTZ_CLUSTER = id("quartz_cluster");
 
+    // Certus quartz ores
+    public static final ResourceLocation CERTUS_QUARTZ_ORE = id("certus_quartz_ore");
+    public static final ResourceLocation DEEPSLATE_CERTUS_QUARTZ_ORE = id("deepslate_certus_quartz_ore");
+    public static final ResourceLocation CHARGED_CERTUS_QUARTZ_ORE = id("charged_certus_quartz_ore");
+    public static final ResourceLocation DEEPSLATE_CHARGED_CERTUS_QUARTZ_ORE = id(
+            "deepslate_charged_certus_quartz_ore");
+
     public static final ResourceLocation MYSTERIOUS_CUBE = id("mysterious_cube");
     public static final ResourceLocation NOT_SO_MYSTERIOUS_CUBE = id("not_so_mysterious_cube");
     public static final ResourceLocation QUARTZ_FIXTURE = id("quartz_fixture");
@@ -67,6 +74,7 @@ public final class AEBlockIds {
     public static final ResourceLocation DRIVE = id("drive");
     public static final ResourceLocation ME_CHEST = id("chest");
     public static final ResourceLocation INTERFACE = id("interface");
+    public static final ResourceLocation REPLENISHER = id("replenisher");
     public static final ResourceLocation CELL_WORKBENCH = id("cell_workbench");
     public static final ResourceLocation IO_PORT = id("io_port");
     public static final ResourceLocation CONDENSER = id("condenser");

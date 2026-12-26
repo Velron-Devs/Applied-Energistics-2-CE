@@ -32,8 +32,8 @@ public class AE2Button extends Button {
         pGuiGraphics.setColor(1.0F, 1.0F, 1.0F, this.alpha);
         RenderSystem.enableBlend();
         RenderSystem.enableDepthTest();
-        pGuiGraphics.blitSprite(SPRITES.get(this.active, this.isHovered()), this.getX(), this.getY(), this.getWidth(),
-                this.getHeight());
+        var sprite = appeng.client.gui.style.Theme.resolveGuiSprite(SPRITES.get(this.active, this.isHovered()));
+        pGuiGraphics.blitSprite(sprite, this.getX(), this.getY(), this.getWidth(), this.getHeight());
         pGuiGraphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         if (!this.active) {
             this.renderButtonText(pGuiGraphics, minecraft.font, 2, 0x413f54 | Mth.ceil(this.alpha * 255.0F) << 24, -1);

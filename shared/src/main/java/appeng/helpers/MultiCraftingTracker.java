@@ -24,6 +24,7 @@ import java.util.concurrent.Future;
 import com.google.common.collect.ImmutableSet;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
 import appeng.api.networking.crafting.CalculationStrategy;
@@ -87,6 +88,10 @@ public class MultiCraftingTracker {
 
                 // Check if job is complete
                 if (job != null) {
+                    if (job.simulation() && level instanceof ServerLevel serverLevel && cg.isCraftable(what)) {
+                        CraftingFailureNotifier.missingIngredients(serverLevel, this.owner, what, job);
+                    }
+
                     var result = cg.submitJob(job, this.owner, null, false, mySrc);
 
                     this.setJob(x, null);

@@ -19,8 +19,10 @@
 package appeng.me.cells;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -39,6 +41,7 @@ import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.AEKeyType;
+import appeng.api.stacks.CellContentSummary;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.StorageCells;
@@ -47,8 +50,11 @@ import appeng.api.storage.cells.IBasicCellItem;
 import appeng.api.storage.cells.ISaveProvider;
 import appeng.api.storage.cells.StorageCell;
 import appeng.api.upgrades.IUpgradeInventory;
+import appeng.core.AEConfig;
 import appeng.core.definitions.AEItems;
+import appeng.items.storage.BasicStorageCell;
 import appeng.util.ConfigInventory;
+import appeng.util.SaturatingMath;
 import appeng.util.prioritylist.FuzzyPriorityList;
 import appeng.util.prioritylist.IPartitionList;
 
@@ -60,6 +66,7 @@ public class BasicCellInventory implements StorageCell {
     private final AEKeyType keyType;
     private final IPartitionList partitionList;
     private final IncludeExclude partitionListMode;
+    private final boolean typeless;
     private int maxItemTypes;
     private int storedItems;
     private long storedItemCount;
@@ -69,13 +76,26 @@ public class BasicCellInventory implements StorageCell {
     private final long maxItemsPerType; // max items per type, basically infinite unless there is a distribution card.
     private final boolean hasVoidUpgrade;
     private boolean isPersisted = true;
+    /**
+     * Set if the content is kept in the world save, which is not accessible here (client side). The inventory then only
+     * knows a summary of the content and must not be changed.
+     */
+    private final boolean readOnly;
+    private static final int SUMMARY_STACKS = 10;
 
     private BasicCellInventory(IBasicCellItem cellType, ItemStack o, @Nullable ISaveProvider container) {
         this.i = o;
+        this.keyType = cellType.getKeyType();
         this.cellType = cellType;
         this.maxItemTypes = this.cellType.getTotalTypes(this.i);
 
-        if (this.maxItemTypes > MAX_ITEM_TYPES) {
+        this.typeless = this.maxItemTypes == BasicStorageCell.UNLIMITED_TYPES;
+        if (this.typeless) {
+            int limit = AEConfig.instance().getTypelessCellTypeLimit();
+            if (limit > 0) {
+                this.maxItemTypes = limit;
+            }
+        } else if (this.maxItemTypes > MAX_ITEM_TYPES) {
             this.maxItemTypes = MAX_ITEM_TYPES;
         }
         if (this.maxItemTypes < 1) {
@@ -83,11 +103,18 @@ public class BasicCellInventory implements StorageCell {
         }
 
         this.container = container;
-        var storedStacks = getStoredStacks();
-        this.storedItems = storedStacks.size();
-        this.storedItemCount = storedStacks.stream().mapToLong(GenericStack::amount).sum();
+        this.readOnly = this.typeless && o.has(AEComponents.STORAGE_CELL_UUID) && TypelessCellStorage.get() == null;
+        var summary = this.readOnly ? o.get(AEComponents.STORAGE_CELL_SUMMARY) : null;
+        if (summary != null) {
+            this.storedItems = summary.types();
+            this.storedItemCount = summary.count();
+        } else {
+            var storedStacks = getStoredStacks();
+            this.storedItems = storedStacks.size();
+            this.storedItemCount = storedStacks.stream().mapToLong(GenericStack::amount)
+                    .reduce(0, SaturatingMath::add);
+        }
         this.storedAmounts = null;
-        this.keyType = cellType.getKeyType();
 
         // Updates the partition list and mode based on installed upgrades and the configured filter.
         var builder = IPartitionList.builder();
@@ -107,7 +134,9 @@ public class BasicCellInventory implements StorageCell {
         partitionList = builder.build();
 
         // Check for equal distribution card.
-        if (upgrades.isInstalled(AEItems.EQUAL_DISTRIBUTION_CARD)) {
+        if (upgrades.isInstalled(AEItems.EQUAL_DISTRIBUTION_CARD)
+                && (!this.typeless
+                        || !isFuzzy && partitionListMode == IncludeExclude.WHITELIST && !config.keySet().isEmpty())) {
             // Compute max possible amount of types based on whitelist size, and bound by type limit.
             long maxTypes = Integer.MAX_VALUE;
             if (!isFuzzy && partitionListMode == IncludeExclude.WHITELIST && !config.keySet().isEmpty()) {
@@ -115,9 +144,11 @@ public class BasicCellInventory implements StorageCell {
             }
             maxTypes = Math.min(maxTypes, this.maxItemTypes);
 
-            long totalStorage = (getTotalBytes() - getBytesPerType() * maxTypes) * keyType.getAmountPerByte();
+            long totalStorage = SaturatingMath.multiply(
+                    Math.max(0, getTotalBytes() - SaturatingMath.multiply(getBytesPerType(), maxTypes)),
+                    getAmountPerByte());
             // Technically not exactly evenly distributed, but close enough!
-            this.maxItemsPerType = Math.max(0, (totalStorage + maxTypes - 1) / maxTypes);
+            this.maxItemsPerType = totalStorage / maxTypes + (totalStorage % maxTypes > 0 ? 1 : 0);
         } else {
             this.maxItemsPerType = Long.MAX_VALUE;
         }
@@ -126,7 +157,42 @@ public class BasicCellInventory implements StorageCell {
     }
 
     private List<GenericStack> getStoredStacks() {
+        var id = this.typeless ? i.get(AEComponents.STORAGE_CELL_UUID) : null;
+        if (id != null) {
+            var storage = TypelessCellStorage.get();
+            if (storage != null) {
+                return storage.getContent(id);
+            }
+            var summary = i.get(AEComponents.STORAGE_CELL_SUMMARY);
+            return summary != null ? summary.top() : List.of();
+        }
         return i.getOrDefault(AEComponents.STORAGE_CELL_INV, List.of());
+    }
+
+    /**
+     * Stores the content of a typeless cell in the world save, leaving only a reference and a summary on the item.
+     */
+    private void persistExternally(TypelessCellStorage storage, List<GenericStack> stacks, long itemCount) {
+        var id = i.get(AEComponents.STORAGE_CELL_UUID);
+        i.remove(AEComponents.STORAGE_CELL_INV);
+        if (stacks.isEmpty()) {
+            if (id != null) {
+                storage.setContent(id, stacks);
+            }
+            i.remove(AEComponents.STORAGE_CELL_UUID);
+            i.remove(AEComponents.STORAGE_CELL_SUMMARY);
+            return;
+        }
+        if (id == null) {
+            id = UUID.randomUUID();
+            i.set(AEComponents.STORAGE_CELL_UUID, id);
+        }
+        storage.setContent(id, stacks);
+        var top = stacks.stream()
+                .sorted(Comparator.comparingLong(GenericStack::amount).reversed())
+                .limit(SUMMARY_STACKS)
+                .toList();
+        i.set(AEComponents.STORAGE_CELL_SUMMARY, new CellContentSummary(itemCount, stacks.size(), top));
     }
 
     public IncludeExclude getPartitionListMode() {
@@ -185,7 +251,7 @@ public class BasicCellInventory implements StorageCell {
 
     @Override
     public void persist() {
-        if (this.isPersisted) {
+        if (this.isPersisted || this.readOnly) {
             return;
         }
 
@@ -195,20 +261,23 @@ public class BasicCellInventory implements StorageCell {
 
         for (var entry : this.storedAmounts.object2LongEntrySet()) {
             long amount = entry.getLongValue();
-            itemCount += amount;
+            itemCount = SaturatingMath.add(itemCount, amount);
 
             if (amount > 0) {
                 stacks.add(new GenericStack(entry.getKey(), amount));
             }
         }
 
-        if (stacks.isEmpty()) {
+        var storage = this.typeless ? TypelessCellStorage.get() : null;
+        if (storage != null) {
+            persistExternally(storage, stacks, itemCount);
+        } else if (stacks.isEmpty()) {
             i.remove(AEComponents.STORAGE_CELL_INV);
         } else {
             i.set(AEComponents.STORAGE_CELL_INV, stacks);
         }
 
-        this.storedItems = (short) this.storedAmounts.size();
+        this.storedItems = this.storedAmounts.size();
 
         this.storedItemCount = itemCount;
         this.isPersisted = true;
@@ -216,10 +285,10 @@ public class BasicCellInventory implements StorageCell {
 
     protected void saveChanges() {
         // recalculate values
-        this.storedItems = (short) this.storedAmounts.size();
+        this.storedItems = this.storedAmounts.size();
         this.storedItemCount = 0;
         for (var storedAmount : this.storedAmounts.values()) {
-            this.storedItemCount += storedAmount;
+            this.storedItemCount = SaturatingMath.add(this.storedItemCount, storedAmount);
         }
 
         this.isPersisted = false;
@@ -246,6 +315,11 @@ public class BasicCellInventory implements StorageCell {
     }
 
     @Override
+    public int getEstimatedStackCount() {
+        return this.getCellItems().size();
+    }
+
+    @Override
     public double getIdleDrain() {
         return this.cellType.getIdleDrain();
     }
@@ -262,23 +336,44 @@ public class BasicCellInventory implements StorageCell {
         return this.cellType.getUpgrades(this.i);
     }
 
-    public int getBytesPerType() {
-        return this.cellType.getBytesPerType(this.i);
+    /**
+     * How much of the stored resource fits into one byte. Typeless cells count like the DISKs of AE2 Things, one byte
+     * per item (or bucket of fluid), instead of eight.
+     */
+    public int getAmountPerByte() {
+        return typeless ? Math.max(1, keyType.getAmountPerByte() / 8) : keyType.getAmountPerByte();
+    }
+
+    /**
+     * @return The id under which the content of a typeless cell is stored in the world, null if it has none yet.
+     */
+    @Nullable
+    public UUID getDiskUUID() {
+        return this.typeless ? i.get(AEComponents.STORAGE_CELL_UUID) : null;
+    }
+
+    public long getBytesPerType() {
+        return this.cellType.getBytesPerTypeLong(this.i);
     }
 
     public boolean canHoldNewItem() {
         final long bytesFree = this.getFreeBytes();
         return (bytesFree > this.getBytesPerType()
                 || bytesFree == this.getBytesPerType() && this.getUnusedItemCount() > 0)
-                && this.getRemainingItemTypes() > 0;
+                && this.getRemainingItemTypes() > 0
+                && this.storedItemCount < Long.MAX_VALUE;
     }
 
     public long getTotalBytes() {
-        return this.cellType.getBytes(this.i);
+        return this.cellType.getBytesLong(this.i);
     }
 
     public long getFreeBytes() {
         return this.getTotalBytes() - this.getUsedBytes();
+    }
+
+    public boolean isTypeless() {
+        return typeless;
     }
 
     public long getTotalItemTypes() {
@@ -294,29 +389,48 @@ public class BasicCellInventory implements StorageCell {
     }
 
     public long getRemainingItemTypes() {
-        var basedOnStorage = this.getFreeBytes() / this.getBytesPerType();
+        var bytesPerType = this.getBytesPerType();
+        var basedOnStorage = bytesPerType > 0 ? this.getFreeBytes() / bytesPerType : Long.MAX_VALUE;
         var baseOnTotal = this.getTotalItemTypes() - this.getStoredItemTypes();
         return Math.min(basedOnStorage, baseOnTotal);
     }
 
     public long getUsedBytes() {
-        var bytesForItemCount = (this.getStoredItemCount() + this.getUnusedItemCount()) / keyType.getAmountPerByte();
-        return this.getStoredItemTypes() * this.getBytesPerType() + bytesForItemCount;
+        // Rounded up to full bytes, without adding anything to the count, which may be close to Long.MAX_VALUE
+        var bytesForItemCount = this.getStoredItemCount() / getAmountPerByte()
+                + (this.getUnusedItemCount() > 0 ? 1 : 0);
+        return SaturatingMath.add(
+                SaturatingMath.multiply(this.getStoredItemTypes(), this.getBytesPerType()),
+                bytesForItemCount);
     }
 
     public long getRemainingItemCount() {
-        final long remaining = this.getFreeBytes() * keyType.getAmountPerByte() + this.getUnusedItemCount();
-        return remaining > 0 ? remaining : 0;
+        return getRemainingItemCount(0);
+    }
+
+    /**
+     * @param reservedBytes Bytes that are not available for storing items.
+     * @return How many more items fit. Limited so that the total item count of a cell always fits into a long.
+     */
+    private long getRemainingItemCount(long reservedBytes) {
+        final long freeBytes = this.getFreeBytes() - reservedBytes;
+        if (freeBytes < 0) {
+            return 0;
+        }
+        final long remaining = SaturatingMath.add(
+                SaturatingMath.multiply(freeBytes, getAmountPerByte()),
+                this.getUnusedItemCount());
+        return Math.min(remaining, Long.MAX_VALUE - this.getStoredItemCount());
     }
 
     public int getUnusedItemCount() {
-        final int div = (int) (this.getStoredItemCount() % keyType.getAmountPerByte());
+        final int div = (int) (this.getStoredItemCount() % getAmountPerByte());
 
         if (div == 0) {
             return 0;
         }
 
-        return keyType.getAmountPerByte() - div;
+        return getAmountPerByte() - div;
     }
 
     @Override
@@ -335,7 +449,7 @@ public class BasicCellInventory implements StorageCell {
 
     @Override
     public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
-        if (amount == 0 || !keyType.contains(what)) {
+        if (amount == 0 || this.readOnly || !keyType.contains(what)) {
             return 0;
         }
 
@@ -381,7 +495,7 @@ public class BasicCellInventory implements StorageCell {
                 return 0;
             }
 
-            remainingItemCount -= (long) this.getBytesPerType() * keyType.getAmountPerByte();
+            remainingItemCount = getRemainingItemCount(this.getBytesPerType());
             if (remainingItemCount <= 0) {
                 return 0;
             }
@@ -406,7 +520,7 @@ public class BasicCellInventory implements StorageCell {
     public long extract(AEKey what, long amount, Actionable mode, IActionSource source) {
         // Storage preference checks also probe cells from unrelated key spaces.
         // Avoid loading and searching their inventories for keys they cannot contain.
-        if (!keyType.contains(what)) {
+        if (this.readOnly || !keyType.contains(what)) {
             return 0;
         }
         var currentAmount = getCellItems().getLong(what);

@@ -27,6 +27,35 @@
     {
       "id": "#c:glass_blocks",
       "required": false
-    }
+    },
+    "ae2:1m_crafting_storage",
+    "ae2:4m_crafting_storage",
+    "ae2:16m_crafting_storage",
+    "ae2:64m_crafting_storage",
+    "ae2:256m_crafting_storage",
+    "ae2:1b_crafting_storage",
+    "ae2:4b_crafting_storage",
+    "ae2:16b_crafting_storage",
+    "ae2:64b_crafting_storage",
+    "ae2:256b_crafting_storage",
+    "ae2:1t_crafting_storage",
+    "ae2:4t_crafting_storage",
+    "ae2:16t_crafting_storage",
+    "ae2:64t_crafting_storage",
+    "ae2:256t_crafting_storage",
+    "ae2:1q_crafting_storage",
+    "ae2:4q_crafting_storage",
+    "ae2:16q_crafting_storage",
+    "ae2:64q_crafting_storage",
+    "ae2:256q_crafting_storage",
+    "ae2:sky_stone_controller",
+    "ae2:sky_stone_1k_crafting_storage",
+    "ae2:sky_stone_4k_crafting_storage",
+    "ae2:sky_stone_16k_crafting_storage",
+    "ae2:sky_stone_64k_crafting_storage",
+    "ae2:sky_stone_256k_crafting_storage",
+    "ae2:sky_stone_crafting_monitor",
+    "ae2:sky_stone_crafting_unit",
+    "ae2:sky_stone_crafting_accelerator"
   ]
 }

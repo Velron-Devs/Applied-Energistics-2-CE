@@ -12,6 +12,7 @@ import appeng.recipes.game.FacadeRecipe;
 import appeng.recipes.game.RemoveItemUpgradeRecipeSerializer;
 import appeng.recipes.game.StorageCellDisassemblyRecipeSerializer;
 import appeng.recipes.game.StorageCellUpgradeRecipeSerializer;
+import appeng.recipes.game.UniversalTerminalRecipe;
 import appeng.recipes.handlers.ChargerRecipeSerializer;
 import appeng.recipes.handlers.InscriberRecipeSerializer;
 import appeng.recipes.mattercannon.MatterCannonAmmoSerializer;
@@ -28,6 +29,7 @@ public final class AERecipeSerializers {
     static {
         register("inscriber", InscriberRecipeSerializer.INSTANCE);
         register("facade", FacadeRecipe.SERIALIZER);
+        register("sky_stone_conversion", appeng.recipes.game.SkyStoneConversionRecipe.SERIALIZER);
         register("entropy", EntropyRecipeSerializer.INSTANCE);
         register("matter_cannon", MatterCannonAmmoSerializer.INSTANCE);
         register("transform", TransformRecipeSerializer.INSTANCE);
@@ -38,6 +40,7 @@ public final class AERecipeSerializers {
         register("quartz_cutting", QuartzCuttingRecipeSerializer.INSTANCE);
         register("crafting_unit_transform", CraftingUnitTransformRecipeSerializer.INSTANCE);
         register("storage_cell_disassembly", StorageCellDisassemblyRecipeSerializer.INSTANCE);
+        register("universal_wireless_terminal", UniversalTerminalRecipe.SERIALIZER);
     }
 
     private static void register(String id, RecipeSerializer<?> serializer) {

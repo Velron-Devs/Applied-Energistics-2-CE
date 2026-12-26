@@ -38,6 +38,12 @@
       "width": 50,
       "height": 20
     },
+    "exportTree": {
+      "left": 84,
+      "bottom": 25,
+      "width": 50,
+      "height": 20
+    },
     "cancel": {
       "left": 6,
       "bottom": 25,

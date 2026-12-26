@@ -567,6 +567,13 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     private record ShortenedTitle(Component title, Rect2i area) {
     }
 
+    /**
+     * Adds a widget which positions itself, for widgets created outside of the screen classes.
+     */
+    public final void addCompositeWidget(String id, ICompositeWidget widget) {
+        widgets.addSelfPositioned(id, widget);
+    }
+
     public void drawFG(GuiGraphics guiGraphics, int offsetX, int offsetY, int mouseX, int mouseY) {
     }
 

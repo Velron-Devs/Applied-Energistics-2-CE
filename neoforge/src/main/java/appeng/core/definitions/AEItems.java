@@ -83,7 +83,12 @@ import appeng.items.tools.powered.ColorApplicatorItem;
 import appeng.items.tools.powered.EntropyManipulatorItem;
 import appeng.items.tools.powered.MatterCannonItem;
 import appeng.items.tools.powered.PortableCellItem;
+import appeng.items.tools.powered.UniversalTerminalItem;
 import appeng.items.tools.powered.WirelessCraftingTerminalItem;
+import appeng.items.tools.powered.WirelessDriveTerminalItem;
+import appeng.items.tools.powered.WirelessFilterTerminalItem;
+import appeng.items.tools.powered.WirelessPatternAccessTerminalItem;
+import appeng.items.tools.powered.WirelessPatternEncodingTerminalItem;
 import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.items.tools.quartz.QuartzAxeItem;
 import appeng.items.tools.quartz.QuartzCuttingKnifeItem;
@@ -146,6 +151,17 @@ public final class AEItems {
     public static final ItemDefinition<EntropyManipulatorItem> ENTROPY_MANIPULATOR = item("Entropy Manipulator", AEItemIds.ENTROPY_MANIPULATOR, p -> new EntropyManipulatorItem(p.stacksTo(1)));
     public static final ItemDefinition<WirelessTerminalItem> WIRELESS_TERMINAL = item("Wireless Terminal", AEItemIds.WIRELESS_TERMINAL, p -> new WirelessTerminalItem(AEConfig.instance().getWirelessTerminalBattery(), p.stacksTo(1)));
     public static final ItemDefinition<WirelessTerminalItem> WIRELESS_CRAFTING_TERMINAL = item("Wireless Crafting Terminal", AEItemIds.WIRELESS_CRAFTING_TERMINAL, p -> new WirelessCraftingTerminalItem(AEConfig.instance().getWirelessTerminalBattery(), p.stacksTo(1)));
+    public static final ItemDefinition<WirelessPatternEncodingTerminalItem> WIRELESS_PATTERN_ENCODING_TERMINAL = item("Wireless Pattern Encoding Terminal", AEItemIds.WIRELESS_PATTERN_ENCODING_TERMINAL, p -> new WirelessPatternEncodingTerminalItem(AEConfig.instance().getWirelessTerminalBattery(), p.stacksTo(1)));
+    public static final ItemDefinition<WirelessPatternAccessTerminalItem> WIRELESS_PATTERN_ACCESS_TERMINAL = item("Wireless Pattern Access Terminal", AEItemIds.WIRELESS_PATTERN_ACCESS_TERMINAL, p -> new WirelessPatternAccessTerminalItem(AEConfig.instance().getWirelessTerminalBattery(), p.stacksTo(1)));
+    public static final ItemDefinition<WirelessFilterTerminalItem> WIRELESS_FILTER_TERMINAL = item("Wireless Filter Terminal", AEItemIds.WIRELESS_FILTER_TERMINAL, p -> new WirelessFilterTerminalItem(AEConfig.instance().getWirelessTerminalBattery(), p.stacksTo(1)));
+    public static final ItemDefinition<WirelessDriveTerminalItem> WIRELESS_DRIVE_TERMINAL = item("Wireless Drive Terminal", AEItemIds.WIRELESS_DRIVE_TERMINAL, p -> new WirelessDriveTerminalItem(AEConfig.instance().getWirelessTerminalBattery(), p.stacksTo(1)));
+    public static final ItemDefinition<UniversalTerminalItem> WIRELESS_UNIVERSAL_TERMINAL = item("Wireless Universal Terminal", AEItemIds.WIRELESS_UNIVERSAL_TERMINAL, p -> new UniversalTerminalItem(AEConfig.instance().getWirelessTerminalBattery(), p.stacksTo(1)));
+    public static final ItemDefinition<Item> QUANTUM_BRIDGE_CARD = item("Quantum Bridge Card", AEItemIds.QUANTUM_BRIDGE_CARD, Upgrades::createUpgradeCardItem);
+    public static final ItemDefinition<Item> INFINITE_RANGE_CARD = item("Infinite Range Card", AEItemIds.INFINITE_RANGE_CARD, Upgrades::createUpgradeCardItem);
+    public static final ItemDefinition<Item> DIMENSIONAL_CARD = item("Dimensional Card", AEItemIds.DIMENSIONAL_CARD, Upgrades::createUpgradeCardItem);
+    public static final ItemDefinition<Item> MAGNET_CARD = item("Magnet Card", AEItemIds.MAGNET_CARD, Upgrades::createUpgradeCardItem);
+    public static final ItemDefinition<Item> IMPORT_CARD = item("Import Card", AEItemIds.IMPORT_CARD, Upgrades::createUpgradeCardItem);
+    public static final ItemDefinition<Item> EXPORT_CARD = item("Export Card", AEItemIds.EXPORT_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<ChargedStaffItem> CHARGED_STAFF = item("Charged Staff", AEItemIds.CHARGED_STAFF, p -> new ChargedStaffItem(p.stacksTo(1)));
     public static final ItemDefinition<ColorApplicatorItem> COLOR_APPLICATOR = item("Color Applicator", AEItemIds.COLOR_APPLICATOR, p -> new ColorApplicatorItem(p.stacksTo(1)));
     public static final ItemDefinition<MatterCannonItem> MATTER_CANNON = item("Matter Cannon", AEItemIds.MATTER_CANNON, p -> new MatterCannonItem(p.stacksTo(1)));
@@ -155,7 +171,7 @@ public final class AEItems {
     ///
     private static ItemDefinition<PortableCellItem> makePortableItemCell(ResourceLocation id, StorageTier tier) {
         var name = tier.namePrefix() + " Portable Item Cell";
-        return item(name, id, p -> new PortableCellItem(AEKeyType.items(), 63 - tier.index() * 9, MEStorageMenu.PORTABLE_ITEM_CELL_TYPE, tier, p.stacksTo(1), 0x80caff));
+        return item(name, id, p -> new PortableCellItem(AEKeyType.items(), Math.max(18, 63 - tier.index() * 9), MEStorageMenu.PORTABLE_ITEM_CELL_TYPE, tier, p.stacksTo(1), 0x80caff));
     }
 
     private static ItemDefinition<PortableCellItem> makePortableFluidCell(ResourceLocation id, StorageTier tier) {
@@ -268,6 +284,72 @@ public final class AEItems {
     public static final ItemDefinition<BasicStorageCell> FLUID_CELL_16K = item("16k ME Fluid Storage Cell", AEItemIds.FLUID_CELL_16K, p -> new BasicStorageCell(p.stacksTo(1), 1.5f, 16, 128, 18, AEKeyType.fluids()));
     public static final ItemDefinition<BasicStorageCell> FLUID_CELL_64K = item("64k ME Fluid Storage Cell", AEItemIds.FLUID_CELL_64K, p -> new BasicStorageCell(p.stacksTo(1), 2.0f, 64, 512, 18, AEKeyType.fluids()));
     public static final ItemDefinition<BasicStorageCell> FLUID_CELL_256K = item("256k ME Fluid Storage Cell", AEItemIds.FLUID_CELL_256K, p -> new BasicStorageCell(p.stacksTo(1), 2.5f, 256, 2048, 18, AEKeyType.fluids()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_ITEM_CELL_1K = item("1k ME Typeless Item Storage Cell", AEItemIds.TYPELESS_ITEM_CELL_1K, p -> new BasicStorageCell(p.stacksTo(1), 0.5f, 1, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.items()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_ITEM_CELL_4K = item("4k ME Typeless Item Storage Cell", AEItemIds.TYPELESS_ITEM_CELL_4K, p -> new BasicStorageCell(p.stacksTo(1), 1.0f, 4, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.items()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_ITEM_CELL_16K = item("16k ME Typeless Item Storage Cell", AEItemIds.TYPELESS_ITEM_CELL_16K, p -> new BasicStorageCell(p.stacksTo(1), 1.5f, 16, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.items()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_ITEM_CELL_64K = item("64k ME Typeless Item Storage Cell", AEItemIds.TYPELESS_ITEM_CELL_64K, p -> new BasicStorageCell(p.stacksTo(1), 2.0f, 64, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.items()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_ITEM_CELL_256K = item("256k ME Typeless Item Storage Cell", AEItemIds.TYPELESS_ITEM_CELL_256K, p -> new BasicStorageCell(p.stacksTo(1), 2.5f, 256, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.items()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_FLUID_CELL_1K = item("1k ME Typeless Fluid Storage Cell", AEItemIds.TYPELESS_FLUID_CELL_1K, p -> new BasicStorageCell(p.stacksTo(1), 0.5f, 1, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.fluids()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_FLUID_CELL_4K = item("4k ME Typeless Fluid Storage Cell", AEItemIds.TYPELESS_FLUID_CELL_4K, p -> new BasicStorageCell(p.stacksTo(1), 1.0f, 4, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.fluids()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_FLUID_CELL_16K = item("16k ME Typeless Fluid Storage Cell", AEItemIds.TYPELESS_FLUID_CELL_16K, p -> new BasicStorageCell(p.stacksTo(1), 1.5f, 16, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.fluids()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_FLUID_CELL_64K = item("64k ME Typeless Fluid Storage Cell", AEItemIds.TYPELESS_FLUID_CELL_64K, p -> new BasicStorageCell(p.stacksTo(1), 2.0f, 64, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.fluids()));
+    public static final ItemDefinition<BasicStorageCell> TYPELESS_FLUID_CELL_256K = item("256k ME Typeless Fluid Storage Cell", AEItemIds.TYPELESS_FLUID_CELL_256K, p -> new BasicStorageCell(p.stacksTo(1), 2.5f, 256, 0, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.fluids()));
+
+    ///
+    /// TIERS ABOVE 256K
+    ///
+
+    /**
+     * Everything registered for one of the {@link StorageTier#HIGH_TIERS}.
+     */
+    public record HighTier(StorageTier tier,
+            ItemDefinition<StorageComponentItem> component,
+            ItemDefinition<BasicStorageCell> itemCell,
+            ItemDefinition<BasicStorageCell> fluidCell,
+            ItemDefinition<BasicStorageCell> typelessItemCell,
+            ItemDefinition<BasicStorageCell> typelessFluidCell,
+            ItemDefinition<PortableCellItem> portableItemCell,
+            ItemDefinition<PortableCellItem> portableFluidCell) {
+    }
+
+    public static final List<HighTier> HIGH_TIERS = StorageTier.HIGH_TIERS.stream().map(AEItems::makeHighTier).toList();
+
+    private static HighTier makeHighTier(StorageTier tier) {
+        var size = tier.idSuffix();
+        var name = tier.namePrefix();
+        var kb = tier.kilobytes();
+        // Same ratio as the smaller cells, derived from the clamped byte count for the largest ones
+        var bytesPerType = tier.bytes() / 128;
+        var drain = tier.idleDrain();
+
+        ItemDefinition<StorageComponentItem> component = item(name + " ME Storage Component", AppEng.makeId("cell_component_" + size), p -> new StorageComponentItem(p, kb));
+        ItemDefinition<BasicStorageCell> itemCell = item(name + " ME Item Storage Cell", AppEng.makeId("item_storage_cell_" + size), p -> new BasicStorageCell(p.stacksTo(1), drain, kb, bytesPerType, 63, AEKeyType.items()));
+        ItemDefinition<BasicStorageCell> fluidCell = item(name + " ME Fluid Storage Cell", AppEng.makeId("fluid_storage_cell_" + size), p -> new BasicStorageCell(p.stacksTo(1), drain, kb, bytesPerType, 18, AEKeyType.fluids()));
+        ItemDefinition<BasicStorageCell> typelessItemCell = item(name + " ME Typeless Item Storage Cell", AppEng.makeId("typeless_item_storage_cell_" + size), p -> new BasicStorageCell(p.stacksTo(1), drain, kb, 0L, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.items()));
+        ItemDefinition<BasicStorageCell> typelessFluidCell = item(name + " ME Typeless Fluid Storage Cell", AppEng.makeId("typeless_fluid_storage_cell_" + size), p -> new BasicStorageCell(p.stacksTo(1), drain, kb, 0L, BasicStorageCell.UNLIMITED_TYPES, AEKeyType.fluids()));
+        var portableItemCell = makePortableItemCell(AppEng.makeId("portable_item_cell_" + size), tier);
+        var portableFluidCell = makePortableFluidCell(AppEng.makeId("portable_fluid_cell_" + size), tier);
+
+        return new HighTier(tier, component, itemCell, fluidCell, typelessItemCell, typelessFluidCell,
+                portableItemCell, portableFluidCell);
+    }
+
+    ///
+    /// PRESSES AND PROCESSORS OF THE TIERS ABOVE 256K
+    ///
+
+    public static final ItemDefinition<MaterialItem> MILLION_PROCESSOR_PRESS = item("Inscriber Million Press", AppEng.makeId("million_processor_press"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> MILLION_PROCESSOR_PRINT = item("Printed Million Circuit", AppEng.makeId("printed_million_processor"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> MILLION_PROCESSOR = item("Million Processor", AppEng.makeId("million_processor"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> BILLION_PROCESSOR_PRESS = item("Inscriber Billion Press", AppEng.makeId("billion_processor_press"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> BILLION_PROCESSOR_PRINT = item("Printed Billion Circuit", AppEng.makeId("printed_billion_processor"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> BILLION_PROCESSOR = item("Billion Processor", AppEng.makeId("billion_processor"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> TRILLION_PROCESSOR_PRESS = item("Inscriber Trillion Press", AppEng.makeId("trillion_processor_press"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> TRILLION_PROCESSOR_PRINT = item("Printed Trillion Circuit", AppEng.makeId("printed_trillion_processor"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> TRILLION_PROCESSOR = item("Trillion Processor", AppEng.makeId("trillion_processor"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> QUINTILLION_PROCESSOR_PRESS = item("Inscriber Quintillion Press", AppEng.makeId("quintillion_processor_press"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> QUINTILLION_PROCESSOR_PRINT = item("Printed Quintillion Circuit", AppEng.makeId("printed_quintillion_processor"), MaterialItem::new);
+    public static final ItemDefinition<MaterialItem> QUINTILLION_PROCESSOR = item("Quintillion Processor", AppEng.makeId("quintillion_processor"), MaterialItem::new);
 
     public static final ItemDefinition<SpatialStorageCellItem> SPATIAL_CELL2 = item("2³ Spatial Storage Cell", AEItemIds.SPATIAL_CELL_2, p -> new SpatialStorageCellItem(p.stacksTo(1), 2));
     public static final ItemDefinition<SpatialStorageCellItem> SPATIAL_CELL16 = item("16³ Spatial Storage Cell", AEItemIds.SPATIAL_CELL_16, p -> new SpatialStorageCellItem(p.stacksTo(1), 16));

@@ -102,7 +102,18 @@ public class ScreenStyle {
 
     private final Map<String, TooltipArea> tooltips = new HashMap<>();
 
+    /**
+     * Color-Palette used in dark mode. Colors not defined here are taken from the light palette.
+     */
+    private final Map<PaletteColor, Color> darkPalette = new EnumMap<>(PaletteColor.class);
+
     public Color getColor(PaletteColor color) {
+        if (Theme.isDark()) {
+            var darkColor = darkPalette.get(color);
+            if (darkColor != null) {
+                return darkColor;
+            }
+        }
         return palette.get(color);
     }
 

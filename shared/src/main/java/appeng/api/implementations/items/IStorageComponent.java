@@ -42,6 +42,17 @@ public interface IStorageComponent {
     int getBytes(ItemStack is);
 
     /**
+     * Same as {@link #getBytes(ItemStack)}, for components with more bytes than fit into an int.
+     *
+     * @param is item
+     *
+     * @return number of bytes
+     */
+    default long getBytesLong(ItemStack is) {
+        return getBytes(is);
+    }
+
+    /**
      * Just true or false for the item stack.
      *
      * @param is item

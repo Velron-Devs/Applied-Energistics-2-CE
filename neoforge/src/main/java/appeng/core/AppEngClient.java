@@ -74,14 +74,18 @@ import guideme.scene.ImplicitAnnotationStrategy;
 
 import appeng.api.parts.CableRenderMode;
 import appeng.blockentity.networking.CableBusTESR;
+import appeng.client.ClientWorldData;
 import appeng.client.EffectType;
 import appeng.client.Hotkeys;
+import appeng.client.PickBlockFromNetwork;
 import appeng.client.commands.ClientCommands;
 import appeng.client.gui.me.common.PendingCraftingJobs;
 import appeng.client.gui.me.common.PinnedKeys;
+import appeng.client.gui.me.wireless.WirelessTerminalControls;
 import appeng.client.gui.style.StyleManager;
 import appeng.client.guidebook.ConfigValueTagExtension;
 import appeng.client.guidebook.PartAnnotationStrategy;
+import appeng.client.render.EncodedPatternClientTooltipComponent;
 import appeng.client.render.StorageCellClientTooltipComponent;
 import appeng.client.render.cablebus.CableBusClientExtensions;
 import appeng.client.render.crafting.CraftingMonitorRenderer;
@@ -110,6 +114,7 @@ import appeng.core.definitions.AEEntities;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.MouseWheelPacket;
 import appeng.core.network.serverbound.UpdateHoldingCtrlPacket;
+import appeng.crafting.pattern.EncodedPatternTooltipComponent;
 import appeng.entity.TinyTNTPrimedRenderer;
 import appeng.helpers.IMouseWheelItem;
 import appeng.hooks.BlockAttackHook;
@@ -154,6 +159,17 @@ public class AppEngClient extends AppEngBase {
             "key.ae2.part_placement_opposite", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
             InputConstants.KEY_LCONTROL, "key.ae2.category");
 
+    /**
+     * Pins or unpins the terminal entry under the mouse cursor.
+     */
+    public static final KeyMapping PIN_ENTRY = new KeyMapping(
+            "key.ae2.pin_entry", KeyConflictContext.GUI, InputConstants.Type.KEYSYM,
+            InputConstants.KEY_F, "key.ae2.category");
+
+    public static final KeyMapping FAVORITE_ENTRY = new KeyMapping(
+            "key.ae2.favorite_entry", KeyConflictContext.GUI, InputConstants.Type.KEYSYM,
+            InputConstants.KEY_LCONTROL, "key.ae2.category");
+
     private final Guide guide;
 
     public AppEngClient(IEventBus modEventBus, ModContainer container) {
@@ -165,6 +181,7 @@ public class AppEngClient extends AppEngBase {
         modEventBus.addListener(this::registerClientTooltipComponents);
         modEventBus.addListener(this::registerParticleFactories);
         modEventBus.addListener(this::modelRegistryEventAdditionalModels);
+        modEventBus.addListener(appeng.client.render.SkyStoneModels::onModifyBakingResult);
         modEventBus.addListener(this::modelRegistryEvent);
         modEventBus.addListener(this::registerBlockColors);
         modEventBus.addListener(this::registerItemColors);
@@ -173,6 +190,7 @@ public class AppEngClient extends AppEngBase {
         modEventBus.addListener(this::registerHotkeys);
         modEventBus.addListener(this::registerDimensionSpecialEffects);
         modEventBus.addListener(InitScreens::init);
+        modEventBus.addListener(appeng.client.RestockCounterOverlay::register);
         modEventBus.addListener(this::enqueueImcMessages);
         modEventBus.addListener(this::registerClientExtensions);
 
@@ -189,8 +207,10 @@ public class AppEngClient extends AppEngBase {
         INSTANCE = this;
 
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn evt) -> {
+            appeng.client.RestockCounterOverlay.clear();
             PendingCraftingJobs.clearPendingJobs();
             PinnedKeys.clearPinnedKeys();
+            ClientWorldData.load(evt.getPlayer().registryAccess());
         });
 
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
@@ -261,6 +281,8 @@ public class AppEngClient extends AppEngBase {
     private void registerHotkeys(RegisterKeyMappingsEvent e) {
         e.register(MOUSE_WHEEL_ITEM_MODIFIER);
         e.register(PART_PLACEMENT_OPPOSITE);
+        e.register(PIN_ENTRY);
+        e.register(FAVORITE_ENTRY);
         Hotkeys.finalizeRegistration(e::register);
     }
 
@@ -287,6 +309,7 @@ public class AppEngClient extends AppEngBase {
 
     private void registerClientTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(StorageCellTooltipComponent.class, StorageCellClientTooltipComponent::new);
+        event.register(EncodedPatternTooltipComponent.class, EncodedPatternClientTooltipComponent::new);
     }
 
     private void clientSetup(FMLClientSetupEvent event) {
@@ -302,6 +325,8 @@ public class AppEngClient extends AppEngBase {
 
         NeoForge.EVENT_BUS.addListener(this::wheelEvent);
         NeoForge.EVENT_BUS.addListener(this::ctrlEvent);
+        NeoForge.EVENT_BUS.addListener(PickBlockFromNetwork::onInteraction);
+        NeoForge.EVENT_BUS.addListener(WirelessTerminalControls::onMouseScroll);
         NeoForge.EVENT_BUS.register(OverlayManager.getInstance());
     }
 

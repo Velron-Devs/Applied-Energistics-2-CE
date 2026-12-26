@@ -16,6 +16,7 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
     private final AECheckbox pinAutoCraftedItemsCheckbox;
     private final AECheckbox notifyForFinishedCraftingJobsCheckbox;
     private final AECheckbox clearGridOnCloseCheckbox;
+    private final AECheckbox darkModeCheckbox;
 
     private final AECheckbox useInternalSearchRadio;
     private final AECheckbox useExternalSearchRadio;
@@ -47,6 +48,11 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
                 GuiText.TerminalSettingsNotifyForFinishedJobs.text(), this::save);
         clearGridOnCloseCheckbox = widgets.addCheckbox("clearGridOnCloseCheckbox",
                 GuiText.TerminalSettingsClearGridOnClose.text(), this::save);
+
+        darkModeCheckbox = widgets.addCheckbox("darkModeCheckbox", GuiText.TerminalSettingsDarkMode.text(),
+                this::save);
+        // Not offered without the dark mode textures
+        darkModeCheckbox.visible = appeng.client.gui.style.Theme.isAvailable();
 
         useInternalSearchRadio = widgets.addCheckbox("useInternalSearchRadio",
                 GuiText.SearchSettingsUseInternalSearch.text(), this::switchToAeSearch);
@@ -99,6 +105,7 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
         pinAutoCraftedItemsCheckbox.setSelected(config.isPinAutoCraftedItems());
         notifyForFinishedCraftingJobsCheckbox.setSelected(config.isNotifyForFinishedCraftingJobs());
         clearGridOnCloseCheckbox.setSelected(config.isClearGridOnClose());
+        darkModeCheckbox.setSelected(config.isDarkMode());
 
         useInternalSearchRadio.setSelected(!config.isUseExternalSearch());
         useExternalSearchRadio.setSelected(config.isUseExternalSearch());
@@ -123,6 +130,7 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
         config.setPinAutoCraftedItems(pinAutoCraftedItemsCheckbox.isSelected());
         config.setNotifyForFinishedCraftingJobs(notifyForFinishedCraftingJobsCheckbox.isSelected());
         config.setClearGridOnClose(clearGridOnCloseCheckbox.isSelected());
+        config.setDarkMode(darkModeCheckbox.isSelected());
 
         updateState();
     }

@@ -167,10 +167,9 @@ public class QuantumBridgeBlockEntity extends AENetworkedInvBlockEntity
     public void onReady() {
         super.onReady();
 
-        var quantumRing = AEBlocks.QUANTUM_RING;
-
-        if (this.getBlockState().getBlock() == quantumRing.block()) {
-            this.getMainNode().setVisualRepresentation(quantumRing.stack());
+        // This includes the sky stone variant of the quantum ring
+        if (this.getBlockState().getBlock() instanceof appeng.block.qnb.QuantumRingBlock ring) {
+            this.getMainNode().setVisualRepresentation(new ItemStack(ring));
         }
 
         this.updateStatus = true;

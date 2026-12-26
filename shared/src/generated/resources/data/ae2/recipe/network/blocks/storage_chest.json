@@ -6,7 +6,7 @@
       "tag": "c:glass_blocks/cheap"
     },
     "b": {
-      "item": "ae2:terminal"
+      "tag": "ae2:terminal"
     },
     "c": {
       "item": "ae2:fluix_glass_cable"

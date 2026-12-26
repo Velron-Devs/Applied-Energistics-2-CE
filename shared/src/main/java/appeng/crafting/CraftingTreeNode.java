@@ -197,7 +197,7 @@ public class CraftingTreeNode {
          * 2) EMITABLE ITEMS
          */
         if (this.canEmit) {
-            inv.emitItems(this.what, this.amount * requestedAmount);
+            inv.emitItems(this.what, Math.multiplyExact(this.amount, requestedAmount));
             return;
         }
 
@@ -205,7 +205,7 @@ public class CraftingTreeNode {
          * 3) USE PATTERNS
          */
         buildChildPatterns();
-        long totalRequestedItems = requestedAmount * this.amount;
+        long totalRequestedItems = Math.multiplyExact(requestedAmount, this.amount);
         if (this.nodes.size() == 1) {
             // Single branch: just query as much as we can and let it throw if that's not possible.
             final CraftingTreeProcess pro = this.nodes.get(0);

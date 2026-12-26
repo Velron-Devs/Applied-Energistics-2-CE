@@ -6,6 +6,8 @@ import java.util.ServiceLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.resources.ResourceLocation;
+
 import appeng.api.integrations.igtooltip.BaseClassRegistration;
 import appeng.api.integrations.igtooltip.ClientRegistration;
 import appeng.api.integrations.igtooltip.CommonRegistration;
@@ -68,6 +70,19 @@ public final class TooltipProviders implements TooltipProvider {
         PartTooltips.addServerData(AEBasePart.class, DebugProvider::providePartData, DEBUG_PRIORITY);
     }
 
+    /*
+     * Jade keeps only one provider per id, picked at random on each launch. Base classes registered by other mods would
+     * therefore randomly replace AE2's own lines, so they get an id of their own. See
+     * https://github.com/SadBazooka/ae2tooltipfix (MIT) for the original report of this problem.
+     */
+    private static ResourceLocation uniqueId(ResourceLocation id, Class<?> blockEntityClass) {
+        if (blockEntityClass.getName().startsWith("appeng.")) {
+            return id;
+        }
+        var suffix = blockEntityClass.getName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9._-]", ".");
+        return id.withSuffix("/" + suffix);
+    }
+
     public static void loadCommon(CommonRegistration registration) {
         var baseClasses = new BaseClassRegistrationImpl();
 
@@ -78,11 +93,13 @@ public final class TooltipProviders implements TooltipProvider {
 
         for (var clazz : baseClasses.getBaseClasses()) {
             LOG.debug("Registering default-data for BE {} and sub-classes", clazz);
-            registration.addBlockEntityData(AppEng.makeId("grid_node"), clazz.blockEntity(),
+            registration.addBlockEntityData(uniqueId(AppEng.makeId("grid_node"), clazz.blockEntity()),
+                    clazz.blockEntity(),
                     new GridNodeStateDataProvider());
-            registration.addBlockEntityData(AppEng.makeId("power_storage"), clazz.blockEntity(),
+            registration.addBlockEntityData(uniqueId(AppEng.makeId("power_storage"), clazz.blockEntity()),
+                    clazz.blockEntity(),
                     new PowerStorageDataProvider());
-            registration.addBlockEntityData(AppEng.makeId("debug"), clazz.blockEntity(),
+            registration.addBlockEntityData(uniqueId(AppEng.makeId("debug"), clazz.blockEntity()), clazz.blockEntity(),
                     DebugProvider::provideBlockEntityData);
         }
 
@@ -108,17 +125,17 @@ public final class TooltipProviders implements TooltipProvider {
             registration.addBlockEntityBody(
                     clazz.blockEntity(),
                     clazz.block(),
-                    TooltipIds.POWER_STORAGE,
+                    uniqueId(TooltipIds.POWER_STORAGE, clazz.blockEntity()),
                     new PowerStorageDataProvider());
             registration.addBlockEntityBody(
                     clazz.blockEntity(),
                     clazz.block(),
-                    TooltipIds.GRID_NODE_STATE,
+                    uniqueId(TooltipIds.GRID_NODE_STATE, clazz.blockEntity()),
                     new GridNodeStateDataProvider());
             registration.addBlockEntityBody(
                     clazz.blockEntity(),
                     clazz.block(),
-                    TooltipIds.DEBUG,
+                    uniqueId(TooltipIds.DEBUG, clazz.blockEntity()),
                     DebugProvider::provideBlockEntityBody,
                     TooltipProvider.DEBUG_PRIORITY);
         }

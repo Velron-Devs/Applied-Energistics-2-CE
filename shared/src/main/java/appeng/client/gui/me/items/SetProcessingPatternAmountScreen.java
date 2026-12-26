@@ -33,6 +33,7 @@ import appeng.client.gui.me.common.ClientDisplaySlot;
 import appeng.client.gui.widgets.NumberEntryWidget;
 import appeng.client.gui.widgets.TabButton;
 import appeng.core.localization.GuiText;
+import appeng.crafting.CraftingLimits;
 import appeng.menu.SlotSemantics;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 
@@ -100,6 +101,6 @@ public class SetProcessingPatternAmountScreen<C extends PatternEncodingTermMenu>
     }
 
     private long getMaxAmount() {
-        return 999999 * (long) currentStack.what().getAmountPerUnit();
+        return CraftingLimits.MAX_PATTERN_SLOT_UNITS * currentStack.what().getAmountPerUnit();
     }
 }

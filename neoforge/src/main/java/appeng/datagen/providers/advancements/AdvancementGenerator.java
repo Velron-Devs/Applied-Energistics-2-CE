@@ -165,7 +165,7 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                 .addCriterion("certus", InventoryChangeTrigger.TriggerInstance.hasItems(AEBlocks.CONTROLLER))
                 .save(consumer, "ae2:main/controller");
 
-        var storageCell = Advancement.Builder.advancement()
+        var storageCellBuilder = Advancement.Builder.advancement()
                 .display(
                         AEItems.ITEM_CELL_64K,
                         localization.component("achievement.ae2.StorageCell", "Better Than Chests"),
@@ -180,7 +180,12 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                 .addCriterion("c4k", InventoryChangeTrigger.TriggerInstance.hasItems(AEItems.ITEM_CELL_4K))
                 .addCriterion("c16k", InventoryChangeTrigger.TriggerInstance.hasItems(AEItems.ITEM_CELL_16K))
                 .addCriterion("c64k", InventoryChangeTrigger.TriggerInstance.hasItems(AEItems.ITEM_CELL_64K))
-                .addCriterion("c256k", InventoryChangeTrigger.TriggerInstance.hasItems(AEItems.ITEM_CELL_256K))
+                .addCriterion("c256k", InventoryChangeTrigger.TriggerInstance.hasItems(AEItems.ITEM_CELL_256K));
+        for (var tier : AEItems.HIGH_TIERS) {
+            storageCellBuilder.addCriterion("c" + tier.tier().idSuffix(),
+                    InventoryChangeTrigger.TriggerInstance.hasItems(tier.itemCell()));
+        }
+        var storageCell = storageCellBuilder
                 .requirements(AdvancementRequirements.Strategy.OR)
                 .save(consumer, "ae2:main/storage_cell");
 
@@ -389,7 +394,7 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                 .addCriterion("certus", InventoryChangeTrigger.TriggerInstance.hasItems(AEParts.ME_P2P_TUNNEL))
                 .save(consumer, "ae2:main/p2p");
 
-        var portableCell = Advancement.Builder.advancement()
+        var portableCellBuilder = Advancement.Builder.advancement()
                 .display(
                         AEItems.PORTABLE_ITEM_CELL1K,
                         localization.component("achievement.ae2.PortableCell", "Storage Nomad"),
@@ -409,7 +414,12 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                 .addCriterion("pc_64k",
                         InventoryChangeTrigger.TriggerInstance.hasItems(AEItems.PORTABLE_ITEM_CELL64K))
                 .addCriterion("pc_256k",
-                        InventoryChangeTrigger.TriggerInstance.hasItems(AEItems.PORTABLE_ITEM_CELL256K))
+                        InventoryChangeTrigger.TriggerInstance.hasItems(AEItems.PORTABLE_ITEM_CELL256K));
+        for (var tier : AEItems.HIGH_TIERS) {
+            portableCellBuilder.addCriterion("pc_" + tier.tier().idSuffix(),
+                    InventoryChangeTrigger.TriggerInstance.hasItems(tier.portableItemCell()));
+        }
+        var portableCell = portableCellBuilder
                 .requirements(AdvancementRequirements.Strategy.OR)
                 .save(consumer, "ae2:main/portable_cell");
 

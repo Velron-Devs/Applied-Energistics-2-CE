@@ -66,13 +66,16 @@ public class CondenserOutputDisplay implements Display {
         this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_16K.stack());
         this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_64K.stack());
         this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_256K.stack());
+        for (var tier : AEItems.HIGH_TIERS) {
+            this.addViableComponent(condenserOutput, viableComponents, tier.component().stack());
+        }
         return viableComponents;
     }
 
     private void addViableComponent(CondenserOutput condenserOutput, List<EntryStack<ItemStack>> viableComponents,
             ItemStack itemStack) {
         IStorageComponent comp = (IStorageComponent) itemStack.getItem();
-        int storage = comp.getBytes(itemStack) * CondenserBlockEntity.BYTE_MULTIPLIER;
+        double storage = comp.getBytesLong(itemStack) * (double) CondenserBlockEntity.BYTE_MULTIPLIER;
         if (storage >= condenserOutput.requiredPower) {
             viableComponents.add(EntryStacks.of(itemStack));
         }

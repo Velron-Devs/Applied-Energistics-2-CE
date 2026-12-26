@@ -25,6 +25,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import appeng.api.util.AEColor;
 import appeng.block.networking.CableBusColor;
 import appeng.client.render.ColorableBlockEntityBlockColor;
+import appeng.client.render.ControllerBlockColor;
 import appeng.client.render.StaticBlockColor;
 import appeng.core.definitions.AEBlocks;
 
@@ -35,9 +36,13 @@ public final class InitBlockColors {
     }
 
     public static void init(BlockColors blockColors) {
-        blockColors.register(new StaticBlockColor(AEColor.TRANSPARENT), AEBlocks.WIRELESS_ACCESS_POINT.block());
+        blockColors.register(new StaticBlockColor(AEColor.TRANSPARENT), AEBlocks.WIRELESS_ACCESS_POINT.block(),
+                AEBlocks.SKY_STONE_WIRELESS_ACCESS_POINT.block());
         blockColors.register(new CableBusColor(), AEBlocks.CABLE_BUS.block());
-        blockColors.register(ColorableBlockEntityBlockColor.INSTANCE, AEBlocks.ME_CHEST.block());
+        blockColors.register(ColorableBlockEntityBlockColor.INSTANCE, AEBlocks.ME_CHEST.block(),
+                AEBlocks.SKY_STONE_ME_CHEST.block());
+        blockColors.register(ControllerBlockColor.INSTANCE, AEBlocks.CONTROLLER.block(),
+                AEBlocks.SKY_STONE_CONTROLLER.block());
     }
 
 }

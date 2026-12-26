@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Stream;
 
 import com.google.common.base.Preconditions;
 
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import appeng.block.AEBaseEntityBlock;
+import appeng.block.crafting.CraftingUnitBlock;
 import appeng.blockentity.AEBaseBlockEntity;
 import appeng.blockentity.ClientTickingBlockEntity;
 import appeng.blockentity.ServerTickingBlockEntity;
@@ -50,6 +52,7 @@ import appeng.blockentity.misc.InterfaceBlockEntity;
 import appeng.blockentity.misc.LightDetectorBlockEntity;
 import appeng.blockentity.misc.MysteriousCubeBlockEntity;
 import appeng.blockentity.misc.PaintSplotchesBlockEntity;
+import appeng.blockentity.misc.ReplenisherBlockEntity;
 import appeng.blockentity.misc.VibrationChamberBlockEntity;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.networking.ControllerBlockEntity;
@@ -109,6 +112,8 @@ public final class AEBlockEntities {
             MEChestBlockEntity::new, AEBlocks.ME_CHEST);
     public static final DeferredBlockEntityType<InterfaceBlockEntity> INTERFACE = create("interface",
             InterfaceBlockEntity.class, InterfaceBlockEntity::new, AEBlocks.INTERFACE);
+    public static final DeferredBlockEntityType<ReplenisherBlockEntity> REPLENISHER = create("replenisher",
+            ReplenisherBlockEntity.class, ReplenisherBlockEntity::new, AEBlocks.REPLENISHER);
     public static final DeferredBlockEntityType<CellWorkbenchBlockEntity> CELL_WORKBENCH = create("cell_workbench",
             CellWorkbenchBlockEntity.class, CellWorkbenchBlockEntity::new, AEBlocks.CELL_WORKBENCH);
     public static final DeferredBlockEntityType<IOPortBlockEntity> IO_PORT = create("io_port", IOPortBlockEntity.class,
@@ -139,9 +144,7 @@ public final class AEBlockEntities {
             CraftingBlockEntity.class, CraftingBlockEntity::new, AEBlocks.CRAFTING_UNIT,
             AEBlocks.CRAFTING_ACCELERATOR);
     public static final DeferredBlockEntityType<CraftingBlockEntity> CRAFTING_STORAGE = create("crafting_storage",
-            CraftingBlockEntity.class, CraftingBlockEntity::new, AEBlocks.CRAFTING_STORAGE_1K,
-            AEBlocks.CRAFTING_STORAGE_4K, AEBlocks.CRAFTING_STORAGE_16K, AEBlocks.CRAFTING_STORAGE_64K,
-            AEBlocks.CRAFTING_STORAGE_256K);
+            CraftingBlockEntity.class, CraftingBlockEntity::new, craftingStorageBlocks());
     public static final DeferredBlockEntityType<CraftingMonitorBlockEntity> CRAFTING_MONITOR = create(
             "crafting_monitor",
             CraftingMonitorBlockEntity.class, CraftingMonitorBlockEntity::new, AEBlocks.CRAFTING_MONITOR);
@@ -213,6 +216,15 @@ public final class AEBlockEntities {
     }
 
     @SuppressWarnings("unchecked")
+    private static BlockDefinition<CraftingUnitBlock>[] craftingStorageBlocks() {
+        return Stream.concat(
+                Stream.of(AEBlocks.CRAFTING_STORAGE_1K, AEBlocks.CRAFTING_STORAGE_4K, AEBlocks.CRAFTING_STORAGE_16K,
+                        AEBlocks.CRAFTING_STORAGE_64K, AEBlocks.CRAFTING_STORAGE_256K),
+                AEBlocks.HIGH_CRAFTING_STORAGE.values().stream())
+                .toArray(BlockDefinition[]::new);
+    }
+
+    @SuppressWarnings("unchecked")
     @SafeVarargs
     private static <T extends AEBaseBlockEntity> DeferredBlockEntityType<T> create(String shortId,
             Class<T> entityClass,
@@ -225,7 +237,10 @@ public final class AEBlockEntities {
             BlockEntityType.BlockEntitySupplier<T> supplier = (blockPos, blockState) -> factory.create(typeHolder.get(),
                     blockPos, blockState);
 
+            // Sky stone variants of blocks share the block entity type of their base block
             var blocks = Arrays.stream(blockDefinitions)
+                    .flatMap(def -> java.util.stream.Stream.of(def, SkyStoneVariants.getSkyStoneBlock(def)))
+                    .filter(java.util.Objects::nonNull)
                     .map(BlockDefinition::block)
                     .toArray(AEBaseEntityBlock[]::new);
 

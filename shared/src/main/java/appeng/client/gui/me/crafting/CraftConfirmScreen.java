@@ -19,11 +19,13 @@
 package appeng.client.gui.me.crafting;
 
 import java.text.NumberFormat;
+import java.util.List;
 
 import org.lwjgl.glfw.GLFW;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -34,6 +36,7 @@ import appeng.client.gui.widgets.Scrollbar;
 import appeng.core.localization.GuiText;
 import appeng.menu.me.crafting.CraftConfirmMenu;
 import appeng.menu.me.crafting.CraftingPlanSummary;
+import appeng.menu.me.crafting.CraftingPlanSummaryEntry;
 
 /**
  * This screen shows the computed crafting plan and allows the player to select a CPU on which it should be scheduled
@@ -41,16 +44,34 @@ import appeng.menu.me.crafting.CraftingPlanSummary;
  */
 public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
 
-    private final CraftConfirmTableRenderer table;
+    protected final CraftConfirmTableRenderer table;
 
-    private final Button start;
-    private final Button selectCPU;
-    private final Scrollbar scrollbar;
+    protected final Button start;
+    protected final Button selectCPU;
+    protected final Button exportTree;
+    protected final Scrollbar scrollbar;
+
+    private final List<CraftingScreenExtension<CraftConfirmScreen, CraftingPlanSummaryEntry>> extensions = CraftingScreenExtensions
+            .createCraftConfirm();
 
     public CraftConfirmScreen(CraftConfirmMenu menu, Inventory playerInventory, Component title,
             ScreenStyle style) {
         super(menu, playerInventory, title, style);
-        this.table = new CraftConfirmTableRenderer(this, 9, 19);
+        this.table = new CraftConfirmTableRenderer(this, 9, 19) {
+            @Override
+            protected List<Component> getEntryDescription(CraftingPlanSummaryEntry entry) {
+                var lines = super.getEntryDescription(entry);
+                extensions.forEach(e -> e.addEntryDescription(entry, lines));
+                return lines;
+            }
+
+            @Override
+            protected List<Component> getEntryTooltip(CraftingPlanSummaryEntry entry) {
+                var lines = super.getEntryTooltip(entry);
+                extensions.forEach(e -> e.addEntryTooltip(entry, lines));
+                return lines;
+            }
+        };
 
         this.scrollbar = widgets.addScrollBar("scrollbar", Scrollbar.BIG);
 
@@ -61,6 +82,12 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
         this.selectCPU.active = false;
 
         widgets.addButton("cancel", GuiText.Cancel.text(), menu::goBack);
+
+        this.exportTree = widgets.addButton("exportTree", GuiText.CraftExportTree.text(), this::exportTree);
+        this.exportTree.setTooltip(Tooltip.create(GuiText.CraftExportTreeHint.text()));
+        this.exportTree.active = false;
+
+        extensions.forEach(e -> e.init(this, widgets));
     }
 
     @Override
@@ -77,8 +104,13 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
 
         CraftingPlanSummary plan = menu.getPlan();
         boolean planIsStartable = plan != null && !plan.isSimulation();
-        this.start.active = !this.menu.hasNoCPU() && planIsStartable;
-        this.selectCPU.active = planIsStartable;
+        boolean incomplete = plan != null && plan.isSimulation();
+        boolean forceStart = incomplete && hasShiftDown();
+        this.start.setMessage(forceStart ? GuiText.CraftForceStart.text() : GuiText.Start.text());
+        this.start.setTooltip(incomplete ? Tooltip.create(GuiText.CraftForceStartHint.text()) : null);
+        this.start.active = !this.menu.hasNoCPU() && (planIsStartable || forceStart);
+        this.selectCPU.active = planIsStartable || forceStart;
+        this.exportTree.active = plan != null && plan.getRootIndex() >= 0;
 
         // Show additional status about the selected CPU and plan when the planning is done
         Component planDetails = GuiText.CalculatingWait.text();
@@ -103,6 +135,8 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
 
         final int size = plan != null ? plan.getEntries().size() : 0;
         scrollbar.setRange(0, this.table.getScrollableRows(size), 1);
+
+        extensions.forEach(e -> e.updateBeforeRender(this));
     }
 
     private Component getNextCpuButtonLabel() {
@@ -129,6 +163,7 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
             this.table.render(guiGraphics, mouseX, mouseY, plan.getEntries(), scrollbar.getCurrentScroll());
         }
 
+        extensions.forEach(e -> e.drawForeground(this, guiGraphics, offsetX, offsetY, mouseX, mouseY));
     }
 
     @org.jetbrains.annotations.Nullable
@@ -156,7 +191,21 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
     }
 
     private void start() {
-        getMenu().startJob();
+        var plan = menu.getPlan();
+        if (plan != null && plan.isSimulation()) {
+            if (hasShiftDown() && !menu.hasNoCPU()) {
+                getMenu().forceStartJob();
+            }
+        } else {
+            getMenu().startJob();
+        }
+    }
+
+    private void exportTree() {
+        var plan = menu.getPlan();
+        if (plan != null) {
+            CraftingTreeExporter.export(plan);
+        }
     }
 
 }

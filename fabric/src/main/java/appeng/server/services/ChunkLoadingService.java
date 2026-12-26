@@ -23,7 +23,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import appeng.blockentity.networking.WirelessAccessPointBlockEntity;
 import appeng.blockentity.spatial.SpatialAnchorBlockEntity;
+import appeng.wireless.WirelessChunkLoader;
 
 public class ChunkLoadingService {
 
@@ -58,7 +60,8 @@ public class ChunkLoadingService {
                 for (long chunk : chunks) {
                     anchor.registerChunk(new ChunkPos(chunk));
                 }
-            } else {
+            } else if (!(blockEntity instanceof WirelessAccessPointBlockEntity accessPoint
+                    && WirelessChunkLoader.restore(level, accessPoint, chunks))) {
                 state.releaseAll(blockPos);
             }
         }

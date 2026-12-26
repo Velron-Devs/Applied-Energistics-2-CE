@@ -89,6 +89,13 @@ public class CableBusRenderState {
     // Additional model data passed to the part models
     private EnumMap<Direction, ModelData> partModelData = new EnumMap<>(Direction.class);
 
+    // Sides whose attachment uses the sky stone style
+    private EnumSet<Direction> skyStoneSides = EnumSet.noneOf(Direction.class);
+
+    public EnumSet<Direction> getSkyStoneSides() {
+        return this.skyStoneSides;
+    }
+
     public CableCoreType getCoreType() {
         return this.coreType;
     }

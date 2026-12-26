@@ -1,10 +1,22 @@
 package appeng.datagen.providers.localization;
 
+import java.util.List;
+import java.util.stream.Stream;
+
 /**
  * The order of AE2's language files. Give the keys of new texts a place here, next to the ones they belong with.
  */
 public final class AE2LanguageOrder {
     public static final LanguageOrder ORDER = new LanguageOrder();
+
+    /** The sizes of cells and crafting storages, as they appear in ids. */
+    public static final List<String> SMALL_TIERS = List.of("1k", "4k", "16k", "64k", "256k");
+    public static final List<String> LARGE_TIERS = List.of(
+            "1m", "4m", "16m", "64m", "256m",
+            "1b", "4b", "16b", "64b", "256b",
+            "1t", "4t", "16t", "64t", "256t",
+            "1q", "4q", "16q", "64q", "256q");
+    public static final List<String> ALL_TIERS = Stream.concat(SMALL_TIERS.stream(), LARGE_TIERS.stream()).toList();
 
     // spotless:off
     static {
@@ -52,6 +64,21 @@ public final class AE2LanguageOrder {
                 "item.ae2.logic_processor",
                 "item.ae2.calculation_processor",
                 "item.ae2.engineering_processor");
+        ORDER.group(
+                "item.ae2.million_processor_press",
+                "item.ae2.billion_processor_press",
+                "item.ae2.trillion_processor_press",
+                "item.ae2.quintillion_processor_press");
+        ORDER.group(
+                "item.ae2.printed_million_processor",
+                "item.ae2.printed_billion_processor",
+                "item.ae2.printed_trillion_processor",
+                "item.ae2.printed_quintillion_processor");
+        ORDER.group(
+                "item.ae2.million_processor",
+                "item.ae2.billion_processor",
+                "item.ae2.trillion_processor",
+                "item.ae2.quintillion_processor");
 
         ORDER.section("cables", "Cables");
         ORDER.group(
@@ -185,6 +212,9 @@ public final class AE2LanguageOrder {
                 "item.ae2.fe_p2p_tunnel",
                 "item.ae2.redstone_p2p_tunnel",
                 "item.ae2.light_p2p_tunnel");
+        ORDER.group(
+                "item.ae2.filter_terminal",
+                "item.ae2.drive_terminal");
 
         ORDER.section("network", "Network blocks");
         ORDER.group(
@@ -209,6 +239,8 @@ public final class AE2LanguageOrder {
                 "block.ae2.creative_energy_cell",
                 "block.ae2.vibration_chamber",
                 "block.ae2.crystal_resonance_generator");
+        ORDER.group(
+                "block.ae2.replenisher");
 
         ORDER.section("crafting", "Crafting CPU blocks");
         ORDER.group(
@@ -222,6 +254,7 @@ public final class AE2LanguageOrder {
                 "block.ae2.16k_crafting_storage",
                 "block.ae2.64k_crafting_storage",
                 "block.ae2.256k_crafting_storage");
+        ORDER.group(tiers("block.ae2.%s_crafting_storage", LARGE_TIERS));
 
         ORDER.section("machines", "Machines");
         ORDER.group(
@@ -276,6 +309,24 @@ public final class AE2LanguageOrder {
         ORDER.group(
                 "item.ae2.creative_storage_cell",
                 "item.ae2.view_cell");
+        ORDER.group(tiers("item.ae2.cell_component_%s", LARGE_TIERS));
+        ORDER.group(tiers("item.ae2.item_storage_cell_%s", LARGE_TIERS));
+        ORDER.group(tiers("item.ae2.fluid_storage_cell_%s", LARGE_TIERS));
+        ORDER.group(tiers("item.ae2.portable_item_cell_%s", LARGE_TIERS));
+        ORDER.group(tiers("item.ae2.portable_fluid_cell_%s", LARGE_TIERS));
+        ORDER.group(tiers("item.ae2.typeless_item_storage_cell_%s", ALL_TIERS));
+        ORDER.group(tiers("item.ae2.typeless_fluid_storage_cell_%s", ALL_TIERS));
+        ORDER.group(
+                "item.ae2.energy_cell_housing",
+                "item.ae2.xp_cell_housing",
+                "item.ae2.mana_cell_housing",
+                "item.ae2.source_cell_housing",
+                "item.ae2.blood_cell_housing");
+        ORDER.group(tiers("item.ae2.energy_storage_cell_%s", ALL_TIERS));
+        ORDER.group(tiers("item.ae2.xp_storage_cell_%s", ALL_TIERS));
+        ORDER.group(tiers("item.ae2.mana_storage_cell_%s", ALL_TIERS));
+        ORDER.group(tiers("item.ae2.source_storage_cell_%s", ALL_TIERS));
+        ORDER.group(tiers("item.ae2.blood_storage_cell_%s", ALL_TIERS));
 
         ORDER.section("cards", "Upgrade cards");
         ORDER.group(
@@ -291,6 +342,13 @@ public final class AE2LanguageOrder {
                 "item.ae2.crafting_card",
                 "item.ae2.equal_distribution_card",
                 "item.ae2.energy_card");
+        ORDER.group(
+                "item.ae2.infinite_range_card",
+                "item.ae2.dimensional_card",
+                "item.ae2.quantum_bridge_card",
+                "item.ae2.magnet_card",
+                "item.ae2.import_card",
+                "item.ae2.export_card");
 
         ORDER.section("patterns", "Patterns");
         ORDER.group(
@@ -337,6 +395,12 @@ public final class AE2LanguageOrder {
                 "item.ae2.fluix_pickaxe",
                 "item.ae2.fluix_axe",
                 "item.ae2.fluix_hoe");
+        ORDER.group(
+                "item.ae2.wireless_pattern_encoding_terminal",
+                "item.ae2.wireless_pattern_access_terminal",
+                "item.ae2.wireless_filter_terminal",
+                "item.ae2.wireless_drive_terminal",
+                "item.ae2.wireless_universal_terminal");
 
         ORDER.section("paintballs", "Paint balls");
         ORDER.group(
@@ -396,6 +460,11 @@ public final class AE2LanguageOrder {
                 "block.ae2.light_detector",
                 "block.ae2.tiny_tnt",
                 "block.ae2.paint");
+        ORDER.group(
+                "block.ae2.certus_quartz_ore",
+                "block.ae2.deepslate_certus_quartz_ore",
+                "block.ae2.charged_certus_quartz_ore",
+                "block.ae2.deepslate_charged_certus_quartz_ore");
 
         ORDER.section("building", "Building blocks");
         ORDER.group(
@@ -456,6 +525,67 @@ public final class AE2LanguageOrder {
                 "block.ae2.sky_stone_small_brick_slab",
                 "block.ae2.sky_stone_small_brick_stairs",
                 "block.ae2.sky_stone_small_brick_wall");
+
+        ORDER.section("skystone", "Sky stone variants");
+        ORDER.group(
+                "block.ae2.sky_stone_cell_workbench",
+                "block.ae2.sky_stone_charger",
+                "block.ae2.sky_stone_condenser",
+                "block.ae2.sky_stone_controller",
+                "block.ae2.sky_stone_crafting_accelerator",
+                "block.ae2.sky_stone_crafting_monitor",
+                "block.ae2.sky_stone_crafting_unit",
+                "block.ae2.sky_stone_crank",
+                "block.ae2.sky_stone_creative_energy_cell",
+                "block.ae2.sky_stone_crystal_resonance_generator",
+                "block.ae2.sky_stone_dense_energy_cell",
+                "block.ae2.sky_stone_drive",
+                "block.ae2.sky_stone_energy_acceptor",
+                "block.ae2.sky_stone_energy_cell",
+                "block.ae2.sky_stone_growth_accelerator",
+                "block.ae2.sky_stone_inscriber",
+                "block.ae2.sky_stone_interface",
+                "block.ae2.sky_stone_io_port",
+                "block.ae2.sky_stone_me_chest",
+                "block.ae2.sky_stone_molecular_assembler",
+                "block.ae2.sky_stone_pattern_provider",
+                "block.ae2.sky_stone_quantum_ring",
+                "block.ae2.sky_stone_quartz_fixture",
+                "block.ae2.sky_stone_spatial_anchor",
+                "block.ae2.sky_stone_spatial_io_port",
+                "block.ae2.sky_stone_spatial_pylon",
+                "block.ae2.sky_stone_vibration_chamber",
+                "block.ae2.sky_stone_wireless_access_point");
+        ORDER.group(tiers("block.ae2.sky_stone_%s_crafting_storage", SMALL_TIERS));
+        ORDER.group(
+                "item.ae2.sky_stone_annihilation_plane",
+                "item.ae2.sky_stone_cable_anchor",
+                "item.ae2.sky_stone_cable_energy_acceptor",
+                "item.ae2.sky_stone_cable_interface",
+                "item.ae2.sky_stone_cable_pattern_provider",
+                "item.ae2.sky_stone_conversion_monitor",
+                "item.ae2.sky_stone_crafting_terminal",
+                "item.ae2.sky_stone_dark_monitor",
+                "item.ae2.sky_stone_energy_level_emitter",
+                "item.ae2.sky_stone_export_bus",
+                "item.ae2.sky_stone_fe_p2p_tunnel",
+                "item.ae2.sky_stone_fluid_p2p_tunnel",
+                "item.ae2.sky_stone_formation_plane",
+                "item.ae2.sky_stone_import_bus",
+                "item.ae2.sky_stone_inverted_toggle_bus",
+                "item.ae2.sky_stone_item_p2p_tunnel",
+                "item.ae2.sky_stone_level_emitter",
+                "item.ae2.sky_stone_light_p2p_tunnel",
+                "item.ae2.sky_stone_me_p2p_tunnel",
+                "item.ae2.sky_stone_monitor",
+                "item.ae2.sky_stone_pattern_access_terminal",
+                "item.ae2.sky_stone_pattern_encoding_terminal",
+                "item.ae2.sky_stone_redstone_p2p_tunnel",
+                "item.ae2.sky_stone_semi_dark_monitor",
+                "item.ae2.sky_stone_storage_bus",
+                "item.ae2.sky_stone_storage_monitor",
+                "item.ae2.sky_stone_terminal",
+                "item.ae2.sky_stone_toggle_bus");
 
         ORDER.section("debug", "Internal and development items");
         ORDER.group(
@@ -522,6 +652,14 @@ public final class AE2LanguageOrder {
                 "gui.ae2.Priority",
                 "gui.ae2.PriorityInsertionHint",
                 "gui.ae2.PriorityExtractionHint");
+        ORDER.group(
+                "gui.ae2.Replenisher",
+                "gui.ae2.FilterTerminal",
+                "gui.ae2.DriveTerminal",
+                "gui.ae2.WirelessSettings",
+                "gui.ae2.WirelessMagnetFilter",
+                "gui.ae2.WirelessTrash",
+                "gui.ae2.InputTagTitle");
 
         ORDER.section("gui.common", "GUI: buttons and words used in several screens");
         ORDER.group(
@@ -721,6 +859,17 @@ public final class AE2LanguageOrder {
         ORDER.group(
                 "gui.ae2.TransparentFacades",
                 "gui.ae2.TransparentFacadesHint");
+        ORDER.group(
+                "gui.tooltips.ae2.ItemId",
+                "gui.tooltips.ae2.CraftableFirst",
+                "gui.tooltips.ae2.RecentlyChanged",
+                "gui.tooltips.ae2.JeiBookmarksFirst",
+                "gui.ae2.TagFilterPlaceholder",
+                "gui.ae2.TagFilterTooltip",
+                "exported_setting.ae2.exported_tag_filter",
+                "gui.ae2.ReplenisherKeepExcess",
+                "gui.ae2.ReplenisherReturnExcess",
+                "gui.ae2.ReplenisherSetAmountHint");
 
         ORDER.section("gui.terminals", "GUI: terminals");
         ORDER.group(
@@ -794,6 +943,18 @@ public final class AE2LanguageOrder {
                 "gui.ae2.AttachedTo",
                 "gui.ae2.Unattached",
                 "gui.ae2.AdjacentToDifferentMachines");
+        ORDER.group(
+                "gui.ae2.TerminalSettingsDarkMode",
+                "gui.ae2.TerminalPinnedEntry",
+                "gui.ae2.TerminalFavoriteEntry",
+                "gui.ae2.SearchTooltipHistory",
+                "gui.ae2.PatternAccessAddFavorite",
+                "gui.ae2.PatternAccessRemoveFavorite");
+        ORDER.group(
+                "gui.ae2.FilterTerminalFavorite",
+                "gui.ae2.DriveTerminalBytes",
+                "gui.ae2.DriveTerminalTypes",
+                "gui.ae2.DriveTerminalFull");
 
         ORDER.section("gui.crafting", "GUI: autocrafting");
         ORDER.group(
@@ -846,6 +1007,15 @@ public final class AE2LanguageOrder {
         ORDER.group(
                 "gui.ae2.ToastCraftingJobFinishedTitle",
                 "gui.ae2.ToastCraftingJobFinishedText");
+        ORDER.group(
+                "gui.ae2.CraftForceStart",
+                "gui.ae2.CraftForceStartHint",
+                "gui.ae2.CraftExportTree",
+                "gui.ae2.CraftExportTreeHint",
+                "gui.ae2.CraftExportTreeSaved",
+                "gui.ae2.CraftExportTreeFailed",
+                "gui.ae2.UsedPercentage",
+                "gui.tooltips.ae2.CpuStatusSuspended");
 
         ORDER.section("gui.patterns", "GUI: patterns");
         ORDER.group(
@@ -881,6 +1051,10 @@ public final class AE2LanguageOrder {
                 "gui.tooltips.ae2.FluidSubstitutionsDescDisabled");
         ORDER.group(
                 "gui.ae2.ReturnInventory");
+        ORDER.group(
+                "gui.ae2.InputTagHint",
+                "gui.ae2.InputTagExact",
+                "gui.ae2.PatternTooltipTag");
 
         ORDER.section("gui.cells", "GUI: storage cells and upgrades");
         ORDER.group(
@@ -905,6 +1079,13 @@ public final class AE2LanguageOrder {
                 "gui.ae2.CompatibleUpgrades",
                 "gui.ae2.CompatibleUpgrade",
                 "gui.tooltips.ae2.SupportedBy");
+        ORDER.group(
+                "gui.ae2.resource.ENERGY",
+                "gui.ae2.resource.XP",
+                "gui.ae2.resource.MANA",
+                "gui.ae2.resource.SOURCE",
+                "gui.ae2.resource.BLOOD",
+                "gui.ae2.resource.XP_CELL_HINT");
 
         ORDER.section("gui.network", "GUI: network, energy, wireless and spatial IO");
         ORDER.group(
@@ -938,6 +1119,29 @@ public final class AE2LanguageOrder {
                 "gui.ae2.SpatialAnchorLoadedChunks",
                 "gui.ae2.SpatialAnchorAll",
                 "gui.ae2.SpatialAnchorAllLoaded");
+        ORDER.group(
+                "gui.ae2.units.eu",
+                "gui.tooltips.ae2.PlaceRangeCard",
+                "gui.ae2.WirelessRangeDimensional",
+                "gui.ae2.WirelessRangeInfinite");
+        ORDER.group(
+                "gui.ae2.WirelessCurrentTerminal",
+                "gui.ae2.WirelessSwitchTerminal",
+                "gui.ae2.WirelessPickBlock",
+                "gui.ae2.WirelessCraftIfMissing",
+                "gui.ae2.WirelessRestock",
+                "gui.ae2.WirelessMagnet",
+                "gui.ae2.WirelessMagnetFilterShort",
+                "gui.ae2.WirelessPickupToNetwork",
+                "gui.ae2.WirelessFilterAllow",
+                "gui.ae2.WirelessFilterDeny",
+                "gui.ae2.WirelessInsertAllow",
+                "gui.ae2.WirelessInsertDeny");
+        ORDER.group(
+                "gui.ae2.WirelessImportEnabled",
+                "gui.ae2.WirelessExportEnabled",
+                "gui.ae2.TransferCardImportHint",
+                "gui.ae2.TransferCardExportHint");
 
         ORDER.section("tooltips", "Item tooltips and recipe hints");
         ORDER.group(
@@ -1054,6 +1258,24 @@ public final class AE2LanguageOrder {
                 "chat.ae2.TestWorldSetupComplete",
                 "chat.ae2.TestWorldSetupFailed",
                 "chat.ae2.SpecialThanks");
+        ORDER.group(
+                "chat.ae2.CraftingJobFinished",
+                "chat.ae2.CraftingMissingIngredients",
+                "chat.ae2.PickBlockNoSpace",
+                "chat.ae2.StorageCellFull",
+                "chat.ae2.StorageCellTypesFull");
+        ORDER.group(
+                "chat.ae2.WirelessCurrentTerminal",
+                "chat.ae2.WirelessNoSingularity",
+                "chat.ae2.WirelessNoQuantumBridge",
+                "chat.ae2.WirelessBridgeNotPowered",
+                "chat.ae2.WirelessNetworkMismatch",
+                "chat.ae2.WirelessMagnetOff",
+                "chat.ae2.WirelessMagnetInventory",
+                "chat.ae2.WirelessMagnetNetwork",
+                "chat.ae2.WirelessMagnetPickupOnly",
+                "chat.ae2.WirelessRestockOff",
+                "chat.ae2.WirelessRestockOn");
 
         ORDER.section("commands", "Commands");
         ORDER.group(
@@ -1248,6 +1470,16 @@ public final class AE2LanguageOrder {
                 "key.ae2.part_placement_opposite",
                 "key.ae2.mouse_wheel_item_modifier",
                 "key.toggle_focus.desc");
+        ORDER.group(
+                "key.ae2.wireless_pattern_encoding_terminal",
+                "key.ae2.wireless_pattern_access_terminal",
+                "key.ae2.wireless_filter_terminal",
+                "key.ae2.wireless_drive_terminal",
+                "key.ae2.wireless_restock",
+                "key.ae2.wireless_magnet",
+                "key.ae2.wireless_stow",
+                "key.ae2.pin_entry",
+                "key.ae2.favorite_entry");
 
         ORDER.section("misc", "Entities, dimension, deaths and statistics");
         ORDER.group(
@@ -1262,9 +1494,73 @@ public final class AE2LanguageOrder {
         ORDER.group(
                 "stat.ae2.items_inserted",
                 "stat.ae2.items_extracted");
+
+        ORDER.section("tags", "Tags");
+        ORDER.group(
+                "tag.item.ae2.all_certus_quartz",
+                "tag.item.ae2.all_fluix",
+                "tag.item.ae2.all_nether_quartz",
+                "tag.item.ae2.all_quartz",
+                "tag.item.ae2.all_quartz_dust",
+                "tag.item.ae2.metal_ingots",
+                "tag.item.ae2.inscriber_presses");
+        ORDER.group(
+                "tag.item.ae2.glass_cable",
+                "tag.item.ae2.covered_cable",
+                "tag.item.ae2.smart_cable",
+                "tag.item.ae2.covered_dense_cable",
+                "tag.item.ae2.smart_dense_cable",
+                "tag.item.ae2.illuminated_panel",
+                "tag.item.ae2.interface",
+                "tag.item.ae2.pattern_provider");
+        ORDER.group(
+                "tag.item.ae2.paint_balls",
+                "tag.item.ae2.lumen_paint_balls",
+                "tag.item.ae2.can_remove_color",
+                "tag.item.ae2.no_restock",
+                "tag.item.ae2.knife",
+                "tag.item.ae2.quartz_axe",
+                "tag.item.ae2.quartz_hoe",
+                "tag.item.ae2.quartz_pickaxe",
+                "tag.item.ae2.quartz_shovel",
+                "tag.item.ae2.quartz_sword",
+                "tag.item.ae2.quartz_wrench");
+        ORDER.group(
+                "tag.item.ae2.p2p_attunements.me_p2p_tunnel",
+                "tag.item.ae2.p2p_attunements.item_p2p_tunnel",
+                "tag.item.ae2.p2p_attunements.fluid_p2p_tunnel",
+                "tag.item.ae2.p2p_attunements.fe_p2p_tunnel",
+                "tag.item.ae2.p2p_attunements.redstone_p2p_tunnel",
+                "tag.item.ae2.p2p_attunements.light_p2p_tunnel");
+        ORDER.group(
+                "tag.item.ae2.blacklisted.annihilation_plane",
+                "tag.block.ae2.blacklisted.annihilation_plane",
+                "tag.fluid.ae2.blacklisted.annihilation_plane",
+                "tag.block.ae2.blacklisted.spatial",
+                "tag.block.ae2.growth_acceleratable",
+                "tag.block.ae2.whitelisted.facades");
+        ORDER.group(
+                "tag.item.c.dusts.certus_quartz",
+                "tag.item.c.dusts.ender_pearl",
+                "tag.item.c.dusts.fluix",
+                "tag.item.c.dusts.sky_stone",
+                "tag.item.c.gems.certus_quartz",
+                "tag.item.c.gems.fluix",
+                "tag.item.c.ores.certus_quartz",
+                "tag.block.c.ores.certus_quartz",
+                "tag.item.c.storage_blocks.certus_quartz",
+                "tag.block.c.storage_blocks.certus_quartz",
+                "tag.item.c.silicon");
     }
     // spotless:on
 
     private AE2LanguageOrder() {
+    }
+
+    /**
+     * The same key for each size, which goes where the {@code %s} is.
+     */
+    private static String[] tiers(String key, List<String> tiers) {
+        return tiers.stream().map(key::formatted).toArray(String[]::new);
     }
 }

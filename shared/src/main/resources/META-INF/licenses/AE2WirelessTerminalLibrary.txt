@@ -1,0 +1,33 @@
+Applied Energistics CE includes features, and textures, from AE2 Wireless Terminal Library
+https://github.com/Mari023/AE2WirelessTerminalLibrary (branch 1.21.1). The code was rewritten and
+adapted to be part of this mod.
+
+Textures (assets/ae2/textures/wtlib/** and the item textures magnet_card, quantum_bridge_card and
+wireless_pattern_access_terminal, wireless_pattern_encoding_terminal, wireless_universal_terminal):
+(c) 2021 Ridanisaurus Rid (https://github.com/Ridanisaurus/), based on Applied Energistics 2 textures
+(c) 2020 Ridanisaurus Rid, (c) 2013 - 2020 AlgorithmX2 et al.
+Licensed under CC BY-NC-SA 3.0: https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+Text and translations: no restriction (CC0 1.0).
+
+Code: MIT License
+
+Copyright (c) 2021 mari_023
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

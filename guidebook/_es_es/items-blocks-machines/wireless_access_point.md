@@ -37,3 +37,7 @@ Se usa para aumentar el alcance del punto de acceso inalámbrico.
 <RecipeFor id="wireless_access_point" />
 
 <RecipeFor id="wireless_booster" />
+
+# Tarjetas de alcance
+
+El punto de acceso tiene además una ranura para una [tarjeta de alcance](range_cards.md).

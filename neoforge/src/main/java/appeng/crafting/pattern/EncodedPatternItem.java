@@ -21,6 +21,7 @@ package appeng.crafting.pattern;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.WeakHashMap;
 
 import org.jetbrains.annotations.Nullable;
@@ -32,6 +33,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -147,8 +149,9 @@ public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
         }
 
         if (tooltip != null) {
+            var typeColor = getTypeColor();
             var label = Component.empty().append(tooltip.getOutputMethod())
-                    .append(": ").withStyle(ChatFormatting.GRAY);
+                    .append(": ").withStyle(typeColor);
             var and = Component.literal(" ").append(GuiText.And.text())
                     .append(" ").withStyle(ChatFormatting.GRAY);
             var with = GuiText.With.text().copy().append(": ").withStyle(ChatFormatting.GRAY);
@@ -175,6 +178,45 @@ public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
                 }
             }
         }
+    }
+
+    /**
+     * @return The color used to identify this type of pattern.
+     */
+    private ChatFormatting getTypeColor() {
+        if (this == AEItems.CRAFTING_PATTERN.asItem()) {
+            return ChatFormatting.GOLD;
+        } else if (this == AEItems.PROCESSING_PATTERN.asItem()) {
+            return ChatFormatting.AQUA;
+        } else if (this == AEItems.SMITHING_TABLE_PATTERN.asItem()) {
+            return ChatFormatting.LIGHT_PURPLE;
+        } else if (this == AEItems.STONECUTTING_PATTERN.asItem()) {
+            return ChatFormatting.GREEN;
+        }
+        return ChatFormatting.GRAY;
+    }
+
+    @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
+        var level = AppEng.instance().getClientLevel();
+        if (level == null) {
+            return Optional.empty();
+        }
+        var details = decode(stack, level);
+        if (details == null) {
+            return Optional.empty();
+        }
+
+        PatternDetailsTooltip tooltip;
+        try {
+            tooltip = details.getTooltip(level, TooltipFlag.NORMAL);
+        } catch (Exception e) {
+            return Optional.empty();
+        }
+        return Optional.of(new EncodedPatternTooltipComponent(
+                List.copyOf(tooltip.getOutputs()),
+                List.copyOf(tooltip.getInputs()),
+                getTypeColor().getColor()));
     }
 
     protected static Component getTooltipEntryLine(GenericStack stack) {

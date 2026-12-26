@@ -1004,6 +1004,9 @@ public class CableBusContainer implements AEMultiBlockEntity, ICableBusContainer
             }
 
             renderState.getAttachments().put(side, part.getStaticModels());
+            if (appeng.core.definitions.SkyStoneVariants.isSkyStoneVariant(part.getPartItem())) {
+                renderState.getSkyStoneSides().add(side);
+            }
         }
 
         return renderState;

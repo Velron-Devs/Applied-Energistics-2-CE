@@ -66,7 +66,7 @@ public class CraftingUnitTransformRecipe extends CustomRecipe {
         var recipeManager = level.getRecipeManager();
 
         for (var holder : recipeManager.byType(AERecipeTypes.CRAFTING_UNIT_TRANSFORM)) {
-            if (holder.value().upgradedBlock == upgradedBlock) {
+            if (holder.value().upgradedBlock == appeng.core.definitions.SkyStoneVariants.getBaseBlock(upgradedBlock)) {
                 return holder.value().upgradeItem.getDefaultInstance();
             }
         }
@@ -79,7 +79,9 @@ public class CraftingUnitTransformRecipe extends CustomRecipe {
      */
     public static Block getUpgradedBlock(Level level, ItemStack upgradeItem) {
         for (var holder : level.getRecipeManager().byType(AERecipeTypes.CRAFTING_UNIT_TRANSFORM)) {
-            if (upgradeItem.is(holder.value().getUpgradeItem())) {
+            // Sky stone variants of upgrade items (i.e. the storage monitor) can be used too
+            if (upgradeItem.is(holder.value().getUpgradeItem()) || appeng.core.definitions.SkyStoneVariants
+                    .getBase(upgradeItem.getItem()) == holder.value().getUpgradeItem()) {
                 return holder.value().upgradedBlock;
             }
         }

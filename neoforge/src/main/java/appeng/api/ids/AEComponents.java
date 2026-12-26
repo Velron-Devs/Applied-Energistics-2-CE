@@ -2,6 +2,7 @@ package appeng.api.ids;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 import com.google.common.collect.Maps;
@@ -11,6 +12,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -26,6 +28,7 @@ import appeng.api.components.ExportedUpgrades;
 import appeng.api.config.FuzzyMode;
 import appeng.api.implementations.items.MemoryCardColors;
 import appeng.api.stacks.AEKeyType;
+import appeng.api.stacks.CellContentSummary;
 import appeng.api.stacks.GenericStack;
 import appeng.api.util.AEColor;
 import appeng.block.crafting.PushDirection;
@@ -35,6 +38,7 @@ import appeng.crafting.pattern.EncodedCraftingPattern;
 import appeng.crafting.pattern.EncodedProcessingPattern;
 import appeng.crafting.pattern.EncodedSmithingTablePattern;
 import appeng.crafting.pattern.EncodedStonecuttingPattern;
+import appeng.crafting.pattern.PatternInputTags;
 import appeng.items.storage.SpatialPlotInfo;
 
 public final class AEComponents {
@@ -148,6 +152,12 @@ public final class AEComponents {
             builder -> builder.persistent(PushDirection.CODEC).networkSynchronized(PushDirection.STREAM_CODEC));
 
     /**
+     * Exported tag filter expression of export buses.
+     */
+    public static final DataComponentType<String> EXPORTED_TAG_FILTER = register("exported_tag_filter",
+            builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+
+    /**
      * The name inscribed by a {@link appeng.items.materials.NamePressItem}
      */
     public static final DataComponentType<Component> NAME_PRESS_NAME = register("name_press_name",
@@ -221,6 +231,13 @@ public final class AEComponents {
                     .networkSynchronized(EncodedSmithingTablePattern.STREAM_CODEC));
 
     /**
+     * The inputs of an encoded pattern that accept any key of a tag.
+     */
+    public static final DataComponentType<PatternInputTags> PATTERN_INPUT_TAGS = register("pattern_input_tags",
+            builder -> builder.persistent(PatternInputTags.CODEC)
+                    .networkSynchronized(PatternInputTags.STREAM_CODEC));
+
+    /**
      * List of AE key types enabled in a terminal
      */
     public static final DataComponentType<List<AEKeyType>> ENABLED_KEY_TYPES = register("enabled_key_types",
@@ -251,6 +268,19 @@ public final class AEComponents {
     public static final DataComponentType<List<GenericStack>> STORAGE_CELL_INV = register("storage_cell_inv",
             builder -> builder.persistent(GenericStack.FAULT_TOLERANT_LIST_CODEC)
                     .networkSynchronized(GenericStack.STREAM_CODEC.apply(ByteBufCodecs.list())));
+
+    /**
+     * Id of the content of a typeless storage cell, which is stored in the world save.
+     */
+    public static final DataComponentType<UUID> STORAGE_CELL_UUID = register("storage_cell_uuid",
+            builder -> builder.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
+
+    /**
+     * Summary of the content of a typeless storage cell.
+     */
+    public static final DataComponentType<CellContentSummary> STORAGE_CELL_SUMMARY = register("storage_cell_summary",
+            builder -> builder.persistent(CellContentSummary.CODEC)
+                    .networkSynchronized(CellContentSummary.STREAM_CODEC));
 
     /**
      * Defines partitioning for a storage cell.
@@ -299,6 +329,43 @@ public final class AEComponents {
 
     public static final DataComponentType<String> MISSING_CONTENT_ERROR = register("missing_content_error",
             builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+
+    /**
+     * Resources stored inside of an ME replenisher that was broken or dismantled.
+     */
+    public static final DataComponentType<List<GenericStack>> REPLENISHER_CONTENTS = register("replenisher_contents",
+            builder -> builder.persistent(GenericStack.FAULT_TOLERANT_LIST_CODEC)
+                    .networkSynchronized(GenericStack.STREAM_CODEC.apply(ByteBufCodecs.list())));
+
+    // Wireless terminals
+    public static final DataComponentType<Integer> WIRELESS_FLAGS = registerInt("wireless_flags");
+    public static final DataComponentType<Integer> WIRELESS_UNIVERSAL_TERMINALS = registerInt(
+            "wireless_universal_terminals");
+    public static final DataComponentType<Integer> WIRELESS_CURRENT_TERMINAL = registerInt(
+            "wireless_current_terminal");
+    public static final DataComponentType<ItemContainerContents> WIRELESS_SINGULARITY = registerContents(
+            "wireless_singularity");
+    public static final DataComponentType<ItemContainerContents> WIRELESS_VIEW_CELLS = registerContents(
+            "wireless_view_cells");
+    public static final DataComponentType<CustomData> WIRELESS_PATTERN_LOGIC = register("wireless_pattern_logic",
+            builder -> builder.persistent(CustomData.CODEC).networkSynchronized(CustomData.STREAM_CODEC));
+    public static final DataComponentType<ItemContainerContents> WIRELESS_MAGNET_PICKUP = registerContents(
+            "wireless_magnet_pickup");
+    public static final DataComponentType<ItemContainerContents> WIRELESS_MAGNET_INSERT = registerContents(
+            "wireless_magnet_insert");
+    public static final DataComponentType<List<Integer>> TRANSFER_CARD_SLOTS = register("transfer_card_slots",
+            builder -> builder.persistent(Codec.INT.listOf())
+                    .networkSynchronized(ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list())));
+
+    private static DataComponentType<Integer> registerInt(String name) {
+        return register(name,
+                builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    }
+
+    private static DataComponentType<ItemContainerContents> registerContents(String name) {
+        return register(name, builder -> builder.persistent(ItemContainerContents.CODEC)
+                .networkSynchronized(ItemContainerContents.STREAM_CODEC));
+    }
 
     private static <T> DataComponentType<T> register(String name, Consumer<DataComponentType.Builder<T>> customizer) {
         var builder = DataComponentType.<T>builder();

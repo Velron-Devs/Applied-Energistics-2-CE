@@ -24,6 +24,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -47,10 +49,13 @@ import appeng.api.config.SortOrder;
 import appeng.api.config.ViewItems;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
+import appeng.client.ClientWorldData;
 import appeng.client.gui.me.search.RepoSearch;
 import appeng.client.gui.widgets.IScrollSource;
 import appeng.client.gui.widgets.ISortSource;
+import appeng.core.AEConfig;
 import appeng.core.AELog;
+import appeng.integration.abstraction.ItemListMod;
 import appeng.menu.me.common.GridInventoryEntry;
 import appeng.menu.me.common.IClientRepo;
 import appeng.util.prioritylist.IPartitionList;
@@ -79,6 +84,17 @@ public class Repo implements IClientRepo {
     private final BiMap<Long, GridInventoryEntry> entries = HashBiMap.create();
     private final ArrayList<GridInventoryEntry> view = new ArrayList<>();
     private final ArrayList<GridInventoryEntry> pinnedRow = new ArrayList<>();
+    /**
+     * Rows reserved for entries pinned by the player, shown above the automatically pinned row.
+     */
+    private final ArrayList<GridInventoryEntry> manualRows = new ArrayList<>();
+    private final Set<AEKey> manualKeys = new HashSet<>();
+    /**
+     * Entries marked as favorite by the player, shown in their own rows below the recently used row.
+     */
+    private final ArrayList<GridInventoryEntry> favoriteRow = new ArrayList<>();
+    private int favoriteRowCount;
+    private int visibleRows = Integer.MAX_VALUE;
     /**
      * Entries by item ID to speed up ingredient matching.
      */
@@ -111,7 +127,13 @@ public class Repo implements IClientRepo {
         }
 
         for (var entry : entries) {
+            var previous = this.entries.get(entry.getSerial());
             handleUpdate(entry);
+
+            var what = entry.getWhat() != null ? entry.getWhat() : previous != null ? previous.getWhat() : null;
+            if (what != null) {
+                RecentKeys.update(what, entry.getStoredAmount(), fullUpdate);
+            }
         }
 
         updateView();
@@ -149,6 +171,8 @@ public class Repo implements IClientRepo {
     }
 
     public final void updateView() {
+        updateManualRows();
+
         // While the view is paused, we try to only append to the view list in order to avoid mis-clicks by the
         // player due to items shifting under their mouse cursor.
         if (isPaused()) {
@@ -190,6 +214,8 @@ public class Repo implements IClientRepo {
             addEntriesToView(this.entries.values());
         }
 
+        updateFavoriteRow();
+
         // Don't re-sort while being paused
         if (!isPaused()) {
             // Sort older entries first in the pinned row
@@ -210,9 +236,14 @@ public class Repo implements IClientRepo {
         var viewMode = this.sortSrc.getSortDisplay();
         var typeFilter = this.sortSrc.getSortKeyTypes();
 
-        var hasPinnedRow = !PinnedKeys.isEmpty();
+        // Keep at least one row for the normal view
+        var hasPinnedRow = !PinnedKeys.isEmpty() && getManualRowCount() < Math.max(1, visibleRows - 1);
 
         for (var entry : entries) {
+            if (manualKeys.contains(entry.getWhat())) {
+                continue; // Already shown in the manually pinned rows
+            }
+
             // Pinned keys ignore all filters & search
             if (hasPinnedRow && pinnedRow.size() < rowSize && PinnedKeys.isPinned(entry.getWhat())) {
                 pinnedRow.add(entry);
@@ -247,12 +278,104 @@ public class Repo implements IClientRepo {
             for (var pinnedKey : PinnedKeys.getPinnedKeys()) {
                 var info = PinnedKeys.getPinInfo(pinnedKey);
                 if (info.reason != PinnedKeys.PinReason.CRAFTING
+                        && !manualKeys.contains(pinnedKey)
                         && pinnedRow.stream().noneMatch(r -> pinnedKey.equals(r.getWhat()))) {
                     this.pinnedRow.add(new GridInventoryEntry(
                             -1, pinnedKey, 0, 0, false));
                 }
             }
         }
+    }
+
+    private void updateManualRows() {
+        manualRows.clear();
+        manualKeys.clear();
+
+        var pins = ClientWorldData.getPins();
+        if (pins.isEmpty()) {
+            return;
+        }
+
+        int maxRows = Math.min(AEConfig.instance().getManualPinRows(), Math.max(1, visibleRows - 1));
+        for (var key : pins) {
+            if (manualKeys.size() >= maxRows * rowSize) {
+                break;
+            }
+            manualKeys.add(key);
+        }
+
+        var found = new HashMap<AEKey, GridInventoryEntry>();
+        for (var entry : entries.values()) {
+            if (manualKeys.contains(entry.getWhat())) {
+                found.put(entry.getWhat(), entry);
+            }
+        }
+
+        for (var key : pins) {
+            if (manualKeys.contains(key)) {
+                var entry = found.get(key);
+                // Entries not present in the network are represented by a placeholder
+                manualRows.add(entry != null ? entry : new GridInventoryEntry(-1, key, 0, 0, false));
+            }
+        }
+    }
+
+    private void updateFavoriteRow() {
+        favoriteRow.clear();
+
+        // The rows are reserved even while empty, but at least one row is kept for the normal view
+        var freeRows = visibleRows - 1 - getManualRowCount() - (pinnedRow.isEmpty() ? 0 : 1);
+        favoriteRowCount = Math.max(0, Math.min(AEConfig.instance().getFavoriteRows(), freeRows));
+        if (favoriteRowCount == 0) {
+            return;
+        }
+
+        var keys = new LinkedHashSet<AEKey>();
+        for (var key : ClientWorldData.getFavorites()) {
+            if (keys.size() >= favoriteRowCount * rowSize) {
+                break;
+            }
+            keys.add(key);
+        }
+        var found = new HashMap<AEKey, GridInventoryEntry>();
+        for (var entry : entries.values()) {
+            if (keys.contains(entry.getWhat())) {
+                found.put(entry.getWhat(), entry);
+            }
+        }
+        for (var key : keys) {
+            var entry = found.get(key);
+            favoriteRow.add(entry != null ? entry : new GridInventoryEntry(-1, key, 0, 0, false));
+        }
+    }
+
+    /**
+     * Rebuilds the view after the set of pinned entries changed, even while paused.
+     */
+    public final void refreshPins() {
+        var wasPaused = this.paused;
+        this.paused = false;
+        updateView();
+        this.paused = wasPaused;
+    }
+
+    public final void setVisibleRows(int visibleRows) {
+        this.visibleRows = visibleRows;
+    }
+
+    private int getManualRowCount() {
+        return (manualRows.size() + rowSize - 1) / rowSize;
+    }
+
+    /**
+     * @return The number of rows at the top that are occupied by pinned entries and do not scroll.
+     */
+    public final int getPinnedRowCount() {
+        return getManualRowCount() + (pinnedRow.isEmpty() ? 0 : 1) + favoriteRowCount;
+    }
+
+    public final int getViewSize() {
+        return view.size();
     }
 
     private void updateEntriesWhilePaused(List<GridInventoryEntry> shownEntries, LongSet visibleSerials) {
@@ -317,11 +440,40 @@ public class Repo implements IClientRepo {
     }
 
     private Comparator<? super GridInventoryEntry> getComparator(SortOrder sortOrder, SortDir sortDir) {
-        if (sortOrder == SortOrder.AMOUNT) {
-            return sortDir == SortDir.ASCENDING ? AMOUNT_ASC : AMOUNT_DESC;
-        }
+        // Criteria based on the entry rather than the key alone. Ties are always broken by name in ascending order.
+        Comparator<GridInventoryEntry> primary = switch (sortOrder) {
+            case AMOUNT -> sortDir == SortDir.ASCENDING ? AMOUNT_ASC : AMOUNT_DESC;
+            // Ascending shows craftable entries first
+            case CRAFTABLE -> withDirection(Comparator.comparing(entry -> !entry.isCraftable()), sortDir);
+            // Ascending shows the most recent change first
+            case RECENT -> withDirection(Comparator.comparingLong(
+                    entry -> -RecentKeys.getOrder(entry.getWhat())), sortDir);
+            case BOOKMARKS -> {
+                var ranks = getBookmarkRanks();
+                yield withDirection(Comparator.comparingInt(
+                        entry -> ranks.getOrDefault(entry.getWhat().getPrimaryKey(), Integer.MAX_VALUE)), sortDir);
+            }
+            default -> Comparator.comparing(GridInventoryEntry::getWhat, getKeyComparator(sortOrder, sortDir));
+        };
 
-        return Comparator.comparing(GridInventoryEntry::getWhat, getKeyComparator(sortOrder, sortDir));
+        return primary
+                .thenComparing(GridInventoryEntry::getWhat, KeySorters.TIE_BREAKER)
+                .thenComparingLong(GridInventoryEntry::getSerial);
+    }
+
+    /**
+     * The position of each bookmarked item or fluid in the recipe viewer.
+     */
+    private static Map<Object, Integer> getBookmarkRanks() {
+        var ranks = new HashMap<Object, Integer>();
+        for (var bookmark : ItemListMod.getBookmarks()) {
+            ranks.putIfAbsent(bookmark.what().getPrimaryKey(), ranks.size());
+        }
+        return ranks;
+    }
+
+    private static Comparator<GridInventoryEntry> withDirection(Comparator<GridInventoryEntry> ascending, SortDir dir) {
+        return dir == SortDir.ASCENDING ? ascending : ascending.reversed();
     }
 
     public List<GridInventoryEntry> getPinnedEntries() {
@@ -330,6 +482,12 @@ public class Repo implements IClientRepo {
 
     @Nullable
     public final GridInventoryEntry get(int idx) {
+        int manualSlots = getManualRowCount() * this.rowSize;
+        if (idx < manualSlots) {
+            return idx < this.manualRows.size() ? this.manualRows.get(idx) : null;
+        }
+        idx -= manualSlots;
+
         if (!this.pinnedRow.isEmpty()) {
             // First row of slots is reserved for pinned keys
             if (idx < this.rowSize) {
@@ -341,6 +499,12 @@ public class Repo implements IClientRepo {
             idx -= this.rowSize;
         }
 
+        int favoriteSlots = this.favoriteRowCount * this.rowSize;
+        if (idx < favoriteSlots) {
+            return idx < this.favoriteRow.size() ? this.favoriteRow.get(idx) : null;
+        }
+        idx -= favoriteSlots;
+
         idx += this.src.getCurrentScroll() * this.rowSize;
 
         if (idx >= this.view.size()) {
@@ -350,10 +514,14 @@ public class Repo implements IClientRepo {
     }
 
     public final int size() {
-        return this.view.size() + this.pinnedRow.size();
+        return this.view.size() + this.pinnedRow.size() + this.manualRows.size() + this.favoriteRow.size();
     }
 
     public final void clear() {
+        this.manualRows.clear();
+        this.manualKeys.clear();
+        this.favoriteRow.clear();
+        this.favoriteRowCount = 0;
         this.entries.clear();
         this.view.clear();
         this.pinnedRow.clear();
@@ -362,7 +530,7 @@ public class Repo implements IClientRepo {
     }
 
     public final boolean hasPinnedRow() {
-        return !this.pinnedRow.isEmpty();
+        return getPinnedRowCount() > 0;
     }
 
     public boolean isEnabled() {

@@ -67,14 +67,19 @@ import guideme.scene.ImplicitAnnotationStrategy;
 
 import appeng.api.parts.CableRenderMode;
 import appeng.blockentity.networking.CableBusTESR;
+import appeng.client.ClientWorldData;
 import appeng.client.EffectType;
 import appeng.client.Hotkeys;
+import appeng.client.RestockCounterOverlay;
 import appeng.client.commands.ClientCommands;
 import appeng.client.gui.me.common.PendingCraftingJobs;
 import appeng.client.gui.me.common.PinnedKeys;
+import appeng.client.gui.me.wireless.WirelessTerminalControls;
 import appeng.client.gui.style.StyleManager;
 import appeng.client.guidebook.ConfigValueTagExtension;
 import appeng.client.guidebook.PartAnnotationStrategy;
+import appeng.client.render.EncodedPatternClientTooltipComponent;
+import appeng.client.render.SkyStoneModels;
 import appeng.client.render.StorageCellClientTooltipComponent;
 import appeng.client.render.crafting.CraftingMonitorRenderer;
 import appeng.client.render.crafting.MolecularAssemblerRenderer;
@@ -102,6 +107,7 @@ import appeng.core.network.InitNetwork;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.MouseWheelPacket;
 import appeng.core.network.serverbound.UpdateHoldingCtrlPacket;
+import appeng.crafting.pattern.EncodedPatternTooltipComponent;
 import appeng.entity.TinyTNTPrimedRenderer;
 import appeng.helpers.IMouseWheelItem;
 import appeng.hooks.BlockAttackHook;
@@ -153,6 +159,17 @@ public class AppEngClient extends AppEngBase {
             "key.ae2.part_placement_opposite", InputConstants.Type.KEYSYM,
             InputConstants.KEY_LCONTROL, "key.ae2.category");
 
+    /**
+     * Pins or unpins the terminal entry under the mouse cursor.
+     */
+    public static final KeyMapping PIN_ENTRY = new KeyMapping(
+            "key.ae2.pin_entry", InputConstants.Type.KEYSYM,
+            InputConstants.KEY_F, "key.ae2.category");
+
+    public static final KeyMapping FAVORITE_ENTRY = new KeyMapping(
+            "key.ae2.favorite_entry", InputConstants.Type.KEYSYM,
+            InputConstants.KEY_LCONTROL, "key.ae2.category");
+
     private final Guide guide;
 
     public AppEngClient() {
@@ -165,6 +182,7 @@ public class AppEngClient extends AppEngBase {
         this.registerClientTooltipComponents();
         this.registerParticleFactories();
         InitAdditionalModels.init();
+        SkyStoneModels.init();
         this.registerBlockColors();
         this.registerItemColors();
         this.registerEntityRenderers();
@@ -174,6 +192,7 @@ public class AppEngClient extends AppEngBase {
         InitScreens.init(MenuScreens::register);
         InitRenderTypes.init();
         InitItemModelsProperties.init();
+        RestockCounterOverlay.register();
 
         BlockAttackHook.install();
         RenderBlockOutlineHook.install();
@@ -188,8 +207,10 @@ public class AppEngClient extends AppEngBase {
         INSTANCE = this;
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+            RestockCounterOverlay.clear();
             PendingCraftingJobs.clearPendingJobs();
             PinnedKeys.clearPinnedKeys();
+            ClientWorldData.load(handler.registryAccess());
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -249,6 +270,8 @@ public class AppEngClient extends AppEngBase {
     private void registerHotkeys() {
         KeyBindingHelper.registerKeyBinding(MOUSE_WHEEL_ITEM_MODIFIER);
         KeyBindingHelper.registerKeyBinding(PART_PLACEMENT_OPPOSITE);
+        KeyBindingHelper.registerKeyBinding(PIN_ENTRY);
+        KeyBindingHelper.registerKeyBinding(FAVORITE_ENTRY);
         Hotkeys.finalizeRegistration(KeyBindingHelper::registerKeyBinding);
     }
 
@@ -278,6 +301,8 @@ public class AppEngClient extends AppEngBase {
         TooltipComponentCallback.EVENT.register(data -> {
             if (data instanceof StorageCellTooltipComponent cellTooltipComponent) {
                 return new StorageCellClientTooltipComponent(cellTooltipComponent);
+            } else if (data instanceof EncodedPatternTooltipComponent patternTooltipComponent) {
+                return new EncodedPatternClientTooltipComponent(patternTooltipComponent);
             }
             return null;
         });
@@ -292,6 +317,7 @@ public class AppEngClient extends AppEngBase {
         }
 
         MouseWheelScrolled.EVENT.register(this::wheelEvent);
+        MouseWheelScrolled.EVENT.register(WirelessTerminalControls::onMouseScroll);
         // FABRIC: END matches NeoForge's AFTER_LEVEL stage. LAST runs while the camera rotation is still on the
         // model-view stack, and the overlay applies the rotation itself.
         WorldRenderEvents.END.register(OverlayManager.getInstance()::renderWorldLastEvent);

@@ -43,6 +43,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import appeng.block.AEBaseEntityBlock;
 import appeng.blockentity.crafting.CraftingBlockEntity;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.core.localization.PlayerMessages;
 import appeng.menu.MenuOpener;
 import appeng.menu.locator.MenuLocators;
@@ -92,8 +93,9 @@ public abstract class AbstractCraftingUnitBlock<T extends CraftingBlockEntity> e
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (newState.getBlock() == state.getBlock()) {
-            return; // Just a block state change
+        if (newState.getBlock() == state.getBlock()
+                || SkyStoneVariants.areStyleVariants(state.getBlock(), newState.getBlock())) {
+            return; // Just a block state or style change
         }
 
         final CraftingBlockEntity cp = this.getBlockEntity(level, pos);
@@ -108,7 +110,8 @@ public abstract class AbstractCraftingUnitBlock<T extends CraftingBlockEntity> e
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hitResult) {
         if (InteractionUtil.isInAlternateUseMode(player)) {
-            var result = this.removeUpgrade(level, player, pos, AEBlocks.CRAFTING_UNIT.block().defaultBlockState());
+            var craftingUnit = SkyStoneVariants.blockWithStyleOf(AEBlocks.CRAFTING_UNIT.block(), this);
+            var result = this.removeUpgrade(level, player, pos, craftingUnit.defaultBlockState());
             if (result != InteractionResult.FAIL)
                 return result;
         }
@@ -143,6 +146,9 @@ public abstract class AbstractCraftingUnitBlock<T extends CraftingBlockEntity> e
             return false;
         }
 
+        // Keep the style (i.e. sky stone) of the crafting unit
+        upgradedBlock = SkyStoneVariants.blockWithStyleOf(upgradedBlock, state.getBlock());
+
         if (!(upgradedBlock instanceof AbstractCraftingUnitBlock<?>)) {
             LOG.warn("Upgraded block for crafting unit upgrade with {} is not a crafting block: {}",
                     heldItem, upgradedBlock);
@@ -164,7 +170,7 @@ public abstract class AbstractCraftingUnitBlock<T extends CraftingBlockEntity> e
         newState = newState.trySetValue(BlockStateProperties.FACING, hit.getDirection());
 
         // Crafting Unit doesn't have a disassembly recipe, so we can ignore the drops.
-        InteractionResult result = state.getBlock() == AEBlocks.CRAFTING_UNIT.block()
+        InteractionResult result = this.type == CraftingUnitType.UNIT
                 ? this.transform(level, pos, newState) ? InteractionResult.SUCCESS : InteractionResult.FAIL
                 : this.removeUpgrade(level, player, pos, newState);
 

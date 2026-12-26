@@ -71,7 +71,8 @@ public class QuantumCalculator extends MBCalculator<QuantumBridgeBlockEntity, Qu
                 if (!this.isBlockAtLocation(level, p, AEBlocks.QUANTUM_LINK)) {
                     return false;
                 }
-            } else if (!this.isBlockAtLocation(level, p, AEBlocks.QUANTUM_RING)) {
+            } else if (!(level.getBlockState(p).getBlock() instanceof appeng.block.qnb.QuantumRingBlock)) {
+                // This includes the sky stone variant of the quantum ring
                 return false;
             }
         }

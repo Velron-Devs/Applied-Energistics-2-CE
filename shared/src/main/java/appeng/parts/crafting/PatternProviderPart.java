@@ -41,7 +41,6 @@ import appeng.api.parts.IPartModel;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.util.AECableType;
 import appeng.core.AppEng;
-import appeng.core.definitions.AEParts;
 import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
 import appeng.items.parts.PartModels;
@@ -189,6 +188,6 @@ public class PatternProviderPart extends AEBasePart implements PatternProviderLo
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AEParts.PATTERN_PROVIDER.stack();
+        return new ItemStack(getPartItem());
     }
 }

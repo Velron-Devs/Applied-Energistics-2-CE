@@ -428,7 +428,23 @@ public final class Tooltips {
                 Tooltips.of(")"));
     }
 
+    /**
+     * Byte counts from this size on are abbreviated.
+     */
+    private static final long ABBREVIATE_BYTES_FROM = 1024 * 1024;
+
     public static Component bytesUsed(long bytes, long max) {
+        if (max >= ABBREVIATE_BYTES_FROM) {
+            return of(
+                    GuiText.BytesUsed,
+                    Tooltips.of(
+                            Component.literal(getByteAmount(bytes).toString())
+                                    .withStyle(colorFromRatio((double) bytes / max, false)),
+                            of(" "),
+                            of(GuiText.Of),
+                            of(" "),
+                            ofBytes(max)));
+        }
         return of(
                 GuiText.BytesUsed,
                 Tooltips.of(

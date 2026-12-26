@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2:item/basic_card",
+    "layer1": "ae2:item/magnet_card"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ae2:linked": 1
+      },
+      "model": "ae2:item/remote_magnet_upgrade_linked"
+    }
+  ]
+}

@@ -20,11 +20,16 @@ package appeng.blockentity.networking;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import appeng.api.config.Actionable;
+import appeng.api.implementations.blockentities.IColorableBlockEntity;
 import appeng.api.inventories.InternalInventory;
 import appeng.api.networking.GridFlags;
 import appeng.api.networking.GridHelper;
@@ -34,12 +39,20 @@ import appeng.api.networking.events.GridPowerStorageStateChanged;
 import appeng.api.networking.events.GridPowerStorageStateChanged.PowerEventType;
 import appeng.api.networking.pathing.ControllerState;
 import appeng.api.util.AECableType;
+import appeng.api.util.AEColor;
 import appeng.block.networking.ControllerBlock;
 import appeng.block.networking.ControllerBlock.ControllerBlockState;
 import appeng.blockentity.grid.AENetworkedPoweredBlockEntity;
 import appeng.util.Platform;
 
-public class ControllerBlockEntity extends AENetworkedPoweredBlockEntity {
+public class ControllerBlockEntity extends AENetworkedPoweredBlockEntity implements IColorableBlockEntity {
+
+    private static final String TAG_PAINTED_COLOR = "paintedColor";
+
+    /**
+     * Purely cosmetic, painted controllers still connect to cables of any color.
+     */
+    private AEColor paintedColor = AEColor.TRANSPARENT;
 
     static {
         GridHelper.addNodeOwnerEventHandler(
@@ -54,6 +67,70 @@ public class ControllerBlockEntity extends AENetworkedPoweredBlockEntity {
         this.setInternalPublicPowerStorage(true);
         this.getMainNode().setIdlePowerUsage(3);
         this.getMainNode().setFlags(GridFlags.CANNOT_CARRY, GridFlags.DENSE_CAPACITY);
+    }
+
+    @Override
+    public AEColor getColor() {
+        return paintedColor;
+    }
+
+    @Override
+    public boolean recolourBlock(Direction side, AEColor colour, Player who) {
+        if (this.paintedColor == colour) {
+            return false;
+        }
+
+        this.paintedColor = colour;
+        this.saveChanges();
+        this.markForUpdate();
+        return true;
+    }
+
+    @Override
+    public void saveAdditional(CompoundTag data, HolderLookup.Provider registries) {
+        super.saveAdditional(data, registries);
+        data.putString(TAG_PAINTED_COLOR, paintedColor.name());
+    }
+
+    @Override
+    public void loadTag(CompoundTag data, HolderLookup.Provider registries) {
+        super.loadTag(data, registries);
+        this.paintedColor = readColor(data);
+    }
+
+    private static AEColor readColor(CompoundTag data) {
+        for (var color : AEColor.values()) {
+            if (color.name().equals(data.getString(TAG_PAINTED_COLOR))) {
+                return color;
+            }
+        }
+        return AEColor.TRANSPARENT;
+    }
+
+    @Override
+    protected void writeToStream(RegistryFriendlyByteBuf data) {
+        super.writeToStream(data);
+        data.writeEnum(paintedColor);
+    }
+
+    @Override
+    protected boolean readFromStream(RegistryFriendlyByteBuf data) {
+        var changed = super.readFromStream(data);
+        var oldColor = paintedColor;
+        paintedColor = data.readEnum(AEColor.class);
+        return changed || oldColor != paintedColor;
+    }
+
+    @Override
+    protected void saveVisualState(CompoundTag data) {
+        super.saveVisualState(data);
+        data.putString(TAG_PAINTED_COLOR, paintedColor.name());
+    }
+
+    @Override
+    protected void loadVisualState(CompoundTag data) {
+        super.loadVisualState(data);
+        this.paintedColor = readColor(data);
     }
 
     @Override

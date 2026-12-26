@@ -117,6 +117,9 @@ public class CPUSelectionList implements ICompositeWidget {
                                 Tooltips.ofPercent(cpu.progress()),
                                 Tooltips.ofDuration(cpu.elapsedTimeNanos(), TimeUnit.NANOSECONDS)));
             }
+            if (cpu.isSuspended()) {
+                tooltipLines.add(ButtonToolTips.CpuStatusSuspended.text().withStyle(ChatFormatting.YELLOW));
+            }
             return new Tooltip(tooltipLines);
         }
         return null;
@@ -242,6 +245,13 @@ public class CPUSelectionList implements ICompositeWidget {
             }
 
             infoBar.render(guiGraphics, x + 2, y + buttonBg.getSrcHeight() - 12);
+
+            // Pause marker in the top right corner for suspended jobs
+            if (cpu.isSuspended()) {
+                var markerX = x + buttonBg.getSrcWidth() - 9;
+                guiGraphics.fill(markerX, y + 2, markerX + 2, y + 8, 0xFFFFAA00);
+                guiGraphics.fill(markerX + 4, y + 2, markerX + 6, y + 8, 0xFFFFAA00);
+            }
 
             y += buttonBg.getSrcHeight() + 1;
         }

@@ -8,6 +8,7 @@
     "ae2:exported_p2p_type",
     "ae2:exported_priority",
     "ae2:exported_push_direction",
+    "ae2:exported_tag_filter",
     "ae2:exported_settings",
     "ae2:exported_upgrades",
     "ae2:exported_settings_source"

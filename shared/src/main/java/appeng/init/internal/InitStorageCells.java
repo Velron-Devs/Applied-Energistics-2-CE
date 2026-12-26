@@ -20,6 +20,7 @@ package appeng.init.internal;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -85,7 +86,29 @@ public final class InitStorageCells {
         StorageCellModels.registerModel(AEItems.FLUID_CELL_16K, MODEL_CELL_FLUIDS_16K);
         StorageCellModels.registerModel(AEItems.FLUID_CELL_64K, MODEL_CELL_FLUIDS_64K);
         StorageCellModels.registerModel(AEItems.FLUID_CELL_256K, MODEL_CELL_FLUIDS_256K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_1K, MODEL_CELL_ITEMS_1K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_4K, MODEL_CELL_ITEMS_4K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_16K, MODEL_CELL_ITEMS_16K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_64K, MODEL_CELL_ITEMS_64K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_256K, MODEL_CELL_ITEMS_256K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_1K, MODEL_CELL_FLUIDS_1K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_4K, MODEL_CELL_FLUIDS_4K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_16K, MODEL_CELL_FLUIDS_16K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_64K, MODEL_CELL_FLUIDS_64K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_256K, MODEL_CELL_FLUIDS_256K);
         StorageCellModels.registerModel(AEItems.CREATIVE_CELL, MODEL_CELL_CREATIVE);
+
+        // Placeholder: the tiers above 256k use the 256k drive models until they get their own
+        for (var tier : AEItems.HIGH_TIERS) {
+            for (var cell : List.of(tier.itemCell(), tier.typelessItemCell())) {
+                StorageCellModels.registerModel(cell, MODEL_CELL_ITEMS_256K);
+            }
+            for (var cell : List.of(tier.fluidCell(), tier.typelessFluidCell())) {
+                StorageCellModels.registerModel(cell, MODEL_CELL_FLUIDS_256K);
+            }
+            StorageCellModels.registerModel(tier.portableItemCell(), MODEL_CELL_ITEMS_256K);
+            StorageCellModels.registerModel(tier.portableFluidCell(), MODEL_CELL_FLUIDS_256K);
+        }
 
         StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL1K, MODEL_CELL_ITEMS_1K);
         StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL4K, MODEL_CELL_ITEMS_4K);

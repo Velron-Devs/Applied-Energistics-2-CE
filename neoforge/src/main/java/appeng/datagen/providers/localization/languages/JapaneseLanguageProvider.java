@@ -961,8 +961,8 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "メモリーカードを消去しました。");
         add("chat.ae2.InvalidMachine", "互換性のないデバイスから設定を読み込めませんでした。");
         add("chat.ae2.InvalidMachinePartiallyRestored", "部分的に読み込まれた設定: %s.");
-        add("chat.ae2.MissingUpgrades", "アップグレードを復元するために%s(%d)が足りません。");
-        add("chat.ae2.MissingBlankPatterns", "パターンを復元するのに十分な空白パターン(%d)がありません。");
+        add("chat.ae2.MissingUpgrades", "アップグレードを復元するために%s(%s)が足りません。");
+        add("chat.ae2.MissingBlankPatterns", "パターンを復元するのに十分な空白パターン(%s)がありません。");
         add("gui.ae2.RestoredGenericSettingConfigInv", "コンフィグインベントリ");
         add("gui.ae2.RestoredGenericSettingPriority", "優先度");
         add("gui.ae2.RestoredGenericSettingSettings", "設定");
@@ -1006,7 +1006,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "ストレージセルアイテムはストレージセルインターフェースを実装していません！");
         add("chat.ae2.Plot", "プロット");
         add("chat.ae2.PlotID", "プロットID");
-        add("chat.ae2.PlotNotFound", "プロットが見つかりません: %d");
+        add("chat.ae2.PlotNotFound", "プロットが見つかりません: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "現在の位置のプロットが見つかりませんでした。");
         add("chat.ae2.ClickToShowDetails", "クリックして詳細表示");
         add("chat.ae2.ClickToTeleport", "クリックしてプロットにテレポート");
@@ -1027,7 +1027,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "日時");
 
         add("chat.ae2.ChannelModeCurrent", "現在のチャンネルモード: %s");
-        add("chat.ae2.ChannelModeSet", "チャンネルモードが%sに設定されました。%d個のグリッドが更新されました。");
+        add("chat.ae2.ChannelModeSet", "チャンネルモードが%sに設定されました。%s個のグリッドが更新されました。");
         add("chat.ae2.CompassTestSection", "セクション [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "コマンドはクリエイティブモードでのみ使用できます。");
         add("chat.ae2.TestWorldNotInSuperflat", "テストワールドはスーパーフラットワールドでのみ設定できます。");

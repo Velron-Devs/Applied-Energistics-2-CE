@@ -190,6 +190,7 @@ public final class TestPlots {
                 PatternProviderLockModePlots.class,
                 PatternProviderPlots.class,
                 QnbTestPlots.class,
+                ResourceCellTestPlots.class,
                 SpatialTestPlots.class,
                 SpawnExtraGridTestTools.class,
                 SubnetPlots.class,

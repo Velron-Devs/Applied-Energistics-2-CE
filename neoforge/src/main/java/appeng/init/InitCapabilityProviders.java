@@ -67,6 +67,7 @@ public final class InitCapabilityProviders {
         RegisterPartCapabilitiesEventInternal.register(partEvent, event);
 
         initInterface(event);
+        initReplenisher(event);
         initPatternProvider(event);
         initCondenser(event);
         initMEChest(event);
@@ -133,6 +134,18 @@ public final class InitCapabilityProviders {
                 });
     }
 
+    private static void initReplenisher(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                AECapabilities.GENERIC_INTERNAL_INV,
+                AEBlockEntities.REPLENISHER.get(),
+                (be, context) -> be.getInterfaceLogic().getStorage());
+
+        event.registerBlockEntity(
+                AECapabilities.ME_STORAGE,
+                AEBlockEntities.REPLENISHER.get(),
+                (blockEntity, context) -> blockEntity.getInterfaceLogic().getInventory());
+    }
+
     private static void initPatternProvider(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
                 AECapabilities.GENERIC_INTERNAL_INV,
@@ -197,9 +210,18 @@ public final class InitCapabilityProviders {
         registerPowerStorageItem(event, AEItems.PORTABLE_FLUID_CELL16K);
         registerPowerStorageItem(event, AEItems.PORTABLE_FLUID_CELL64K);
         registerPowerStorageItem(event, AEItems.PORTABLE_FLUID_CELL256K);
+        for (var tier : AEItems.HIGH_TIERS) {
+            registerPowerStorageItem(event, tier.portableItemCell());
+            registerPowerStorageItem(event, tier.portableFluidCell());
+        }
         registerPowerStorageItem(event, AEItems.MATTER_CANNON);
         registerPowerStorageItem(event, AEItems.WIRELESS_TERMINAL);
         registerPowerStorageItem(event, AEItems.WIRELESS_CRAFTING_TERMINAL);
+        registerPowerStorageItem(event, AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL);
+        registerPowerStorageItem(event, AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL);
+        registerPowerStorageItem(event, AEItems.WIRELESS_FILTER_TERMINAL);
+        registerPowerStorageItem(event, AEItems.WIRELESS_DRIVE_TERMINAL);
+        registerPowerStorageItem(event, AEItems.WIRELESS_UNIVERSAL_TERMINAL);
     }
 
     private static <T extends Item & IAEItemPowerStorage> void registerPowerStorageItem(RegisterCapabilitiesEvent event,

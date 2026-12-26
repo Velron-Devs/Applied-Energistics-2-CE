@@ -49,11 +49,17 @@ import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import appeng.util.ConfigInventory;
 import appeng.util.InteractionUtil;
 import appeng.util.Platform;
+import appeng.util.SaturatingMath;
 
 public class BasicStorageCell extends AEBaseItem implements IBasicCellItem, AEToolItem {
+    /**
+     * Total types value of cells without a type limit, which are only limited by their bytes.
+     */
+    public static final int UNLIMITED_TYPES = Integer.MAX_VALUE;
+
     protected final double idleDrain;
-    protected final int totalBytes;
-    protected final int bytesPerType;
+    protected final long totalBytes;
+    protected final long bytesPerType;
     protected final int totalTypes;
     private final AEKeyType keyType;
 
@@ -63,9 +69,18 @@ public class BasicStorageCell extends AEBaseItem implements IBasicCellItem, AETo
             int bytesPerType,
             int totalTypes,
             AEKeyType keyType) {
+        this(properties, idleDrain, (long) kilobytes, (long) bytesPerType, totalTypes, keyType);
+    }
+
+    public BasicStorageCell(Properties properties,
+            double idleDrain,
+            long kilobytes,
+            long bytesPerType,
+            int totalTypes,
+            AEKeyType keyType) {
         super(properties);
         this.idleDrain = idleDrain;
-        this.totalBytes = kilobytes * 1024;
+        this.totalBytes = SaturatingMath.multiply(kilobytes, 1024);
         this.bytesPerType = bytesPerType;
         this.totalTypes = totalTypes;
         this.keyType = keyType;
@@ -93,6 +108,11 @@ public class BasicStorageCell extends AEBaseItem implements IBasicCellItem, AETo
 
     @Override
     public int getBytes(ItemStack cellItem) {
+        return SaturatingMath.toInt(this.totalBytes);
+    }
+
+    @Override
+    public long getBytesLong(ItemStack cellItem) {
         return this.totalBytes;
     }
 
@@ -108,6 +128,11 @@ public class BasicStorageCell extends AEBaseItem implements IBasicCellItem, AETo
 
     @Override
     public int getBytesPerType(ItemStack cellItem) {
+        return SaturatingMath.toInt(bytesPerType);
+    }
+
+    @Override
+    public long getBytesPerTypeLong(ItemStack cellItem) {
         return bytesPerType;
     }
 

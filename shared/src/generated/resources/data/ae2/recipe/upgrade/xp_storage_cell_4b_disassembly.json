@@ -1,0 +1,14 @@
+{
+  "type": "ae2:storage_cell_disassembly",
+  "cell": "ae2:xp_storage_cell_4b",
+  "cell_disassembly_items": [
+    {
+      "count": 1,
+      "id": "ae2:cell_component_4b"
+    },
+    {
+      "count": 1,
+      "id": "ae2:xp_cell_housing"
+    }
+  ]
+}

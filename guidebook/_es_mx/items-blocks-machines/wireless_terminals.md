@@ -75,3 +75,41 @@ La terminal de fabricación inalámbrica admite las siguientes [mejoras](upgrade
 ## Receta
 
 <RecipeFor id="wireless_crafting_terminal" />
+
+# Otras terminales inalámbricas
+
+<Row>
+  <ItemImage id="wireless_pattern_encoding_terminal" scale="4" />
+
+  <ItemImage id="wireless_pattern_access_terminal" scale="4" />
+
+  <ItemImage id="wireless_filter_terminal" scale="4" />
+
+  <ItemImage id="wireless_drive_terminal" scale="4" />
+</Row>
+
+También hay versiones inalámbricas de las terminales de codificación de patrones, de acceso a patrones, de
+[filtros y discos](management_terminals.md).
+
+<RecipeFor id="wireless_filter_terminal" />
+
+<RecipeFor id="wireless_drive_terminal" />
+
+# Terminal universal inalámbrica
+
+<ItemImage id="wireless_universal_terminal" scale="4" />
+
+Combine dos terminales inalámbricas distintas para tener una que cambia entre ellas, con un botón que abre la lista o
+con Mayús + rueda del mouse mientras la sostiene. Se pueden añadir más del mismo modo.
+
+# Tarjetas inalámbricas
+
+* <ItemLink id="quantum_bridge_card" />: mantiene la terminal conectada desde cualquier sitio a través de un
+  [puente cuántico](../ae2-mechanics/quantum-bridge.md), con una singularidad entrelazada junto a las ranuras de mejora
+* <ItemLink id="magnet_card" />: atrae los objetos cercanos, al inventario o a la red
+* [Tarjetas de importación y exportación](transfer_cards.md)
+
+# Reposición
+
+Con la reposición activada en los ajustes de la terminal, o con su tecla, los montones que gaste se rellenan desde la
+red.

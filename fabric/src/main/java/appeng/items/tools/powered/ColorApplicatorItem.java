@@ -456,12 +456,12 @@ public class ColorApplicatorItem extends AEBasePoweredItem
 
     @Override
     public int getBytes(ItemStack cellItem) {
-        return StorageTier.SIZE_4K.bytes() / 2;
+        return (int) (StorageTier.SIZE_4K.bytes() / 2);
     }
 
     @Override
     public int getBytesPerType(ItemStack cellItem) {
-        return StorageTier.SIZE_4K.bytes() / 128;
+        return (int) (StorageTier.SIZE_4K.bytes() / 128);
     }
 
     @Override

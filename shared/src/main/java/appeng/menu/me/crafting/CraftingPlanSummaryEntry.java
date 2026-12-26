@@ -39,8 +39,18 @@ public class CraftingPlanSummaryEntry implements Comparable<CraftingPlanSummaryE
     private final long missingAmount;
     private final long storedAmount;
     private final long craftAmount;
+    /**
+     * Total amount stored in the network when the plan was computed, or 0 if not applicable.
+     */
+    private final long networkAmount;
 
     public CraftingPlanSummaryEntry(AEKey what, long missingAmount, long storedAmount, long craftAmount) {
+        this(what, missingAmount, storedAmount, craftAmount, 0);
+    }
+
+    public CraftingPlanSummaryEntry(AEKey what, long missingAmount, long storedAmount, long craftAmount,
+            long networkAmount) {
+        this.networkAmount = networkAmount;
         this.what = what;
         this.missingAmount = missingAmount;
         this.storedAmount = storedAmount;
@@ -63,6 +73,10 @@ public class CraftingPlanSummaryEntry implements Comparable<CraftingPlanSummaryE
         return craftAmount;
     }
 
+    public long getNetworkAmount() {
+        return networkAmount;
+    }
+
     @Override
     public int compareTo(final CraftingPlanSummaryEntry o) {
         return COMPARATOR.compare(this, o);
@@ -73,6 +87,7 @@ public class CraftingPlanSummaryEntry implements Comparable<CraftingPlanSummaryE
         buffer.writeVarLong(missingAmount);
         buffer.writeVarLong(storedAmount);
         buffer.writeVarLong(craftAmount);
+        buffer.writeVarLong(networkAmount);
     }
 
     public static CraftingPlanSummaryEntry read(RegistryFriendlyByteBuf buffer) {
@@ -80,6 +95,7 @@ public class CraftingPlanSummaryEntry implements Comparable<CraftingPlanSummaryE
         long missingAmount = buffer.readVarLong();
         long storedAmount = buffer.readVarLong();
         long craftAmount = buffer.readVarLong();
-        return new CraftingPlanSummaryEntry(what, missingAmount, storedAmount, craftAmount);
+        long networkAmount = buffer.readVarLong();
+        return new CraftingPlanSummaryEntry(what, missingAmount, storedAmount, craftAmount, networkAmount);
     }
 }

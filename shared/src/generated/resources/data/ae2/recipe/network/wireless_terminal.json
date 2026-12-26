@@ -6,10 +6,10 @@
       "item": "ae2:wireless_receiver"
     },
     "b": {
-      "item": "ae2:terminal"
+      "tag": "ae2:terminal"
     },
     "c": {
-      "item": "ae2:dense_energy_cell"
+      "tag": "ae2:dense_energy_cell"
     }
   },
   "pattern": [

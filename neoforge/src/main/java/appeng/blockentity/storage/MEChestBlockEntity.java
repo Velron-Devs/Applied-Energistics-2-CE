@@ -76,9 +76,9 @@ import appeng.api.util.KeyTypeSelection;
 import appeng.api.util.KeyTypeSelectionHost;
 import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.grid.AENetworkedPoweredBlockEntity;
-import appeng.core.definitions.AEBlocks;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.PlayerMessages;
+import appeng.helpers.CellFullNotifier;
 import appeng.helpers.IPriorityHost;
 import appeng.me.helpers.MachineSource;
 import appeng.me.storage.DelegatingMEInventory;
@@ -121,6 +121,7 @@ public class MEChestBlockEntity extends AENetworkedPoweredBlockEntity
     private AEColor paintedColor = AEColor.TRANSPARENT;
     private boolean isCached = false;
     private ChestMonitorHandler cellHandler;
+    private final CellFullNotifier cellFullNotifier = new CellFullNotifier(1);
     private IFluidHandler fluidHandler;
     private double idlePowerUsage;
 
@@ -193,6 +194,7 @@ public class MEChestBlockEntity extends AENetworkedPoweredBlockEntity
                 if (newCell != null) {
                     idlePowerUsage = 1.0 + newCell.getIdleDrain();
                     this.cellHandler = this.wrap(newCell);
+                    this.cellFullNotifier.reset(0, newCell.getStatus());
 
                     this.getMainNode().setIdlePowerUsage(idlePowerUsage);
 
@@ -520,6 +522,7 @@ public class MEChestBlockEntity extends AENetworkedPoweredBlockEntity
     }
 
     private void blinkCell(int slot) {
+        this.cellFullNotifier.update(this, slot, getCellStatus(slot), getCell());
         this.recalculateDisplay();
     }
 
@@ -735,7 +738,7 @@ public class MEChestBlockEntity extends AENetworkedPoweredBlockEntity
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AEBlocks.ME_CHEST.stack();
+        return new ItemStack(getItemFromBlockEntity());
     }
 
     @Override

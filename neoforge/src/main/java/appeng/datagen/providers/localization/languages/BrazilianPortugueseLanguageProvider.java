@@ -974,9 +974,9 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("chat.ae2.SettingCleared", "Cartão de Memória limpo.");
         add("chat.ae2.InvalidMachine", "Não foi possível carregar a configuração de um dispositivo incompatível.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Configuração parcialmente carregada: %s.");
-        add("chat.ae2.MissingUpgrades", "Não há %s suficientes para restaurar as melhorias (faltando %d).");
+        add("chat.ae2.MissingUpgrades", "Não há %s suficientes para restaurar as melhorias (faltando %s).");
         add("chat.ae2.MissingBlankPatterns",
-                "Não há padrões em branco suficientes para restaurar os padrões (faltando %d).");
+                "Não há padrões em branco suficientes para restaurar os padrões (faltando %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "inventário de configuração");
         add("gui.ae2.RestoredGenericSettingPriority", "prioridade");
         add("gui.ae2.RestoredGenericSettingSettings", "configurações");
@@ -1022,7 +1022,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("chat.ae2.NotStorageCell", "Itens de célula de armazenamento não implementam a interface de célula!");
         add("chat.ae2.Plot", "Terreno");
         add("chat.ae2.PlotID", "ID do Terreno");
-        add("chat.ae2.PlotNotFound", "Terreno não encontrado: %d");
+        add("chat.ae2.PlotNotFound", "Terreno não encontrado: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "Não foi possível encontrar um terreno para a posição atual.");
         add("chat.ae2.ClickToShowDetails", "Clique para exibir detalhes");
         add("chat.ae2.ClickToTeleport", "Clique para teletransportar para o terreno");
@@ -1043,7 +1043,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("chat.ae2.When", "Quando");
 
         add("chat.ae2.ChannelModeCurrent", "Modo de canais atual: %s");
-        add("chat.ae2.ChannelModeSet", "Modo de canais definido para %s. %d ligações foram atualizadas.");
+        add("chat.ae2.ChannelModeSet", "Modo de canais definido para %s. %s ligações foram atualizadas.");
         add("chat.ae2.CompassTestSection", "Seção [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "O comando só pode ser usado no modo criativo.");
         add("chat.ae2.TestWorldNotInSuperflat", "Um mundo de testes só pode ser montado num mundo Superplano!");

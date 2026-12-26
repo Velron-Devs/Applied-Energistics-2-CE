@@ -50,6 +50,7 @@ public class DataComponentTypeTagProvider extends TagsProvider<DataComponentType
         addExportedComponentCategory("P2P Type", AEComponents.EXPORTED_P2P_TYPE);
         addExportedComponentCategory("Priority", AEComponents.EXPORTED_PRIORITY);
         addExportedComponentCategory("Push Direction", AEComponents.EXPORTED_PUSH_DIRECTION);
+        addExportedComponentCategory("Tag Filter", AEComponents.EXPORTED_TAG_FILTER);
         addExportedComponentCategory("Settings", AEComponents.EXPORTED_SETTINGS);
         addExportedComponentCategory("Upgrades", AEComponents.EXPORTED_UPGRADES);
 

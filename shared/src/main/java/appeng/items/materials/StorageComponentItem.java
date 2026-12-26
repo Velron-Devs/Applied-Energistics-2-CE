@@ -22,18 +22,28 @@ import net.minecraft.world.item.ItemStack;
 
 import appeng.api.implementations.items.IStorageComponent;
 import appeng.items.AEBaseItem;
+import appeng.util.SaturatingMath;
 
 public class StorageComponentItem extends AEBaseItem implements IStorageComponent {
-    private final int storageInKb;
+    private final long storageInKb;
 
     public StorageComponentItem(Properties properties, int storageInKb) {
+        this(properties, (long) storageInKb);
+    }
+
+    public StorageComponentItem(Properties properties, long storageInKb) {
         super(properties);
         this.storageInKb = storageInKb;
     }
 
     @Override
     public int getBytes(ItemStack is) {
-        return this.storageInKb * 1024;
+        return SaturatingMath.toInt(getBytesLong(is));
+    }
+
+    @Override
+    public long getBytesLong(ItemStack is) {
+        return SaturatingMath.multiply(this.storageInKb, 1024);
     }
 
     @Override

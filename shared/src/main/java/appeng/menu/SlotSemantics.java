@@ -71,6 +71,7 @@ public final class SlotSemantics {
     }
 
     public static final SlotSemantic STORAGE = register("STORAGE", false);
+    public static final SlotSemantic RANGE_CARD = register("RANGE_CARD", false);
 
     public static final SlotSemantic PLAYER_INVENTORY = register("PLAYER_INVENTORY", true, 2000);
     public static final SlotSemantic PLAYER_HOTBAR = register("PLAYER_HOTBAR", true, 1000);
@@ -118,6 +119,16 @@ public final class SlotSemantics {
     public static final SlotSemantic STONECUTTING_INPUT = register("STONECUTTING_INPUT", false);
 
     public static final SlotSemantic CRAFTING_RESULT = register("CRAFTING_RESULT", false);
+
+    // Wireless terminals. Armor is player-side with a low priority so quick-moved items go to the inventory first.
+    public static final SlotSemantic WIRELESS_HELMET = register("WIRELESS_HELMET", true, -1000);
+    public static final SlotSemantic WIRELESS_CHESTPLATE = register("WIRELESS_CHESTPLATE", true, -1000);
+    public static final SlotSemantic WIRELESS_LEGGINGS = register("WIRELESS_LEGGINGS", true, -1000);
+    public static final SlotSemantic WIRELESS_BOOTS = register("WIRELESS_BOOTS", true, -1000);
+    public static final SlotSemantic WIRELESS_OFFHAND = register("WIRELESS_OFFHAND", true, -2000);
+    public static final SlotSemantic WIRELESS_FILTER_TOP = register("WIRELESS_FILTER_TOP", false);
+    public static final SlotSemantic WIRELESS_FILTER_BOTTOM = register("WIRELESS_FILTER_BOTTOM", false);
+    public static final SlotSemantic WIRELESS_TRASH = register("WIRELESS_TRASH", false);
 
     public static final SlotSemantic MISSING_INGREDIENT = register("MISSING_INGREDIENT", true);
 }

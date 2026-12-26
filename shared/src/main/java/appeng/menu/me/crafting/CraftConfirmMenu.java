@@ -48,6 +48,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.storage.ISubMenuHost;
 import appeng.core.AELog;
 import appeng.core.network.clientbound.CraftConfirmPlanPacket;
+import appeng.crafting.CraftingPlan;
 import appeng.crafting.execution.CraftingSubmitResult;
 import appeng.helpers.ICraftingGridMenu;
 import appeng.me.helpers.PlayerSource;
@@ -68,6 +69,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
     private static final String ACTION_CYCLE_CPU = "cycleCpu";
     private static final String ACTION_START_JOB = "startJob";
     private static final String ACTION_REPLAN = "replan";
+    private static final String ACTION_FORCE_START_JOB = "forceStartJob";
 
     private static final SyncableSubmitResult NO_ERROR = new SyncableSubmitResult((ICraftingSubmitResult) null);
 
@@ -79,7 +81,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
     private ICraftingCPU selectedCpu;
 
     private AEKey whatToCraft;
-    private int amount;
+    private long amount;
     private Future<ICraftingPlan> job;
     private ICraftingPlan result;
 
@@ -127,6 +129,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
         registerClientAction(ACTION_CYCLE_CPU, Boolean.class, this::cycleSelectedCPU);
         registerClientAction(ACTION_START_JOB, this::startJob);
         registerClientAction(ACTION_REPLAN, this::replan);
+        registerClientAction(ACTION_FORCE_START_JOB, this::forceStartJob);
     }
 
     /**
@@ -163,7 +166,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
         }
     }
 
-    public boolean planJob(AEKey what, int amount, CalculationStrategy strategy) {
+    public boolean planJob(AEKey what, long amount, CalculationStrategy strategy) {
         if (this.job != null) {
             this.job.cancel(true);
         }
@@ -262,25 +265,62 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
         }
 
         if (this.result != null && !this.result.simulation()) {
-            final ICraftingService cc = this.getGrid().getCraftingService();
-            var submitResult = cc.submitJob(this.result, null, this.selectedCpu, true, this.getActionSrc());
-            this.setAutoStart(false);
-            if (submitResult.successful()) {
-                if (autoCraftingQueue != null && !autoCraftingQueue.isEmpty()) {
-                    // Process next stack!
-                    CraftConfirmMenu.openWithCraftingList(getActionHost(), (ServerPlayer) getPlayer(), getLocator(),
-                            autoCraftingQueue);
-                } else {
-                    this.host.returnToMainMenu(getPlayer(), this);
-                }
+            submitPlan(this.result);
+        }
+    }
+
+    /**
+     * Starts an incomplete plan. The crafting CPU will wait for the missing ingredients to be inserted into the
+     * network.
+     */
+    public void forceStartJob() {
+        clearError();
+
+        if (isClientSide()) {
+            sendClientAction(ACTION_FORCE_START_JOB);
+            return;
+        }
+
+        if (this.result == null || !this.result.simulation()) {
+            return;
+        }
+
+        // Waiting for the final output itself would route it to the requester instead of being used as an ingredient
+        if (this.result.missingItems().get(this.result.finalOutput().what()) > 0) {
+            this.submitError = new SyncableSubmitResult(CraftingSubmitResult.INCOMPLETE_PLAN);
+            return;
+        }
+
+        submitPlan(new CraftingPlan(
+                this.result.finalOutput(),
+                this.result.bytes(),
+                false,
+                this.result.multiplePaths(),
+                this.result.usedItems(),
+                this.result.emittedItems(),
+                this.result.missingItems(),
+                this.result.patternTimes()));
+    }
+
+    private void submitPlan(ICraftingPlan plan) {
+        final ICraftingService cc = this.getGrid().getCraftingService();
+        var submitResult = cc.submitJob(plan, null, this.selectedCpu, true, this.getActionSrc());
+        this.setAutoStart(false);
+        if (submitResult.successful()) {
+            if (autoCraftingQueue != null && !autoCraftingQueue.isEmpty()) {
+                // Process next stack!
+                CraftConfirmMenu.openWithCraftingList(getActionHost(), (ServerPlayer) getPlayer(), getLocator(),
+                        autoCraftingQueue);
             } else {
-                AELog.info("Couldn't submit crafting job for %dx%s: %s [Detail: %s]",
-                        result.finalOutput().amount(),
-                        result.finalOutput().what(),
-                        submitResult.errorCode(),
-                        submitResult.errorDetail());
-                this.submitError = new SyncableSubmitResult(submitResult);
+                this.host.returnToMainMenu(getPlayer(), this);
             }
+        } else {
+            AELog.info("Couldn't submit crafting job for %dx%s: %s [Detail: %s]",
+                    plan.finalOutput().amount(),
+                    plan.finalOutput().what(),
+                    submitResult.errorCode(),
+                    submitResult.errorDetail());
+            this.submitError = new SyncableSubmitResult(submitResult);
         }
     }
 

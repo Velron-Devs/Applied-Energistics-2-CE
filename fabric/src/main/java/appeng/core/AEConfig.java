@@ -20,10 +20,12 @@ package appeng.core;
 
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.DoubleSupplier;
 
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.resources.ResourceLocation;
 
 import appeng.api.config.CondenserOutput;
 import appeng.api.config.PowerMultiplier;
@@ -31,6 +33,9 @@ import appeng.api.config.PowerUnit;
 import appeng.api.config.Settings;
 import appeng.api.config.TerminalStyle;
 import appeng.api.networking.pathing.ChannelMode;
+import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEKey;
 import appeng.core.settings.TickRates;
 import appeng.platform.config.ModConfigSpec;
 import appeng.platform.config.ModConfigSpec.BooleanValue;
@@ -85,6 +90,32 @@ public final class AEConfig {
 
     public double getP2PTunnelTransportTax() {
         return common.p2pTunnelTransportTax.get();
+    }
+
+    public double getMagnetCardRange() {
+        return common.wirelessMagnetCardRange.get();
+    }
+
+    public boolean isWirelessChunkLoading() {
+        return common.wirelessChunkLoading.get();
+    }
+
+    public int getWirelessChunkLoadingLimit() {
+        return common.wirelessChunkLoadingMaxChunks.get();
+    }
+
+    public boolean allowsCardExport(AEKey what) {
+        if (what instanceof AEItemKey) {
+            return !common.cardExportBlockedItems.get().contains(what.getId().toString());
+        }
+        if (what instanceof AEFluidKey) {
+            return !common.cardExportBlockedFluids.get().contains(what.getId().toString());
+        }
+        return common.cardExportEnergy.get() || !what.getType().getId().getPath().equals("energy");
+    }
+
+    public int getWirelessTransferInterval() {
+        return common.wirelessTransferInterval.get();
     }
 
     public double wireless_getDrainRate(double range) {
@@ -235,6 +266,10 @@ public final class AEConfig {
         return client.exposeNetworkInventoryToEmi.getAsBoolean();
     }
 
+    public boolean isNotifyMissingCraftingIngredients() {
+        return common.notifyMissingCraftingIngredients.get();
+    }
+
     public int getCraftingCalculationTimePerTick() {
         return common.craftingCalculationTimePerTick.get();
     }
@@ -290,6 +325,18 @@ public final class AEConfig {
         }
     }
 
+    public boolean isMeteoriteCertusBlocksEnabled() {
+        return common.spawnCertusBlocksInMeteorites.get();
+    }
+
+    public boolean isMeteoriteBuddingQuartzEnabled() {
+        return common.spawnBuddingQuartzInMeteorites.get();
+    }
+
+    public boolean isMeteoriteCraterEnabled() {
+        return common.spawnMeteoriteCraters.get();
+    }
+
     public boolean isSpawnPressesInMeteoritesEnabled() {
         return common.spawnPressesInMeteorites.get();
     }
@@ -300,6 +347,14 @@ public final class AEConfig {
 
     public boolean isMatterCanonBlockDamageEnabled() {
         return common.matterCannonBlockDamage.get();
+    }
+
+    public int getTypelessCellTypeLimit() {
+        return common.typelessCellTypeLimit.get();
+    }
+
+    public boolean isNotifyFullStorageCells() {
+        return common.notifyFullStorageCells.get();
     }
 
     public boolean isTinyTntBlockDamageEnabled() {
@@ -363,6 +418,20 @@ public final class AEConfig {
         return client.tooltipMaxCellContentShown.get();
     }
 
+    /**
+     * @return Maximum number of rows used for manually pinned entries in terminals.
+     */
+    public int getManualPinRows() {
+        return client.manualPinRows.get();
+    }
+
+    /**
+     * @return Number of rows reserved for favorite entries in terminals.
+     */
+    public int getFavoriteRows() {
+        return client.favoriteRows.get();
+    }
+
     public boolean isPinAutoCraftedItems() {
         return client.pinAutoCraftedItems.get();
     }
@@ -385,6 +454,10 @@ public final class AEConfig {
         }
     }
 
+    public boolean isChatMessageForFinishedCraftingJobs() {
+        return client.chatMessageForFinishedCraftingJobs.get();
+    }
+
     public boolean isClearGridOnClose() {
         return client.clearGridOnClose.get();
     }
@@ -392,6 +465,17 @@ public final class AEConfig {
     public void setClearGridOnClose(boolean enabled) {
         if (enabled != client.clearGridOnClose.getAsBoolean()) {
             client.clearGridOnClose.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isDarkMode() {
+        return client.darkMode.get();
+    }
+
+    public void setDarkMode(boolean enabled) {
+        if (enabled != client.darkMode.getAsBoolean()) {
+            client.darkMode.set(enabled);
             client.spec.save();
         }
     }
@@ -427,11 +511,15 @@ public final class AEConfig {
         public final BooleanValue debugGuiOverlays;
         public final BooleanValue showPlacementPreview;
         public final BooleanValue notifyForFinishedCraftingJobs;
+        public final BooleanValue chatMessageForFinishedCraftingJobs;
 
         // Terminal Settings
         public final EnumValue<TerminalStyle> terminalStyle;
         public final BooleanValue pinAutoCraftedItems;
+        public final IntValue manualPinRows;
+        public final IntValue favoriteRows;
         public final BooleanValue clearGridOnClose;
+        public final BooleanValue darkMode;
         public final IntValue terminalMargin;
 
         // Search Settings
@@ -471,14 +559,22 @@ public final class AEConfig {
                     "Show a preview of part and facade placement");
             this.notifyForFinishedCraftingJobs = define(builder, "notifyForFinishedCraftingJobs", true,
                     "Show toast when long-running crafting jobs finish.");
+            this.chatMessageForFinishedCraftingJobs = define(builder, "chatMessageForFinishedCraftingJobs", true,
+                    "Send a chat message when a crafting job you requested finishes.");
             builder.pop();
 
             var terminals = builder.push("terminals");
             this.terminalStyle = defineEnum(terminals, "terminalStyle", TerminalStyle.SMALL);
             this.pinAutoCraftedItems = define(builder, "pinAutoCraftedItems", true,
                     "Pin items that the player auto-crafts to the top of the terminal");
+            this.manualPinRows = define(builder, "manualPinRows", 3, 0, 9,
+                    "Maximum number of rows for manually pinned entries in terminals");
+            this.favoriteRows = define(builder, "favoriteRows", 1, 0, 20,
+                    "Number of rows for favorite entries in terminals. Limited by the height of the terminal");
             this.clearGridOnClose = define(builder, "clearGridOnClose", false,
                     "Automatically clear the crafting/encoding grid when closing the terminal");
+            this.darkMode = define(builder, "darkMode", false,
+                    "Use the dark theme for AE2 screens");
             this.terminalMargin = define(builder, "terminalMargin", 25,
                     "The vertical margin to apply when sizing terminals. Used to make room for centered item mod search bars");
             builder.pop();
@@ -519,7 +615,10 @@ public final class AEConfig {
         // Misc
         public final IntValue formationPlaneEntityLimit;
         public final IntValue craftingCalculationTimePerTick;
+        public final BooleanValue notifyMissingCraftingIngredients;
         public final BooleanValue debugTools;
+        public final BooleanValue notifyFullStorageCells;
+        public final IntValue typelessCellTypeLimit;
         public final BooleanValue matterCannonBlockDamage;
         public final BooleanValue tinyTntBlockDamage;
         public final EnumValue<ChannelMode> channels;
@@ -550,6 +649,9 @@ public final class AEConfig {
 
         // Meteors
         public final BooleanValue spawnPressesInMeteorites;
+        public final BooleanValue spawnCertusBlocksInMeteorites;
+        public final BooleanValue spawnBuddingQuartzInMeteorites;
+        public final BooleanValue spawnMeteoriteCraters;
         public final BooleanValue spawnFlawlessOnly;
 
         // Wireless
@@ -560,9 +662,17 @@ public final class AEConfig {
         public final DoubleValue wirelessBoosterRangeMultiplier;
         public final DoubleValue wirelessBoosterExp;
         public final DoubleValue wirelessHighWirelessCount;
+        public final DoubleValue wirelessMagnetCardRange;
+        public final IntValue wirelessTransferInterval;
+        public final BooleanValue cardExportEnergy;
+        public final BooleanValue wirelessChunkLoading;
+        public final IntValue wirelessChunkLoadingMaxChunks;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> cardExportBlockedItems;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> cardExportBlockedFluids;
 
         // Power Ratios
         public final DoubleValue powerRatioForgeEnergy;
+        public final DoubleValue powerRatioEnergyUnit;
         public final DoubleValue powerUsageMultiplier;
         public final DoubleValue gridEnergyStoragePerNode;
         public final DoubleValue crystalResonanceGeneratorRate;
@@ -586,6 +696,9 @@ public final class AEConfig {
 
             builder.push("general");
             debugTools = define(builder, "unsupportedDeveloperTools", Platform.isDevelopmentEnvironment());
+            typelessCellTypeLimit = define(builder, "typelessCellTypeLimit", 0);
+            notifyFullStorageCells = define(builder, "notifyFullStorageCells", true,
+                    "Tell the owner of a drive or ME chest when one of its storage cells becomes full.");
             matterCannonBlockDamage = define(builder, "matterCannonBlockDamage", true,
                     "Enables the ability of the Matter Cannon to break blocks.");
             tinyTntBlockDamage = define(builder, "tinyTntBlockDamage", true,
@@ -602,6 +715,8 @@ public final class AEConfig {
 
             builder.push("craftingCPU");
             this.craftingCalculationTimePerTick = define(builder, "craftingCalculationTimePerTick", 5);
+            this.notifyMissingCraftingIngredients = define(builder, "notifyMissingCraftingIngredients", true,
+                    "Tell the owner of a machine when it cannot start an autocrafting job due to missing ingredients");
             builder.pop();
 
             builder.push("crafting");
@@ -638,7 +753,14 @@ public final class AEConfig {
             builder.pop();
 
             builder.push("worldGen");
-            this.spawnPressesInMeteorites = define(builder, "spawnPressesInMeteorites", true);
+            this.spawnPressesInMeteorites = define(builder, "spawnPressesInMeteorites", true,
+                    "Place the mysterious cube (source of the inscriber presses) inside meteorites");
+            this.spawnCertusBlocksInMeteorites = define(builder, "spawnCertusBlocksInMeteorites", true,
+                    "Place certus quartz blocks inside meteorites");
+            this.spawnBuddingQuartzInMeteorites = define(builder, "spawnBuddingQuartzInMeteorites", true,
+                    "Place budding certus quartz (and its buds) inside meteorites");
+            this.spawnMeteoriteCraters = define(builder, "spawnMeteoriteCraters", true,
+                    "Let meteorites leave a crater. When disabled they generate without one");
             this.spawnFlawlessOnly = define(builder, "spawnFlawlessOnly", false);
             builder.pop();
 
@@ -650,10 +772,33 @@ public final class AEConfig {
             this.wirelessBoosterExp = define(builder, "wirelessBoosterExp", 1.5);
             this.wirelessHighWirelessCount = define(builder, "wirelessHighWirelessCount", 64.0);
             this.wirelessTerminalDrainMultiplier = define(builder, "wirelessTerminalDrainMultiplier", 1.0);
+            this.wirelessMagnetCardRange = builder
+                    .comment("Range in blocks of the magnet card")
+                    .defineInRange("magnetCardRange", 16.0, 1.0, 64.0);
+            this.wirelessTransferInterval = builder
+                    .comment("Ticks between two runs of the import and export cards")
+                    .defineInRange("cardTransferIntervalTicks", 1, 1, 1200);
+            this.wirelessChunkLoading = define(builder, "wirelessChunkLoading", true,
+                    "Keep the network of a wireless access point with an infinite range or dimensional card loaded");
+            this.wirelessChunkLoadingMaxChunks = builder
+                    .comment("Maximum number of chunks loaded for each such access point")
+                    .defineInRange("wirelessChunkLoadingMaxChunks", 128, 1, 4096);
+            this.cardExportEnergy = define(builder, "cardExportEnergy", true,
+                    "Allow the export card to export energy, including into the terminal itself");
+            this.cardExportBlockedItems = builder
+                    .comment("Ids of items the export card may not export")
+                    .defineListAllowEmpty("cardExportBlockedItems", List.of(), () -> "minecraft:diamond",
+                            value -> value instanceof String id && ResourceLocation.tryParse(id) != null);
+            this.cardExportBlockedFluids = builder
+                    .comment("Ids of fluids the export card may not export")
+                    .defineListAllowEmpty("cardExportBlockedFluids", List.of(), () -> "minecraft:lava",
+                            value -> value instanceof String id && ResourceLocation.tryParse(id) != null);
             builder.pop();
 
             builder.push("powerRatios");
             powerRatioForgeEnergy = define(builder, "forgeEnergy", DEFAULT_FE_EXCHANGE);
+            powerRatioEnergyUnit = define(builder, "energyUnit", 2.0, 0.0001, 1000000.0,
+                    "How much AE energy one EU is worth. Only used to display energy values in EU.");
             powerUsageMultiplier = define(builder, "usageMultiplier", 1.0, 0.01, Double.MAX_VALUE);
             gridEnergyStoragePerNode = define(builder, "gridEnergyStoragePerNode", 25.0, 1.0, 1000000.0,
                     "How much energy can the internal grid buffer storage per node attached to the grid.");
@@ -694,6 +839,7 @@ public final class AEConfig {
 
         public void sync() {
             PowerUnit.FE.conversionRatio = powerRatioForgeEnergy.get();
+            PowerUnit.EU.conversionRatio = powerRatioEnergyUnit.get();
             PowerMultiplier.CONFIG.multiplier = powerUsageMultiplier.get();
 
             CondenserOutput.MATTER_BALLS.requiredPower = condenserMatterBallsPower.get();

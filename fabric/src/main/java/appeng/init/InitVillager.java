@@ -34,7 +34,8 @@ public class InitVillager {
 
     public static final ResourceLocation ID = AppEng.makeId("fluix_researcher");
 
-    public static final PoiType POI_TYPE = PointOfInterestHelper.register(ID, 1, 1, AEBlocks.CHARGER.block());
+    public static final PoiType POI_TYPE = PointOfInterestHelper.register(ID, 1, 1, AEBlocks.CHARGER.block(),
+            AEBlocks.SKY_STONE_CHARGER.block());
     public static final ResourceKey<PoiType> POI_KEY = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, ID);
 
     public static final VillagerProfession PROFESSION = new VillagerProfession(ID.toString(), e -> e.is(POI_KEY),

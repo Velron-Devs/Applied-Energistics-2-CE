@@ -46,6 +46,7 @@ import appeng.api.config.Actionable;
 import appeng.api.config.SortDir;
 import appeng.api.config.SortOrder;
 import appeng.api.config.ViewItems;
+import appeng.api.features.HotkeyAction;
 import appeng.api.features.IGridLinkableHandler;
 import appeng.api.ids.AEComponents;
 import appeng.api.implementations.blockentities.IWirelessAccessPoint;
@@ -101,7 +102,7 @@ public class WirelessTerminalItem extends PoweredContainerItem implements IMenuI
         var is = locator.locateItem(player);
 
         if (!player.level().isClientSide() && checkPreconditions(is)) {
-            return MenuOpener.open(getMenuType(), player, locator, returningFromSubmenu);
+            return MenuOpener.open(getMenuType(is), player, locator, returningFromSubmenu);
         }
         return false;
     }
@@ -114,7 +115,7 @@ public class WirelessTerminalItem extends PoweredContainerItem implements IMenuI
         var is = player.getItemInHand(hand);
 
         if (!player.level().isClientSide() && checkPreconditions(is)) {
-            if (MenuOpener.open(getMenuType(), player, MenuLocators.forHand(player, hand))) {
+            if (MenuOpener.open(getMenuType(is), player, MenuLocators.forHand(player, hand))) {
                 return new InteractionResultHolder<>(InteractionResult.sidedSuccess(level.isClientSide()), is);
             }
         }
@@ -191,6 +192,20 @@ public class WirelessTerminalItem extends PoweredContainerItem implements IMenuI
         return MEStorageMenu.WIRELESS_TYPE;
     }
 
+    /**
+     * The menu to open for the given terminal stack.
+     */
+    public MenuType<?> getMenuType(ItemStack stack) {
+        return getMenuType();
+    }
+
+    /**
+     * The id of the hotkey that opens (and closes) this terminal.
+     */
+    public String getHotkeyId(ItemStack stack) {
+        return HotkeyAction.WIRELESS_TERMINAL;
+    }
+
     @Nullable
     @Override
     public WirelessTerminalMenuHost<?> getMenuHost(Player player, ItemMenuHostLocator locator,
@@ -243,10 +258,11 @@ public class WirelessTerminalItem extends PoweredContainerItem implements IMenuI
 
     @Override
     public IUpgradeInventory getUpgrades(ItemStack stack) {
-        return UpgradeInventories.forItem(stack, 2, this::onUpgradesChanged);
+        // 2x energy, quantum bridge, magnet, import, export
+        return UpgradeInventories.forItem(stack, 6, this::onUpgradesChanged);
     }
 
-    private void onUpgradesChanged(ItemStack stack, IUpgradeInventory upgrades) {
+    protected void onUpgradesChanged(ItemStack stack, IUpgradeInventory upgrades) {
         setAEMaxPowerMultiplier(stack, 1 + Upgrades.getEnergyCardMultiplier(upgrades));
     }
 

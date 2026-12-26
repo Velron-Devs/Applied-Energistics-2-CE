@@ -52,6 +52,18 @@ public final class AEItemIds {
     public static final ResourceLocation COLOR_APPLICATOR = id("color_applicator");
     public static final ResourceLocation WIRELESS_TERMINAL = id("wireless_terminal");
     public static final ResourceLocation WIRELESS_CRAFTING_TERMINAL = id("wireless_crafting_terminal");
+    public static final ResourceLocation WIRELESS_PATTERN_ENCODING_TERMINAL = id(
+            "wireless_pattern_encoding_terminal");
+    public static final ResourceLocation WIRELESS_PATTERN_ACCESS_TERMINAL = id("wireless_pattern_access_terminal");
+    public static final ResourceLocation WIRELESS_FILTER_TERMINAL = id("wireless_filter_terminal");
+    public static final ResourceLocation WIRELESS_DRIVE_TERMINAL = id("wireless_drive_terminal");
+    public static final ResourceLocation WIRELESS_UNIVERSAL_TERMINAL = id("wireless_universal_terminal");
+    public static final ResourceLocation QUANTUM_BRIDGE_CARD = id("quantum_bridge_card");
+    public static final ResourceLocation INFINITE_RANGE_CARD = id("infinite_range_card");
+    public static final ResourceLocation DIMENSIONAL_CARD = id("dimensional_card");
+    public static final ResourceLocation MAGNET_CARD = id("magnet_card");
+    public static final ResourceLocation IMPORT_CARD = id("import_card");
+    public static final ResourceLocation EXPORT_CARD = id("export_card");
     public static final ResourceLocation WRAPPED_GENERIC_STACK = id("wrapped_generic_stack");
     public static final ResourceLocation FACADE = id("facade");
 
@@ -73,6 +85,16 @@ public final class AEItemIds {
     public static final ResourceLocation FLUID_CELL_16K = id("fluid_storage_cell_16k");
     public static final ResourceLocation FLUID_CELL_64K = id("fluid_storage_cell_64k");
     public static final ResourceLocation FLUID_CELL_256K = id("fluid_storage_cell_256k");
+    public static final ResourceLocation TYPELESS_ITEM_CELL_1K = id("typeless_item_storage_cell_1k");
+    public static final ResourceLocation TYPELESS_ITEM_CELL_4K = id("typeless_item_storage_cell_4k");
+    public static final ResourceLocation TYPELESS_ITEM_CELL_16K = id("typeless_item_storage_cell_16k");
+    public static final ResourceLocation TYPELESS_ITEM_CELL_64K = id("typeless_item_storage_cell_64k");
+    public static final ResourceLocation TYPELESS_ITEM_CELL_256K = id("typeless_item_storage_cell_256k");
+    public static final ResourceLocation TYPELESS_FLUID_CELL_1K = id("typeless_fluid_storage_cell_1k");
+    public static final ResourceLocation TYPELESS_FLUID_CELL_4K = id("typeless_fluid_storage_cell_4k");
+    public static final ResourceLocation TYPELESS_FLUID_CELL_16K = id("typeless_fluid_storage_cell_16k");
+    public static final ResourceLocation TYPELESS_FLUID_CELL_64K = id("typeless_fluid_storage_cell_64k");
+    public static final ResourceLocation TYPELESS_FLUID_CELL_256K = id("typeless_fluid_storage_cell_256k");
     public static final ResourceLocation SPATIAL_CELL_2 = id("spatial_storage_cell_2");
     public static final ResourceLocation SPATIAL_CELL_16 = id("spatial_storage_cell_16");
     public static final ResourceLocation SPATIAL_CELL_128 = id("spatial_storage_cell_128");

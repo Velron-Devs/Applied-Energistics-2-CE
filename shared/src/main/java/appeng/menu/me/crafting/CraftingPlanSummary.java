@@ -21,10 +21,13 @@ package appeng.menu.me.crafting;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.math.LongMath;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 
@@ -51,7 +54,27 @@ public class CraftingPlanSummary {
 
     private final List<CraftingPlanSummaryEntry> entries;
 
+    /**
+     * Index of the final output in {@link #entries}, or -1.
+     */
+    private final int rootIndex;
+
+    private final List<TreeEdge> treeEdges;
+
+    /**
+     * An ingredient relation of the plan. Both indices refer to {@link #getEntries()}.
+     */
+    public record TreeEdge(int parent, int child, long amount) {
+    }
+
     public CraftingPlanSummary(long usedBytes, boolean simulation, List<CraftingPlanSummaryEntry> entries) {
+        this(usedBytes, simulation, entries, -1, List.of());
+    }
+
+    public CraftingPlanSummary(long usedBytes, boolean simulation, List<CraftingPlanSummaryEntry> entries,
+            int rootIndex, List<TreeEdge> treeEdges) {
+        this.rootIndex = rootIndex;
+        this.treeEdges = treeEdges;
         this.usedBytes = usedBytes;
         this.simulation = simulation;
         this.entries = entries;
@@ -69,12 +92,27 @@ public class CraftingPlanSummary {
         return entries;
     }
 
+    public int getRootIndex() {
+        return rootIndex;
+    }
+
+    public List<TreeEdge> getTreeEdges() {
+        return treeEdges;
+    }
+
     public void write(RegistryFriendlyByteBuf buffer) {
         buffer.writeVarLong(usedBytes);
         buffer.writeBoolean(simulation);
         buffer.writeVarInt(entries.size());
         for (CraftingPlanSummaryEntry entry : entries) {
             entry.write(buffer);
+        }
+        buffer.writeVarInt(rootIndex + 1);
+        buffer.writeVarInt(treeEdges.size());
+        for (var edge : treeEdges) {
+            buffer.writeVarInt(edge.parent());
+            buffer.writeVarInt(edge.child());
+            buffer.writeVarLong(edge.amount());
         }
     }
 
@@ -88,7 +126,14 @@ public class CraftingPlanSummary {
             entries.add(CraftingPlanSummaryEntry.read(buffer));
         }
 
-        return new CraftingPlanSummary(bytesUsed, simulation, entries.build());
+        int rootIndex = buffer.readVarInt() - 1;
+        int edgeCount = buffer.readVarInt();
+        ImmutableList.Builder<TreeEdge> edges = ImmutableList.builder();
+        for (int i = 0; i < edgeCount; i++) {
+            edges.add(new TreeEdge(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarLong()));
+        }
+
+        return new CraftingPlanSummary(bytesUsed, simulation, entries.build(), rootIndex, edges.build());
     }
 
     private static class KeyStats {
@@ -145,18 +190,67 @@ public class CraftingPlanSummary {
             }
             long craftAmount = out.getValue().crafting;
 
+            // Emitted items are not taken from storage, so there's no share of the stored amount to show
+            long networkAmount = job.emittedItems().get(out.getKey()) > 0 ? 0
+                    : grid.getStorageService().getCachedInventory().get(out.getKey());
+
             entries.add(new CraftingPlanSummaryEntry(
                     out.getKey(),
                     missingAmount,
                     storedAmount,
-                    craftAmount));
+                    craftAmount,
+                    networkAmount));
 
         }
 
         Collections.sort(entries);
 
-        return new CraftingPlanSummary(job.bytes(), job.simulation(), List.copyOf(entries));
+        var indices = new HashMap<AEKey, Integer>();
+        for (int i = 0; i < entries.size(); i++) {
+            indices.put(entries.get(i).getWhat(), i);
+        }
+        var finalOutput = job.finalOutput().what();
 
+        return new CraftingPlanSummary(job.bytes(), job.simulation(), List.copyOf(entries),
+                indices.getOrDefault(finalOutput, -1), buildTreeEdges(job, indices, finalOutput));
+
+    }
+
+    private static List<TreeEdge> buildTreeEdges(ICraftingPlan job, Map<AEKey, Integer> indices, AEKey finalOutput) {
+        var edges = new LinkedHashMap<Long, TreeEdge>();
+
+        for (var task : job.patternTimes().entrySet()) {
+            var pattern = task.getKey();
+
+            var parentKey = pattern.getPrimaryOutput().what();
+            for (var out : pattern.getOutputs()) {
+                if (out.what().equals(finalOutput)) {
+                    parentKey = finalOutput;
+                }
+            }
+            var parent = indices.get(parentKey);
+            if (parent == null) {
+                continue;
+            }
+
+            for (var input : pattern.getInputs()) {
+                for (var possible : input.getPossibleInputs()) {
+                    var child = indices.get(possible.what());
+                    if (child != null) {
+                        long amount = LongMath.saturatedMultiply(
+                                LongMath.saturatedMultiply(possible.amount(), input.getMultiplier()),
+                                task.getValue());
+                        long id = ((long) parent << 32) | child;
+                        edges.merge(id, new TreeEdge(parent, child, amount),
+                                (a, b) -> new TreeEdge(a.parent(), a.child(),
+                                        LongMath.saturatedAdd(a.amount(), b.amount())));
+                        break;
+                    }
+                }
+            }
+        }
+
+        return List.copyOf(edges.values());
     }
 
 }

@@ -970,9 +970,9 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "Карта пам'яті очищена.");
         add("chat.ae2.InvalidMachine", "Не вдалося завантажити налаштування з несумісного пристрою.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Частково завантажено конфігурацію: %s.");
-        add("chat.ae2.MissingUpgrades", "Недостатньо %s для відновлення покращень (відсутній %d).");
+        add("chat.ae2.MissingUpgrades", "Недостатньо %s для відновлення покращень (відсутній %s).");
         add("chat.ae2.MissingBlankPatterns",
-                "Не достатньо порожнього шаблону для відновлення шаблонів (відсутній %d).");
+                "Не достатньо порожнього шаблону для відновлення шаблонів (відсутній %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "налаштування інвентарю");
         add("gui.ae2.RestoredGenericSettingPriority", "пріоритет");
         add("gui.ae2.RestoredGenericSettingSettings", "налаштування");
@@ -1017,7 +1017,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "Елементи камери зберігання не реалізовані в інтерфейсі камери!");
         add("chat.ae2.Plot", "Ділянка");
         add("chat.ae2.PlotID", "Ідентифікатор ділянки");
-        add("chat.ae2.PlotNotFound", "Ділянку не знайдено: %d");
+        add("chat.ae2.PlotNotFound", "Ділянку не знайдено: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "Не вдалося знайти ділянку для поточної позиції.");
         add("chat.ae2.ClickToShowDetails", "Натисніть, щоб подивитись деталі");
         add("chat.ae2.ClickToTeleport", "Натисніть, щоб телепортуватись на ділянку");
@@ -1038,7 +1038,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Коли");
 
         add("chat.ae2.ChannelModeCurrent", "Поточний режим каналу: %s");
-        add("chat.ae2.ChannelModeSet", "Режим каналу встановлений в: %s. Оновлено %d сіток.");
+        add("chat.ae2.ChannelModeSet", "Режим каналу встановлений в: %s. Оновлено %s сіток.");
         add("chat.ae2.CompassTestSection", "Секція [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Команда може використовуватися тільки у творчому режимі.");
         add("chat.ae2.TestWorldNotInSuperflat", "Тестовий світ може бути встановлений лише як надплаский!");

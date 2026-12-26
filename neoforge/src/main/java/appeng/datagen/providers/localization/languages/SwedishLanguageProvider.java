@@ -974,9 +974,9 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "Minneskortet rensades.");
         add("chat.ae2.InvalidMachine", "Kunde inte ladda konfiguration från en inkompatibel enhet.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Delvis laddad konfiguration: %s.");
-        add("chat.ae2.MissingUpgrades", "Inte tillräckligt med %s för att återställa uppgraderingar (saknar %d).");
+        add("chat.ae2.MissingUpgrades", "Inte tillräckligt med %s för att återställa uppgraderingar (saknar %s).");
         add("chat.ae2.MissingBlankPatterns",
-                "Inte tillräckligt med tomt mönster för att återställa mönster (saknar %d).");
+                "Inte tillräckligt med tomt mönster för att återställa mönster (saknar %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "konfigurationsinventering");
         add("gui.ae2.RestoredGenericSettingPriority", "prioritet");
         add("gui.ae2.RestoredGenericSettingSettings", "inställningar");
@@ -1021,7 +1021,7 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.NotStorageCell", "Lagringscellens objekt implementerar inte lagringscellens gränssnitt!");
         add("chat.ae2.Plot", "Rita");
         add("chat.ae2.PlotID", "Tomt ID");
-        add("chat.ae2.PlotNotFound", "Tomten hittades inte: %d");
+        add("chat.ae2.PlotNotFound", "Tomten hittades inte: %s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "Det gick inte att hitta en tomt för den aktuella positionen.");
         add("chat.ae2.ClickToShowDetails", "Klicka för att visa detaljer");
         add("chat.ae2.ClickToTeleport", "Klicka för att teleportera till tomt");
@@ -1042,7 +1042,7 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "När");
 
         add("chat.ae2.ChannelModeCurrent", "Nuvarande kanalläge: %s");
-        add("chat.ae2.ChannelModeSet", "Kanalläge satt till %s. Uppdaterad %d rutnät.");
+        add("chat.ae2.ChannelModeSet", "Kanalläge satt till %s. Uppdaterad %s rutnät.");
         add("chat.ae2.CompassTestSection", "Avsnitt [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Kommandot kan endast användas i kreativt läge.");
         add("chat.ae2.TestWorldNotInSuperflat", "En testvärld kan bara sättas upp i en superplatt värld!");

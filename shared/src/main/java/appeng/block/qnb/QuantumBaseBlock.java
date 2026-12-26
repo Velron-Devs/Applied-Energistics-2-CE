@@ -89,8 +89,9 @@ public abstract class QuantumBaseBlock extends AEBaseEntityBlock<QuantumBridgeBl
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (newState.getBlock() == state.getBlock()) {
-            return; // Just a block state change
+        if (newState.getBlock() == state.getBlock() || appeng.core.definitions.SkyStoneVariants
+                .areStyleVariants(state.getBlock(), newState.getBlock())) {
+            return; // Just a block state or style change
         }
 
         final QuantumBridgeBlockEntity bridge = this.getBlockEntity(level, pos);

@@ -107,7 +107,7 @@ public class NumberEntryWidget implements ICompositeWidget {
 
         this.textField = new ConfirmableTextField(style, font, 0, 0, 0, font.lineHeight);
         this.textField.setBordered(false);
-        this.textField.setMaxLength(16);
+        this.textField.setMaxLength(32);
         this.textField.setTextColor(normalTextColor);
         this.textField.setVisible(true);
         this.textField.setResponder(text -> {
@@ -450,7 +450,10 @@ public class NumberEntryWidget implements ICompositeWidget {
         var multiplicand = BigDecimal.valueOf(type.amountPerUnit());
         var value = internalValue.multiply(multiplicand, MathContext.DECIMAL128);
         value = value.setScale(0, RoundingMode.UP);
-        return value.longValue();
+        // Saturate instead of silently wrapping around for huge values
+        return value.max(BigDecimal.valueOf(Long.MIN_VALUE))
+                .min(BigDecimal.valueOf(Long.MAX_VALUE))
+                .longValue();
     }
 
     private BigDecimal convertToInternalValue(long externalValue) {

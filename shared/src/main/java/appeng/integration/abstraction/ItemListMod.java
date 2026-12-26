@@ -1,6 +1,10 @@
 package appeng.integration.abstraction;
 
+import java.util.List;
+
 import com.google.common.base.Strings;
+
+import appeng.api.stacks.GenericStack;
 
 /**
  * Abstraction for accessing functionality of mods like JEI/REI/EMI.
@@ -36,6 +40,14 @@ public class ItemListMod {
 
     public static boolean hasSearchFocus() {
         return adapter.hasSearchFocus();
+    }
+
+    public static boolean hasBookmarks() {
+        return adapter.hasBookmarks();
+    }
+
+    public static List<GenericStack> getBookmarks() {
+        return adapter.getBookmarks();
     }
 
     public static void setAdapter(ItemListModAdapter adapter) {

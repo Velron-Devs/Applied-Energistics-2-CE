@@ -6,7 +6,7 @@ issueTrackerURL="${mod_issues_url}"
 
 [[mods]]
 modId="ae2"
-version="${mod_version}"
+version="${ae2_compat_version}"
 displayName="${mod_name}"
 description="${mod_description}"
 authors="${mod_authors}"
@@ -43,6 +43,13 @@ config="ae2.mixins.json"
     side="BOTH"
 
 [[dependencies.ae2]]
+    modId="jei"
+    type="OPTIONAL"
+    versionRange="${jei_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ae2]]
     modId="theoneprobe"
     type="OPTIONAL"
     versionRange="${top_version_range}"
@@ -56,6 +63,33 @@ config="ae2.mixins.json"
     ordering="AFTER"
     side="BOTH"
 
+# Optional compat: remote upgrades
+[[dependencies.ae2]]
+    modId="sophisticatedcore"
+    type="OPTIONAL"
+    versionRange="[${sophisticatedcore_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ae2]]
+    modId="sophisticatedbackpacks"
+    type="OPTIONAL"
+    versionRange="[${sophisticatedbackpacks_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ae2]]
+    modId="sophisticatedstorage"
+    type="OPTIONAL"
+    versionRange="[${sophisticatedstorage_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Its features are part of this mod, loading both would register them twice
+[[dependencies.ae2]]
+    modId="ae2wtlib"
+    type="incompatible"
+    reason="The features of AE2 Wireless Terminal Library are already built into this mod."
 
 # VanillaFix caused us grief in the past
 # https://github.com/AppliedEnergistics/Applied-Energistics-2/issues/8034

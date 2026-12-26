@@ -12,8 +12,10 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 import appeng.api.client.AEKeyRendering;
 import appeng.api.stacks.AEKey;
+import appeng.api.stacks.AmountFormat;
 import appeng.core.AEConfig;
 import appeng.core.AELog;
+import appeng.core.localization.PlayerMessages;
 import appeng.core.network.clientbound.CraftingJobStatusPacket;
 import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.util.SearchInventoryEvent;
@@ -55,6 +57,12 @@ public final class PendingCraftingJobs {
             case CANCELLED -> jobs.remove(id);
             case FINISHED -> {
                 jobs.remove(id);
+                if (AEConfig.instance().isChatMessageForFinishedCraftingJobs()
+                        && Minecraft.getInstance().player != null) {
+                    Minecraft.getInstance().player.displayClientMessage(PlayerMessages.CraftingJobFinished.text(
+                            what.formatAmount(requestedAmount, AmountFormat.FULL),
+                            AEKeyRendering.getDisplayName(what)), false);
+                }
                 // Only toast if no terminal is open (i.e. REI/JEI or no screen at all)
                 // and a wireless terminal is in the player inv
                 var minecraft = Minecraft.getInstance();

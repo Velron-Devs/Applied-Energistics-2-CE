@@ -979,8 +979,8 @@ public class ItalianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SettingCleared", "Impostazioni cancellate.");
         add("chat.ae2.InvalidMachine", "Impossibile caricare la configurazione da un dispositivo incompatibile.");
         add("chat.ae2.InvalidMachinePartiallyRestored", "Configurazione parzialmente caricata: %s.");
-        add("chat.ae2.MissingUpgrades", "%s mancante per ripristinare gli aggiornamenti (mancano %d).");
-        add("chat.ae2.MissingBlankPatterns", "Modello vuoto mancante per ripristinare (mancano %d).");
+        add("chat.ae2.MissingUpgrades", "%s mancante per ripristinare gli aggiornamenti (mancano %s).");
+        add("chat.ae2.MissingBlankPatterns", "Modello vuoto mancante per ripristinare (mancano %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "inventario di configurazione");
         add("gui.ae2.RestoredGenericSettingPriority", "priorità");
         add("gui.ae2.RestoredGenericSettingSettings", "impostazioni");
@@ -1048,7 +1048,7 @@ public class ItalianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.When", "Quando");
 
         add("chat.ae2.ChannelModeCurrent", "Modalità canale corrente: %s");
-        add("chat.ae2.ChannelModeSet", "Modalità canale impostata su %s. Aggiornate %d griglie.");
+        add("chat.ae2.ChannelModeSet", "Modalità canale impostata su %s. Aggiornate %s griglie.");
         add("chat.ae2.CompassTestSection", "Sezione [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Comando usabile solo in modalità creativa.");
         add("chat.ae2.TestWorldNotInSuperflat", "Un mondo di prova può essere impostato solo in un mondo superpiatto!");

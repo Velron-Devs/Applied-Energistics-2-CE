@@ -21,6 +21,8 @@ package appeng.crafting.execution;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.google.common.math.LongMath;
+
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.HolderLookup;
@@ -81,7 +83,9 @@ public class ExecutingCraftingJob {
         for (var entry : plan.patternTimes().entrySet()) {
             tasks.computeIfAbsent(entry.getKey(), p -> new TaskProgress()).value += entry.getValue();
             for (var output : entry.getKey().getOutputs()) {
-                var amount = output.amount() * entry.getValue() * output.what().getAmountPerUnit();
+                var amount = LongMath.saturatedMultiply(
+                        LongMath.saturatedMultiply(output.amount(), entry.getValue()),
+                        output.what().getAmountPerUnit());
                 timeTracker.addMaxItems(amount, output.what().getType());
             }
         }
