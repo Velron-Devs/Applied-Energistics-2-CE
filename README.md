@@ -6,8 +6,47 @@
 
 # Applied Energistics 2
 
+## Applied Energistics CE vs. AE2
+
+**Applied Energistics CE** is an edition of Applied Energistics 2 for Minecraft 1.21.1 (NeoForge). It keeps the official
+networks, channels, cells, autocrafting and P2P, and adds more storage, terminals and quality of life on top.
+
+| | AE2 (official) | Applied Energistics CE |
+|---|---|---|
+| Cell sizes | 5 (1k to 256k) | 25 (1k to 256Q), with components, presses and crafting storages |
+| Cells without a type limit | No | Yes, in all 25 sizes |
+| What cells can store | Items and fluids | Items, fluids, energy, XP, source, mana and blood |
+| Full cell alert | No | Yes |
+| Channel modes | Default, x2, x3, x4, infinite | Default, x2 to x20, infinite |
+| Wireless terminals | Basic and crafting | Also pattern, pattern access, filter, drive and universal |
+| Filter terminal and drive terminal | No | Yes |
+| Range cards | Normal | Also infinite and dimensional |
+| Import and export cards | With an add-on | Included |
+| Favorites row in terminals | No | Yes |
+| Search history and autocomplete | No | Yes |
+| Tag selection when encoding patterns | Limited | In every recipe mode |
+| Dark mode | No | Yes |
+| Short amounts, factorial and scientific notation | Basic operations only | Yes |
+| Stock percentage in crafting confirmation | No | Yes |
+| Force a craft with missing ingredients | No | Yes |
+| Export the crafting tree as an image | No | Yes |
+| ME Replenisher (keeps stock) | No | Yes |
+| Certus quartz ores | No | 4 variants |
+| Flawless budding quartz recipe | No | Yes |
+| Meteorite options (no press cube, certus, budding or crater) | No | Yes, 4 separate options |
+| EU energy unit and colored controllers | No | Yes |
+| Sky stone variants | No | Yes |
+| Sophisticated Storage and Backpacks Remote upgrades | No | Yes |
+| Recipe viewer | EMI (JEI with an add-on) | EMI and JEI |
+
+Mana cells need Botania Revived, source cells need Ars Nouveau and blood cells need Neo Vitae.
+
+> CE uses the same mod id as AE2 (`ae2`): it **replaces** AE2, so do not install both. CE-only items are lost if a world
+> goes back to official AE2, so make a backup first.
+
 ## Table of Contents
 
+* [Applied Energistics CE vs. AE2](#applied-energistics-ce-vs-ae2)
 * [About](#about)
 * [Contacts](#contacts)
 * [License](#license)
