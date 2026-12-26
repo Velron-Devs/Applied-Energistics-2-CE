@@ -1,11 +1,11 @@
-# Applied Energistics 2 CE
+# Applied Energistics 2 Community Edition
 
-## Applied Energistics 2  CE vs. Applied Energistics 2
+## Applied Energistics 2  Community Edition vs. Applied Energistics 2
 
 **Applied Energistics CE** is an edition of Applied Energistics 2 for Minecraft 1.21.1 (NeoForge). It keeps the official
 networks, channels, cells, autocrafting and P2P, and adds more storage, terminals and quality of life on top.
 
-| | AE2 (official) | Applied Energistics 2 CE |
+| | AE2 (official) | Applied Energistics 2 Community Edition |
 |---|---|---|
 | Cell sizes | 5 (1k to 256k) | 25 (1k to 256Q), with components, presses and crafting storages |
 | Cells without a type limit | No | Yes, in all 25 sizes |
@@ -111,31 +111,29 @@ The API for Applied Energistics 2. It is open source to discuss changes, improve
 
 ### Maven
 
-AE2 is available on [Maven Central](https://central.sonatype.com/artifact/org.appliedenergistics/appliedenergistics2).
+Applied Energistics CE is served by [JitPack](https://jitpack.io/#Velron-Devs/Applied-Energistics-2-CE).
 
-You can use the following snippet as example on how to add a repository to your gradle build file.
+Add the repository to your gradle build file:
 
     repositories {
-        mavenCentral()
+        maven {
+            name = 'jitpack'
+            url = 'https://jitpack.io'
+            content { includeGroup 'com.github.Velron-Devs' }
+        }
     }
 
-
-We are also available on Github Packages, which you can also use in your builds. Use of Github Packages
-[requires special setup](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-gradle-for-use-with-github-packages#authenticating-to-github-packages) to authenticate with your personal access token.
-
-When compiling against the AE2 API you can use gradle dependencies, just add
+Then add the dependency:
 
     dependencies {
-        compileOnly "org.appliedenergistics:appliedenergistics2:VERSION:api"
+        compileOnly "com.github.Velron-Devs:Applied-Energistics-2-CE:VERSION:api"
     }
 
-or add the `compileOnly` line to your existing dependencies block to your build.gradle.
+`VERSION` is `<modversion>-neoforge-<mcversion>`. For example,
+`com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1:api` for the API only, or
+`com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1` for the whole mod.
 
-Replace `VERSION` with the desired one. With 1.15+ we switched to using [semver](https://semver.org/). 
-It is highly recommended following its specification and further considering an upper bound for the dependency version.
-A change of the `MAJOR` version will be an API break and can lead to various crashes. Better to inform a player about the addon not supporting the new version until it could be tested or updated.
-
-An example string would be `org.appliedenergistics:appliedenergistics2:12.9.5:api` for the API only or `org.appliedenergistics:appliedenergistics2:12.9.5` for the whole mod.
+The mod id stays `ae2`, so addons made for AE2 declare the same dependency in `neoforge.mods.toml`.
 
 ## Building
 
