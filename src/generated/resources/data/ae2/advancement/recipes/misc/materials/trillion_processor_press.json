@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_previous_component": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:cell_component_256b"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2:materials/trillion_processor_press"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_previous_component"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:materials/trillion_processor_press"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "e": {
+      "item": "minecraft:nether_star"
+    },
+    "i": {
+      "item": "ae2:infinite_range_card"
+    },
+    "n": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "s": {
+      "item": "ae2:singularity"
+    }
+  },
+  "pattern": [
+    "ses",
+    "nin",
+    "ses"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:dimensional_card"
+  }
+}

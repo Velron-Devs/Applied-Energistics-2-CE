@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "minecraft:iron_block"
+    },
+    "c": {
+      "item": "ae2:cell_component_256k"
+    },
+    "p": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "pattern": [
+    "bpb",
+    "pcp",
+    "bpb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:million_processor_press"
+  }
+}

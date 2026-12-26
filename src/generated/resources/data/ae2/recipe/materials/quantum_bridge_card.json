@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:quantum_ring"
+    },
+    "b": {
+      "item": "ae2:advanced_card"
+    },
+    "c": {
+      "item": "ae2:quantum_link"
+    }
+  },
+  "pattern": [
+    "a a",
+    " b ",
+    "aca"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:quantum_bridge_card"
+  }
+}

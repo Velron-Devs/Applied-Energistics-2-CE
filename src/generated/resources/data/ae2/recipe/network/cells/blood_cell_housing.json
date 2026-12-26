@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:quartz_glass"
+    },
+    "b": {
+      "tag": "c:dusts/redstone"
+    },
+    "c": {
+      "item": "minecraft:nether_wart"
+    }
+  },
+  "pattern": [
+    "aba",
+    "b b",
+    "ccc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:blood_cell_housing"
+  }
+}

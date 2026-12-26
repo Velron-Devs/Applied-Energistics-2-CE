@@ -1,0 +1,7 @@
+{
+  "type": "ae2:storage_cell_upgrade",
+  "input_cell": "ae2:portable_item_cell_1t",
+  "input_component": "ae2:cell_component_256t",
+  "result_cell": "ae2:portable_item_cell_256t",
+  "result_component": "ae2:cell_component_1t"
+}

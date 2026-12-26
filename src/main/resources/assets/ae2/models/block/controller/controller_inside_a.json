@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/controller/controller_cube_tinted",
+  "textures": {
+    "all": "ae2:block/controller_inside_a"
+  }
+}

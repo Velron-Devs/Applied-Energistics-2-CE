@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "includes": ["../common/common.json"],
+  "generatedBackground": {
+    "width": 200,
+    "height": 208
+  },
+  "text": {
+    "dialog_title": {
+      "position": {
+        "left": 8,
+        "top": 7
+      }
+    }
+  },
+  "widgets": {
+    "back": {
+      "left": 176,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "PICK_BLOCK": { "left": 10, "top": 24, "width": 180 },
+    "CRAFT_IF_MISSING": { "left": 10, "top": 40, "width": 180 },
+    "RESTOCK": { "left": 10, "top": 56, "width": 180 },
+    "MAGNET": { "left": 10, "top": 76, "width": 180 },
+    "PICKUP_TO_ME": { "left": 10, "top": 92, "width": 180 },
+    "IMPORT": { "left": 10, "top": 112, "width": 180 },
+    "EXPORT": { "left": 10, "top": 128, "width": 180 },
+    "magnet_filter": { "left": 10, "top": 150, "width": 180, "height": 20 }
+  }
+}

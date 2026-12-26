@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2:network/blocks/sky_stone_pattern_providers_interface_alt"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_upgraded": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:sky_stone_cable_pattern_provider"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_upgraded"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:network/blocks/sky_stone_pattern_providers_interface_alt"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2:network/crafting/sky_stone_1k_cpu_crafting_storage"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_upgraded": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:sky_stone_crafting_unit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_upgraded"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:network/crafting/sky_stone_1k_cpu_crafting_storage"
+    ]
+  }
+}

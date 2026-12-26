@@ -1,0 +1,7 @@
+# BUILDS THE JARS JITPACK SERVES TO THE MODS THAT COMPILE AGAINST APPLIED ENERGISTICS CE
+jdk:
+  - openjdk21
+# A TAG <modversion>-<loader>-<mcversion> (EXAMPLE 20.0.0-neoforge-1.21.1) IS SERVED AS
+# com.github.Velron-Devs:Applied-Energistics-2-CE:<tag>
+install:
+  - ./gradlew publishToMavenLocal -x test

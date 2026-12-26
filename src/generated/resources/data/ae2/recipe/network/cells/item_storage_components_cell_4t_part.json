@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:matter_ball"
+    },
+    "b": {
+      "item": "ae2:trillion_processor"
+    },
+    "c": {
+      "item": "ae2:cell_component_1t"
+    },
+    "d": {
+      "item": "ae2:quartz_glass"
+    }
+  },
+  "pattern": [
+    "aba",
+    "cdc",
+    "aca"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:cell_component_4t"
+  }
+}

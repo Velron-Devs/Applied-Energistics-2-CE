@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "ae2:storage_cell_disassembly",
+  "cell": "ae2:blood_storage_cell_64q",
+  "cell_disassembly_items": [
+    {
+      "count": 1,
+      "id": "ae2:cell_component_64q"
+    },
+    {
+      "count": 1,
+      "id": "ae2:blood_cell_housing"
+    }
+  ]
+}

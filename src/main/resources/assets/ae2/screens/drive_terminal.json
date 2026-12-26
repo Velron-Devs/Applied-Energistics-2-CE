@@ -1,0 +1,35 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "common/player_inventory.json"
+  ],
+  "generatedBackground": {
+    "width": 210,
+    "height": 222
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.ae2.DriveTerminal"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "scrollbar": {
+      "left": 191,
+      "top": 18,
+      "height": 108
+    },
+    "search": {
+      "left": 112,
+      "top": 4,
+      "width": 86,
+      "height": 12
+    }
+  }
+}

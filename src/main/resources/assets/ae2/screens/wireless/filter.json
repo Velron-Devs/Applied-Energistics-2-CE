@@ -1,0 +1,48 @@
+{
+  "$schema": "../schema.json",
+  "includes": ["../common/common.json", "../common/player_inventory.json"],
+  "background": {
+    "texture": "wtlib/guis/magnet.png",
+    "srcRect": [0, 0, 176, 256]
+  },
+  "slots": {
+    "WIRELESS_FILTER_TOP": {
+      "left": 8,
+      "top": 22,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "WIRELESS_FILTER_BOTTOM": {
+      "left": 8,
+      "top": 103,
+      "grid": "BREAK_AFTER_9COLS"
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "back": {
+      "left": 152,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "left_button": {
+      "left": 7,
+      "top": 79,
+      "width": 80,
+      "height": 20
+    },
+    "right_button": {
+      "left": 89,
+      "top": 79,
+      "width": 80,
+      "height": 20
+    }
+  }
+}
