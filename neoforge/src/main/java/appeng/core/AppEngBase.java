@@ -91,6 +91,7 @@ import appeng.resourcecells.ResourceCellsSetup;
 import appeng.server.AECommand;
 import appeng.server.services.ChunkLoadingService;
 import appeng.server.services.compass.ServerCompassService;
+import appeng.server.testplots.SpawnTestTools;
 import appeng.server.testworld.GameTestPlotAdapter;
 import appeng.sounds.AppEngSounds;
 import appeng.spatial.SpatialStorageChunkGenerator;
@@ -136,7 +137,9 @@ public abstract class AppEngBase implements AppEng {
         AEEntities.DR.register(modEventBus);
         AERecipeTypes.DR.register(modEventBus);
         AERecipeSerializers.DR.register(modEventBus);
-        InitStructures.register(modEventBus);
+        InitStructures.init();
+        InitStructures.STRUCTURE_PIECES.register(modEventBus);
+        InitStructures.STRUCTURE_TYPES.register(modEventBus);
         AEAttachmentTypes.register(modEventBus);
         ResourceCells.init();
 
@@ -173,6 +176,7 @@ public abstract class AppEngBase implements AppEng {
             }
         });
 
+        NeoForge.EVENT_BUS.addListener(SpawnTestTools::spawnWirelessTerminals);
         NeoForge.EVENT_BUS.addListener(InitVillager::initTrades);
 
         modEventBus.addListener(Integrations::enqueueIMC);

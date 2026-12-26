@@ -14,4 +14,8 @@ public class KitOutPlayerEvent {
                     event.accept(player);
                 }
             });
+
+    public static void fire(ServerPlayer player) {
+        EVENT.invoker().accept(player);
+    }
 }

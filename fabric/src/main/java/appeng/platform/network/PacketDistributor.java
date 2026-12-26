@@ -9,9 +9,13 @@ package appeng.platform.network;
 
 import org.jetbrains.annotations.Nullable;
 
+import io.netty.buffer.ByteBuf;
+
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -64,5 +68,12 @@ public final class PacketDistributor {
         for (var player : PlayerLookup.tracking(level, chunkPos)) {
             ServerPlayNetworking.send(player, payload);
         }
+    }
+
+    /**
+     * Creates a buffer to write part of a packet to, before sending it.
+     */
+    public static RegistryFriendlyByteBuf createBuffer(ByteBuf buffer, RegistryAccess registryAccess) {
+        return new RegistryFriendlyByteBuf(buffer, registryAccess);
     }
 }

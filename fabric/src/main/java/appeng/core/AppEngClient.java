@@ -42,6 +42,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPickBlockGatherCallback;
@@ -192,7 +193,7 @@ public class AppEngClient extends AppEngBase {
         InitScreens.init(MenuScreens::register);
         InitRenderTypes.init();
         InitItemModelsProperties.init();
-        RestockCounterOverlay.register();
+        HudRenderCallback.EVENT.register(RestockCounterOverlay::render);
 
         BlockAttackHook.install();
         RenderBlockOutlineHook.install();
@@ -294,7 +295,7 @@ public class AppEngClient extends AppEngBase {
     }
 
     public void registerItemColors() {
-        InitItemColors.init();
+        InitItemColors.register(ColorProviderRegistry.ITEM::register);
     }
 
     private void registerClientTooltipComponents() {

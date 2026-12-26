@@ -144,7 +144,9 @@ public abstract class AppEngBase implements AppEng {
                 SpatialStorageChunkGenerator.CODEC);
         InitVillager.initPointOfInterestType(BuiltInRegistries.POINT_OF_INTEREST_TYPE);
         InitVillager.initProfession(BuiltInRegistries.VILLAGER_PROFESSION);
-        InitStructures.register();
+        InitStructures.init();
+        InitStructures.STRUCTURE_PIECES.register();
+        InitStructures.STRUCTURE_TYPES.register();
         AEComponents.DR.register();
         registerCreativeTabs(BuiltInRegistries.CREATIVE_MODE_TAB);
         InitAdvancementTriggers.init(BuiltInRegistries.TRIGGER_TYPES);

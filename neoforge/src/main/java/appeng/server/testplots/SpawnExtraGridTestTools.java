@@ -2,6 +2,7 @@ package appeng.server.testplots;
 
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.common.NeoForge;
 
 import appeng.api.inventories.InternalInventory;
 import appeng.api.networking.IGrid;
@@ -19,6 +20,10 @@ public class SpawnExtraGridTestTools extends Event {
         this.plotId = plotId;
         this.inventory = inventory;
         this.grid = grid;
+    }
+
+    public static void fire(SpawnExtraGridTestTools event) {
+        NeoForge.EVENT_BUS.post(event);
     }
 
     public ResourceLocation getPlotId() {

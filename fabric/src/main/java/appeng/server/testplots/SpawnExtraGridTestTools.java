@@ -39,6 +39,10 @@ public class SpawnExtraGridTestTools {
         this.grid = grid;
     }
 
+    public static void fire(SpawnExtraGridTestTools event) {
+        EVENT.invoker().accept(event);
+    }
+
     public ResourceLocation getPlotId() {
         return plotId;
     }

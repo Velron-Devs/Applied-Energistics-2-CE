@@ -60,6 +60,10 @@ public final class AEFluidKey extends AEKey {
         return of(new FluidStack(fluid, 1));
     }
 
+    public static AEFluidKey of(Fluid fluid, DataComponentPatch components) {
+        return of(new FluidStack(fluid.builtInRegistryHolder(), 1, components));
+    }
+
     @Nullable
     public static AEFluidKey of(FluidStack fluidVariant) {
         if (fluidVariant.isEmpty()) {
@@ -161,6 +165,10 @@ public final class AEFluidKey extends AEKey {
     @Override
     public boolean hasComponents() {
         return !stack.isComponentsPatchEmpty();
+    }
+
+    public DataComponentPatch getComponentsPatch() {
+        return stack.getComponentsPatch();
     }
 
     public FluidStack toStack(int amount) {

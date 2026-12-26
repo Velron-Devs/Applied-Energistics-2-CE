@@ -57,11 +57,13 @@ import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -190,7 +192,8 @@ public class AppEngClient extends AppEngBase {
         modEventBus.addListener(this::registerHotkeys);
         modEventBus.addListener(this::registerDimensionSpecialEffects);
         modEventBus.addListener(InitScreens::init);
-        modEventBus.addListener(appeng.client.RestockCounterOverlay::register);
+        modEventBus.addListener((RegisterGuiLayersEvent e) -> e.registerAbove(VanillaGuiLayers.HOTBAR,
+                AppEng.makeId("restock_counter"), appeng.client.RestockCounterOverlay::render));
         modEventBus.addListener(this::enqueueImcMessages);
         modEventBus.addListener(this::registerClientExtensions);
 
@@ -300,11 +303,11 @@ public class AppEngClient extends AppEngBase {
     }
 
     public void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        InitBlockColors.init(event.getBlockColors());
+        InitBlockColors.init(event::register);
     }
 
     public void registerItemColors(RegisterColorHandlersEvent.Item event) {
-        InitItemColors.init(event);
+        InitItemColors.register(event::register);
     }
 
     private void registerClientTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
@@ -326,7 +329,11 @@ public class AppEngClient extends AppEngBase {
         NeoForge.EVENT_BUS.addListener(this::wheelEvent);
         NeoForge.EVENT_BUS.addListener(this::ctrlEvent);
         NeoForge.EVENT_BUS.addListener(PickBlockFromNetwork::onInteraction);
-        NeoForge.EVENT_BUS.addListener(WirelessTerminalControls::onMouseScroll);
+        NeoForge.EVENT_BUS.addListener((InputEvent.MouseScrollingEvent e) -> {
+            if (WirelessTerminalControls.onMouseScroll(e.getScrollDeltaY())) {
+                e.setCanceled(true);
+            }
+        });
         NeoForge.EVENT_BUS.register(OverlayManager.getInstance());
     }
 
