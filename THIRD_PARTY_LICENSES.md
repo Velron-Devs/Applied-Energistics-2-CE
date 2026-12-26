@@ -10,7 +10,6 @@ the authors of the Forge and Fabric versions.
 
 - [AE2 Things (Fabric)](https://github.com/ProjectET/AE2Things) by ProjectET, creator of AE2 Things
 - [AE2 Things Forge](https://github.com/Technici4n/AE2Things-Forge) by Technici4n
-- [AE2 Things NeoForge](https://github.com/Velron-Devs/AE2-Things-NeoForge) by Velron Devs
 
 MIT License: [AE2Things.txt](src/main/resources/META-INF/licenses/AE2Things.txt)
 
