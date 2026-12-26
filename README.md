@@ -176,23 +176,27 @@ The API for Applied Energistics 2. It is open source to discuss changes, improve
 
 ### Maven
 
-AE2 is available on [Maven Central](https://central.sonatype.com/artifact/org.appliedenergistics/appliedenergistics2).
+Applied Energistics CE is served by [JitPack](https://jitpack.io/#Velron-Devs/Applied-Energistics-2-CE).
 
-You can use the following snippet as example on how to add a repository to your gradle build file.
+Add the repository to your gradle build file:
 
     repositories {
-        mavenCentral()
+        maven {
+            name = 'jitpack'
+            url = 'https://jitpack.io'
+            content { includeGroup 'com.github.Velron-Devs' }
+        }
     }
 
-
-We are also available on Github Packages, which you can also use in your builds. Use of Github Packages
-[requires special setup](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-gradle-for-use-with-github-packages#authenticating-to-github-packages) to authenticate with your personal access token.
-
-When compiling against the AE2 API you can use gradle dependencies, just add
+Then add the dependency:
 
     dependencies {
-        compileOnly "org.appliedenergistics:appliedenergistics2:VERSION:api"
+        compileOnly "com.github.Velron-Devs:Applied-Energistics-2-CE:VERSION:api"
     }
+
+`VERSION` is `<modversion>-neoforge-<mcversion>`. For example,
+`com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1:api` for the API only, or
+`com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1` for the whole mod.
 
 or add the `compileOnly` line to your existing dependencies block to your build.gradle.
 
