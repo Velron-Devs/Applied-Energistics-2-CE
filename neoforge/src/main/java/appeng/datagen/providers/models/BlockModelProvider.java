@@ -3,6 +3,7 @@ package appeng.datagen.providers.models;
 import static appeng.core.AppEng.makeId;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 
 import net.minecraft.core.Direction;
@@ -22,6 +23,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import appeng.api.orientation.BlockOrientation;
 import appeng.block.crafting.AbstractCraftingUnitBlock;
 import appeng.block.crafting.PatternProviderBlock;
+import appeng.block.misc.CrystalGrowthChamberBlock;
 import appeng.block.misc.GrowthAcceleratorBlock;
 import appeng.block.misc.VibrationChamberBlock;
 import appeng.block.networking.EnergyCellBlock;
@@ -62,16 +64,24 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         multiVariantGenerator(AEBlocks.INSCRIBER,
                 Variant.variant().with(VariantProperties.MODEL, inscriber.getLocation()))
                 .with(createFacingSpinDispatch());
+        for (var block : List.of(AEBlocks.ADVANCED_INSCRIBER, AEBlocks.MEGA_ADVANCED_INSCRIBER)) {
+            var texture = makeId("block/" + modelPath(block));
+            var model = models().getBuilder(modelPath(block)).parent(inscriber)
+                    .texture("base", texture).texture("particle", texture);
+            multiVariantGenerator(block, Variant.variant().with(VariantProperties.MODEL, model.getLocation()))
+                    .with(createFacingSpinDispatch());
+            itemModels().withExistingParent(modelPath(block), model.getLocation());
+        }
 
         crystalResonanceGenerator();
         wirelessAccessPoint();
         craftingMonitor();
         quartzGrowthAccelerator();
         meChest();
-        patternProvider();
+        patternProvider(AEBlocks.PATTERN_PROVIDER);
+        patternProvider(AEBlocks.MEGA_PATTERN_PROVIDER);
         vibrationChamber();
         spatialAnchor();
-        patternProvider();
         ioPort();
         spatialIoPort();
 
@@ -109,6 +119,7 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         simpleBlockAndItem(AEBlocks.CONDENSER);
         simpleBlockAndItem(AEBlocks.ENERGY_ACCEPTOR);
         simpleBlockAndItem(AEBlocks.INTERFACE);
+        simpleBlockAndItem(AEBlocks.MEGA_INTERFACE);
         // TODO: Uses existing textures until the replenisher gets its own
         simpleBlockAndItem(AEBlocks.REPLENISHER, models().cubeColumn(AEBlocks.REPLENISHER.id().getPath(),
                 AppEng.makeId("block/pattern_provider"), AppEng.makeId("block/interface")));
@@ -119,15 +130,15 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         simpleBlockAndItem(AEBlocks.DEBUG_ENERGY_GEN, "block/debug/energy_gen");
 
         craftingModel(AEBlocks.CRAFTING_ACCELERATOR, "accelerator");
+        craftingModel(AEBlocks.MEGA_CRAFTING_ACCELERATOR, "mega_accelerator");
         craftingModel(AEBlocks.CRAFTING_UNIT, "unit");
         craftingModel(AEBlocks.CRAFTING_STORAGE_1K, "1k_storage");
         craftingModel(AEBlocks.CRAFTING_STORAGE_4K, "4k_storage");
         craftingModel(AEBlocks.CRAFTING_STORAGE_16K, "16k_storage");
         craftingModel(AEBlocks.CRAFTING_STORAGE_64K, "64k_storage");
         craftingModel(AEBlocks.CRAFTING_STORAGE_256K, "256k_storage");
-        // Placeholder textures until the tiers above 256k get their own
         AEBlocks.HIGH_CRAFTING_STORAGE.forEach(
-                (tier, block) -> craftingModel(block, tier.idSuffix() + "_storage", "256k_storage"));
+                (tier, block) -> craftingModel(block, tier.idSuffix() + "_storage"));
 
         simpleBlockAndItem(AEBlocks.CELL_WORKBENCH, models().cubeBottomTop(
                 modelPath(AEBlocks.CELL_WORKBENCH),
@@ -135,8 +146,22 @@ public class BlockModelProvider extends AE2BlockStateProvider {
                 makeId("block/generics/bottom"),
                 makeId("block/cell_workbench_top")));
 
+        for (var chamber : List.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER, AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER)) {
+            var name = modelPath(chamber);
+            var top = makeId("block/" + name + "_top");
+            var offModel = models().cubeColumn(name, makeId("block/" + name + "_side_off"), top);
+            var onModel = models().cubeColumn(name + "_on", makeId("block/" + name + "_side_on"), top);
+            getVariantBuilder(chamber.block())
+                    .partialState().with(CrystalGrowthChamberBlock.WORKING, false)
+                    .setModels(new ConfiguredModel(offModel))
+                    .partialState().with(CrystalGrowthChamberBlock.WORKING, true)
+                    .setModels(new ConfiguredModel(onModel));
+            simpleBlockItem(chamber.block(), offModel);
+        }
+
         energyCell(AEBlocks.ENERGY_CELL, "block/energy_cell");
         energyCell(AEBlocks.DENSE_ENERGY_CELL, "block/dense_energy_cell");
+        energyCell(AEBlocks.MEGA_ENERGY_CELL, "block/mega_energy_cell");
         simpleBlockAndItem(AEBlocks.CREATIVE_ENERGY_CELL, "block/creative_energy_cell");
 
         // Both use the same mysterious cube model
@@ -295,14 +320,13 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         itemModels().withExistingParent(modelPath(AEBlocks.SPATIAL_ANCHOR), offModel);
     }
 
-    private void patternProvider() {
-        var def = AEBlocks.PATTERN_PROVIDER;
+    private void patternProvider(BlockDefinition<?> def) {
         var normalModel = cubeAll(def.block());
         simpleBlockItem(def.block(), normalModel);
         // the block state and the oriented model are in manually written json files
 
-        var orientedModel = models().getExistingFile(AppEng.makeId("block/pattern_provider_oriented"));
-        multiVariantGenerator(AEBlocks.PATTERN_PROVIDER, Variant.variant())
+        var orientedModel = models().getExistingFile(makeId(modelPath(def) + "_oriented"));
+        multiVariantGenerator(def, Variant.variant())
                 .with(PropertyDispatch.property(PatternProviderBlock.PUSH_DIRECTION).generate(pushDirection -> {
                     var forward = pushDirection.getDirection();
                     if (forward == null) {
@@ -393,11 +417,7 @@ public class BlockModelProvider extends AE2BlockStateProvider {
     }
 
     private void craftingModel(BlockDefinition<?> block, String name) {
-        craftingModel(block, name, name);
-    }
-
-    private void craftingModel(BlockDefinition<?> block, String name, String texture) {
-        var blockModel = models().cubeAll("block/crafting/" + name, makeId("block/crafting/" + texture));
+        var blockModel = models().cubeAll("block/crafting/" + name, makeId("block/crafting/" + name));
         getVariantBuilder(block.block())
                 .partialState().with(AbstractCraftingUnitBlock.FORMED, false).setModels(
                         new ConfiguredModel(blockModel))

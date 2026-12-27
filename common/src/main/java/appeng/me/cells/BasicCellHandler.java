@@ -66,8 +66,8 @@ public class BasicCellHandler implements ICellHandler {
                     .append(Component.literal(diskId.toString()).withStyle(ChatFormatting.AQUA)));
         }
         lines.add(Tooltips.bytesUsed(handler.getUsedBytes(), handler.getTotalBytes()));
-        // Typeless cells have no type limit, so like the DISKs of AE2 Things they only show their bytes
-        if (!handler.isTypeless()) {
+        // Like the DISKs of AE2 Things, the others only show their bytes
+        if (handler.hasTypeLimit()) {
             lines.add(Tooltips.typesUsed(handler.getStoredItemTypes(), handler.getTotalItemTypes()));
         }
 

@@ -1,12 +1,15 @@
 package appeng.parts.reporting;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 import appeng.api.parts.IPartItem;
 import appeng.api.parts.IPartModel;
 import appeng.api.storage.ILinkStatus;
+import appeng.core.AppEng;
 import appeng.helpers.INetworkTerminalHost;
+import appeng.items.parts.PartModels;
 import appeng.menu.MenuOpener;
 import appeng.menu.implementations.FilterTerminalMenu;
 import appeng.menu.locator.MenuLocators;
@@ -17,12 +20,16 @@ import appeng.parts.PartModel;
  */
 public class FilterTerminalPart extends AbstractDisplayPart implements INetworkTerminalHost {
 
-    // TODO: Reuses the pattern access terminal models until the filter terminal has its own textures
-    public static final IPartModel MODELS_OFF = new PartModel(MODEL_BASE, PatternAccessTerminalPart.MODEL_OFF,
+    @PartModels
+    public static final ResourceLocation MODEL_OFF = AppEng.makeId("part/filter_terminal_off");
+    @PartModels
+    public static final ResourceLocation MODEL_ON = AppEng.makeId("part/filter_terminal_on");
+
+    public static final IPartModel MODELS_OFF = new PartModel(MODEL_BASE, MODEL_OFF,
             MODEL_STATUS_OFF);
-    public static final IPartModel MODELS_ON = new PartModel(MODEL_BASE, PatternAccessTerminalPart.MODEL_ON,
+    public static final IPartModel MODELS_ON = new PartModel(MODEL_BASE, MODEL_ON,
             MODEL_STATUS_ON);
-    public static final IPartModel MODELS_HAS_CHANNEL = new PartModel(MODEL_BASE, PatternAccessTerminalPart.MODEL_ON,
+    public static final IPartModel MODELS_HAS_CHANNEL = new PartModel(MODEL_BASE, MODEL_ON,
             MODEL_STATUS_HAS_CHANNEL);
 
     public FilterTerminalPart(IPartItem<?> partItem) {

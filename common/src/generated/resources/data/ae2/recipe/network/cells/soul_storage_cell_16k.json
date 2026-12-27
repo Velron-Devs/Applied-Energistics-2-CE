@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "industrialforegoingsouls"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:quartz_glass"
+    },
+    "b": {
+      "item": "minecraft:echo_shard"
+    },
+    "c": {
+      "tag": "c:plastics"
+    },
+    "d": {
+      "item": "ae2:cell_component_16k"
+    },
+    "e": {
+      "tag": "c:ingots/pink_slime"
+    }
+  },
+  "pattern": [
+    "aba",
+    "bdb",
+    "cec"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:soul_storage_cell_16k"
+  }
+}

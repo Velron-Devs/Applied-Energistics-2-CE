@@ -39,6 +39,7 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.ResourceCells;
 import appeng.datagen.providers.IAE2DataProvider;
 
 public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider implements IAE2DataProvider {
@@ -53,6 +54,8 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         copyBlockTags();
 
         // Allow the annihilation plane to be enchanted with silk touch, fortune, efficiency & unbreaking
+        tag(AETags.NOT_COMPRESSIBLE).addOptionalTag(ResourceLocation.parse("c:seeds"));
+
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(AEParts.ANNIHILATION_PLANE.asItem());
         tag(ItemTags.MINING_ENCHANTABLE).add(AEParts.ANNIHILATION_PLANE.asItem());
         tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(AEParts.ANNIHILATION_PLANE.asItem());
@@ -272,6 +275,9 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
                 AEItems.PORTABLE_FLUID_CELL256K.asItem());
         for (var tier : AEItems.HIGH_TIERS) {
             tag(ConventionTags.CURIOS).add(tier.portableItemCell().asItem(), tier.portableFluidCell().asItem());
+        }
+        for (var portable : ResourceCells.PORTABLES) {
+            tag(ConventionTags.CURIOS).addOptional(portable.cell().id());
         }
 
         tag(ConventionTags.CAN_REMOVE_COLOR).add(Items.WATER_BUCKET, Items.SNOWBALL);

@@ -9,16 +9,16 @@
       "tag": "c:dusts/redstone"
     },
     "c": {
-      "item": "ae2:cell_component_4b"
+      "item": "minecraft:emerald"
     },
     "d": {
-      "item": "minecraft:emerald"
+      "item": "ae2:cell_component_4b"
     }
   },
   "pattern": [
     "aba",
-    "bcb",
-    "ddd"
+    "bdb",
+    "ccc"
   ],
   "result": {
     "count": 1,

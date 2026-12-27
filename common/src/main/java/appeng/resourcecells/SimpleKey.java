@@ -55,6 +55,12 @@ public abstract class SimpleKey extends AEKey {
         }
     }
 
+    public static final class Soul extends SimpleKey {
+        Soul(ResourceType resource) {
+            super(resource);
+        }
+    }
+
     @Override
     public AEKeyType getType() {
         return resource.keyType();

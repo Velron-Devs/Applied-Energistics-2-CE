@@ -18,6 +18,7 @@ item_ids:
 - ae2:crafting_card
 - ae2:equal_distribution_card
 - ae2:energy_card
+- ae2:greater_energy_card
 ---
 
 # Tarjetas de mejora
@@ -40,6 +41,8 @@ item_ids:
   <ItemImage id="equal_distribution_card" scale="2" />
 
   <ItemImage id="energy_card" scale="2" />
+
+  <ItemImage id="greater_energy_card" scale="2" />
 </Row>
 
 Las tarjetas de mejora cambian el comportamiento de los [dispositivos](../ae2-mechanics/devices.md) y máquinas de AE2:
@@ -172,3 +175,12 @@ Las tarjetas de energía añaden más almacenamiento de energía a ciertas herra
 hacen más eficientes las <ItemLink id="vibration_chamber" />.
 
 <RecipeFor id="energy_card" />
+
+## Tarjeta de energía superior
+
+<ItemImage id="greater_energy_card" scale="2" />
+
+Una tarjeta de energía superior añade tanta capacidad de energía como 8 tarjetas de energía. Se pone en las mismas herramientas y
+celdas portátiles, pero no en la <ItemLink id="vibration_chamber" />.
+
+<RecipeFor id="greater_energy_card" />

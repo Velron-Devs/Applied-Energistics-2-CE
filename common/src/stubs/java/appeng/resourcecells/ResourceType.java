@@ -5,7 +5,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.item.Item;
 
 public enum ResourceType {
-    ENERGY, XP, SOURCE, MANA, BLOOD;
+    ENERGY, XP, SOURCE, MANA, BLOOD, SOUL;
 
     public String id() {
         throw new AssertionError();

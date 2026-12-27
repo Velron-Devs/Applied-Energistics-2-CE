@@ -12,6 +12,7 @@ item_ids:
 - ae2:calculation_processor_press
 - ae2:engineering_processor_press
 - ae2:name_press
+- ae2:universal_press
 ---
 
 # Presses
@@ -58,3 +59,16 @@ To craft, right click the <ItemLink id="certus_quartz_cutting_knife" /> or <Item
 and insert an ingot of metal, you will then have to type the name you
 wish to write onto the plate then simply extract the finished plate. You can use one or two plates at a time in the inscriber,
 if you use two plates, it will print the name using the combination of both names, top slot, then bottom slot.
+
+## Universal Press
+
+<ItemImage id="universal_press" scale="4" />
+
+The universal press takes the place of any press that prints circuits, including the ones other mods add, so one inscriber can
+make every circuit. It can't stand in for a name press or copy the other presses, but it can be copied itself with a block of iron.
+
+<Row>
+  <Recipe id="materials/universal_press" />
+
+  <Recipe id="inscriber/universal_press" />
+</Row>

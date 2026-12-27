@@ -18,10 +18,13 @@
 
 package appeng.init.internal;
 
+import java.util.Arrays;
+
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 import appeng.api.features.P2PTunnelAttunement;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.ResourceContent;
 import appeng.core.localization.GuiText;
 
 public final class InitP2PAttunements {
@@ -36,6 +39,12 @@ public final class InitP2PAttunements {
         P2PTunnelAttunement.registerAttunementTag(AEParts.FLUID_P2P_TUNNEL);
         P2PTunnelAttunement.registerAttunementTag(AEParts.ITEM_P2P_TUNNEL);
         P2PTunnelAttunement.registerAttunementTag(AEParts.LIGHT_P2P_TUNNEL);
+        for (var tunnel : Arrays.asList(ResourceContent.MANA_P2P_TUNNEL, ResourceContent.SOURCE_P2P_TUNNEL,
+                ResourceContent.SPELL_P2P_TUNNEL)) {
+            if (tunnel != null) {
+                P2PTunnelAttunement.registerAttunementTag(tunnel);
+            }
+        }
 
         P2PTunnelAttunement.registerAttunementApi(P2PTunnelAttunement.ENERGY_TUNNEL,
                 Capabilities.EnergyStorage.ITEM,

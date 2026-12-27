@@ -13,6 +13,7 @@ item_ids:
 - ae2:64k_crafting_storage
 - ae2:256k_crafting_storage
 - ae2:crafting_accelerator
+- ae2:mega_crafting_accelerator
 - ae2:crafting_monitor
 - ae2:crafting_unit
 ---
@@ -114,6 +115,10 @@ steps will all show up as "scheduled". Each extra coprocessor allows one more of
 However, this is not as relevant because you'll typically have more coprocessors purely for the insertion speed than a recipe has steps that could conceivably be done in parallel.
 
 <RecipeFor id="crafting_accelerator" />
+
+The <ItemLink id="mega_crafting_accelerator" /> does the work of 4 co-processors in a single block.
+
+<RecipeFor id="mega_crafting_accelerator" />
 
 # Crafting Monitor
 

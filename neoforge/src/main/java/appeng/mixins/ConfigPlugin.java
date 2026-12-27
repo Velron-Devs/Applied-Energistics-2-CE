@@ -12,7 +12,7 @@ import net.neoforged.fml.loading.LoadingModList;
 import net.neoforged.fml.loading.moddiscovery.ModInfo;
 
 /**
- * Disables the Create compatibility mixin if create isn't loaded.
+ * Disables the mixins for other mods that aren't loaded.
  */
 public class ConfigPlugin implements IMixinConfigPlugin {
     @Override
@@ -28,6 +28,15 @@ public class ConfigPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if ("appeng.mixins.PonderWorldMixin".equals(mixinClassName)) {
             return isModLoaded("create");
+        }
+        if ("appeng.mixins.ManaPoolBlockEntityMixin".equals(mixinClassName)) {
+            return isModLoaded("botania");
+        }
+        if (mixinClassName.startsWith("appeng.mixins.arsnouveau.")) {
+            return isModLoaded("ars_nouveau");
+        }
+        if (mixinClassName.startsWith("appeng.mixins.industrialforegoingsouls.")) {
+            return isModLoaded("industrialforegoingsouls");
         }
         return true;
     }

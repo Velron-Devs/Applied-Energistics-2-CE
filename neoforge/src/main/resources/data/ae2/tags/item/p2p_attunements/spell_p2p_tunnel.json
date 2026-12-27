@@ -1,0 +1,13 @@
+{
+  "values": [
+    { "id": "ars_nouveau:novice_spell_book", "required": false },
+    { "id": "ars_nouveau:apprentice_spell_book", "required": false },
+    { "id": "ars_nouveau:archmage_spell_book", "required": false },
+    { "id": "ars_nouveau:creative_spell_book", "required": false },
+    { "id": "ars_nouveau:spell_prism", "required": false },
+    { "id": "ars_nouveau:void_prism", "required": false },
+    { "id": "ars_nouveau:spell_parchment", "required": false },
+    { "id": "ars_nouveau:spell_bow", "required": false },
+    { "id": "ars_nouveau:spell_crossbow", "required": false }
+  ]
+}

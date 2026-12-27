@@ -45,6 +45,7 @@ import me.shedaniel.rei.api.client.registry.transfer.TransferHandlerRegistry;
 import me.shedaniel.rei.api.common.display.Display;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.entry.EntryStack;
+import me.shedaniel.rei.api.common.entry.type.EntryTypeRegistry;
 import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
@@ -58,6 +59,7 @@ import appeng.api.features.P2PTunnelAttunementInternal;
 import appeng.api.integrations.rei.IngredientConverters;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.InscriberScreen;
+import appeng.client.gui.implementations.MultiInscriberScreen;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
 import appeng.core.FacadeCreativeTab;
@@ -80,8 +82,10 @@ import appeng.recipes.AERecipeTypes;
 import appeng.recipes.entropy.EntropyRecipe;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
 import appeng.recipes.handlers.ChargerRecipe;
+import appeng.recipes.handlers.CrystalGrowthRecipe;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.transform.TransformRecipe;
+import appeng.resourcecells.ResourceIngredients;
 
 // FABRIC: registered through the rei_client entrypoint instead of @REIPluginClient
 public class ReiPlugin implements REIClientPlugin {
@@ -94,6 +98,7 @@ public class ReiPlugin implements REIClientPlugin {
 
         IngredientConverters.register(new ItemIngredientConverter());
         IngredientConverters.register(new FluidIngredientConverter());
+        IngredientConverters.register(new ResourceEntryDefinition.Converter());
 
         ItemListMod.setAdapter(new ReiItemListModAdapter());
     }
@@ -101,6 +106,13 @@ public class ReiPlugin implements REIClientPlugin {
     @Override
     public String getPluginProviderName() {
         return "AE2";
+    }
+
+    @Override
+    public void registerEntryTypes(EntryTypeRegistry registry) {
+        if (!CompatLayerHelper.IS_LOADED) {
+            registry.register(ResourceEntryDefinition.TYPE, new ResourceEntryDefinition());
+        }
     }
 
     @Override
@@ -114,6 +126,7 @@ public class ReiPlugin implements REIClientPlugin {
         registry.add(new InscriberRecipeCategory());
         registry.add(new AttunementCategory());
         registry.add(new ChargerCategory());
+        registry.add(new CrystalGrowthCategory());
         registry.add(new EntropyRecipeCategory());
 
         registerWorkingStations(registry);
@@ -131,6 +144,8 @@ public class ReiPlugin implements REIClientPlugin {
 
         registry.registerRecipeFiller(InscriberRecipe.class, AERecipeTypes.INSCRIBER, InscriberRecipeDisplay::new);
         registry.registerRecipeFiller(ChargerRecipe.class, AERecipeTypes.CHARGER, ChargerDisplay::new);
+        registry.registerRecipeFiller(CrystalGrowthRecipe.class, AERecipeTypes.CRYSTAL_GROWTH,
+                CrystalGrowthDisplay::new);
         registry.registerRecipeFiller(TransformRecipe.class, AERecipeTypes.TRANSFORM, TransformRecipeWrapper::new);
         registry.registerRecipeFiller(EntropyRecipe.class, AERecipeTypes.ENTROPY, EntropyRecipeDisplay::new);
         registry.registerRecipeFiller(StorageCellUpgradeRecipe.class, RecipeType.CRAFTING,
@@ -188,11 +203,21 @@ public class ReiPlugin implements REIClientPlugin {
                 new Rectangle(82, 39, 26, 16),
                 InscriberScreen.class,
                 InscriberRecipeCategory.ID);
+        registry.registerContainerClickArea(
+                new Rectangle(82, 45, 26, 16),
+                MultiInscriberScreen.class,
+                InscriberRecipeCategory.ID);
     }
 
     @Override
     public void registerEntries(EntryRegistry registry) {
         registry.removeEntryIf(this::shouldEntryBeHidden);
+
+        if (!CompatLayerHelper.IS_LOADED) {
+            for (var key : ResourceIngredients.getAll()) {
+                registry.addEntry(EntryStack.of(ResourceEntryDefinition.TYPE, key));
+            }
+        }
 
         if (AEConfig.instance().isEnableFacadesInRecipeViewer()) {
             registry.addEntries(
@@ -233,7 +258,9 @@ public class ReiPlugin implements REIClientPlugin {
         registry.addWorkstations(CondenserCategory.ID, EntryStacks.of(condenser));
 
         var inscriber = AEBlocks.INSCRIBER.stack();
-        registry.addWorkstations(InscriberRecipeCategory.ID, EntryStacks.of(inscriber));
+        registry.addWorkstations(InscriberRecipeCategory.ID, EntryStacks.of(inscriber),
+                EntryStacks.of(AEBlocks.ADVANCED_INSCRIBER.stack()),
+                EntryStacks.of(AEBlocks.MEGA_ADVANCED_INSCRIBER.stack()));
         registry.setPlusButtonArea(InscriberRecipeCategory.ID, ButtonArea.defaultArea());
 
         var craftingTerminal = AEParts.CRAFTING_TERMINAL.stack();
@@ -243,6 +270,8 @@ public class ReiPlugin implements REIClientPlugin {
         registry.addWorkstations(BuiltinPlugin.CRAFTING, EntryStacks.of(wirelessCraftingTerminal));
 
         registry.addWorkstations(ChargerDisplay.ID, EntryStacks.of(AEBlocks.CHARGER.stack()));
+        registry.addWorkstations(CrystalGrowthDisplay.ID, EntryStacks.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER.stack()),
+                EntryStacks.of(AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER.stack()));
         registry.addWorkstations(ChargerDisplay.ID, EntryStacks.of(AEBlocks.CRANK.stack()));
 
         var entropyManipulator = chargeFully(chargeFully(AEItems.ENTROPY_MANIPULATOR.stack()));

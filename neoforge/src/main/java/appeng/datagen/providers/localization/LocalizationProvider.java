@@ -44,6 +44,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
 
         addEnum(GuiText.class);
         addEnum(appeng.resourcecells.ResourceText.class);
+        addEnum(appeng.resourcecells.compat.soul.SoulText.class);
         addEnum(ButtonToolTips.class);
         addEnum(PlayerMessages.class);
         addEnum(InGameTooltip.class);
@@ -131,6 +132,23 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("tag.item.ae2.p2p_attunements.light_p2p_tunnel", "Attunes to Light P2P");
         add("tag.item.ae2.p2p_attunements.me_p2p_tunnel", "Attunes to ME P2P");
         add("tag.item.ae2.p2p_attunements.redstone_p2p_tunnel", "Attunes to Redstone P2P");
+        // These only exist if the mod they are for is there, which is not the case here
+        add("block.ae2.fluix_mana_pool", "Fluix Mana Pool");
+        add("block.ae2.me_source_jar", "ME Source Jar");
+        add("block.ae2.source_acceptor", "Source Acceptor");
+        add("item.ae2.cable_source_acceptor", "Source Acceptor");
+        add("item.ae2.creative_mana_storage_cell", "Creative ME Mana Cell");
+        add("block.ae2.soul_collector", "Soul Collector");
+        add("block.ae2.soul_broadcast", "Soul Broadcast");
+        add("item.ae2.range_card", "Range Card");
+        add("item.ae2.soul_card", "Soul Card");
+        add("item.ae2.ender_star", "Ender Star");
+        add("item.ae2.broadcast_connect_tool", "Broadcast Connect Tool");
+        for (var type : java.util.List.of("Mana", "Source", "Spell")) {
+            var tunnel = type.toLowerCase(java.util.Locale.ROOT) + "_p2p_tunnel";
+            add("item.ae2." + tunnel, type + " P2P Tunnel");
+            add("tag.item.ae2.p2p_attunements." + tunnel, "Attunes to " + type + " P2P");
+        }
         add("tag.item.ae2.quartz_axe", "Quartz Axes");
         add("tag.item.ae2.quartz_hoe", "Quartz Hoes");
         add("tag.item.ae2.quartz_pickaxe", "Quartz Pickaxes");

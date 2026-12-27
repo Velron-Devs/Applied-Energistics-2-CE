@@ -15,16 +15,16 @@
       "tag": "c:dusts/redstone"
     },
     "c": {
-      "item": "ae2:cell_component_64q"
+      "item": "minecraft:amethyst_shard"
     },
     "d": {
-      "item": "minecraft:amethyst_shard"
+      "item": "ae2:cell_component_64q"
     }
   },
   "pattern": [
     "aba",
-    "bcb",
-    "ddd"
+    "bdb",
+    "ccc"
   ],
   "result": {
     "count": 1,

@@ -40,16 +40,21 @@ import appeng.blockentity.ClientTickingBlockEntity;
 import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.crafting.CraftingBlockEntity;
 import appeng.blockentity.crafting.CraftingMonitorBlockEntity;
+import appeng.blockentity.crafting.MegaMolecularAssemblerBlockEntity;
+import appeng.blockentity.crafting.MegaPatternProviderBlockEntity;
 import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.misc.CellWorkbenchBlockEntity;
 import appeng.blockentity.misc.ChargerBlockEntity;
 import appeng.blockentity.misc.CondenserBlockEntity;
 import appeng.blockentity.misc.CrankBlockEntity;
+import appeng.blockentity.misc.CrystalGrowthChamberBlockEntity;
 import appeng.blockentity.misc.GrowthAcceleratorBlockEntity;
 import appeng.blockentity.misc.InscriberBlockEntity;
 import appeng.blockentity.misc.InterfaceBlockEntity;
 import appeng.blockentity.misc.LightDetectorBlockEntity;
+import appeng.blockentity.misc.MegaInterfaceBlockEntity;
+import appeng.blockentity.misc.MultiInscriberBlockEntity;
 import appeng.blockentity.misc.MysteriousCubeBlockEntity;
 import appeng.blockentity.misc.PaintSplotchesBlockEntity;
 import appeng.blockentity.misc.ReplenisherBlockEntity;
@@ -86,6 +91,21 @@ public final class AEBlockEntities {
     public static final DeferredBlockEntityType<InscriberBlockEntity> INSCRIBER = create("inscriber",
             InscriberBlockEntity.class,
             InscriberBlockEntity::new, AEBlocks.INSCRIBER);
+    public static final DeferredBlockEntityType<MultiInscriberBlockEntity> ADVANCED_INSCRIBER = create(
+            "advanced_inscriber", MultiInscriberBlockEntity.class,
+            (type, pos, state) -> new MultiInscriberBlockEntity(type, pos, state, 1), AEBlocks.ADVANCED_INSCRIBER);
+    public static final DeferredBlockEntityType<MultiInscriberBlockEntity> MEGA_ADVANCED_INSCRIBER = create(
+            "mega_advanced_inscriber", MultiInscriberBlockEntity.class,
+            (type, pos, state) -> new MultiInscriberBlockEntity(type, pos, state, 4),
+            AEBlocks.MEGA_ADVANCED_INSCRIBER);
+    public static final DeferredBlockEntityType<CrystalGrowthChamberBlockEntity> CRYSTAL_GROWTH_CHAMBER = create(
+            "crystal_growth_chamber", CrystalGrowthChamberBlockEntity.class,
+            (type, pos, state) -> new CrystalGrowthChamberBlockEntity(type, pos, state, 3),
+            AEBlocks.CRYSTAL_GROWTH_CHAMBER);
+    public static final DeferredBlockEntityType<CrystalGrowthChamberBlockEntity> MEGA_CRYSTAL_GROWTH_CHAMBER = create(
+            "mega_crystal_growth_chamber", CrystalGrowthChamberBlockEntity.class,
+            (type, pos, state) -> new CrystalGrowthChamberBlockEntity(type, pos, state, 6),
+            AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER);
     public static final DeferredBlockEntityType<WirelessAccessPointBlockEntity> WIRELESS_ACCESS_POINT = create(
             "wireless_access_point",
             WirelessAccessPointBlockEntity.class, WirelessAccessPointBlockEntity::new, AEBlocks.WIRELESS_ACCESS_POINT);
@@ -112,6 +132,8 @@ public final class AEBlockEntities {
             MEChestBlockEntity::new, AEBlocks.ME_CHEST);
     public static final DeferredBlockEntityType<InterfaceBlockEntity> INTERFACE = create("interface",
             InterfaceBlockEntity.class, InterfaceBlockEntity::new, AEBlocks.INTERFACE);
+    public static final DeferredBlockEntityType<MegaInterfaceBlockEntity> MEGA_INTERFACE = create("mega_interface",
+            MegaInterfaceBlockEntity.class, MegaInterfaceBlockEntity::new, AEBlocks.MEGA_INTERFACE);
     public static final DeferredBlockEntityType<ReplenisherBlockEntity> REPLENISHER = create("replenisher",
             ReplenisherBlockEntity.class, ReplenisherBlockEntity::new, AEBlocks.REPLENISHER);
     public static final DeferredBlockEntityType<CellWorkbenchBlockEntity> CELL_WORKBENCH = create("cell_workbench",
@@ -137,12 +159,14 @@ public final class AEBlockEntities {
             EnergyCellBlockEntity.class, EnergyCellBlockEntity::new, AEBlocks.ENERGY_CELL);
     public static final DeferredBlockEntityType<EnergyCellBlockEntity> DENSE_ENERGY_CELL = create("dense_energy_cell",
             EnergyCellBlockEntity.class, EnergyCellBlockEntity::new, AEBlocks.DENSE_ENERGY_CELL);
+    public static final DeferredBlockEntityType<EnergyCellBlockEntity> MEGA_ENERGY_CELL = create("mega_energy_cell",
+            EnergyCellBlockEntity.class, EnergyCellBlockEntity::new, AEBlocks.MEGA_ENERGY_CELL);
     public static final DeferredBlockEntityType<CreativeEnergyCellBlockEntity> CREATIVE_ENERGY_CELL = create(
             "creative_energy_cell",
             CreativeEnergyCellBlockEntity.class, CreativeEnergyCellBlockEntity::new, AEBlocks.CREATIVE_ENERGY_CELL);
     public static final DeferredBlockEntityType<CraftingBlockEntity> CRAFTING_UNIT = create("crafting_unit",
             CraftingBlockEntity.class, CraftingBlockEntity::new, AEBlocks.CRAFTING_UNIT,
-            AEBlocks.CRAFTING_ACCELERATOR);
+            AEBlocks.CRAFTING_ACCELERATOR, AEBlocks.MEGA_CRAFTING_ACCELERATOR);
     public static final DeferredBlockEntityType<CraftingBlockEntity> CRAFTING_STORAGE = create("crafting_storage",
             CraftingBlockEntity.class, CraftingBlockEntity::new, craftingStorageBlocks());
     public static final DeferredBlockEntityType<CraftingMonitorBlockEntity> CRAFTING_MONITOR = create(
@@ -151,9 +175,15 @@ public final class AEBlockEntities {
     public static final DeferredBlockEntityType<PatternProviderBlockEntity> PATTERN_PROVIDER = create(
             "pattern_provider",
             PatternProviderBlockEntity.class, PatternProviderBlockEntity::new, AEBlocks.PATTERN_PROVIDER);
+    public static final DeferredBlockEntityType<MegaPatternProviderBlockEntity> MEGA_PATTERN_PROVIDER = create(
+            "mega_pattern_provider", MegaPatternProviderBlockEntity.class, MegaPatternProviderBlockEntity::new,
+            AEBlocks.MEGA_PATTERN_PROVIDER);
     public static final DeferredBlockEntityType<MolecularAssemblerBlockEntity> MOLECULAR_ASSEMBLER = create(
             "molecular_assembler",
             MolecularAssemblerBlockEntity.class, MolecularAssemblerBlockEntity::new, AEBlocks.MOLECULAR_ASSEMBLER);
+    public static final DeferredBlockEntityType<MegaMolecularAssemblerBlockEntity> MEGA_MOLECULAR_ASSEMBLER = create(
+            "mega_molecular_assembler", MegaMolecularAssemblerBlockEntity.class,
+            MegaMolecularAssemblerBlockEntity::new, AEBlocks.MEGA_MOLECULAR_ASSEMBLER);
     public static final DeferredBlockEntityType<LightDetectorBlockEntity> LIGHT_DETECTOR = create("light_detector",
             LightDetectorBlockEntity.class, LightDetectorBlockEntity::new, AEBlocks.LIGHT_DETECTOR);
     public static final DeferredBlockEntityType<PaintSplotchesBlockEntity> PAINT = create("paint",
@@ -226,7 +256,7 @@ public final class AEBlockEntities {
 
     @SuppressWarnings("unchecked")
     @SafeVarargs
-    private static <T extends AEBaseBlockEntity> DeferredBlockEntityType<T> create(String shortId,
+    static <T extends AEBaseBlockEntity> DeferredBlockEntityType<T> create(String shortId,
             Class<T> entityClass,
             BlockEntityFactory<T> factory,
             BlockDefinition<? extends AEBaseEntityBlock<?>>... blockDefinitions) {

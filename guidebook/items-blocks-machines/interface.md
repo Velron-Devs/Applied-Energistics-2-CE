@@ -9,6 +9,8 @@ categories:
 item_ids:
 - ae2:interface
 - ae2:cable_interface
+- ae2:mega_interface
+- ae2:cable_mega_interface
 ---
 
 # The Interface
@@ -143,8 +145,21 @@ The interface supports the following [upgrades](upgrade_cards.md):
 Priorities can be set by clicking the wrench in the top-right of the GUI. Interfaces with higher priority will get their items
 before those with lower priority,
 
+## MEGA Interface
+
+<Row>
+<BlockImage id="mega_interface" scale="4" />
+<ItemImage id="cable_mega_interface" scale="4" />
+</Row>
+
+The <ItemLink id="mega_interface" /> does the same with twice the slots: it keeps up to 18 stacks in stock.
+
 ## Recipes
 
 <Recipe id="network/blocks/interfaces_interface" />
 
 <RecipeFor id="cable_interface" />
+
+<Recipe id="network/blocks/mega_interface" />
+
+<RecipeFor id="cable_mega_interface" />

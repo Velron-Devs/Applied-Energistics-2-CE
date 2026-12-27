@@ -9,16 +9,16 @@
       "tag": "c:dusts/redstone"
     },
     "c": {
-      "item": "ae2:cell_component_1q"
+      "item": "minecraft:redstone_block"
     },
     "d": {
-      "item": "minecraft:redstone_block"
+      "item": "ae2:cell_component_1q"
     }
   },
   "pattern": [
     "aba",
-    "bcb",
-    "ddd"
+    "bdb",
+    "ccc"
   ],
   "result": {
     "count": 1,

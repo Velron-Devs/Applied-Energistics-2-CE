@@ -38,6 +38,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -62,6 +63,7 @@ import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
+import appeng.core.definitions.ResourceContent;
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.InitNetwork;
 import appeng.hooks.SkyStoneBreakSpeed;
@@ -88,9 +90,13 @@ import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.transform.TransformLogic;
 import appeng.resourcecells.ResourceCellsSetup;
+import appeng.resourcecells.ResourceType;
+import appeng.resourcecells.compat.BotaniaCompat;
+import appeng.resourcecells.compat.soul.SoulCompat;
 import appeng.server.AECommand;
 import appeng.server.services.ChunkLoadingService;
 import appeng.server.services.compass.ServerCompassService;
+import appeng.server.testplots.SpawnExtraGridTestTools;
 import appeng.server.testplots.SpawnTestTools;
 import appeng.server.testworld.GameTestPlotAdapter;
 import appeng.sounds.AppEngSounds;
@@ -127,6 +133,9 @@ public abstract class AppEngBase implements AppEng {
         AEConfig.register(container);
 
         InitGridServices.init();
+        if (ResourceType.SOUL.isModLoaded()) {
+            SoulCompat.registerGridService();
+        }
         InitBlockEntityMoveStrategies.init();
 
         AEParts.init();
@@ -142,10 +151,14 @@ public abstract class AppEngBase implements AppEng {
         InitStructures.STRUCTURE_TYPES.register(modEventBus);
         AEAttachmentTypes.register(modEventBus);
         ResourceCells.init();
+        ResourceContent.init();
 
         modEventBus.addListener(this::registerRegistries);
         modEventBus.addListener(MainCreativeTab::initExternal);
         modEventBus.addListener(InitNetwork::init);
+        if (ResourceType.MANA.isModLoaded()) {
+            modEventBus.addListener((FMLLoadCompleteEvent event) -> event.enqueueWork(BotaniaCompat::registerCorporea));
+        }
         modEventBus.addListener(ChunkLoadingService.getInstance()::register);
         modEventBus.addListener(WirelessChunkLoader::register);
         modEventBus.addListener(EventPriority.HIGH, InitCapabilityProviders::markProxyableCapabilities);
@@ -176,7 +189,8 @@ public abstract class AppEngBase implements AppEng {
             }
         });
 
-        NeoForge.EVENT_BUS.addListener(SpawnTestTools::spawnWirelessTerminals);
+        // Not a method reference: IntelliJ would take the event for the stub of it in common/, which is no event
+        NeoForge.EVENT_BUS.addListener((SpawnExtraGridTestTools event) -> SpawnTestTools.spawnWirelessTerminals(event));
         NeoForge.EVENT_BUS.addListener(InitVillager::initTrades);
 
         modEventBus.addListener(Integrations::enqueueIMC);

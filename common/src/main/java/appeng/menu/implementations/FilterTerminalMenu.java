@@ -176,7 +176,7 @@ public class FilterTerminalMenu extends AEBaseMenu implements LinkStatusAwareMen
             GenericStack filter = null;
             // Right-clicking with a filled container sets the filter to its content
             if (action == InventoryAction.SPLIT_OR_PLACE_SINGLE) {
-                var emptying = ContainerItemStrategies.getEmptyingAction(carried);
+                var emptying = ContainerItemStrategies.getFilterAction(carried);
                 if (emptying != null && config.isAllowedIn(slot, emptying.what())) {
                     filter = new GenericStack(emptying.what(), 1);
                 }

@@ -25,6 +25,12 @@ class XpContainerStrategy extends ResourceContainerStrategy<SimpleKey.Xp> {
 
     @Nullable
     @Override
+    public GenericStack getFilterForEmpty(ItemStack stack) {
+        return null; // Empty bottles can hold other things
+    }
+
+    @Nullable
+    @Override
     public GenericStack getContainedStack(ItemStack stack) {
         if (stack.is(Items.EXPERIENCE_BOTTLE)) {
             return new GenericStack(ResourceType.XP.key(), POINTS_PER_BOTTLE);

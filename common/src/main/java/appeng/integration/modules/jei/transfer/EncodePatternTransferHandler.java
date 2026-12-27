@@ -28,6 +28,7 @@ import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
 import appeng.core.localization.ItemModText;
 import appeng.integration.modules.itemlists.EncodingHelper;
+import appeng.integration.modules.itemlists.ExtraPatternInputs;
 import appeng.integration.modules.itemlists.TransferHelper;
 import appeng.integration.modules.jei.JeiStackHelper;
 import appeng.menu.me.common.GridInventoryEntry;
@@ -81,7 +82,8 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu>
                                 .isIngredientVisible(VanillaTypes.ITEM_STACK, stack));
             } else {
                 EncodingHelper.encodeProcessingRecipe(menu,
-                        inputViews.stream().map(JeiStackHelper::toGenericStacks).toList(),
+                        ExtraPatternInputs.addTo(recipe,
+                                inputViews.stream().map(JeiStackHelper::toGenericStacks).toList()),
                         getOutputs(recipeSlots));
             }
             return null;

@@ -9,6 +9,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 
+import appeng.blockentity.misc.InscriberRecipes;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.recipes.handlers.InscriberProcessType;
@@ -25,14 +26,14 @@ class EmiInscriberRecipe extends BasicEmiRecipe {
         recipe = holder.value();
 
         if (!recipe.getTopOptional().isEmpty()) {
-            var top = EmiIngredient.of(recipe.getTopOptional());
+            var top = EmiIngredient.of(InscriberRecipes.getDisplayedPress(recipe, recipe.getTopOptional()));
             if (recipe.getProcessType() == InscriberProcessType.INSCRIBE) {
                 top.getEmiStacks().forEach(s -> s.setRemainder(s));
             }
             inputs.add(top);
         }
         if (!recipe.getBottomOptional().isEmpty()) {
-            var bottom = EmiIngredient.of(recipe.getBottomOptional());
+            var bottom = EmiIngredient.of(InscriberRecipes.getDisplayedPress(recipe, recipe.getBottomOptional()));
             if (recipe.getProcessType() == InscriberProcessType.INSCRIBE) {
                 bottom.getEmiStacks().forEach(s -> s.setRemainder(s));
             }
@@ -51,11 +52,11 @@ class EmiInscriberRecipe extends BasicEmiRecipe {
         widgets.addAnimatedTexture(background, 100, 19, 6, 18, 177, 0,
                 2000, false, true, false);
 
-        widgets.addSlot(EmiIngredient.of(recipe.getTopOptional()), 2, 2)
+        widgets.addSlot(EmiIngredient.of(InscriberRecipes.getDisplayedPress(recipe, recipe.getTopOptional())), 2, 2)
                 .drawBack(false);
         widgets.addSlot(EmiIngredient.of(recipe.getMiddleInput()), 26, 18)
                 .drawBack(false);
-        widgets.addSlot(EmiIngredient.of(recipe.getBottomOptional()), 2, 34)
+        widgets.addSlot(EmiIngredient.of(InscriberRecipes.getDisplayedPress(recipe, recipe.getBottomOptional())), 2, 34)
                 .drawBack(false);
         widgets.addSlot(EmiStack.of(recipe.getResultItem()), 76, 19)
                 .drawBack(false);

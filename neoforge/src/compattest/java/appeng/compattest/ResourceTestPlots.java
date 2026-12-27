@@ -123,6 +123,12 @@ public final class ResourceTestPlots {
     public static void resources(TestPlotCollection plots) {
         add(plots, ResourceType.SOURCE, new SourceJar(), true);
         add(plots, ResourceType.MANA, new Pool(), true);
+        plots.add("compat_soul_cell_keeps_contents", plot -> cellKeepsContents(plot, ResourceType.SOUL));
+        // They hold a fixed amount, however much is taken
+        plots.add("compat_source_import_creative",
+                plot -> importCreative(plot, ResourceType.SOURCE, BlockRegistry.CREATIVE_SOURCE_JAR.get()));
+        plots.add("compat_mana_import_creative",
+                plot -> importCreative(plot, ResourceType.MANA, BotaniaBlocks.creativePool));
         // Neo Vitae is not always there. Fluids have a storage bus of their own.
         if (ResourceType.BLOOD.isModLoaded()) {
             add(plots, ResourceType.BLOOD, new BloodTank(), false);
@@ -141,10 +147,21 @@ public final class ResourceTestPlots {
 
     private static void drive(PlotBuilder plot, ResourceType resource) {
         plot.creativeEnergyCell("1 -1 0");
-        plot.blockEntity(DRIVE, AEBlocks.DRIVE,
-                drive -> drive.getInternalInventory().addItems(ResourceCells.CELLS.stream()
-                        .filter(cell -> cell.resource() == resource)
-                        .findFirst().orElseThrow().cell().stack()));
+        plot.blockEntity(DRIVE, AEBlocks.DRIVE, drive -> {
+            // All of them, since blocks can pass as holding the resource of another mod
+            for (var cell : ResourceCells.CELLS) {
+                if (cell.resource() == resource || cell.resource().isModLoaded()) {
+                    var slot = cell.resource() == resource ? 0 : 1 + cell.resource().ordinal();
+                    drive.getInternalInventory().setItemDirect(slot, cell.cell().stack());
+                }
+            }
+        });
+    }
+
+    private static void onlyHas(PlotTestHelper helper, ResourceType resource) {
+        for (var entry : helper.getGrid(CABLE).getStorageService().getInventory().getAvailableStacks()) {
+            helper.assertEquals(CABLE, resource.key(), entry.getKey());
+        }
     }
 
     private static long stored(PlotTestHelper helper, ResourceType resource) {
@@ -172,6 +189,16 @@ public final class ResourceTestPlots {
         }).maxTicks(1000);
     }
 
+    private static void importCreative(PlotBuilder plot, ResourceType resource, Block block) {
+        drive(plot, resource);
+        plot.cable(CABLE).part(Direction.NORTH, AEParts.IMPORT_BUS);
+        plot.block(INPUT, block);
+        plot.test(helper -> {
+            helper.onEachTick(() -> onlyHas(helper, resource));
+            helper.succeedWhen(() -> helper.assertNetworkContains(CABLE, resource.key()));
+        });
+    }
+
     private static void storageBus(PlotBuilder plot, ResourceType resource, Container container) {
         plot.creativeEnergyCell("1 0 0");
         plot.cable(CABLE).part(Direction.NORTH, AEParts.STORAGE_BUS);
@@ -180,6 +207,7 @@ public final class ResourceTestPlots {
             container.set(helper, INPUT, AMOUNT);
             helper.startSequence()
                     .thenWaitUntil(() -> helper.assertNetworkContains(CABLE, resource.key()))
+                    .thenExecute(() -> onlyHas(helper, resource))
                     .thenExecute(() -> {
                         var storage = helper.getGrid(CABLE).getStorageService().getInventory();
                         var key = resource.key();

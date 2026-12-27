@@ -26,7 +26,9 @@ import net.minecraft.resources.ResourceLocation;
 
 import appeng.api.client.StorageCellModels;
 import appeng.api.storage.StorageCells;
+import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
+import appeng.items.storage.BulkCellItem;
 import appeng.me.cells.BasicCellHandler;
 import appeng.me.cells.CreativeCellHandler;
 
@@ -75,6 +77,7 @@ public final class InitStorageCells {
     public static void init() {
         StorageCells.addCellHandler(BasicCellHandler.INSTANCE);
         StorageCells.addCellHandler(CreativeCellHandler.INSTANCE);
+        StorageCells.addCellHandler(BulkCellItem.HANDLER);
 
         StorageCellModels.registerModel(AEItems.ITEM_CELL_1K, MODEL_CELL_ITEMS_1K);
         StorageCellModels.registerModel(AEItems.ITEM_CELL_4K, MODEL_CELL_ITEMS_4K);
@@ -86,28 +89,39 @@ public final class InitStorageCells {
         StorageCellModels.registerModel(AEItems.FLUID_CELL_16K, MODEL_CELL_FLUIDS_16K);
         StorageCellModels.registerModel(AEItems.FLUID_CELL_64K, MODEL_CELL_FLUIDS_64K);
         StorageCellModels.registerModel(AEItems.FLUID_CELL_256K, MODEL_CELL_FLUIDS_256K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_1K, MODEL_CELL_ITEMS_1K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_4K, MODEL_CELL_ITEMS_4K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_16K, MODEL_CELL_ITEMS_16K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_64K, MODEL_CELL_ITEMS_64K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_256K, MODEL_CELL_ITEMS_256K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_1K, MODEL_CELL_FLUIDS_1K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_4K, MODEL_CELL_FLUIDS_4K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_16K, MODEL_CELL_FLUIDS_16K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_64K, MODEL_CELL_FLUIDS_64K);
-        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_256K, MODEL_CELL_FLUIDS_256K);
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_1K,
+                AppEng.makeId("block/drive/cells/1k_typeless_item_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_4K,
+                AppEng.makeId("block/drive/cells/4k_typeless_item_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_16K,
+                AppEng.makeId("block/drive/cells/16k_typeless_item_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_64K,
+                AppEng.makeId("block/drive/cells/64k_typeless_item_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_ITEM_CELL_256K,
+                AppEng.makeId("block/drive/cells/256k_typeless_item_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_1K,
+                AppEng.makeId("block/drive/cells/1k_typeless_fluid_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_4K,
+                AppEng.makeId("block/drive/cells/4k_typeless_fluid_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_16K,
+                AppEng.makeId("block/drive/cells/16k_typeless_fluid_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_64K,
+                AppEng.makeId("block/drive/cells/64k_typeless_fluid_cell"));
+        StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_256K,
+                AppEng.makeId("block/drive/cells/256k_typeless_fluid_cell"));
         StorageCellModels.registerModel(AEItems.CREATIVE_CELL, MODEL_CELL_CREATIVE);
+        StorageCellModels.registerModel(AEItems.BULK_ITEM_CELL, AppEng.makeId("block/drive/cells/bulk_item_cell"));
 
-        // Placeholder: the tiers above 256k use the 256k drive models until they get their own
         for (var tier : AEItems.HIGH_TIERS) {
-            for (var cell : List.of(tier.itemCell(), tier.typelessItemCell())) {
-                StorageCellModels.registerModel(cell, MODEL_CELL_ITEMS_256K);
+            var prefix = "block/drive/cells/" + tier.tier().idSuffix();
+            StorageCellModels.registerModel(tier.typelessItemCell(), AppEng.makeId(prefix + "_typeless_item_cell"));
+            StorageCellModels.registerModel(tier.typelessFluidCell(), AppEng.makeId(prefix + "_typeless_fluid_cell"));
+            for (var cell : List.of(tier.itemCell(), tier.portableItemCell())) {
+                StorageCellModels.registerModel(cell, AppEng.makeId(prefix + "_item_cell"));
             }
-            for (var cell : List.of(tier.fluidCell(), tier.typelessFluidCell())) {
-                StorageCellModels.registerModel(cell, MODEL_CELL_FLUIDS_256K);
+            for (var cell : List.of(tier.fluidCell(), tier.portableFluidCell())) {
+                StorageCellModels.registerModel(cell, AppEng.makeId(prefix + "_fluid_cell"));
             }
-            StorageCellModels.registerModel(tier.portableItemCell(), MODEL_CELL_ITEMS_256K);
-            StorageCellModels.registerModel(tier.portableFluidCell(), MODEL_CELL_FLUIDS_256K);
         }
 
         StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL1K, MODEL_CELL_ITEMS_1K);

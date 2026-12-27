@@ -57,7 +57,8 @@ class CreativeCellInventory implements StorageCell {
     @Override
     public void getAvailableStacks(KeyCounter out) {
         for (AEKey key : this.configured) {
-            out.add(key, Integer.MAX_VALUE);
+            // No other cell can hold more. Totals stop at this value instead of overflowing.
+            out.add(key, Long.MAX_VALUE);
         }
     }
 

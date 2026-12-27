@@ -15,16 +15,16 @@
       "tag": "c:dusts/redstone"
     },
     "c": {
-      "item": "ae2:cell_component_16b"
+      "item": "minecraft:lapis_lazuli"
     },
     "d": {
-      "item": "minecraft:lapis_lazuli"
+      "item": "ae2:cell_component_16b"
     }
   },
   "pattern": [
     "aba",
-    "bcb",
-    "ddd"
+    "bdb",
+    "ccc"
   ],
   "result": {
     "count": 1,

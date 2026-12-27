@@ -25,7 +25,9 @@ public enum ResourceType {
     MANA("mana", "botania", "Mana", "Mana", 8000, 2000, 10000, 1_000_000L,
             () -> Items.LAPIS_LAZULI, () -> Items.LAPIS_LAZULI, SimpleKey.Mana::new, SimpleKey.Mana.class),
     BLOOD("blood", "neovitae", "Blood", "LP", 8000, 125, 1000, 10_000L,
-            () -> Items.REDSTONE, () -> Items.NETHER_WART, SimpleKey.Blood::new, SimpleKey.Blood.class);
+            () -> Items.REDSTONE, () -> Items.NETHER_WART, SimpleKey.Blood::new, SimpleKey.Blood.class),
+    SOUL("soul", "industrialforegoingsouls", "Soul", "Souls", 10, 10, 100, 1000L,
+            () -> Items.ECHO_SHARD, () -> Items.ECHO_SHARD, SimpleKey.Soul::new, SimpleKey.Soul.class);
 
     private final String id;
     @Nullable

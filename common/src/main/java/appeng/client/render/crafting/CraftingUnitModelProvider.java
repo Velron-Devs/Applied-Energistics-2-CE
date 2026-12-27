@@ -2,7 +2,10 @@ package appeng.client.render.crafting;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.function.Function;
 
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -23,11 +26,21 @@ public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider
     protected final static Material UNIT_BASE = texture("unit_base");
     protected final static Material LIGHT_BASE = texture("light_base");
     protected final static Material ACCELERATOR_LIGHT = texture("accelerator_light");
+    protected final static Material MEGA_ACCELERATOR_LIGHT = texture("mega_accelerator_light");
     protected final static Material STORAGE_1K_LIGHT = texture("1k_storage_light");
     protected final static Material STORAGE_4K_LIGHT = texture("4k_storage_light");
     protected final static Material STORAGE_16K_LIGHT = texture("16k_storage_light");
     protected final static Material STORAGE_64K_LIGHT = texture("64k_storage_light");
     protected final static Material STORAGE_256K_LIGHT = texture("256k_storage_light");
+    private static final Map<CraftingUnitType, Material> HIGH_STORAGE_LIGHTS = new EnumMap<>(CraftingUnitType.class);
+    static {
+        for (var type : CraftingUnitType.values()) {
+            if (type.getStorageBytes() > CraftingUnitType.STORAGE_256K.getStorageBytes()) {
+                var tier = type.name().substring("STORAGE_".length()).toLowerCase(Locale.ROOT);
+                HIGH_STORAGE_LIGHTS.put(type, texture(tier + "_storage_light"));
+            }
+        }
+    }
     protected final static Material MONITOR_BASE = texture("monitor_base");
     protected final static Material MONITOR_LIGHT_DARK = texture("monitor_light_dark");
     protected final static Material MONITOR_LIGHT_MEDIUM = texture("monitor_light_medium");
@@ -45,15 +58,16 @@ public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider
     public TextureAtlasSprite getLightMaterial(Function<Material, TextureAtlasSprite> textureGetter) {
         return switch (this.type) {
             case ACCELERATOR -> textureGetter.apply(ACCELERATOR_LIGHT);
+            case MEGA_ACCELERATOR -> textureGetter.apply(MEGA_ACCELERATOR_LIGHT);
             case STORAGE_1K -> textureGetter.apply(STORAGE_1K_LIGHT);
             case STORAGE_4K -> textureGetter.apply(STORAGE_4K_LIGHT);
             case STORAGE_16K -> textureGetter.apply(STORAGE_16K_LIGHT);
             case STORAGE_64K -> textureGetter.apply(STORAGE_64K_LIGHT);
             case STORAGE_256K -> textureGetter.apply(STORAGE_256K_LIGHT);
             default -> {
-                // Placeholder: the tiers above 256k reuse the 256k light
-                if (this.type.getStorageBytes() > 0) {
-                    yield textureGetter.apply(STORAGE_256K_LIGHT);
+                var light = HIGH_STORAGE_LIGHTS.get(this.type);
+                if (light != null) {
+                    yield textureGetter.apply(light);
                 }
                 throw new IllegalArgumentException(
                         "Crafting unit type " + this.type + " does not use a light texture.");

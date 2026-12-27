@@ -63,7 +63,7 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
                         AEBlocks.CRAFTING_STORAGE_4K.block(), AEBlocks.CRAFTING_STORAGE_16K.block(),
                         AEBlocks.CRAFTING_STORAGE_64K.block(), AEBlocks.CRAFTING_STORAGE_256K.block(),
                         AEBlocks.CRAFTING_MONITOR.block(), AEBlocks.CRAFTING_UNIT.block(),
-                        AEBlocks.CRAFTING_ACCELERATOR.block())
+                        AEBlocks.CRAFTING_ACCELERATOR.block(), AEBlocks.MEGA_CRAFTING_ACCELERATOR.block())
                 .addOptionalTag(ConventionTags.GLASS_BLOCK.location());
         for (var block : AEBlocks.HIGH_CRAFTING_STORAGE.values()) {
             tag(AETags.FACADE_BLOCK_WHITELIST).add(block.block());
@@ -168,6 +168,12 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
             for (var desiredTag : specialTags.getOrDefault(block, defaultTags)) {
                 tag(desiredTag).add(block.block());
             }
+        }
+
+        // These only exist if the mod they are for is there
+        for (var id : List.of("fluix_mana_pool", "me_source_jar", "source_acceptor", "soul_collector",
+                "soul_broadcast")) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(AppEng.makeId(id));
         }
 
     }

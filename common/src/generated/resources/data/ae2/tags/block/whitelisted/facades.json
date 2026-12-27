@@ -24,6 +24,7 @@
     "ae2:crafting_monitor",
     "ae2:crafting_unit",
     "ae2:crafting_accelerator",
+    "ae2:mega_crafting_accelerator",
     {
       "id": "#c:glass_blocks",
       "required": false

@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "ae2:remote_alchemy_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_crafting_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_deposit_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_feeding_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_magnet_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_pickup_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_pump_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_refill_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_restock_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_smelting_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_terminal_upgrade",
+      "required": false
+    },
+    {
+      "id": "ae2:remote_xp_pump_upgrade",
+      "required": false
+    }
+  ]
+}

@@ -8,6 +8,8 @@ categories:
 - machines
 item_ids:
 - ae2:inscriber
+- ae2:advanced_inscriber
+- ae2:mega_advanced_inscriber
 ---
 
 # El prensador
@@ -89,3 +91,19 @@ El prensador admite las siguientes [mejoras](upgrade_cards.md):
 ## Receta
 
 <RecipeFor id="inscriber" />
+
+# Prensadores avanzados
+
+<Row>
+  <BlockImage id="advanced_inscriber" scale="4" />
+
+  <BlockImage id="mega_advanced_inscriber" scale="4" />
+</Row>
+
+El <ItemLink id="advanced_inscriber" /> trabaja más rápido, y sus prensas se pueden bloquear para que la automatización
+no las saque. El <ItemLink id="mega_advanced_inscriber" /> hace 4 trabajos a la vez, que se recorren con los botones de
+la izquierda. Los materiales que entran en un trabajo se reparten con los demás que tienen las mismas prensas.
+
+<RecipeFor id="advanced_inscriber" />
+
+<RecipeFor id="mega_advanced_inscriber" />

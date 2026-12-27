@@ -53,6 +53,7 @@ import appeng.api.upgrades.IUpgradeInventory;
 import appeng.core.AEConfig;
 import appeng.core.definitions.AEItems;
 import appeng.items.storage.BasicStorageCell;
+import appeng.resourcecells.SimpleKeyType;
 import appeng.util.ConfigInventory;
 import appeng.util.SaturatingMath;
 import appeng.util.prioritylist.FuzzyPriorityList;
@@ -188,11 +189,18 @@ public class BasicCellInventory implements StorageCell {
             i.set(AEComponents.STORAGE_CELL_UUID, id);
         }
         storage.setContent(id, stacks);
+        i.set(AEComponents.STORAGE_CELL_SUMMARY, summarize(stacks, itemCount));
+    }
+
+    /**
+     * What the item of a typeless cell shows about its content on the client.
+     */
+    public static CellContentSummary summarize(List<GenericStack> stacks, long itemCount) {
         var top = stacks.stream()
                 .sorted(Comparator.comparingLong(GenericStack::amount).reversed())
                 .limit(SUMMARY_STACKS)
                 .toList();
-        i.set(AEComponents.STORAGE_CELL_SUMMARY, new CellContentSummary(itemCount, stacks.size(), top));
+        return new CellContentSummary(itemCount, stacks.size(), top);
     }
 
     public IncludeExclude getPartitionListMode() {
@@ -376,6 +384,14 @@ public class BasicCellInventory implements StorageCell {
         return typeless;
     }
 
+    /**
+     * False if counting types means nothing: typeless cells take any number of them, and resources such as energy or
+     * mana are a single one.
+     */
+    public boolean hasTypeLimit() {
+        return !typeless && !(keyType instanceof SimpleKeyType);
+    }
+
     public long getTotalItemTypes() {
         return this.maxItemTypes;
     }
@@ -442,7 +458,7 @@ public class BasicCellInventory implements StorageCell {
             return CellState.NOT_EMPTY;
         }
         if (this.getRemainingItemCount() > 0) {
-            return CellState.TYPES_FULL;
+            return keyType instanceof SimpleKeyType ? CellState.NOT_EMPTY : CellState.TYPES_FULL;
         }
         return CellState.FULL;
     }

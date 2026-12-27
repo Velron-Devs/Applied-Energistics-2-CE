@@ -51,6 +51,7 @@ public final class AE2LanguageOrder {
         ORDER.section("processors", "Inscriber presses, printed circuits and processors");
         ORDER.group(
                 "item.ae2.silicon_press",
+                "item.ae2.universal_press",
                 "item.ae2.logic_processor_press",
                 "item.ae2.calculation_processor_press",
                 "item.ae2.engineering_processor_press",
@@ -181,6 +182,8 @@ public final class AE2LanguageOrder {
         ORDER.group(
                 "item.ae2.cable_energy_acceptor",
                 "item.ae2.cable_interface",
+                "item.ae2.cable_mega_interface",
+                "item.ae2.cable_mega_pattern_provider",
                 "item.ae2.cable_pattern_provider");
         ORDER.group(
                 "item.ae2.import_bus",
@@ -211,7 +214,10 @@ public final class AE2LanguageOrder {
                 "item.ae2.fluid_p2p_tunnel",
                 "item.ae2.fe_p2p_tunnel",
                 "item.ae2.redstone_p2p_tunnel",
-                "item.ae2.light_p2p_tunnel");
+                "item.ae2.light_p2p_tunnel",
+                "item.ae2.mana_p2p_tunnel",
+                "item.ae2.source_p2p_tunnel",
+                "item.ae2.spell_p2p_tunnel");
         ORDER.group(
                 "item.ae2.filter_terminal",
                 "item.ae2.drive_terminal");
@@ -223,6 +229,8 @@ public final class AE2LanguageOrder {
                 "block.ae2.chest",
                 "block.ae2.interface",
                 "block.ae2.pattern_provider",
+                "block.ae2.mega_interface",
+                "block.ae2.mega_pattern_provider",
                 "block.ae2.io_port",
                 "block.ae2.wireless_access_point");
         ORDER.group(
@@ -234,8 +242,19 @@ public final class AE2LanguageOrder {
                 "block.ae2.spatial_anchor");
         ORDER.group(
                 "block.ae2.energy_acceptor",
+                "block.ae2.source_acceptor",
+                "item.ae2.cable_source_acceptor",
+                "block.ae2.fluix_mana_pool",
+                "block.ae2.me_source_jar",
+                "block.ae2.soul_collector",
+                "block.ae2.soul_broadcast",
+                "item.ae2.range_card",
+                "item.ae2.soul_card",
+                "item.ae2.ender_star",
+                "item.ae2.broadcast_connect_tool",
                 "block.ae2.energy_cell",
                 "block.ae2.dense_energy_cell",
+                "block.ae2.mega_energy_cell",
                 "block.ae2.creative_energy_cell",
                 "block.ae2.vibration_chamber",
                 "block.ae2.crystal_resonance_generator");
@@ -246,6 +265,7 @@ public final class AE2LanguageOrder {
         ORDER.group(
                 "block.ae2.crafting_unit",
                 "block.ae2.crafting_accelerator",
+                "block.ae2.mega_crafting_accelerator",
                 "block.ae2.crafting_monitor",
                 "block.ae2.matrix_frame");
         ORDER.group(
@@ -259,6 +279,11 @@ public final class AE2LanguageOrder {
         ORDER.section("machines", "Machines");
         ORDER.group(
                 "block.ae2.inscriber",
+                "block.ae2.advanced_inscriber",
+                "block.ae2.mega_advanced_inscriber",
+                "block.ae2.mega_molecular_assembler",
+                "block.ae2.crystal_growth_chamber",
+                "block.ae2.mega_crystal_growth_chamber",
                 "block.ae2.charger",
                 "block.ae2.crank",
                 "block.ae2.molecular_assembler",
@@ -308,6 +333,7 @@ public final class AE2LanguageOrder {
                 "item.ae2.spatial_storage_cell_128");
         ORDER.group(
                 "item.ae2.creative_storage_cell",
+                "item.ae2.creative_mana_storage_cell",
                 "item.ae2.view_cell");
         ORDER.group(tiers("item.ae2.cell_component_%s", LARGE_TIERS));
         ORDER.group(tiers("item.ae2.item_storage_cell_%s", LARGE_TIERS));
@@ -321,12 +347,16 @@ public final class AE2LanguageOrder {
                 "item.ae2.xp_cell_housing",
                 "item.ae2.mana_cell_housing",
                 "item.ae2.source_cell_housing",
-                "item.ae2.blood_cell_housing");
+                "item.ae2.blood_cell_housing",
+                "item.ae2.soul_cell_housing");
         ORDER.group(tiers("item.ae2.energy_storage_cell_%s", ALL_TIERS));
         ORDER.group(tiers("item.ae2.xp_storage_cell_%s", ALL_TIERS));
         ORDER.group(tiers("item.ae2.mana_storage_cell_%s", ALL_TIERS));
         ORDER.group(tiers("item.ae2.source_storage_cell_%s", ALL_TIERS));
         ORDER.group(tiers("item.ae2.blood_storage_cell_%s", ALL_TIERS));
+        ORDER.group(tiers("item.ae2.soul_storage_cell_%s", ALL_TIERS));
+        ORDER.group(tiers("item.ae2.portable_mana_cell_%s", ALL_TIERS));
+        ORDER.group(tiers("item.ae2.portable_source_cell_%s", ALL_TIERS));
 
         ORDER.section("cards", "Upgrade cards");
         ORDER.group(
@@ -341,7 +371,15 @@ public final class AE2LanguageOrder {
                 "item.ae2.inverter_card",
                 "item.ae2.crafting_card",
                 "item.ae2.equal_distribution_card",
-                "item.ae2.energy_card");
+                "item.ae2.energy_card",
+                "item.ae2.greater_energy_card",
+                "item.ae2.mega_upgrade",
+                "item.ae2.bulk_cell_component",
+                "item.ae2.bulk_item_cell",
+                "item.ae2.compression_card",
+                "item.ae2.decompression_module",
+                "item.ae2.cell_dock",
+                "item.ae2.portable_cell_workbench");
         ORDER.group(
                 "item.ae2.infinite_range_card",
                 "item.ae2.dimensional_card",
@@ -626,6 +664,42 @@ public final class AE2LanguageOrder {
                 "gui.ae2.StorageBusFluids");
         ORDER.group(
                 "gui.ae2.Inscriber",
+                "gui.ae2.SlotBuddingBest",
+                "gui.ae2.SlotBase",
+                "gui.ae2.SlotBaseHint",
+                "gui.ae2.SlotCatalyst",
+                "gui.ae2.SlotCatalystHint",
+                "gui.ae2.DamagedRecycle",
+                "gui.ae2.DamagedKeep",
+                "gui.ae2.DamagedConsume",
+                "gui.ae2.ChargeOutput",
+                "gui.ae2.ChargeOutputOn",
+                "gui.ae2.ChargeOutputOff",
+                "gui.ae2.RefillCatalyst",
+                "gui.ae2.RefillCatalystOn",
+                "gui.ae2.RefillCatalystOff",
+                "gui.ae2.InscribingJob",
+                "gui.ae2.NextInscribingJob",
+                "gui.ae2.PreviousInscribingJob",
+                "gui.ae2.BulkCellAmount",
+                "gui.ae2.BulkCellMismatch",
+                "gui.ae2.BulkCellPartition",
+                "gui.ae2.BulkCellNotPartitioned",
+                "gui.ae2.BulkCellRemaining",
+                "gui.ae2.BulkCellCutoff",
+                "gui.ae2.BulkCellCutoffButton",
+                "gui.ae2.CraftingJob",
+                "gui.ae2.NextCraftingJob",
+                "gui.ae2.PreviousCraftingJob",
+                "gui.ae2.UpgradeTitle",
+                "gui.ae2.UpgradeHint",
+                "gui.ae2.UpgradeEmptyFirst",
+                "gui.ae2.TopPressLocked",
+                "gui.ae2.TopPressUnlocked",
+                "gui.ae2.BottomPressLocked",
+                "gui.ae2.BottomPressUnlocked",
+                "gui.ae2.PressLockedHint",
+                "gui.ae2.PressUnlockedHint",
                 "gui.ae2.MolecularAssembler",
                 "gui.ae2.Condenser",
                 "gui.ae2.VibrationChamber",
@@ -1085,6 +1159,32 @@ public final class AE2LanguageOrder {
                 "gui.ae2.resource.MANA",
                 "gui.ae2.resource.SOURCE",
                 "gui.ae2.resource.BLOOD",
+                "gui.ae2.resource.SOUL",
+                "gui.ae2.soul.BroadcastTarget",
+                "gui.ae2.soul.BroadcastDimension",
+                "gui.ae2.soul.BroadcastSelected",
+                "gui.ae2.soul.BroadcastCleared",
+                "gui.ae2.soul.BroadcastNeeded",
+                "gui.ae2.soul.BroadcastMissing",
+                "gui.ae2.soul.BroadcastOtherDimension",
+                "gui.ae2.soul.MachineConnected",
+                "gui.ae2.soul.MachineDisconnected",
+                "gui.ae2.soul.MachineTaken",
+                "gui.ae2.soul.MachineOutOfRange",
+                "gui.ae2.soul.MachineCannotAccelerate",
+                "gui.ae2.soul.BroadcastLinkedMachines",
+                "gui.ae2.soul.BroadcastRange",
+                "gui.ae2.soul.BroadcastSoulCost",
+                "gui.ae2.soul.BroadcastMachineList",
+                "gui.ae2.soul.BroadcastMachineUnloaded",
+                "gui.ae2.soul.BroadcastMachineDistance",
+                "gui.ae2.soul.BroadcastMachineHighlightHint",
+                "gui.ae2.soul.BroadcastMachineUnlinkHint",
+                "gui.ae2.soul.CollectorLasers",
+                "gui.ae2.soul.CollectorRange",
+                "gui.ae2.soul.CollectorCollected",
+                "gui.ae2.soul.SoulCardMultiplier",
+                "gui.ae2.soul.SoulCardHint",
                 "gui.ae2.resource.XP_CELL_HINT");
 
         ORDER.section("gui.network", "GUI: network, energy, wireless and spatial IO");
@@ -1271,6 +1371,10 @@ public final class AE2LanguageOrder {
                 "chat.ae2.WirelessBridgeNotPowered",
                 "chat.ae2.WirelessNetworkMismatch",
                 "chat.ae2.WirelessMagnetOff",
+                "chat.ae2.TypelessCellHoldOne",
+                "chat.ae2.TypelessCellId",
+                "chat.ae2.TypelessCellIdUnknown",
+                "chat.ae2.TypelessCellRecovered",
                 "chat.ae2.WirelessMagnetInventory",
                 "chat.ae2.WirelessMagnetNetwork",
                 "chat.ae2.WirelessMagnetPickupOnly",
@@ -1355,6 +1459,7 @@ public final class AE2LanguageOrder {
         ORDER.group(
                 "ae2.emi_integration.category_charger",
                 "ae2.emi_integration.category_condenser",
+                "ae2.emi_integration.category_crystal_growth",
                 "ae2.emi_integration.category_entropy_manipulator",
                 "ae2.emi_integration.category_inscriber");
         ORDER.group(
@@ -1530,7 +1635,10 @@ public final class AE2LanguageOrder {
                 "tag.item.ae2.p2p_attunements.item_p2p_tunnel",
                 "tag.item.ae2.p2p_attunements.fluid_p2p_tunnel",
                 "tag.item.ae2.p2p_attunements.fe_p2p_tunnel",
+                "tag.item.ae2.p2p_attunements.mana_p2p_tunnel",
                 "tag.item.ae2.p2p_attunements.redstone_p2p_tunnel",
+                "tag.item.ae2.p2p_attunements.source_p2p_tunnel",
+                "tag.item.ae2.p2p_attunements.spell_p2p_tunnel",
                 "tag.item.ae2.p2p_attunements.light_p2p_tunnel");
         ORDER.group(
                 "tag.item.ae2.blacklisted.annihilation_plane",

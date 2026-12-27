@@ -8,6 +8,8 @@ categories:
 - machines
 item_ids:
 - ae2:inscriber
+- ae2:advanced_inscriber
+- ae2:mega_advanced_inscriber
 ---
 
 # The Inscriber
@@ -81,3 +83,19 @@ The inscriber supports the following [upgrades](upgrade_cards.md):
 ## Recipe
 
 <RecipeFor id="inscriber" />
+
+# Advanced Inscribers
+
+<Row>
+  <BlockImage id="advanced_inscriber" scale="4" />
+
+  <BlockImage id="mega_advanced_inscriber" scale="4" />
+</Row>
+
+The <ItemLink id="advanced_inscriber" /> works faster, and its presses can be locked so that automation does not take
+them out. The <ItemLink id="mega_advanced_inscriber" /> does 4 jobs at once, which the buttons on the left go through.
+Materials that are put into one job are shared with the others that have the same presses.
+
+<RecipeFor id="advanced_inscriber" />
+
+<RecipeFor id="mega_advanced_inscriber" />

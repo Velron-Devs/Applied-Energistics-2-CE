@@ -24,6 +24,12 @@ dependencies {
             attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'common')
         }
     }
+    // The tests do not inherit compileOnly.
+    testCompileOnly(project(':common')) {
+        attributes {
+            attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'common')
+        }
+    }
     commonJava project(path: ':common', configuration: 'commonJava')
     commonResources project(path: ':common', configuration: 'commonResources')
 }

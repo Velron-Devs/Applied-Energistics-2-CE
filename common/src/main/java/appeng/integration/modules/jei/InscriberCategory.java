@@ -11,6 +11,7 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
 
+import appeng.blockentity.misc.InscriberRecipes;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.integration.modules.emi.EmiText;
@@ -34,9 +35,10 @@ class InscriberCategory extends AbstractCategory<RecipeHolder<InscriberRecipe>> 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<InscriberRecipe> holder, IFocusGroup focuses) {
         var recipe = holder.value();
-        builder.addInputSlot(3, 3).addIngredients(recipe.getTopOptional());
+        builder.addInputSlot(3, 3).addIngredients(InscriberRecipes.getDisplayedPress(recipe, recipe.getTopOptional()));
         builder.addInputSlot(27, 19).addIngredients(recipe.getMiddleInput());
-        builder.addInputSlot(3, 35).addIngredients(recipe.getBottomOptional());
+        builder.addInputSlot(3, 35)
+                .addIngredients(InscriberRecipes.getDisplayedPress(recipe, recipe.getBottomOptional()));
         builder.addOutputSlot(77, 20).addItemStack(recipe.getResultItem());
     }
 

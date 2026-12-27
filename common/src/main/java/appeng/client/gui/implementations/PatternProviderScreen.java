@@ -18,22 +18,29 @@
 
 package appeng.client.gui.implementations;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 import appeng.api.config.LockCraftingMode;
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
+import appeng.api.upgrades.Upgrades;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.Icon;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.ToggleButton;
+import appeng.client.gui.widgets.UpgradesPanel;
 import appeng.core.localization.GuiText;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.ConfigButtonPacket;
+import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.PatternProviderMenu;
+import appeng.platform.LoaderInfo;
 import appeng.platform.network.PacketDistributor;
 
 public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBaseScreen<C> {
@@ -63,6 +70,12 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
 
         this.lockReason = new PatternProviderLockReason(this);
         widgets.add("lockReason", this.lockReason);
+
+        // Applied Flux adds a panel of its own, which shows all upgrade slots
+        if (menu.getProviderUpgrades().size() > 0 && !LoaderInfo.isModLoaded("appflux")) {
+            widgets.add("upgrades", new UpgradesPanel(menu.getSlots(SlotSemantics.UPGRADE),
+                    this::getCompatibleUpgrades));
+        }
     }
 
     @Override
@@ -73,6 +86,13 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
         this.blockingModeButton.set(this.menu.getBlockingMode());
         this.lockCraftingModeButton.set(this.menu.getLockCraftingMode());
         this.showInPatternAccessTerminalButton.setState(this.menu.getShowInAccessTerminal() == YesNo.YES);
+    }
+
+    private List<Component> getCompatibleUpgrades() {
+        var list = new ArrayList<Component>();
+        list.add(GuiText.CompatibleUpgrades.text());
+        list.addAll(Upgrades.getTooltipLinesForMachine(menu.getProviderUpgrades().getUpgradableItem()));
+        return list;
     }
 
     private void selectNextPatternProviderMode() {

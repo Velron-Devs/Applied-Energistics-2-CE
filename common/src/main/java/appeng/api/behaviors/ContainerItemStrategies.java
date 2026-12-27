@@ -93,6 +93,26 @@ public class ContainerItemStrategies {
         return new EmptyingAction(description, contents.what(), contents.amount());
     }
 
+    /**
+     * Like {@link #getEmptyingAction}, for setting filters: a container that can only hold one thing also works while
+     * it is empty.
+     */
+    @Nullable
+    public static EmptyingAction getFilterAction(ItemStack stack) {
+        var action = getEmptyingAction(stack);
+        if (action != null || stack.isEmpty()) {
+            return action;
+        }
+        for (var keyType : AEKeyTypes.getAll()) {
+            var strategy = strategies.getMap().get(keyType);
+            var filter = strategy == null ? null : strategy.getFilterForEmpty(stack);
+            if (filter != null) {
+                return new EmptyingAction(filter.what().getDisplayName(), filter.what(), filter.amount());
+            }
+        }
+        return null;
+    }
+
     public static ContainerItemContext findCarriedContextForKey(@Nullable AEKey key, Player player,
             AbstractContainerMenu menu) {
         return findCarriedContext(key == null ? null : key.getType(), player, menu);

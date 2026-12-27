@@ -254,8 +254,10 @@ public class DriveTerminalMenu extends AEBaseMenu implements LinkStatusAwareMenu
                 if (cell instanceof BasicCellInventory basic) {
                     usedBytes = basic.getUsedBytes();
                     totalBytes = basic.getTotalBytes();
-                    usedTypes = basic.getStoredItemTypes();
-                    totalTypes = basic.getTotalItemTypes();
+                    if (basic.hasTypeLimit()) {
+                        usedTypes = basic.getStoredItemTypes();
+                        totalTypes = basic.getTotalItemTypes();
+                    }
                 }
                 var state = cell != null ? cell.getStatus() : CellState.ABSENT;
 

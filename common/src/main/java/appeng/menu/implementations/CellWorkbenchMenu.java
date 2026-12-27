@@ -43,7 +43,10 @@ import appeng.api.storage.StorageCells;
 import appeng.api.storage.cells.ICellWorkbenchItem;
 import appeng.api.util.IConfigManager;
 import appeng.blockentity.misc.CellWorkbenchBlockEntity;
+import appeng.helpers.ICellWorkbenchHost;
 import appeng.helpers.externalstorage.GenericStackInv;
+import appeng.items.contents.PortableCellWorkbenchMenuHost;
+import appeng.me.cells.bulk.BulkCellInventory;
 import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.GuiSync;
 import appeng.menu.slot.CellPartitionSlot;
@@ -56,27 +59,40 @@ import appeng.util.inv.SupplierInternalInventory;
 /**
  * @see appeng.client.gui.implementations.CellWorkbenchScreen
  */
-public class CellWorkbenchMenu extends UpgradeableMenu<CellWorkbenchBlockEntity> implements IPartitionSlotHost {
+public class CellWorkbenchMenu extends UpgradeableMenu<ICellWorkbenchHost> implements IPartitionSlotHost {
 
     public static final String ACTION_NEXT_COPYMODE = "nextCopyMode";
     public static final String ACTION_PARTITION = "partition";
     public static final String ACTION_CLEAR = "clear";
     public static final String ACTION_SET_FUZZY_MODE = "setFuzzyMode";
+    public static final String ACTION_CYCLE_COMPRESSION_CUTOFF = "cycleCompressionCutoff";
 
     public static final MenuType<CellWorkbenchMenu> TYPE = MenuTypeBuilder
-            .create(CellWorkbenchMenu::new, CellWorkbenchBlockEntity.class)
+            .create((id, inv, host) -> new CellWorkbenchMenu(id, inv, host), CellWorkbenchBlockEntity.class)
             .build("cellworkbench");
+    public static final MenuType<CellWorkbenchMenu> PORTABLE_TYPE = MenuTypeBuilder
+            .create((id, inv, host) -> new CellWorkbenchMenu(id, inv, host), PortableCellWorkbenchMenuHost.class)
+            .build("portable_cell_workbench");
 
     @GuiSync(2)
     public CopyMode copyMode = CopyMode.CLEAR_ON_REMOVE;
 
     public CellWorkbenchMenu(int id, Inventory ip, CellWorkbenchBlockEntity te) {
-        super(TYPE, id, ip, te);
+        this(TYPE, id, ip, te);
+    }
+
+    public CellWorkbenchMenu(int id, Inventory ip, PortableCellWorkbenchMenuHost host) {
+        this(PORTABLE_TYPE, id, ip, host);
+    }
+
+    private CellWorkbenchMenu(MenuType<?> type, int id, Inventory ip, ICellWorkbenchHost host) {
+        super(type, id, ip, host);
 
         registerClientAction(ACTION_NEXT_COPYMODE, this::nextWorkBenchCopyMode);
         registerClientAction(ACTION_PARTITION, this::partition);
         registerClientAction(ACTION_CLEAR, this::clear);
         registerClientAction(ACTION_SET_FUZZY_MODE, FuzzyMode.class, this::setCellFuzzyMode);
+        registerClientAction(ACTION_CYCLE_COMPRESSION_CUTOFF, Boolean.class, this::cycleCompressionCutoff);
     }
 
     public void setCellFuzzyMode(FuzzyMode fuzzyMode) {
@@ -88,7 +104,20 @@ public class CellWorkbenchMenu extends UpgradeableMenu<CellWorkbenchBlockEntity>
         var cwi = getHost().getCell();
         if (cwi != null) {
             cwi.setFuzzyMode(getWorkbenchItem(), fuzzyMode);
+            getHost().saveChanges();
         }
+    }
+
+    /**
+     * @see BulkCellInventory#cycleCutoff
+     */
+    public void cycleCompressionCutoff(boolean backwards) {
+        if (isClientSide()) {
+            sendClientAction(ACTION_CYCLE_COMPRESSION_CUTOFF, backwards);
+            return;
+        }
+        BulkCellInventory.cycleCutoff(getWorkbenchItem(), backwards);
+        getHost().saveChanges();
     }
 
     public void nextWorkBenchCopyMode() {

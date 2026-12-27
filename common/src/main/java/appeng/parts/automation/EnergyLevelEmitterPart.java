@@ -41,10 +41,10 @@ public class EnergyLevelEmitterPart extends AbstractLevelEmitterPart {
 
     @PartModels
     public static final ResourceLocation MODEL_BASE_OFF = AppEng.makeId(
-            "part/level_emitter_base_off");
+            "part/energy_level_emitter_base_off");
     @PartModels
     public static final ResourceLocation MODEL_BASE_ON = AppEng.makeId(
-            "part/level_emitter_base_on");
+            "part/energy_level_emitter_base_on");
     @PartModels
     public static final ResourceLocation MODEL_STATUS_OFF = AppEng.makeId(
             "part/level_emitter_status_off");

@@ -13,6 +13,9 @@ item_ids:
 - ae2:fluid_p2p_tunnel
 - ae2:fe_p2p_tunnel
 - ae2:light_p2p_tunnel
+- ae2:mana_p2p_tunnel
+- ae2:source_p2p_tunnel
+- ae2:spell_p2p_tunnel
 ---
 
 # Túneles punto a punto
@@ -74,10 +77,16 @@ obtienen haciendo clic derecho en otros túneles punto a punto con ciertos objet
 - Los túneles punto a punto de fluidos se eligen haciendo clic derecho con una cubeta o una botella.
 - Los túneles punto a punto de energía se eligen haciendo clic derecho con casi cualquier objeto que contenga energía.
 - Los túneles punto a punto de luz se eligen haciendo clic derecho con una antorcha o piedra luminosa
+- Los túneles punto a punto de maná se eligen haciendo clic derecho con un pétalo, si Botania Revived está instalado.
+- Los túneles punto a punto de Source y de hechizos se eligen haciendo clic derecho con una gema fuente o con un libro de
+  hechizos, si Ars Nouveau está instalado.
 
 Algunos tipos de túnel tienen peculiaridades. Por ejemplo, los canales de los túneles punto a punto ME no pueden pasar
 por otros túneles punto a punto ME, y los túneles punto a punto de energía cobran indirectamente un impuesto del 2.5%
 sobre la FE que pasa por ellos, al aumentar su consumo de [energía](../ae2-mechanics/energy.md).
+
+La entrada de un túnel punto a punto de maná también saca el maná de la pila a la que apunta, porque las pilas no lo
+empujan. Un hechizo que golpea la entrada de un túnel punto a punto de hechizos sigue su vuelo desde una de las salidas.
 
 ## El uso más habitual del punto a punto
 

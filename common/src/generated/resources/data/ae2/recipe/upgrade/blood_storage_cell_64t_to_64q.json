@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "ae2:storage_cell_upgrade",
+  "input_cell": "ae2:blood_storage_cell_64t",
+  "input_component": "ae2:cell_component_64q",
+  "result_cell": "ae2:blood_storage_cell_64q",
+  "result_component": "ae2:cell_component_64t"
+}

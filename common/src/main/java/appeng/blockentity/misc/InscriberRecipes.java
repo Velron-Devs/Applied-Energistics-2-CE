@@ -18,6 +18,9 @@
 
 package appeng.blockentity.misc;
 
+import java.util.Arrays;
+import java.util.stream.Stream;
+
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.component.DataComponents;
@@ -66,8 +69,10 @@ public final class InscriberRecipes {
         for (var holder : getRecipes(level)) {
             var recipe = holder.value();
             // The recipe can be flipped at will
-            final boolean matchA = recipe.getTopOptional().test(plateA) && recipe.getBottomOptional().test(plateB);
-            final boolean matchB = recipe.getTopOptional().test(plateB) && recipe.getBottomOptional().test(plateA);
+            final boolean matchA = testPress(recipe, recipe.getTopOptional(), plateA)
+                    && testPress(recipe, recipe.getBottomOptional(), plateB);
+            final boolean matchB = testPress(recipe, recipe.getTopOptional(), plateB)
+                    && testPress(recipe, recipe.getBottomOptional(), plateA);
 
             if ((matchA || matchB) && recipe.getMiddleInput().test(input)) {
                 return recipe;
@@ -121,8 +126,10 @@ public final class InscriberRecipes {
     public static boolean isValidOptionalIngredientCombination(Level level, ItemStack pressA, ItemStack pressB) {
         for (var holder : getRecipes(level)) {
             var recipe = holder.value();
-            if (recipe.getTopOptional().test(pressA) && recipe.getBottomOptional().test(pressB)
-                    || recipe.getTopOptional().test(pressB) && recipe.getBottomOptional().test(pressA)) {
+            if (testPress(recipe, recipe.getTopOptional(), pressA)
+                    && testPress(recipe, recipe.getBottomOptional(), pressB)
+                    || testPress(recipe, recipe.getTopOptional(), pressB)
+                            && testPress(recipe, recipe.getBottomOptional(), pressA)) {
                 return true;
             }
         }
@@ -137,7 +144,7 @@ public final class InscriberRecipes {
     public static boolean isValidOptionalIngredient(Level level, ItemStack is) {
         for (var holder : getRecipes(level)) {
             var recipe = holder.value();
-            if (recipe.getTopOptional().test(is) || recipe.getBottomOptional().test(is)) {
+            if (testPress(recipe, recipe.getTopOptional(), is) || testPress(recipe, recipe.getBottomOptional(), is)) {
                 return true;
             }
         }
@@ -145,4 +152,74 @@ public final class InscriberRecipes {
         return false;
     }
 
+    /**
+     * Checks whether a stack may go into a slot of an inscriber, which is if there is a recipe that has it there
+     * together with what the other slots already hold.
+     *
+     * @param slot 0 for the top press, 1 for the bottom press, 2 for the input.
+     */
+    public static boolean acceptsPart(Level level, ItemStack top, ItemStack middle, ItemStack bottom, ItemStack stack,
+            int slot) {
+        if (slot == 2) {
+            if (AEItems.NAME_PRESS.is(top) || AEItems.NAME_PRESS.is(bottom)) {
+                // can always rename anything
+                return true;
+            }
+            middle = stack;
+        } else {
+            if (AEItems.NAME_PRESS.is(stack)) {
+                return true;
+            }
+            if (slot == 0) {
+                top = stack;
+            } else {
+                bottom = stack;
+            }
+        }
+
+        for (var holder : getRecipes(level)) {
+            var recipe = holder.value();
+            if (!middle.isEmpty() && !recipe.getMiddleInput().test(middle)) {
+                continue;
+            }
+
+            var topPress = recipe.getTopOptional();
+            var bottomPress = recipe.getBottomOptional();
+            if (bottom.isEmpty() || top.isEmpty()) {
+                var press = bottom.isEmpty() ? top : bottom;
+                if (press.isEmpty() || testPress(recipe, topPress, press) || testPress(recipe, bottomPress, press)) {
+                    return true;
+                }
+            } else if (testPress(recipe, topPress, top) && testPress(recipe, bottomPress, bottom)
+                    || testPress(recipe, bottomPress, top) && testPress(recipe, topPress, bottom)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * The universal press takes the place of any press, whichever mod it is from. Inscribing never uses up its presses,
+     * so everything that goes into their slots is one. It doesn't work in pressing recipes, as a name press, or to copy
+     * another press, since it wouldn't be clear which.
+     */
+    private static boolean testPress(InscriberRecipe recipe, Ingredient press, ItemStack stack) {
+        return press.test(stack) || AEItems.UNIVERSAL_PRESS.is(stack) && isUniversalPressAllowed(recipe, press);
+    }
+
+    /**
+     * The items to show for a press in a recipe viewer.
+     */
+    public static Ingredient getDisplayedPress(InscriberRecipe recipe, Ingredient press) {
+        if (!isUniversalPressAllowed(recipe, press)) {
+            return press;
+        }
+        return Ingredient
+                .of(Stream.concat(Arrays.stream(press.getItems()), Stream.of(AEItems.UNIVERSAL_PRESS.stack())));
+    }
+
+    private static boolean isUniversalPressAllowed(InscriberRecipe recipe, Ingredient press) {
+        return recipe.getProcessType() == InscriberProcessType.INSCRIBE && !press.isEmpty()
+                && !press.test(recipe.getResultItem()) && !press.test(AEItems.NAME_PRESS.stack());
+    }
 }

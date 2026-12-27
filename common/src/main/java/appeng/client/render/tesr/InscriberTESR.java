@@ -54,7 +54,7 @@ public final class InscriberTESR implements BlockEntityRenderer<InscriberBlockEn
 
     private static final float ITEM_RENDER_SCALE = 1.0f / 1.2f;
 
-    private static final Material TEXTURE_INSIDE = new Material(InventoryMenu.BLOCK_ATLAS,
+    static final Material TEXTURE_INSIDE = new Material(InventoryMenu.BLOCK_ATLAS,
             AppEng.makeId("block/inscriber_inside"));
 
     public InscriberTESR(BlockEntityRendererProvider.Context context) {
@@ -99,17 +99,74 @@ public final class InscriberTESR implements BlockEntityRenderer<InscriberBlockEn
         float press = 0.2f;
         press -= progress / 5.0f;
 
-        float middle = 0.5f;
-        middle += 0.02f;
-        final float TwoPx = 2.0f / 16.0f;
-        final float base = 0.4f;
-
         var insideSprite = TEXTURE_INSIDE.sprite();
         if (appeng.core.definitions.SkyStoneVariants
                 .isSkyStoneVariant(blockEntity.getBlockState().getBlock())) {
             insideSprite = appeng.client.render.SkyStoneModels.remap(insideSprite);
         }
-        final TextureAtlasSprite tas = insideSprite;
+        renderStamps(ms, buffers, insideSprite, press, combinedLight, combinedOverlay);
+
+        // render items.
+
+        var inv = blockEntity.getInternalInventory();
+
+        int items = 0;
+        if (!inv.getStackInSlot(0).isEmpty()) {
+            items++;
+        }
+        if (!inv.getStackInSlot(1).isEmpty()) {
+            items++;
+        }
+        if (!inv.getStackInSlot(2).isEmpty()) {
+            items++;
+        }
+
+        boolean renderPresses;
+        if (relativeProgress > 1.0f || items == 0) {
+            // When crafting completes, dont render the presses (they mave have been
+            // consumed, see below)
+            renderPresses = false;
+
+            ItemStack is = inv.getStackInSlot(3);
+
+            if (is.isEmpty()) {
+                final InscriberRecipe ir = blockEntity.getTask();
+                if (ir != null) {
+                    // The "PRESS" type will consume the presses so they should not render after
+                    // completing
+                    // the press animation
+                    renderPresses = ir.getProcessType() == InscriberProcessType.INSCRIBE;
+                    is = ir.getResultItem().copy();
+                }
+            }
+            renderItem(ms, is, 0.0f, buffers, combinedLight, combinedOverlay, blockEntity.getLevel());
+        } else {
+            renderPresses = true;
+            renderItem(ms, inv.getStackInSlot(2), 0.0f, buffers, combinedLight, combinedOverlay,
+                    blockEntity.getLevel());
+        }
+
+        if (renderPresses) {
+            renderItem(ms, inv.getStackInSlot(0), press, buffers, combinedLight, combinedOverlay,
+                    blockEntity.getLevel());
+            renderItem(ms, inv.getStackInSlot(1), -press, buffers, combinedLight, combinedOverlay,
+                    blockEntity.getLevel());
+        }
+
+        ms.popPose();
+    }
+
+    /**
+     * Renders the sides of both stamps.
+     *
+     * @param press Distance of the stamps from the middle.
+     */
+    static void renderStamps(PoseStack ms, MultiBufferSource buffers, TextureAtlasSprite tas, float press,
+            int combinedLight, int combinedOverlay) {
+        float middle = 0.5f;
+        middle += 0.02f;
+        final float TwoPx = 2.0f / 16.0f;
+        final float base = 0.4f;
 
         VertexConsumer buffer = buffers.getBuffer(RenderType.solid());
 
@@ -184,54 +241,6 @@ public final class InscriberTESR implements BlockEntityRenderer<InscriberBlockEn
                 combinedLight,
                 Direction.SOUTH);
 
-        // render items.
-
-        var inv = blockEntity.getInternalInventory();
-
-        int items = 0;
-        if (!inv.getStackInSlot(0).isEmpty()) {
-            items++;
-        }
-        if (!inv.getStackInSlot(1).isEmpty()) {
-            items++;
-        }
-        if (!inv.getStackInSlot(2).isEmpty()) {
-            items++;
-        }
-
-        boolean renderPresses;
-        if (relativeProgress > 1.0f || items == 0) {
-            // When crafting completes, dont render the presses (they mave have been
-            // consumed, see below)
-            renderPresses = false;
-
-            ItemStack is = inv.getStackInSlot(3);
-
-            if (is.isEmpty()) {
-                final InscriberRecipe ir = blockEntity.getTask();
-                if (ir != null) {
-                    // The "PRESS" type will consume the presses so they should not render after
-                    // completing
-                    // the press animation
-                    renderPresses = ir.getProcessType() == InscriberProcessType.INSCRIBE;
-                    is = ir.getResultItem().copy();
-                }
-            }
-            this.renderItem(ms, is, 0.0f, buffers, combinedLight, combinedOverlay, blockEntity.getLevel());
-        } else {
-            renderPresses = true;
-            this.renderItem(ms, inv.getStackInSlot(2), 0.0f, buffers, combinedLight, combinedOverlay,
-                    blockEntity.getLevel());
-        }
-
-        if (renderPresses) {
-            this.renderItem(ms, inv.getStackInSlot(0), press, buffers, combinedLight, combinedOverlay,
-                    blockEntity.getLevel());
-            this.renderItem(ms, inv.getStackInSlot(1), -press, buffers, combinedLight, combinedOverlay,
-                    blockEntity.getLevel());
-        }
-
-        ms.popPose();
     }
 
     private static void addVertex(VertexConsumer vb, PoseStack ms, TextureAtlasSprite sprite, float x, float y,
@@ -244,7 +253,7 @@ public final class InscriberTESR implements BlockEntityRenderer<InscriberBlockEn
         vb.setNormal(ms.last(), front.getStepX(), front.getStepY(), front.getStepZ());
     }
 
-    private void renderItem(PoseStack ms, ItemStack stack, float o, MultiBufferSource buffers,
+    static void renderItem(PoseStack ms, ItemStack stack, float o, MultiBufferSource buffers,
             int combinedLight, int combinedOverlay, Level level) {
         if (!stack.isEmpty()) {
             ms.pushPose();
@@ -275,7 +284,7 @@ public final class InscriberTESR implements BlockEntityRenderer<InscriberBlockEn
     }
 
     // See https://easings.net/#easeOutBack
-    private static float easeCompressMotion(float x) {
+    static float easeCompressMotion(float x) {
         float c1 = 1.70158f;
         float c3 = c1 + 1;
 
@@ -283,7 +292,7 @@ public final class InscriberTESR implements BlockEntityRenderer<InscriberBlockEn
     }
 
     // See https://easings.net/#easeInQuint
-    private static float easeDecompressMotion(float x) {
+    static float easeDecompressMotion(float x) {
         return x * x * x * x * x;
     }
 

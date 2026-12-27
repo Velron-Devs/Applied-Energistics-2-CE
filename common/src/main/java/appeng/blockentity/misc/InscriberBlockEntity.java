@@ -533,55 +533,9 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
                 return true;
             }
 
-            // always allow name press
-            if (inv == topItemHandler || inv == bottomItemHandler) {
-                if (AEItems.NAME_PRESS.is(stack)) {
-                    return true;
-                }
-            }
-
-            if (inv == sideItemHandler && (AEItems.NAME_PRESS.is(topItemHandler.getStackInSlot(0))
-                    || AEItems.NAME_PRESS.is(bottomItemHandler.getStackInSlot(0)))) {
-                // can always rename anything
-                return true;
-            }
-
-            // only allow if is a proper recipe match
-            ItemStack bot = bottomItemHandler.getStackInSlot(0);
-            ItemStack middle = sideItemHandler.getStackInSlot(0);
-            ItemStack top = topItemHandler.getStackInSlot(0);
-
-            if (inv == bottomItemHandler)
-                bot = stack;
-            if (inv == sideItemHandler)
-                middle = stack;
-            if (inv == topItemHandler)
-                top = stack;
-
-            for (var holder : InscriberRecipes.getRecipes(level)) {
-                var recipe = holder.value();
-                if (!middle.isEmpty() && !recipe.getMiddleInput().test(middle)) {
-                    continue;
-                }
-
-                if (bot.isEmpty() && top.isEmpty()) {
-                    return true;
-                } else if (bot.isEmpty()) {
-                    if (recipe.getTopOptional().test(top) || recipe.getBottomOptional().test(top)) {
-                        return true;
-                    }
-                } else if (top.isEmpty()) {
-                    if (recipe.getBottomOptional().test(bot) || recipe.getTopOptional().test(bot)) {
-                        return true;
-                    }
-                } else {
-                    if ((recipe.getTopOptional().test(top) && recipe.getBottomOptional().test(bot))
-                            || (recipe.getBottomOptional().test(top) && recipe.getTopOptional().test(bot))) {
-                        return true;
-                    }
-                }
-            }
-            return false;
+            return InscriberRecipes.acceptsPart(level, topItemHandler.getStackInSlot(0),
+                    sideItemHandler.getStackInSlot(0), bottomItemHandler.getStackInSlot(0), stack,
+                    inv == topItemHandler ? 0 : inv == bottomItemHandler ? 1 : 2);
         }
     }
 

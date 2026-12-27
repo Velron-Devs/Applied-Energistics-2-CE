@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:million_processor"
+    },
+    "c": {
+      "item": "ae2:calculation_processor"
+    },
+    "e": {
+      "item": "ae2:engineering_processor"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "l": {
+      "item": "ae2:logic_processor"
+    },
+    "m": {
+      "item": "ae2:compression_card"
+    }
+  },
+  "pattern": [
+    "iai",
+    "cme",
+    "ili"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:decompression_module"
+  }
+}

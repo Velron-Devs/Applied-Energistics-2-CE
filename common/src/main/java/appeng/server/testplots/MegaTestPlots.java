@@ -1,0 +1,552 @@
+package appeng.server.testplots;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import appeng.api.config.Actionable;
+import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.ids.AEComponents;
+import appeng.api.inventories.ISegmentedInventory;
+import appeng.api.networking.crafting.ICraftingCPU;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEKey;
+import appeng.api.stacks.GenericStack;
+import appeng.api.stacks.KeyCounter;
+import appeng.api.storage.StorageCells;
+import appeng.blockentity.crafting.CraftingBlockEntity;
+import appeng.blockentity.crafting.MegaMolecularAssemblerBlockEntity;
+import appeng.blockentity.crafting.MegaPatternProviderBlockEntity;
+import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
+import appeng.blockentity.misc.CrystalGrowthChamberBlockEntity;
+import appeng.blockentity.misc.MegaInterfaceBlockEntity;
+import appeng.blockentity.misc.MultiInscriberBlockEntity;
+import appeng.blockentity.networking.EnergyCellBlockEntity;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import appeng.core.definitions.AEParts;
+import appeng.helpers.patternprovider.PatternProviderLogicHost;
+import appeng.items.contents.PortableCellWorkbenchMenuHost;
+import appeng.items.storage.BasicStorageCell;
+import appeng.items.storage.BulkCellItem;
+import appeng.items.tools.PortableCellWorkbenchItem;
+import appeng.items.tools.powered.WirelessTerminalItem;
+import appeng.me.cells.bulk.BulkCellInventory;
+import appeng.menu.locator.MenuLocators;
+import appeng.parts.crafting.MegaPatternProviderPart;
+import appeng.parts.misc.MegaInterfacePart;
+import appeng.parts.storage.CellDockPart;
+import appeng.server.subcommands.TypelessCellCommand;
+import appeng.server.testworld.PlotBuilder;
+import appeng.server.testworld.PlotTestHelper;
+import appeng.server.testworld.TestCraftingJob;
+import appeng.util.SettingsFrom;
+
+/**
+ * The bigger machines from MEGA Cells.
+ */
+@TestPlotClass
+public final class MegaTestPlots {
+    private MegaTestPlots() {
+    }
+
+    /**
+     * The last slots of the interface have to be stocked too, and the settings have to fit into the cable part.
+     */
+    @TestPlot("mega_interface")
+    public static void megaInterface(PlotBuilder plot) {
+        var block = new BlockPos(1, 0, 0);
+        plot.cable(BlockPos.ZERO).part(Direction.WEST, AEParts.MEGA_INTERFACE);
+        plot.creativeEnergyCell("0 -1 0");
+        plot.block(block, AEBlocks.MEGA_INTERFACE);
+        plot.blockEntity("0 1 0", AEBlocks.DRIVE, drive -> drive.getInternalInventory().addItems(
+                AEItems.ITEM_CELL_1K.stack()));
+
+        plot.test(helper -> helper.startSequence()
+                .thenExecuteAfter(20, () -> {
+                    var grid = helper.getGrid(BlockPos.ZERO);
+                    var stick = AEItemKey.of(Items.STICK);
+                    helper.check(grid.getStorageService().getInventory().insert(stick, 64, Actionable.MODULATE,
+                            IActionSource.empty()) == 64, "sticks didn't fit");
+
+                    var from = (MegaInterfaceBlockEntity) helper.getBlockEntity(block);
+                    helper.check(from.getConfig().size() == 18, "wrong number of slots", block);
+                    from.getConfig().setStack(17, new GenericStack(stick, 5));
+
+                    var to = helper.getPart(BlockPos.ZERO, Direction.WEST, MegaInterfacePart.class);
+                    var settings = DataComponentMap.builder();
+                    from.exportSettings(SettingsFrom.MEMORY_CARD, settings, null);
+                    to.importSettings(SettingsFrom.MEMORY_CARD, settings.build(),
+                            helper.makeMockPlayer(GameType.SURVIVAL));
+                    helper.check(to.getUpgrades().size() == 1 && from.getUpgrades().size() == 1, "no upgrade slot");
+                })
+                .thenWaitUntil(() -> {
+                    var stick = AEItemKey.of(Items.STICK);
+                    var from = (MegaInterfaceBlockEntity) helper.getBlockEntity(block);
+                    var to = helper.getPart(BlockPos.ZERO, Direction.WEST, MegaInterfacePart.class);
+                    helper.check(from.getStorage().getAmount(17) == 5, "block not stocked", block);
+                    helper.check(stick.equals(to.getStorage().getKey(17)) && to.getStorage().getAmount(17) == 5,
+                            "part not stocked", BlockPos.ZERO);
+                })
+                .thenSucceed());
+    }
+
+    /**
+     * A pattern in the last slot is offered to the network.
+     */
+    @TestPlot("mega_pattern_provider")
+    public static void megaPatternProvider(PlotBuilder plot) {
+        var block = new BlockPos(1, 0, 0);
+        plot.cable(BlockPos.ZERO).part(Direction.WEST, AEParts.MEGA_PATTERN_PROVIDER);
+        plot.creativeEnergyCell("0 -1 0");
+        plot.block(block, AEBlocks.MEGA_PATTERN_PROVIDER);
+
+        plot.test(helper -> helper.startSequence()
+                .thenExecuteAfter(20, () -> {
+                    addPattern(helper, (MegaPatternProviderBlockEntity) helper.getBlockEntity(block), Items.STICK);
+                    addPattern(helper, helper.getPart(BlockPos.ZERO, Direction.WEST, MegaPatternProviderPart.class),
+                            Items.BOWL);
+                })
+                .thenWaitUntil(() -> {
+                    var crafting = helper.getGrid(BlockPos.ZERO).getCraftingService();
+                    helper.check(crafting.isCraftable(AEItemKey.of(Items.STICK)), "block's pattern missing", block);
+                    helper.check(crafting.isCraftable(AEItemKey.of(Items.BOWL)), "part's pattern missing",
+                            BlockPos.ZERO);
+                })
+                .thenSucceed());
+    }
+
+    private static void addPattern(PlotTestHelper helper, PatternProviderLogicHost host,
+            Item output) {
+        var patterns = host.getLogic().getPatternInv();
+        helper.check(patterns.size() == 18, "wrong number of pattern slots");
+        patterns.setItemDirect(17, PatternDetailsHelper.encodeProcessingPattern(
+                List.of(new GenericStack(AEItemKey.of(Items.OAK_PLANKS), 1)),
+                List.of(new GenericStack(AEItemKey.of(output), 1))));
+    }
+
+    @TestPlot("mega_crafting_accelerator")
+    public static void megaCraftingAccelerator(PlotBuilder plot) {
+        plot.creativeEnergyCell("0 -1 0");
+        plot.block("0 0 0", AEBlocks.CRAFTING_STORAGE_1K);
+        plot.block("1 0 0", AEBlocks.MEGA_CRAFTING_ACCELERATOR);
+        plot.block("0 0 1", AEBlocks.CRAFTING_ACCELERATOR);
+        plot.block("1 0 1", AEBlocks.CRAFTING_UNIT);
+
+        plot.test(helper -> helper.succeedWhen(() -> {
+            var unit = (CraftingBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
+            helper.check(unit.getCluster() != null, "not formed");
+            helper.check(unit.getCluster().getCoProcessors() == 5,
+                    "wrong co-processors: " + unit.getCluster().getCoProcessors());
+        }));
+    }
+
+    /**
+     * The superdense cell holds eight times a dense cell, and the greater card adds eight times what a card does.
+     */
+    @TestPlot("mega_energy")
+    public static void megaEnergy(PlotBuilder plot) {
+        plot.block("0 0 0", AEBlocks.MEGA_ENERGY_CELL);
+
+        plot.test(helper -> {
+            var cell = (EnergyCellBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
+            helper.check(cell.getAEMaxPower() == 12_800_000, "wrong capacity: " + cell.getAEMaxPower());
+
+            var terminal = AEItems.WIRELESS_TERMINAL.stack();
+            WirelessTerminalItem item = AEItems.WIRELESS_TERMINAL.get();
+            var base = item.getAEMaxPower(terminal);
+            item.getUpgrades(terminal).addItems(AEItems.GREATER_ENERGY_CARD.stack());
+            helper.check(item.getAEMaxPower(terminal) == base * 9,
+                    "wrong terminal capacity: " + item.getAEMaxPower(terminal) + " from " + base);
+            helper.succeed();
+        });
+    }
+
+    /**
+     * A stack that a pipe pushes into the first job is shared with the other jobs that have the same press.
+     */
+    @TestPlot("mega_advanced_inscriber")
+    public static void megaAdvancedInscriber(PlotBuilder plot) {
+        plot.creativeEnergyCell("0 -1 0");
+        plot.blockEntity("0 0 0", AEBlocks.MEGA_ADVANCED_INSCRIBER, inscriber -> {
+            for (int i = 0; i < 4; i++) {
+                inscriber.getUpgrades().addItems(AEItems.SPEED_CARD.stack());
+                inscriber.getJob(i).getInventory().setItemDirect(0, AEItems.UNIVERSAL_PRESS.stack());
+            }
+            inscriber.getExposedInventoryForSide(Direction.NORTH).addItems(new ItemStack(Items.DIAMOND, 64));
+        });
+
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> {
+                    var inscriber = (MultiInscriberBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
+                    for (int i = 0; i < 4; i++) {
+                        var output = inscriber.getJob(i).getOutput();
+                        helper.check(AEItems.ENGINEERING_PROCESSOR_PRINT.is(output) && output.getCount() == 16,
+                                "job " + i + " made " + output);
+                    }
+                })
+                .thenExecute(() -> {
+                    var inscriber = (MultiInscriberBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
+                    var inv = inscriber.getExposedInventoryForSide(Direction.NORTH);
+                    helper.check(inv.extractItem(0, 1, true).isEmpty(), "locked press can be taken");
+                    inscriber.setTopLocked(false);
+                    helper.check(!inv.extractItem(0, 1, true).isEmpty(), "unlocked press can't be taken");
+                    helper.check(inv.extractItem(3, 64, true).getCount() == 16, "output can't be taken");
+                })
+                .thenSucceed());
+    }
+
+    /**
+     * Pressing uses up the circuits, and the job survives being saved.
+     */
+    @TestPlot("advanced_inscriber")
+    public static void advancedInscriber(PlotBuilder plot) {
+        plot.creativeEnergyCell("0 -1 0");
+        plot.blockEntity("0 0 0", AEBlocks.ADVANCED_INSCRIBER, inscriber -> {
+            var inv = inscriber.getInternalInventory();
+            inv.setItemDirect(0, AEItems.LOGIC_PROCESSOR_PRINT.stack(2));
+            inv.setItemDirect(1, AEItems.SILICON_PRINT.stack(2));
+            inv.setItemDirect(2, new ItemStack(Items.REDSTONE, 2));
+        });
+
+        plot.test(helper -> helper.succeedWhen(() -> {
+            var inscriber = (MultiInscriberBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
+            var inv = inscriber.getInternalInventory();
+            helper.check(inv.getStackInSlot(0).isEmpty() && inv.getStackInSlot(1).isEmpty()
+                    && inv.getStackInSlot(2).isEmpty(), "ingredients left");
+            helper.check(AEItems.LOGIC_PROCESSOR.is(inv.getStackInSlot(3)) && inv.getStackInSlot(3).getCount() == 2,
+                    "made " + inv.getStackInSlot(3));
+        }));
+    }
+
+    /**
+     * Crystals go into the network, a flawless block never wears, and a row that is only a base is renewed.
+     */
+    @TestPlot(value = "mega_crystal_growth_chamber")
+    public static void megaCrystalGrowthChamber(PlotBuilder plot) {
+        plot.creativeEnergyCell("0 -1 0");
+        plot.blockEntity("0 0 0", AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER, chamber -> {
+            for (int i = 0; i < 3; i++) {
+                chamber.getUpgrades().addItems(AEItems.SPEED_CARD.stack());
+            }
+            chamber.setExportToNetwork(true);
+            var inv = chamber.getExposedInventoryForSide(Direction.NORTH);
+            inv.addItems(new ItemStack(AEBlocks.FLAWLESS_BUDDING_QUARTZ, 6));
+            inv.addItems(AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED.stack());
+            chamber.getRow(5).setItemDirect(CrystalGrowthChamberBlockEntity.BASE_SLOT, AEBlocks.QUARTZ_BLOCK.stack());
+        });
+        plot.blockEntity("1 0 0", AEBlocks.DRIVE, drive -> drive.getInternalInventory().addItems(
+                AEItems.ITEM_CELL_1K.stack()));
+
+        plot.test(helper -> helper.succeedWhen(() -> {
+            var chamber = (CrystalGrowthChamberBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
+            int flawless = 0;
+            for (int i = 0; i < chamber.getRowCount(); i++) {
+                flawless += chamber.getRow(i).getStackInSlot(0).getCount();
+            }
+            var crystals = helper.getGrid(BlockPos.ZERO).getStorageService().getInventory().getAvailableStacks()
+                    .get(AEItemKey.of(AEItems.CERTUS_QUARTZ_CRYSTAL));
+            helper.check(crystals >= 10, "only made " + crystals);
+            helper.check(flawless == 6, "flawless blocks: " + flawless);
+            helper.check(chamber.getRow(5).getStackInSlot(CrystalGrowthChamberBlockEntity.BASE_SLOT).isEmpty()
+                    && chamber.getCatalystInventory().isEmpty(), "base not renewed");
+        }));
+    }
+
+    /**
+     * Four jobs run at once, and a fifth has to wait.
+     */
+    @TestPlot("mega_molecular_assembler")
+    public static void megaMolecularAssembler(PlotBuilder plot) {
+        plot.creativeEnergyCell("0 -1 0");
+        plot.block("0 0 0", AEBlocks.MEGA_MOLECULAR_ASSEMBLER);
+        plot.block("1 0 0", Blocks.CHEST);
+
+        plot.test(helper -> helper.startSequence()
+                .thenExecuteAfter(5, () -> {
+                    var assembler = (MegaMolecularAssemblerBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
+                    var recipe = helper.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream()
+                            .filter(r -> r.id().equals(ResourceLocation.withDefaultNamespace("stick")))
+                            .findFirst().orElseThrow();
+                    var grid = new ItemStack[9];
+                    Arrays.fill(grid, ItemStack.EMPTY);
+                    grid[0] = new ItemStack(Items.OAK_PLANKS);
+                    grid[3] = new ItemStack(Items.OAK_PLANKS);
+                    var pattern = PatternDetailsHelper.decodePattern(PatternDetailsHelper.encodeCraftingPattern(recipe,
+                            grid, new ItemStack(Items.STICK, 4), false, false), helper.getLevel());
+                    for (int job = 0; job < 5; job++) {
+                        var inputs = new KeyCounter[pattern.getInputs().length];
+                        for (int i = 0; i < inputs.length; i++) {
+                            var input = pattern.getInputs()[i];
+                            var stack = input.getPossibleInputs()[0];
+                            inputs[i] = new KeyCounter();
+                            inputs[i].add(stack.what(), stack.amount() * input.getMultiplier());
+                        }
+                        helper.check(assembler.acceptsPlans() == job < 4, "wrong acceptsPlans before job " + job);
+                        helper.check(assembler.pushPattern(pattern, inputs, Direction.EAST) == job < 4,
+                                "wrong answer to job " + job);
+                    }
+                })
+                .thenWaitUntil(() -> {
+                    var sticks = helper.countContainerContentAt(new BlockPos(1, 0, 0)).get(AEItemKey.of(Items.STICK));
+                    helper.check(sticks == 16, "sticks: " + sticks);
+                })
+                .thenSucceed());
+    }
+
+    /**
+     * Upgraded machines keep their content, their settings and their cards.
+     */
+    @TestPlot("mega_upgrade")
+    public static void megaUpgrade(PlotBuilder plot) {
+        var block = new BlockPos(1, 0, 0);
+        var assembler = new BlockPos(0, 0, 1);
+        plot.creativeEnergyCell("0 -1 0");
+        plot.cable(BlockPos.ZERO).part(Direction.WEST, AEParts.PATTERN_PROVIDER, provider -> provider.getLogic()
+                .getPatternInv().addItems(PatternDetailsHelper.encodeProcessingPattern(
+                        List.of(new GenericStack(AEItemKey.of(Items.OAK_PLANKS), 1)),
+                        List.of(new GenericStack(AEItemKey.of(Items.BOWL), 1)))));
+        plot.blockEntity(block, AEBlocks.INTERFACE, iface -> {
+            iface.getStorage().setStack(8, new GenericStack(AEItemKey.of(Items.DIAMOND), 7));
+            iface.getConfig().setStack(8, new GenericStack(AEItemKey.of(Items.DIAMOND), 7));
+            iface.getUpgrades().addItems(AEItems.FUZZY_CARD.stack());
+        });
+        plot.blockEntity(assembler, AEBlocks.MOLECULAR_ASSEMBLER,
+                machine -> machine.getInternalInventory().setItemDirect(9, new ItemStack(Items.STICK)));
+
+        plot.test(helper -> helper.startSequence()
+                .thenExecuteAfter(20, () -> {
+                    var upgrades = AEItems.MEGA_UPGRADE.stack(3);
+                    useOn(helper, upgrades, block, new Vec3(0.5, 1, 0.5));
+                    useOn(helper, upgrades, BlockPos.ZERO, new Vec3(0.05, 0.5, 0.5));
+                    helper.check(upgrades.getCount() == 1, "upgrades left: " + upgrades.getCount());
+
+                    var iface = (MegaInterfaceBlockEntity) helper.getBlockEntity(block);
+                    var diamonds = new GenericStack(AEItemKey.of(Items.DIAMOND), 7);
+                    helper.check(diamonds.equals(iface.getStorage().getStack(8)), "content lost", block);
+                    helper.check(diamonds.equals(iface.getConfig().getStack(8)), "config lost", block);
+                    helper.check(iface.getUpgrades().isInstalled(AEItems.FUZZY_CARD), "card lost", block);
+                    helper.assertItemEntityNotPresent(Items.DIAMOND);
+
+                    var machine = (MolecularAssemblerBlockEntity) helper.getBlockEntity(assembler);
+                    machine.getInternalInventory().setItemDirect(9, new ItemStack(Items.STICK));
+                    useOn(helper, upgrades, assembler, new Vec3(0.5, 1, 0.5));
+                    helper.assertBlockPresent(AEBlocks.MOLECULAR_ASSEMBLER.block(), assembler);
+                    machine.getInternalInventory().clear();
+                    useOn(helper, upgrades, assembler, new Vec3(0.5, 1, 0.5));
+                    helper.assertBlockPresent(AEBlocks.MEGA_MOLECULAR_ASSEMBLER.block(), assembler);
+                    helper.check(upgrades.isEmpty(), "not used up");
+                })
+                .thenWaitUntil(() -> {
+                    helper.getPart(BlockPos.ZERO, Direction.WEST, MegaPatternProviderPart.class);
+                    helper.check(helper.getGrid(BlockPos.ZERO).getCraftingService()
+                            .isCraftable(AEItemKey.of(Items.BOWL)), "pattern lost", BlockPos.ZERO);
+                    helper.check(helper.getGrid(block) == helper.getGrid(BlockPos.ZERO), "not connected", block);
+                })
+                .thenSucceed());
+    }
+
+    private static void useOn(PlotTestHelper helper, ItemStack stack, BlockPos pos, Vec3 hit) {
+        var absolute = helper.absolutePos(pos);
+        var location = new Vec3(absolute.getX() + hit.x, absolute.getY() + hit.y, absolute.getZ() + hit.z);
+        stack.useOn(new UseOnContext(helper.getLevel(), helper.makeMockPlayer(GameType.SURVIVAL),
+                InteractionHand.MAIN_HAND, stack, new BlockHitResult(location, Direction.UP, absolute, false)));
+    }
+
+    /**
+     * The content of a lost typeless cell can be put into a new one.
+     */
+    @TestPlot("typeless_cell_recovery")
+    public static void typelessCellRecovery(PlotBuilder plot) {
+        plot.test(helper -> {
+            var what = AEItemKey.of(Items.DIAMOND);
+            var lost = AEItems.TYPELESS_ITEM_CELL_1K.stack();
+            StorageCells.getCellInventory(lost, null).insert(what, 100, Actionable.MODULATE, IActionSource.empty());
+            var id = lost.get(AEComponents.STORAGE_CELL_UUID);
+            helper.check(id != null, "no id");
+
+            var recovered = TypelessCellCommand.recover(id);
+            helper.check(recovered != null, "not recovered");
+            var inv = StorageCells.getCellInventory(recovered, null);
+            helper.check(inv.extract(what, 200, Actionable.MODULATE, IActionSource.empty()) == 100, "content lost");
+            helper.check(TypelessCellCommand.recover(id) == null, "content still stored");
+            helper.succeed();
+        });
+    }
+
+    private static ItemStack bulkCell(Item filter, boolean compression) {
+        var cell = AEItems.BULK_ITEM_CELL.stack();
+        BulkCellItem item = AEItems.BULK_ITEM_CELL.get();
+        item.getConfigInventory(cell).setStack(0, new GenericStack(AEItemKey.of(filter), 0));
+        if (compression) {
+            item.getUpgrades(cell).addItems(AEItems.COMPRESSION_CARD.stack());
+        }
+        return cell;
+    }
+
+    /**
+     * Whatever form an item is put in as, it can be taken out in any other one.
+     */
+    @TestPlot("bulk_cell")
+    public static void bulkCell(PlotBuilder plot) {
+        plot.test(helper -> {
+            var block = AEItemKey.of(Items.IRON_BLOCK);
+            var ingot = AEItemKey.of(Items.IRON_INGOT);
+            var nugget = AEItemKey.of(Items.IRON_NUGGET);
+            var source = IActionSource.empty();
+
+            var plain = StorageCells.getCellInventory(bulkCell(Items.IRON_INGOT, false), null);
+            helper.check(plain.insert(nugget, 9, Actionable.MODULATE, source) == 0, "nugget without the card");
+            helper.check(plain.insert(ingot, Long.MAX_VALUE, Actionable.MODULATE, source) == Long.MAX_VALUE
+                    && plain.insert(ingot, Long.MAX_VALUE, Actionable.MODULATE, source) == Long.MAX_VALUE,
+                    "not unlimited");
+
+            var stack = bulkCell(Items.IRON_INGOT, true);
+            var cell = StorageCells.getCellInventory(stack, null);
+            cell.insert(block, 1, Actionable.MODULATE, source);
+            cell.insert(nugget, 5, Actionable.MODULATE, source);
+            helper.check(cell.insert(AEItemKey.of(Items.GOLD_INGOT), 1, Actionable.MODULATE, source) == 0, "gold");
+            checkStacks(helper, cell.getAvailableStacks(), block, 1, ingot, 0, nugget, 5);
+            helper.check(cell.extract(ingot, 2, Actionable.MODULATE, source) == 2, "no ingots");
+
+            // 86 nuggets less the 18 taken out
+            cell = StorageCells.getCellInventory(stack, null);
+            checkStacks(helper, cell.getAvailableStacks(), block, 0, ingot, 7, nugget, 5);
+            BulkCellInventory.cycleCutoff(stack, false);
+            BulkCellInventory.cycleCutoff(stack, false);
+            cell = StorageCells.getCellInventory(stack, null);
+            checkStacks(helper, cell.getAvailableStacks(), block, 0, ingot, 0, nugget, 68);
+            helper.check(cell.extract(block, 1, Actionable.MODULATE, source) == 0, "too many blocks");
+
+            // Not reversible, but allowed
+            cell = StorageCells.getCellInventory(bulkCell(Items.STRING, true), null);
+            cell.insert(AEItemKey.of(Items.WHITE_WOOL), 1, Actionable.MODULATE, source);
+            helper.check(cell.extract(AEItemKey.of(Items.STRING), 9, Actionable.MODULATE, source) == 4, "no string");
+            helper.succeed();
+        });
+    }
+
+    private static void checkStacks(PlotTestHelper helper, KeyCounter stacks, AEKey block, long blocks, AEKey ingot,
+            long ingots, AEKey nugget, long nuggets) {
+        helper.check(stacks.get(block) == blocks && stacks.get(ingot) == ingots && stacks.get(nugget) == nuggets,
+                "wrong content: " + stacks.get(block) + " blocks, " + stacks.get(ingot) + " ingots, "
+                        + stacks.get(nugget) + " nuggets");
+    }
+
+    /**
+     * Autocrafting takes what it needs out of a bulk cell that shows only blocks.
+     */
+    @TestPlot("decompression_module")
+    public static void decompressionModule(PlotBuilder plot) {
+        plot.creativeEnergyCell("0 -1 0");
+        plot.cable(BlockPos.ZERO).part(Direction.WEST, AEParts.DECOMPRESSION_MODULE);
+        plot.block("0 0 1", AEBlocks.CRAFTING_STORAGE_64K);
+        plot.blockEntity("0 1 0", AEBlocks.DRIVE, drive -> {
+            var cell = bulkCell(Items.IRON_BLOCK, true);
+            StorageCells.getCellInventory(cell, null).insert(AEItemKey.of(Items.IRON_BLOCK), 64, Actionable.MODULATE,
+                    IActionSource.empty());
+            drive.getInternalInventory().addItems(cell);
+            drive.getInternalInventory().addItems(AEItems.ITEM_CELL_1K.stack());
+        });
+
+        plot.test(helper -> {
+            var nugget = AEItemKey.of(Items.IRON_NUGGET);
+            var job = new TestCraftingJob(helper, BlockPos.ZERO, nugget, 100);
+            helper.startSequence()
+                    .thenWaitUntil(() -> helper.check(helper.getGrid(BlockPos.ZERO).getCraftingService()
+                            .isCraftable(nugget), "no pattern"))
+                    .thenWaitUntil(job::tickUntilStarted)
+                    .thenWaitUntil(() -> {
+                        helper.check(helper.getGrid(BlockPos.ZERO).getCraftingService().getCpus().stream()
+                                .noneMatch(ICraftingCPU::isBusy), "still crafting");
+                        var units = helper.getGrid(BlockPos.ZERO).getStorageService().getInventory()
+                                .extract(nugget, Long.MAX_VALUE, Actionable.SIMULATE, IActionSource.empty());
+                        helper.check(units == 64 * 81, "nuggets in total: " + units);
+                    })
+                    .thenSucceed();
+        });
+    }
+
+    /**
+     * A docked cell belongs to the network, and drops with what it holds.
+     */
+    @TestPlot("cell_dock")
+    public static void cellDock(PlotBuilder plot) {
+        plot.creativeEnergyCell("0 -1 0");
+        plot.cable(BlockPos.ZERO).part(Direction.WEST, AEParts.CELL_DOCK,
+                dock -> dock.getCellSlot().addItems(AEItems.ITEM_CELL_1K.stack()));
+
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> {
+                    helper.assertGridOnline(BlockPos.ZERO);
+                    var storage = helper.getGrid(BlockPos.ZERO).getStorageService().getInventory();
+                    helper.check(storage.insert(AEItemKey.of(Items.STICK), 10, Actionable.MODULATE,
+                            IActionSource.empty()) == 10, "nothing inserted");
+                })
+                .thenExecute(() -> {
+                    var dock = helper.getPart(BlockPos.ZERO, Direction.WEST, CellDockPart.class);
+                    var saved = new CompoundTag();
+                    dock.writeToNBT(saved, helper.getLevel().registryAccess());
+                    var cell = ItemStack.parseOptional(helper.getLevel().registryAccess(), saved.getCompound("cell"));
+                    var sticks = StorageCells.getCellInventory(cell, null).getAvailableStacks()
+                            .get(AEItemKey.of(Items.STICK));
+                    helper.check(sticks == 10, "sticks in the saved cell: " + sticks);
+
+                    var drops = new ArrayList<ItemStack>();
+                    dock.addAdditionalDrops(drops, false);
+                    helper.check(drops.size() == 1 && AEItems.ITEM_CELL_1K.is(drops.getFirst()), "cell not dropped");
+                })
+                .thenSucceed());
+    }
+
+    /**
+     * What is changed in the portable workbench is still there after it was put away.
+     */
+    @TestPlot("portable_cell_workbench")
+    public static void portableCellWorkbench(PlotBuilder plot) {
+        plot.test(helper -> {
+            var diamond = new GenericStack(AEItemKey.of(Items.DIAMOND), 0);
+            var workbench = AEItems.PORTABLE_CELL_WORKBENCH.stack();
+            var host = openWorkbench(helper, workbench);
+            host.getSubInventory(ISegmentedInventory.CELLS).setItemDirect(0, AEItems.ITEM_CELL_1K.stack());
+            host.getConfig().setStack(0, diamond);
+            host.getUpgrades().addItems(AEItems.INVERTER_CARD.stack());
+
+            host = openWorkbench(helper, workbench.copy());
+            var cell = host.getSubInventory(ISegmentedInventory.CELLS).getStackInSlot(0);
+            helper.check(AEItems.ITEM_CELL_1K.is(cell), "cell lost");
+            helper.check(host.getUpgrades().isInstalled(AEItems.INVERTER_CARD), "card lost");
+            helper.check(host.getConfig().getStack(0) != null, "partition of the workbench lost");
+            BasicStorageCell item = AEItems.ITEM_CELL_1K.get();
+            helper.check(diamond.what().equals(item.getConfigInventory(cell).getKey(0)), "partition of the cell lost");
+
+            host.getSubInventory(ISegmentedInventory.CELLS).setItemDirect(0, ItemStack.EMPTY);
+            helper.check(host.getConfig().isEmpty(), "partition not cleared with the cell");
+            helper.succeed();
+        });
+    }
+
+    private static PortableCellWorkbenchMenuHost openWorkbench(PlotTestHelper helper, ItemStack workbench) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, workbench);
+        PortableCellWorkbenchItem item = AEItems.PORTABLE_CELL_WORKBENCH.get();
+        return item.getMenuHost(player, MenuLocators.forHand(player, InteractionHand.MAIN_HAND), null);
+    }
+}

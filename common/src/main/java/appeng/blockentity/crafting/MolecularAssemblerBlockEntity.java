@@ -40,7 +40,6 @@ import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
 import appeng.api.crafting.IPatternDetails;
 import appeng.api.crafting.PatternDetailsHelper;
-import appeng.api.implementations.IPowerChannelState;
 import appeng.api.implementations.blockentities.ICraftingMachine;
 import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.inventories.ISegmentedInventory;
@@ -74,7 +73,7 @@ import appeng.util.inv.FilteredInternalInventory;
 import appeng.util.inv.filter.IAEItemFilter;
 
 public class MolecularAssemblerBlockEntity extends AENetworkedInvBlockEntity
-        implements IUpgradeableObject, IGridTickable, ICraftingMachine, IPowerChannelState {
+        implements IUpgradeableObject, IGridTickable, ICraftingMachine, IAssemblerAnimationHost {
 
     /**
      * Identifies the sub-inventory used by molecular assemblers to store the input items for the crafting process.
@@ -569,11 +568,13 @@ public class MolecularAssemblerBlockEntity extends AENetworkedInvBlockEntity
         return this.isPowered;
     }
 
+    @Override
     public void setAnimationStatus(@Nullable AssemblerAnimationStatus status) {
         this.animationStatus = status;
     }
 
     @Nullable
+    @Override
     public AssemblerAnimationStatus getAnimationStatus() {
         return this.animationStatus;
     }

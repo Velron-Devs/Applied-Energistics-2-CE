@@ -176,3 +176,9 @@ count of 16Q and larger cells is capped at the largest number the game can handl
 <RecipeFor id="cell_component_1m" />
 
 <RecipeFor id="item_storage_cell_1m" />
+
+# Lost Typeless Cells
+
+The content of a typeless cell stays in the world even if the item is destroyed. `/ae2 typelesscell` shows the ID of the
+cell in your hand, and operators can use `/ae2 typelesscell recover <ID>` to get a new cell with that content. Make sure
+that the old cell is really gone: two cells with the same ID share their content.

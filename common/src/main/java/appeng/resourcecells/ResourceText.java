@@ -8,6 +8,7 @@ public enum ResourceText implements LocalizationEnum {
     SOURCE("Source"),
     MANA("Mana"),
     BLOOD("Blood (LP)"),
+    SOUL("Souls"),
     XP_CELL_HINT("Right-click: store your experience. Sneak + right-click: take it back.");
 
     private final String englishText;

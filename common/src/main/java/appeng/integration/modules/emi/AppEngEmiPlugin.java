@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.EmiEntrypoint;
+import dev.emi.emi.api.EmiInitRegistry;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiCraftingRecipe;
@@ -46,10 +47,17 @@ import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
+import appeng.resourcecells.ResourceIngredients;
+import appeng.resourcecells.SimpleKeyType;
 
 @EmiEntrypoint
 public class AppEngEmiPlugin implements EmiPlugin {
     static final ResourceLocation TEXTURE = AppEng.makeId("textures/guis/jei.png");
+
+    @Override
+    public void initialize(EmiInitRegistry registry) {
+        registry.addIngredientSerializer(ResourceEmiStack.class, new ResourceEmiStack.Serializer());
+    }
 
     @Override
     public void register(EmiRegistry registry) {
@@ -58,6 +66,10 @@ public class AppEngEmiPlugin implements EmiPlugin {
 
         EmiStackConverters.register(new EmiItemStackConverter());
         EmiStackConverters.register(new EmiFluidStackConverter());
+        EmiStackConverters.register(new ResourceEmiStack.Converter());
+        for (var key : ResourceIngredients.getAll()) {
+            registry.addEmiStack(new ResourceEmiStack(key, SimpleKeyType.clickAmount(key)));
+        }
 
         // Screen handling
         registry.addGenericExclusionArea(new EmiAeBaseScreenExclusionZones());
@@ -82,6 +94,8 @@ public class AppEngEmiPlugin implements EmiPlugin {
         // Inscriber
         registry.addCategory(EmiInscriberRecipe.CATEGORY);
         registry.addWorkstation(EmiInscriberRecipe.CATEGORY, EmiStack.of(AEBlocks.INSCRIBER));
+        registry.addWorkstation(EmiInscriberRecipe.CATEGORY, EmiStack.of(AEBlocks.ADVANCED_INSCRIBER));
+        registry.addWorkstation(EmiInscriberRecipe.CATEGORY, EmiStack.of(AEBlocks.MEGA_ADVANCED_INSCRIBER));
         adaptRecipeType(registry, AERecipeTypes.INSCRIBER, EmiInscriberRecipe::new);
 
         // Charger
@@ -89,6 +103,12 @@ public class AppEngEmiPlugin implements EmiPlugin {
         registry.addWorkstation(EmiChargerRecipe.CATEGORY, EmiStack.of(AEBlocks.CHARGER));
         registry.addWorkstation(EmiChargerRecipe.CATEGORY, EmiStack.of(AEBlocks.CRANK));
         adaptRecipeType(registry, AERecipeTypes.CHARGER, EmiChargerRecipe::new);
+
+        // Crystal growth
+        registry.addCategory(EmiCrystalGrowthRecipe.CATEGORY);
+        registry.addWorkstation(EmiCrystalGrowthRecipe.CATEGORY, EmiStack.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER));
+        registry.addWorkstation(EmiCrystalGrowthRecipe.CATEGORY, EmiStack.of(AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER));
+        adaptRecipeType(registry, AERecipeTypes.CRYSTAL_GROWTH, EmiCrystalGrowthRecipe::new);
 
         // Special upgrade recipes
         adaptSpecialRecipes(registry, StorageCellUpgradeRecipe.class, this::convertStorageCellUpgradeRecipe);

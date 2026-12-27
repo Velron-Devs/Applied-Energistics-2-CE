@@ -21,6 +21,7 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
+import mezz.jei.api.registration.IModIngredientRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -34,6 +35,7 @@ import appeng.api.ids.AEComponents;
 import appeng.api.integrations.jei.IngredientConverters;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.InscriberScreen;
+import appeng.client.gui.implementations.MultiInscriberScreen;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
@@ -60,11 +62,17 @@ public class AppEngJeiPlugin implements IModPlugin {
     public AppEngJeiPlugin() {
         IngredientConverters.register(new ItemIngredientConverter());
         IngredientConverters.register(new FluidIngredientConverter());
+        IngredientConverters.register(new ResourceIngredient());
     }
 
     @Override
     public ResourceLocation getPluginUid() {
         return UID;
+    }
+
+    @Override
+    public void registerIngredients(IModIngredientRegistration registration) {
+        ResourceIngredient.register(registration);
     }
 
     @Override
@@ -93,6 +101,7 @@ public class AppEngJeiPlugin implements IModPlugin {
                 new InscriberCategory(helper),
                 new AttunementCategory(helper),
                 new ChargerCategory(helper),
+                new CrystalGrowthCategory(helper),
                 new EntropyCategory(helper));
     }
 
@@ -106,6 +115,7 @@ public class AppEngJeiPlugin implements IModPlugin {
 
         registration.addRecipes(InscriberCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.INSCRIBER));
         registration.addRecipes(ChargerCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.CHARGER));
+        registration.addRecipes(CrystalGrowthCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.CRYSTAL_GROWTH));
         registration.addRecipes(TransformCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.TRANSFORM));
         registration.addRecipes(EntropyCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.ENTROPY));
         registration.addRecipes(CondenserCategory.TYPE,
@@ -129,7 +139,11 @@ public class AppEngJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(AEItems.WIRELESS_CRAFTING_TERMINAL.stack(), RecipeTypes.CRAFTING);
         registration.addRecipeCatalyst(AEItems.WIRELESS_UNIVERSAL_TERMINAL.stack(), RecipeTypes.CRAFTING);
         registration.addRecipeCatalyst(AEBlocks.INSCRIBER.stack(), InscriberCategory.TYPE);
+        registration.addRecipeCatalyst(AEBlocks.ADVANCED_INSCRIBER.stack(), InscriberCategory.TYPE);
+        registration.addRecipeCatalyst(AEBlocks.MEGA_ADVANCED_INSCRIBER.stack(), InscriberCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.CHARGER.stack(), ChargerCategory.TYPE);
+        registration.addRecipeCatalyst(AEBlocks.CRYSTAL_GROWTH_CHAMBER.stack(), CrystalGrowthCategory.TYPE);
+        registration.addRecipeCatalyst(AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER.stack(), CrystalGrowthCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.CRANK.stack(), ChargerCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.CONDENSER.stack(), CondenserCategory.TYPE);
         registration.addRecipeCatalyst(AEItems.ENTROPY_MANIPULATOR.stack(), EntropyCategory.TYPE);
@@ -161,6 +175,7 @@ public class AppEngJeiPlugin implements IModPlugin {
         registration.addGenericGuiContainerHandler((Class) AEBaseScreen.class, new AeGuiContainerHandler());
         registration.addGhostIngredientHandler(AEBaseScreen.class, new AeGhostIngredientHandler());
         registration.addRecipeClickArea(InscriberScreen.class, 82, 39, 26, 16, InscriberCategory.TYPE);
+        registration.addRecipeClickArea(MultiInscriberScreen.class, 82, 45, 26, 16, InscriberCategory.TYPE);
     }
 
     @Override

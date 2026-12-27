@@ -107,6 +107,7 @@ import appeng.client.render.tesr.ChestBlockEntityRenderer;
 import appeng.client.render.tesr.CrankRenderer;
 import appeng.client.render.tesr.DriveLedBlockEntityRenderer;
 import appeng.client.render.tesr.InscriberTESR;
+import appeng.client.render.tesr.MultiInscriberTESR;
 import appeng.client.render.tesr.SkyChestTESR;
 import appeng.client.render.tesr.SkyStoneTankBlockEntityRenderer;
 import appeng.core.definitions.AEAttachmentTypes;
@@ -130,6 +131,10 @@ import appeng.init.client.InitItemModelsProperties;
 import appeng.init.client.InitScreens;
 import appeng.init.client.InitStackRenderHandlers;
 import appeng.items.storage.StorageCellTooltipComponent;
+import appeng.resourcecells.ResourceType;
+import appeng.resourcecells.compat.client.ArsNouveauClientCompat;
+import appeng.resourcecells.compat.client.BotaniaClientCompat;
+import appeng.resourcecells.compat.soul.client.SoulClientCompat;
 import appeng.siteexport.AESiteExporter;
 import appeng.spatial.SpatialStorageDimensionIds;
 import appeng.spatial.SpatialStorageSkyProperties;
@@ -196,6 +201,12 @@ public class AppEngClient extends AppEngBase {
                 AppEng.makeId("restock_counter"), appeng.client.RestockCounterOverlay::render));
         modEventBus.addListener(this::enqueueImcMessages);
         modEventBus.addListener(this::registerClientExtensions);
+        if (ResourceType.MANA.isModLoaded()) {
+            modEventBus.addListener(BotaniaClientCompat::registerCapabilities);
+        }
+        if (ResourceType.SOUL.isModLoaded()) {
+            SoulClientCompat.init(modEventBus);
+        }
 
         BlockAttackHook.install();
         RenderBlockOutlineHook.install();
@@ -340,14 +351,25 @@ public class AppEngClient extends AppEngBase {
     private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(AEEntities.TINY_TNT_PRIMED.get(), TinyTNTPrimedRenderer::new);
 
+        if (ResourceType.MANA.isModLoaded()) {
+            BotaniaClientCompat.registerRenderers(event);
+        }
+        if (ResourceType.SOURCE.isModLoaded()) {
+            ArsNouveauClientCompat.registerRenderers(event);
+        }
+
         event.registerBlockEntityRenderer(AEBlockEntities.CRANK.get(), CrankRenderer::new);
         event.registerBlockEntityRenderer(AEBlockEntities.INSCRIBER.get(), InscriberTESR::new);
+        event.registerBlockEntityRenderer(AEBlockEntities.ADVANCED_INSCRIBER.get(), MultiInscriberTESR::new);
+        event.registerBlockEntityRenderer(AEBlockEntities.MEGA_ADVANCED_INSCRIBER.get(), MultiInscriberTESR::new);
         event.registerBlockEntityRenderer(AEBlockEntities.SKY_CHEST.get(), SkyChestTESR::new);
         event.registerBlockEntityRenderer(AEBlockEntities.CHARGER.get(), ChargerBlockEntityRenderer.FACTORY);
         event.registerBlockEntityRenderer(AEBlockEntities.DRIVE.get(), DriveLedBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(AEBlockEntities.ME_CHEST.get(), ChestBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(AEBlockEntities.CRAFTING_MONITOR.get(), CraftingMonitorRenderer::new);
         event.registerBlockEntityRenderer(AEBlockEntities.MOLECULAR_ASSEMBLER.get(), MolecularAssemblerRenderer::new);
+        event.registerBlockEntityRenderer(AEBlockEntities.MEGA_MOLECULAR_ASSEMBLER.get(),
+                MolecularAssemblerRenderer::new);
         event.registerBlockEntityRenderer(AEBlockEntities.CABLE_BUS.get(), CableBusTESR::new);
         event.registerBlockEntityRenderer(AEBlockEntities.SKY_STONE_TANK.get(), SkyStoneTankBlockEntityRenderer::new);
     }

@@ -1,8 +1,10 @@
 package appeng.me.cells;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
@@ -42,6 +44,10 @@ public final class TypelessCellStorage extends SavedData {
 
     public List<GenericStack> getContent(UUID id) {
         return cells.getOrDefault(id, List.of());
+    }
+
+    public Set<UUID> getIds() {
+        return Collections.unmodifiableSet(cells.keySet());
     }
 
     public void setContent(UUID id, List<GenericStack> content) {

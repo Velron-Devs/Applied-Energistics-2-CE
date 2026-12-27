@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "c:slime_balls"
+    },
+    "c": {
+      "item": "ae2:calculation_processor_press"
+    },
+    "e": {
+      "item": "ae2:engineering_processor_press"
+    },
+    "f": {
+      "item": "ae2:fluix_crystal"
+    },
+    "l": {
+      "item": "ae2:logic_processor_press"
+    },
+    "s": {
+      "item": "ae2:silicon_press"
+    }
+  },
+  "pattern": [
+    "fcf",
+    "ebl",
+    "fsf"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:universal_press"
+  }
+}

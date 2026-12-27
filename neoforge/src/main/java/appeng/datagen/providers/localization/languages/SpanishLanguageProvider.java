@@ -60,6 +60,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 
         // Inscriber presses, printed circuits and processors
         add("item.ae2.silicon_press", "Prensa de inscripción de silicio");
+        add("item.ae2.universal_press", "Prensa de inscripción universal");
         add("item.ae2.logic_processor_press", "Prensa de inscripción lógica");
         add("item.ae2.calculation_processor_press", "Prensa de inscripción de cálculo");
         add("item.ae2.engineering_processor_press", "Prensa de inscripción de ingeniería");
@@ -188,6 +189,8 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         // Cable parts
         add("item.ae2.cable_energy_acceptor", "Aceptador de energía");
         add("item.ae2.cable_interface", "Interfaz ME");
+        add("item.ae2.cable_mega_interface", "Interfaz MEGA");
+        add("item.ae2.cable_mega_pattern_provider", "Proveedor de patrones MEGA");
         add("item.ae2.cable_pattern_provider", "Proveedor de patrones ME");
 
         add("item.ae2.import_bus", "Bus de importación ME");
@@ -219,6 +222,9 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.fe_p2p_tunnel", "Túnel punto a punto de energía");
         add("item.ae2.redstone_p2p_tunnel", "Túnel punto a punto de redstone");
         add("item.ae2.light_p2p_tunnel", "Túnel punto a punto de luz");
+        add("item.ae2.mana_p2p_tunnel", "Túnel punto a punto de maná");
+        add("item.ae2.source_p2p_tunnel", "Túnel punto a punto de Source");
+        add("item.ae2.spell_p2p_tunnel", "Túnel punto a punto de hechizos");
 
         add("item.ae2.filter_terminal", "Terminal de filtros ME");
         add("item.ae2.drive_terminal", "Terminal de discos ME");
@@ -229,6 +235,8 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.chest", "Cofre ME");
         add("block.ae2.interface", "Interfaz ME");
         add("block.ae2.pattern_provider", "Proveedor de patrones ME");
+        add("block.ae2.mega_interface", "Interfaz MEGA");
+        add("block.ae2.mega_pattern_provider", "Proveedor de patrones MEGA");
         add("block.ae2.io_port", "Puerto de E/S ME");
         add("block.ae2.wireless_access_point", "Punto de acceso inalámbrico ME");
 
@@ -240,8 +248,19 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.spatial_anchor", "Anclaje espacial");
 
         add("block.ae2.energy_acceptor", "Aceptador de energía");
+        add("block.ae2.source_acceptor", "Aceptador de Source");
+        add("item.ae2.cable_source_acceptor", "Aceptador de Source");
+        add("block.ae2.fluix_mana_pool", "Pila de maná de fluix");
+        add("block.ae2.me_source_jar", "Frasco de Fuente ME");
+        add("block.ae2.soul_collector", "Recolector de almas");
+        add("block.ae2.soul_broadcast", "Difusor de almas");
+        add("item.ae2.range_card", "Tarjeta de alcance");
+        add("item.ae2.soul_card", "Tarjeta de almas");
+        add("item.ae2.ender_star", "Estrella de Ender");
+        add("item.ae2.broadcast_connect_tool", "Herramienta de enlace del difusor");
         add("block.ae2.energy_cell", "Celda de energía");
         add("block.ae2.dense_energy_cell", "Celda de energía densa");
+        add("block.ae2.mega_energy_cell", "Celda de energía superdensa");
         add("block.ae2.creative_energy_cell", "Celda de energía creativa");
         add("block.ae2.vibration_chamber", "Cámara de vibración");
         add("block.ae2.crystal_resonance_generator", "Generador de resonancia de cristal");
@@ -251,6 +270,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         // Crafting CPU blocks
         add("block.ae2.crafting_unit", "Unidad de fabricación");
         add("block.ae2.crafting_accelerator", "Unidad de coprocesamiento de fabricación");
+        add("block.ae2.mega_crafting_accelerator", "Unidad de coprocesamiento de fabricación MEGA");
         add("block.ae2.crafting_monitor", "Monitor de fabricación");
         add("block.ae2.matrix_frame", "Marco de matriz");
 
@@ -264,6 +284,11 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 
         // Machines
         add("block.ae2.inscriber", "Prensador");
+        add("block.ae2.advanced_inscriber", "Prensador avanzado");
+        add("block.ae2.mega_advanced_inscriber", "Prensador MEGA avanzado");
+        add("block.ae2.mega_molecular_assembler", "Ensamblador molecular MEGA");
+        add("block.ae2.crystal_growth_chamber", "Cámara de crecimiento de cristales");
+        add("block.ae2.mega_crystal_growth_chamber", "Cámara de crecimiento de cristales MEGA");
         add("block.ae2.charger", "Cargador");
         add("block.ae2.crank", "Manivela de madera");
         add("block.ae2.molecular_assembler", "Ensamblador molecular");
@@ -312,6 +337,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.spatial_storage_cell_128", "Celda de almacenamiento espacial de 128³");
 
         add("item.ae2.creative_storage_cell", "Celda de almacenamiento ME creativa");
+        add("item.ae2.creative_mana_storage_cell", "Celda de maná ME creativa");
         add("item.ae2.view_cell", "Celda de vista");
 
         addTiers("item.ae2.cell_component_%s", "Componente de almacenamiento ME de %s", AE2LanguageOrder.LARGE_TIERS);
@@ -337,6 +363,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.mana_cell_housing", "Carcasa de celda de maná ME");
         add("item.ae2.source_cell_housing", "Carcasa de celda de Source ME");
         add("item.ae2.blood_cell_housing", "Carcasa de celda de sangre ME");
+        add("item.ae2.soul_cell_housing", "Carcasa de celda de almas ME");
 
         addTiers("item.ae2.energy_storage_cell_%s", "Celda de almacenamiento de energía ME de %s",
                 AE2LanguageOrder.ALL_TIERS);
@@ -353,6 +380,13 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         addTiers("item.ae2.blood_storage_cell_%s", "Celda de almacenamiento de sangre ME de %s",
                 AE2LanguageOrder.ALL_TIERS);
 
+        addTiers("item.ae2.soul_storage_cell_%s", "Celda de almacenamiento de almas ME de %s",
+                AE2LanguageOrder.ALL_TIERS);
+
+        addTiers("item.ae2.portable_mana_cell_%s", "Celda de maná portátil de %s", AE2LanguageOrder.ALL_TIERS);
+
+        addTiers("item.ae2.portable_source_cell_%s", "Celda de Source portátil de %s", AE2LanguageOrder.ALL_TIERS);
+
         // Upgrade cards
         add("item.ae2.basic_card", "Tarjeta básica");
         add("item.ae2.advanced_card", "Tarjeta avanzada");
@@ -366,6 +400,14 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.crafting_card", "Tarjeta de fabricación");
         add("item.ae2.equal_distribution_card", "Tarjeta de distribución equitativa");
         add("item.ae2.energy_card", "Tarjeta de energía");
+        add("item.ae2.greater_energy_card", "Tarjeta de energía superior");
+        add("item.ae2.mega_upgrade", "Mejora MEGA");
+        add("item.ae2.bulk_cell_component", "Componente de almacenamiento MEGA a granel");
+        add("item.ae2.bulk_item_cell", "Celda de almacenamiento de objetos MEGA a granel");
+        add("item.ae2.compression_card", "Tarjeta de compresión");
+        add("item.ae2.decompression_module", "Módulo de descompresión MEGA");
+        add("item.ae2.cell_dock", "Base de celdas ME");
+        add("item.ae2.portable_cell_workbench", "Banco de trabajo de celdas portátil");
 
         add("item.ae2.infinite_range_card", "Tarjeta de alcance infinito");
         add("item.ae2.dimensional_card", "Tarjeta dimensional");
@@ -646,6 +688,46 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.StorageBusFluids", "Bus de almacenamiento de fluidos");
 
         add("gui.ae2.Inscriber", "Prensador");
+        add("gui.ae2.SlotBuddingBest", "%s o %s");
+        add("gui.ae2.SlotBase", "Base: %s");
+        add("gui.ae2.SlotBaseHint", "%s se rompe en ella, y el catalizador la renueva");
+        add("gui.ae2.SlotCatalyst", "Catalizador: %s");
+        add("gui.ae2.SlotCatalystHint", "Renueva un nivel un brotador desgastado, y la base en %s");
+        add("gui.ae2.DamagedRecycle", "Se rompen en %s, que el catalizador renueva");
+        add("gui.ae2.DamagedKeep", "Se conservan: no crece nada de ellos, y esperan a renovarse");
+        add("gui.ae2.DamagedConsume", "Se rompen y desaparecen");
+        add("gui.ae2.ChargeOutput", "Salida cargada");
+        add("gui.ae2.ChargeOutputOn",
+                "Los cristales salen como %s, por %s AE más cada uno. Si son el catalizador, primero llenan su ranura");
+        add("gui.ae2.ChargeOutputOff", "Los cristales salen como %s");
+        add("gui.ae2.RefillCatalyst", "Reponer catalizador");
+        add("gui.ae2.RefillCatalystOn", "Toma %s de la red ME para mantener llena la ranura del catalizador");
+        add("gui.ae2.RefillCatalystOff",
+                "La ranura del catalizador solo se llena a mano, con tuberías y buses, o con los cristales cargados que hace esta cámara");
+        add("gui.ae2.InscribingJob", "Trabajo de inscripción %s de %s");
+        add("gui.ae2.NextInscribingJob", "Siguiente trabajo de inscripción");
+        add("gui.ae2.PreviousInscribingJob", "Trabajo de inscripción anterior");
+        add("gui.ae2.BulkCellAmount", "Contiene: %s %s");
+        add("gui.ae2.BulkCellMismatch", "El contenido no coincide con la partición y solo se puede sacar.");
+        add("gui.ae2.BulkCellPartition", "Particionada para: %s");
+        add("gui.ae2.BulkCellNotPartitioned", "Particiónala primero en un banco de trabajo de celdas.");
+        add("gui.ae2.BulkCellRemaining", "Más: %s %s");
+        add("gui.ae2.BulkCellCutoff", "Guardado como: %s");
+        add("gui.ae2.BulkCellCutoffButton", "Guardar como");
+        add("gui.ae2.CraftingJob", "Trabajo de fabricación %s de %s");
+        add("gui.ae2.NextCraftingJob", "Siguiente trabajo de fabricación");
+        add("gui.ae2.PreviousCraftingJob", "Trabajo de fabricación anterior");
+        add("gui.ae2.UpgradeTitle", "Mejora:");
+        add("gui.ae2.UpgradeHint",
+                "Agáchate y haz clic derecho en la máquina colocada: conserva lo que contiene.");
+        add("gui.ae2.UpgradeEmptyFirst", "Vacía la máquina primero: se perderían sus trabajos.");
+        add("gui.ae2.TopPressLocked", "Prensa superior: bloqueada");
+        add("gui.ae2.TopPressUnlocked", "Prensa superior: desbloqueada");
+        add("gui.ae2.BottomPressLocked", "Prensa inferior: bloqueada");
+        add("gui.ae2.BottomPressUnlocked", "Prensa inferior: desbloqueada");
+        add("gui.ae2.PressLockedHint", "Las tuberías y los buses no pueden sacar esta prensa");
+        add("gui.ae2.PressUnlockedHint",
+                "Las tuberías y los buses pueden sacar esta prensa: por su propio lado con lados separados, o si no cuando su trabajo ya no tiene entrada");
         add("gui.ae2.MolecularAssembler", "Ensamblador molecular");
         add("gui.ae2.Condenser", "Condensador de materia");
         add("gui.ae2.VibrationChamber", "Cámara de vibración");
@@ -1118,6 +1200,33 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.resource.MANA", "Maná");
         add("gui.ae2.resource.SOURCE", "Source");
         add("gui.ae2.resource.BLOOD", "Sangre (LP)");
+        add("gui.ae2.resource.SOUL", "Almas");
+        add("gui.ae2.soul.BroadcastTarget", "Difusor de almas: %s, %s, %s");
+        add("gui.ae2.soul.BroadcastDimension", "Dimensión: %s");
+        add("gui.ae2.soul.BroadcastSelected", "Difusor de almas seleccionado en %s, %s, %s");
+        add("gui.ae2.soul.BroadcastCleared", "Selección del difusor de almas borrada");
+        add("gui.ae2.soul.BroadcastNeeded",
+                "Primero selecciona un difusor de almas: haz clic derecho en él con esta herramienta");
+        add("gui.ae2.soul.BroadcastMissing", "El difusor de almas seleccionado ya no existe");
+        add("gui.ae2.soul.BroadcastOtherDimension", "El difusor de almas seleccionado está en otra dimensión");
+        add("gui.ae2.soul.MachineConnected", "Enlazado al difusor de almas");
+        add("gui.ae2.soul.MachineDisconnected", "Desenlazado del difusor de almas");
+        add("gui.ae2.soul.MachineTaken", "Ya lo acelera otro difusor de almas o una tarjeta de almas");
+        add("gui.ae2.soul.MachineOutOfRange", "Fuera de alcance: como mucho a %s bloques");
+        add("gui.ae2.soul.MachineCannotAccelerate", "Este bloque no se puede acelerar");
+        add("gui.ae2.soul.BroadcastLinkedMachines", "Máquinas: %s activas de %s");
+        add("gui.ae2.soul.BroadcastRange", "Alcance: %s bloques");
+        add("gui.ae2.soul.BroadcastSoulCost", "Almas/min: %s (máx. %s)");
+        add("gui.ae2.soul.BroadcastMachineList", "Máquinas");
+        add("gui.ae2.soul.BroadcastMachineUnloaded", "Sin cargar");
+        add("gui.ae2.soul.BroadcastMachineDistance", "A %s bloques");
+        add("gui.ae2.soul.BroadcastMachineHighlightHint", "Clic para resaltarla en el mundo");
+        add("gui.ae2.soul.BroadcastMachineUnlinkHint", "Clic para desenlazarla");
+        add("gui.ae2.soul.CollectorLasers", "Bases láser: %s");
+        add("gui.ae2.soul.CollectorRange", "Alcance: %s×%s chunks");
+        add("gui.ae2.soul.CollectorCollected", "Último minuto: %s almas");
+        add("gui.ae2.soul.SoulCardMultiplier", "Velocidad: %s Soul Surges");
+        add("gui.ae2.soul.SoulCardHint", "Clic derecho para subirla, Shift + clic derecho para bajarla");
         add("gui.ae2.resource.XP_CELL_HINT",
                 "Clic derecho: guarda tu experiencia. Agachado + clic derecho: la recupera.");
 
@@ -1311,6 +1420,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.WirelessNetworkMismatch",
                 "El puente cuántico y el punto de acceso pertenecen a redes distintas.");
         add("chat.ae2.WirelessMagnetOff", "Imán: desactivado");
+        add("chat.ae2.TypelessCellHoldOne", "Sostén en la mano una celda sin tipos que contenga algo.");
+        add("chat.ae2.TypelessCellId", "ID de la celda: %s");
+        add("chat.ae2.TypelessCellIdUnknown", "No hay contenido guardado con el ID %s");
+        add("chat.ae2.TypelessCellRecovered", "%s recibió una celda con el contenido de %s");
         add("chat.ae2.WirelessMagnetInventory", "Imán: recoger al inventario");
         add("chat.ae2.WirelessMagnetNetwork", "Imán: recoger a la red");
         add("chat.ae2.WirelessMagnetPickupOnly", "Imán desactivado, recoger a la red");
@@ -1392,6 +1505,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         // JEI, REI and EMI (recipe viewers)
         add("ae2.emi_integration.category_charger", "Cargador");
         add("ae2.emi_integration.category_condenser", "Condensador");
+        add("ae2.emi_integration.category_crystal_growth", "Crecimiento de cristales");
         add("ae2.emi_integration.category_entropy_manipulator", "Manipulador de entropía");
         add("ae2.emi_integration.category_inscriber", "Prensador");
 
@@ -1574,6 +1688,9 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("tag.item.ae2.p2p_attunements.item_p2p_tunnel", "Sintoniza P2P de objetos");
         add("tag.item.ae2.p2p_attunements.fluid_p2p_tunnel", "Sintoniza P2P de fluidos");
         add("tag.item.ae2.p2p_attunements.fe_p2p_tunnel", "Sintoniza P2P de FE");
+        add("tag.item.ae2.p2p_attunements.mana_p2p_tunnel", "Sintoniza P2P de maná");
+        add("tag.item.ae2.p2p_attunements.source_p2p_tunnel", "Sintoniza P2P de Source");
+        add("tag.item.ae2.p2p_attunements.spell_p2p_tunnel", "Sintoniza P2P de hechizos");
         add("tag.item.ae2.p2p_attunements.redstone_p2p_tunnel", "Sintoniza P2P de redstone");
         add("tag.item.ae2.p2p_attunements.light_p2p_tunnel", "Sintoniza P2P de luz");
 

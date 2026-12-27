@@ -43,11 +43,14 @@ import appeng.parts.automation.ExportBusPart;
 import appeng.parts.automation.FormationPlanePart;
 import appeng.parts.automation.ImportBusPart;
 import appeng.parts.automation.StorageLevelEmitterPart;
+import appeng.parts.crafting.DecompressionModulePart;
+import appeng.parts.crafting.MegaPatternProviderPart;
 import appeng.parts.crafting.PatternProviderPart;
 import appeng.parts.encoding.PatternEncodingTerminalPart;
 import appeng.parts.misc.CableAnchorPart;
 import appeng.parts.misc.InterfacePart;
 import appeng.parts.misc.InvertedToggleBusPart;
+import appeng.parts.misc.MegaInterfacePart;
 import appeng.parts.misc.ToggleBusPart;
 import appeng.parts.networking.CoveredCablePart;
 import appeng.parts.networking.CoveredDenseCablePart;
@@ -72,6 +75,7 @@ import appeng.parts.reporting.PanelPart;
 import appeng.parts.reporting.PatternAccessTerminalPart;
 import appeng.parts.reporting.SemiDarkPanelPart;
 import appeng.parts.reporting.StorageMonitorPart;
+import appeng.parts.storage.CellDockPart;
 import appeng.parts.storagebus.StorageBusPart;
 
 /**
@@ -107,6 +111,10 @@ public final class AEParts {
     public static final ItemDefinition<PartItem<ConversionMonitorPart>> CONVERSION_MONITOR = createPart("ME Conversion Monitor", AEPartIds.CONVERSION_MONITOR, ConversionMonitorPart.class, ConversionMonitorPart::new);
     public static final ItemDefinition<PartItem<PatternProviderPart>> PATTERN_PROVIDER = createPart("ME Pattern Provider", AEPartIds.PATTERN_PROVIDER, PatternProviderPart.class, PatternProviderPart::new);
     public static final ItemDefinition<PartItem<InterfacePart>> INTERFACE = createPart("ME Interface", AEPartIds.INTERFACE, InterfacePart.class, InterfacePart::new);
+    public static final ItemDefinition<PartItem<MegaPatternProviderPart>> MEGA_PATTERN_PROVIDER = createPart("MEGA Pattern Provider", AppEng.makeId("cable_mega_pattern_provider"), MegaPatternProviderPart.class, MegaPatternProviderPart::new);
+    public static final ItemDefinition<PartItem<MegaInterfacePart>> MEGA_INTERFACE = createPart("MEGA Interface", AppEng.makeId("cable_mega_interface"), MegaInterfacePart.class, MegaInterfacePart::new);
+    public static final ItemDefinition<PartItem<DecompressionModulePart>> DECOMPRESSION_MODULE = createPart("MEGA Decompression Module", AppEng.makeId("decompression_module"), DecompressionModulePart.class, DecompressionModulePart::new);
+    public static final ItemDefinition<PartItem<CellDockPart>> CELL_DOCK = createPart("ME Cell Dock", AppEng.makeId("cell_dock"), CellDockPart.class, CellDockPart::new);
     public static final ItemDefinition<PartItem<PatternAccessTerminalPart>> PATTERN_ACCESS_TERMINAL = createPart("ME Pattern Access Terminal", AEPartIds.PATTERN_ACCESS_TERMINAL, PatternAccessTerminalPart.class, PatternAccessTerminalPart::new);
     public static final ItemDefinition<PartItem<DriveTerminalPart>> DRIVE_TERMINAL = createPart("ME Drive Terminal", AEPartIds.DRIVE_TERMINAL, DriveTerminalPart.class, DriveTerminalPart::new);
     public static final ItemDefinition<PartItem<FilterTerminalPart>> FILTER_TERMINAL = createPart("ME Filter Terminal", AEPartIds.FILTER_TERMINAL, FilterTerminalPart.class, FilterTerminalPart::new);

@@ -9,6 +9,7 @@ categories:
 item_ids:
 - ae2:energy_cell
 - ae2:dense_energy_cell
+- ae2:mega_energy_cell
 - ae2:creative_energy_cell
 ---
 
@@ -18,6 +19,8 @@ item_ids:
   <BlockImage id="energy_cell" scale="8" p:fullness="4" />
 
   <BlockImage id="dense_energy_cell" scale="8" p:fullness="4" />
+
+  <BlockImage id="mega_energy_cell" scale="8" p:fullness="4" />
 
   <BlockImage id="creative_energy_cell" scale="8" />
 </Row>
@@ -52,6 +55,7 @@ Las barras del lateral de una celda indican cuánta energía tiene.
 *   La <ItemLink id="dense_energy_cell" /> puede almacenar 1.6M AE, y es para cuando quieres que una red funcione con
     energía almacenada, o para soportar el enorme consumo instantáneo de los montajes grandes de [almacenamiento
     espacial](../ae2-mechanics/spatial-io.md).
+*   La <ItemLink id="mega_energy_cell" /> puede almacenar 12.8M AE, tanto como 8 celdas densas.
 *   La <ItemLink id="creative_energy_cell" /> es un objeto del modo creativo para hacer pruebas, que da un PODEEEER
     ILIMITADO o algo así.
 
@@ -61,4 +65,6 @@ Las barras del lateral de una celda indican cuánta energía tiene.
   <RecipeFor id="energy_cell" />
 
   <RecipeFor id="dense_energy_cell" />
+
+  <RecipeFor id="mega_energy_cell" />
 </Row>

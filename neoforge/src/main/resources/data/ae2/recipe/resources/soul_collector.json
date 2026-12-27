@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "industrialforegoingsouls" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "e": { "item": "minecraft:echo_shard" },
+    "i": { "item": "ae2:interface" },
+    "s": { "item": "ae2:ender_star" }
+  },
+  "pattern": ["ses", "eie", "ses"],
+  "result": { "count": 1, "id": "ae2:soul_collector" }
+}

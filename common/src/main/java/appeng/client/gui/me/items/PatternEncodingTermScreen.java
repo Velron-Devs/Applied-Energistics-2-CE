@@ -164,7 +164,7 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
         // does not work out of the box.
         if (menu.isProcessingPatternSlot(slot)) {
             // See if we should offer the left-/right-click differentiation for setting a different filter
-            var emptyingAction = ContainerItemStrategies.getEmptyingAction(carried);
+            var emptyingAction = ContainerItemStrategies.getFilterAction(carried);
             if (emptyingAction != null) {
                 return emptyingAction;
             }

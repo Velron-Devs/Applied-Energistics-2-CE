@@ -2,6 +2,7 @@ package appeng.me.cells;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 import org.junit.jupiter.api.Test;
@@ -20,6 +21,8 @@ import appeng.api.stacks.AEKeyType;
 import appeng.api.storage.StorageCells;
 import appeng.api.storage.cells.CellState;
 import appeng.core.definitions.AEItems;
+import appeng.core.definitions.ResourceCells;
+import appeng.core.localization.GuiText;
 import appeng.me.helpers.BaseActionSource;
 import appeng.util.BootstrapMinecraft;
 
@@ -184,5 +187,35 @@ public class BasicInventoryTest {
             out[i] = AEItemKey.of(itemStack);
         }
         return out;
+    }
+
+    /**
+     * Energy, mana and the like are a single resource, so counting types means nothing for them.
+     */
+    @Test
+    void testSingleResourceHasNoTypes() {
+        for (var definition : ResourceCells.CELLS) {
+            if (!definition.resource().isAvailable()) {
+                continue;
+            }
+            var stack = definition.cell().stack();
+            var key = definition.resource().key();
+            var cell = Objects.requireNonNull(BasicCellHandler.INSTANCE.getCellInventory(stack, null));
+
+            assertThat(tooltipKeys(stack)).contains(GuiText.BytesUsed.getTranslationKey())
+                    .doesNotContain(GuiText.Types.getTranslationKey());
+            assertThat(cell.getStatus()).isEqualTo(CellState.EMPTY);
+            cell.insert(key, 1, Actionable.MODULATE, SRC);
+            assertThat(cell.getStatus()).isEqualTo(CellState.NOT_EMPTY);
+            cell.insert(key, Long.MAX_VALUE, Actionable.MODULATE, SRC);
+            assertThat(cell.getStatus()).isEqualTo(CellState.FULL);
+        }
+        assertThat(tooltipKeys(AEItems.ITEM_CELL_1K.stack())).contains(GuiText.Types.getTranslationKey());
+    }
+
+    private static String tooltipKeys(ItemStack stack) {
+        var lines = new ArrayList<Component>();
+        BasicCellHandler.INSTANCE.addCellInformationToTooltip(stack, lines);
+        return lines.toString();
     }
 }

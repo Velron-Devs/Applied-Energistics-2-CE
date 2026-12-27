@@ -10,6 +10,7 @@ import appeng.core.localization.LocalizationEnum;
 public enum EmiText implements LocalizationEnum {
     CATEGORY_CHARGER("Charger"),
     CATEGORY_CONDENSER("Condenser"),
+    CATEGORY_CRYSTAL_GROWTH("Crystal Growth"),
     CATEGORY_ENTROPY_MANIPULATOR("Entropy Manipulator"),
     CATEGORY_INSCRIBER("Inscriber");
 

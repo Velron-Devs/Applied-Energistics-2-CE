@@ -1,0 +1,16 @@
+{
+  "$schema": "schema.json",
+  "includes": ["me_chest.json"],
+  "helpTopic": "items-blocks-machines/cell_dock.md",
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "item.ae2.cell_dock"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

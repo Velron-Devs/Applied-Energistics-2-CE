@@ -56,6 +56,206 @@
     "ae2:portable_item_cell_64q",
     "ae2:portable_fluid_cell_64q",
     "ae2:portable_item_cell_256q",
-    "ae2:portable_fluid_cell_256q"
+    "ae2:portable_fluid_cell_256q",
+    {
+      "id": "ae2:portable_source_cell_1k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_4k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_16k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_64k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_256k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_1m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_4m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_16m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_64m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_256m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_1b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_4b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_16b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_64b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_256b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_1t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_4t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_16t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_64t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_256t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_1q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_4q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_16q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_64q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_source_cell_256q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_1k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_4k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_16k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_64k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_256k",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_1m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_4m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_16m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_64m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_256m",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_1b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_4b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_16b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_64b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_256b",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_1t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_4t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_16t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_64t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_256t",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_1q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_4q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_16q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_64q",
+      "required": false
+    },
+    {
+      "id": "ae2:portable_mana_cell_256q",
+      "required": false
+    }
   ]
 }

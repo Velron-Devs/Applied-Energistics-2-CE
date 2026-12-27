@@ -41,6 +41,11 @@ public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
             .create(InterfaceMenu::new, InterfaceLogicHost.class)
             .build("interface");
 
+    /** The one with twice the slots. */
+    public static final MenuType<InterfaceMenu> MEGA_TYPE = MenuTypeBuilder
+            .create(InterfaceMenu::new, InterfaceLogicHost.class)
+            .build("mega_interface");
+
     public InterfaceMenu(MenuType<? extends InterfaceMenu> menuType, int id, Inventory ip, InterfaceLogicHost host) {
         super(menuType, id, ip, host);
 

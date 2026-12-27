@@ -59,6 +59,7 @@ public final class InitItemColors {
         registrar.register(MemoryCardItem::getTintColor, AEItems.MEMORY_CARD);
 
         registrar.register(InitItemColors::getColorApplicatorColor, AEItems.COLOR_APPLICATOR);
+        registrar.register(BasicStorageCell::getColor, AEItems.BULK_ITEM_CELL);
 
         registrar.register(PortableCellItem::getColor, AEItems.PORTABLE_ITEM_CELL1K, AEItems.PORTABLE_FLUID_CELL1K,
                 AEItems.PORTABLE_ITEM_CELL4K, AEItems.PORTABLE_FLUID_CELL4K,
@@ -90,6 +91,9 @@ public final class InitItemColors {
 
         for (var cell : appeng.core.definitions.ResourceCells.CELLS) {
             registrar.register(BasicStorageCell::getColor, cell.cell());
+        }
+        for (var portable : appeng.core.definitions.ResourceCells.PORTABLES) {
+            registrar.register(PortableCellItem::getColor, portable.cell());
         }
 
         // Automatically register colors for certain items we register

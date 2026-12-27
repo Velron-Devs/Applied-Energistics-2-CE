@@ -9,6 +9,8 @@ categories:
 item_ids:
 - ae2:interface
 - ae2:cable_interface
+- ae2:mega_interface
+- ae2:cable_mega_interface
 ---
 
 # La interfaz
@@ -150,8 +152,21 @@ La interfaz admite las siguientes [mejoras](upgrade_cards.md):
 Las prioridades se configuran haciendo clic en la llave inglesa de la parte superior derecha de la interfaz gráfica. Las
 interfaces con mayor prioridad reciben sus objetos antes que las de menor prioridad.
 
+## Interfaz MEGA
+
+<Row>
+<BlockImage id="mega_interface" scale="4" />
+<ItemImage id="cable_mega_interface" scale="4" />
+</Row>
+
+La <ItemLink id="mega_interface" /> hace lo mismo con el doble de espacios: mantiene hasta 18 pilas en existencia.
+
 ## Recetas
 
 <Recipe id="network/blocks/interfaces_interface" />
 
 <RecipeFor id="cable_interface" />
+
+<Recipe id="network/blocks/mega_interface" />
+
+<RecipeFor id="cable_mega_interface" />

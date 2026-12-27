@@ -36,6 +36,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.client.gui.Icon;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.ActionButton;
+import appeng.client.gui.widgets.CompressionCutoffButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.ToggleButton;
 import appeng.core.definitions.AEItems;
@@ -47,6 +48,7 @@ public class CellWorkbenchScreen extends UpgradeableScreen<CellWorkbenchMenu> {
     private final ToggleButton copyMode;
 
     private final SettingToggleButton<FuzzyMode> fuzzyMode;
+    private final CompressionCutoffButton compressionCutoff;
 
     public CellWorkbenchScreen(CellWorkbenchMenu menu, Inventory playerInventory,
             Component title, ScreenStyle style) {
@@ -58,6 +60,8 @@ public class CellWorkbenchScreen extends UpgradeableScreen<CellWorkbenchMenu> {
         this.addToLeftToolbar(new ActionButton(ActionItems.CLOSE, act -> menu.clear()));
         this.copyMode = this.addToLeftToolbar(new ToggleButton(Icon.COPY_MODE_ON, Icon.COPY_MODE_OFF,
                 GuiText.CopyMode.text(), GuiText.CopyModeDesc.text(), act -> menu.nextWorkBenchCopyMode()));
+        this.compressionCutoff = this.addToLeftToolbar(new CompressionCutoffButton(
+                () -> menu.cycleCompressionCutoff(isHandlingRightClick())));
     }
 
     @Override
@@ -69,6 +73,7 @@ public class CellWorkbenchScreen extends UpgradeableScreen<CellWorkbenchMenu> {
         boolean hasFuzzy = menu.getUpgrades().isInstalled(AEItems.FUZZY_CARD);
         this.fuzzyMode.set(menu.getFuzzyMode());
         this.fuzzyMode.setVisibility(hasFuzzy);
+        this.compressionCutoff.update(menu.getWorkbenchItem());
     }
 
     private void toggleFuzzyMode(SettingToggleButton<FuzzyMode> button, boolean backwards) {

@@ -177,3 +177,9 @@ admite el juego.
 <RecipeFor id="cell_component_1m" />
 
 <RecipeFor id="item_storage_cell_1m" />
+
+# Celdas sin tipos perdidas
+
+El contenido de una celda sin tipos se queda en el mundo aunque el objeto se destruya. `/ae2 typelesscell` muestra el ID
+de la celda que tienes en la mano, y los operadores pueden usar `/ae2 typelesscell recover <ID>` para obtener una celda
+nueva con ese contenido. Asegúrate de que la celda vieja ya no exista: dos celdas con el mismo ID comparten el contenido.

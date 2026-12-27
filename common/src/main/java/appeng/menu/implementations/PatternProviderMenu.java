@@ -25,6 +25,7 @@ import appeng.api.config.LockCraftingMode;
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
 import appeng.api.stacks.GenericStack;
+import appeng.api.upgrades.IUpgradeInventory;
 import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
@@ -43,6 +44,11 @@ public class PatternProviderMenu extends AEBaseMenu {
     public static final MenuType<PatternProviderMenu> TYPE = MenuTypeBuilder
             .create(PatternProviderMenu::new, PatternProviderLogicHost.class)
             .build("pattern_provider");
+
+    /** The one with twice the slots. */
+    public static final MenuType<PatternProviderMenu> MEGA_TYPE = MenuTypeBuilder
+            .create(PatternProviderMenu::new, PatternProviderLogicHost.class)
+            .build("mega_pattern_provider");
 
     protected final PatternProviderLogic logic;
 
@@ -78,6 +84,8 @@ public class PatternProviderMenu extends AEBaseMenu {
                 this.addSlot(new AppEngSlot(returnInv, i), SlotSemantics.STORAGE);
             }
         }
+
+        setupUpgrades(logic.getProviderUpgrades());
     }
 
     @Override
@@ -91,6 +99,10 @@ public class PatternProviderMenu extends AEBaseMenu {
         }
 
         super.broadcastChanges();
+    }
+
+    public IUpgradeInventory getProviderUpgrades() {
+        return logic.getProviderUpgrades();
     }
 
     public GenericStackInv getReturnInv() {

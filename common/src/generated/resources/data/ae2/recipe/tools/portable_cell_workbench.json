@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "h": {
+      "item": "ae2:item_cell_housing"
+    },
+    "s": {
+      "item": "ae2:singularity"
+    },
+    "w": {
+      "item": "ae2:cell_workbench"
+    }
+  },
+  "pattern": [
+    "w",
+    "s",
+    "h"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:portable_cell_workbench"
+  }
+}

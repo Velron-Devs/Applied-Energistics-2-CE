@@ -31,6 +31,7 @@ import me.shedaniel.rei.api.common.display.Display;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 
+import appeng.blockentity.misc.InscriberRecipes;
 import appeng.recipes.handlers.InscriberRecipe;
 
 class InscriberRecipeDisplay implements Display {
@@ -42,9 +43,9 @@ class InscriberRecipeDisplay implements Display {
         this.holder = holder;
         var recipe = holder.value();
         this.inputs = ImmutableList.of(
-                EntryIngredients.ofIngredient(recipe.getTopOptional()),
+                EntryIngredients.ofIngredient(InscriberRecipes.getDisplayedPress(recipe, recipe.getTopOptional())),
                 EntryIngredients.ofIngredient(recipe.getMiddleInput()),
-                EntryIngredients.ofIngredient(recipe.getBottomOptional()));
+                EntryIngredients.ofIngredient(InscriberRecipes.getDisplayedPress(recipe, recipe.getBottomOptional())));
         this.outputs = ImmutableList.of(EntryIngredients.of(recipe.getResultItem()));
     }
 

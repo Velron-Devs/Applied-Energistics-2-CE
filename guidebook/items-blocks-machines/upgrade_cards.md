@@ -18,6 +18,7 @@ item_ids:
 - ae2:crafting_card
 - ae2:equal_distribution_card
 - ae2:energy_card
+- ae2:greater_energy_card
 ---
 
 # Upgrade Cards
@@ -40,6 +41,8 @@ item_ids:
   <ItemImage id="equal_distribution_card" scale="2" />
 
   <ItemImage id="energy_card" scale="2" />
+
+  <ItemImage id="greater_energy_card" scale="2" />
 </Row>
 
 Upgrade cards change the behavior of AE2 [devices](../ae2-mechanics/devices.md) and machines, increasing their speed, improving their
@@ -168,3 +171,12 @@ Energy cards add more energy storage to certain tools like portable terminals, a
 more efficient.
 
 <RecipeFor id="energy_card" />
+
+## Greater Energy Card
+
+<ItemImage id="greater_energy_card" scale="2" />
+
+A greater energy card adds as much energy storage as 8 energy cards. It goes into the same tools and portable cells, but not into
+the <ItemLink id="vibration_chamber" />.
+
+<RecipeFor id="greater_energy_card" />

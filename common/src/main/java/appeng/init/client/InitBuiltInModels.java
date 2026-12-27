@@ -85,6 +85,8 @@ public final class InitBuiltInModels {
         }
         addBuiltInModel("block/crafting/accelerator_formed",
                 () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.ACCELERATOR)));
+        addBuiltInModel("block/crafting/mega_accelerator_formed",
+                () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.MEGA_ACCELERATOR)));
         addBuiltInModel("block/crafting/monitor_formed",
                 () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.MONITOR)));
         addBuiltInModel("block/crafting/unit_formed",

@@ -26,16 +26,23 @@ import appeng.blockentity.storage.MEChestBlockEntity;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.ResourceCells;
 import appeng.helpers.externalstorage.GenericStackFluidStorage;
 import appeng.helpers.externalstorage.GenericStackItemStorage;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
+import appeng.parts.crafting.MegaPatternProviderPart;
 import appeng.parts.crafting.PatternProviderPart;
 import appeng.parts.encoding.PatternEncodingTerminalPart;
 import appeng.parts.misc.InterfacePart;
+import appeng.parts.misc.MegaInterfacePart;
 import appeng.parts.networking.EnergyAcceptorPart;
 import appeng.parts.p2p.FEP2PTunnelPart;
 import appeng.parts.p2p.FluidP2PTunnelPart;
 import appeng.parts.p2p.ItemP2PTunnelPart;
+import appeng.resourcecells.ResourceType;
+import appeng.resourcecells.compat.ArsNouveauCompat;
+import appeng.resourcecells.compat.BotaniaCompat;
+import appeng.resourcecells.compat.soul.SoulCompat;
 
 public final class InitCapabilityProviders {
 
@@ -98,6 +105,15 @@ public final class InitCapabilityProviders {
             if (event.isBlockRegistered(AECapabilities.GENERIC_INTERNAL_INV, block)) {
                 registerGenericInvAdapter(event, block, Capabilities.ItemHandler.BLOCK, GenericStackItemStorage::new);
                 registerGenericInvAdapter(event, block, Capabilities.FluidHandler.BLOCK, GenericStackFluidStorage::new);
+                if (ResourceType.SOURCE.isModLoaded()) {
+                    ArsNouveauCompat.registerGenericInvAdapter(event, block);
+                }
+                if (ResourceType.MANA.isModLoaded()) {
+                    BotaniaCompat.registerGenericInvAdapter(event, block);
+                }
+                if (ResourceType.SOUL.isModLoaded()) {
+                    SoulCompat.registerGenericInvAdapter(event, block);
+                }
             }
         }
 
@@ -132,6 +148,18 @@ public final class InitCapabilityProviders {
                 (blockEntity, context) -> {
                     return blockEntity.getInterfaceLogic().getInventory();
                 });
+
+        event.registerBlockEntity(
+                AECapabilities.GENERIC_INTERNAL_INV,
+                AEBlockEntities.MEGA_INTERFACE.get(),
+                (be, context) -> be.getInterfaceLogic().getStorage());
+
+        event.registerBlockEntity(
+                AECapabilities.ME_STORAGE,
+                AEBlockEntities.MEGA_INTERFACE.get(),
+                (blockEntity, context) -> {
+                    return blockEntity.getInterfaceLogic().getInventory();
+                });
     }
 
     private static void initReplenisher(RegisterCapabilitiesEvent event) {
@@ -150,6 +178,11 @@ public final class InitCapabilityProviders {
         event.registerBlockEntity(
                 AECapabilities.GENERIC_INTERNAL_INV,
                 AEBlockEntities.PATTERN_PROVIDER.get(),
+                (blockEntity, context) -> blockEntity.getLogic().getReturnInv());
+
+        event.registerBlockEntity(
+                AECapabilities.GENERIC_INTERNAL_INV,
+                AEBlockEntities.MEGA_PATTERN_PROVIDER.get(),
                 (blockEntity, context) -> blockEntity.getLogic().getReturnInv());
     }
 
@@ -183,6 +216,10 @@ public final class InitCapabilityProviders {
                 AEBlockEntities.MOLECULAR_ASSEMBLER.get(),
                 (object, context) -> object);
         event.registerBlockEntity(
+                AECapabilities.CRAFTING_MACHINE,
+                AEBlockEntities.MEGA_MOLECULAR_ASSEMBLER.get(),
+                (object, context) -> object);
+        event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 AEBlockEntities.DEBUG_ITEM_GEN.get(),
                 (object, context) -> object.getItemHandler());
@@ -214,6 +251,15 @@ public final class InitCapabilityProviders {
             registerPowerStorageItem(event, tier.portableItemCell());
             registerPowerStorageItem(event, tier.portableFluidCell());
         }
+        for (var portable : ResourceCells.PORTABLES) {
+            registerPowerStorageItem(event, portable.cell());
+        }
+        if (ResourceType.MANA.isModLoaded()) {
+            BotaniaCompat.registerCapabilities(event);
+        }
+        if (ResourceType.SOURCE.isModLoaded()) {
+            ArsNouveauCompat.registerCapabilities(event);
+        }
         registerPowerStorageItem(event, AEItems.MATTER_CANNON);
         registerPowerStorageItem(event, AEItems.WIRELESS_TERMINAL);
         registerPowerStorageItem(event, AEItems.WIRELESS_CRAFTING_TERMINAL);
@@ -239,6 +285,14 @@ public final class InitCapabilityProviders {
                 ChargerBlockEntity::getCrankable);
         event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.INSCRIBER.get(),
                 InscriberBlockEntity::getCrankable);
+        event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.ADVANCED_INSCRIBER.get(),
+                (be, side) -> be.getCrankable());
+        event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.MEGA_ADVANCED_INSCRIBER.get(),
+                (be, side) -> be.getCrankable());
+        event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.CRYSTAL_GROWTH_CHAMBER.get(),
+                (be, side) -> be.getCrankable());
+        event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.MEGA_CRYSTAL_GROWTH_CHAMBER.get(),
+                (be, side) -> be.getCrankable());
         event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.GROWTH_ACCELERATOR.get(),
                 GrowthAcceleratorBlockEntity::getCrankable);
     }
@@ -254,6 +308,13 @@ public final class InitCapabilityProviders {
                 InterfacePart.class);
         event.register(AECapabilities.ME_STORAGE,
                 (part, context) -> part.getInterfaceLogic().getInventory(), InterfacePart.class);
+        event.register(AECapabilities.GENERIC_INTERNAL_INV, (part, context) -> part.getLogic().getReturnInv(),
+                MegaPatternProviderPart.class);
+        event.register(AECapabilities.GENERIC_INTERNAL_INV,
+                (part, context) -> part.getInterfaceLogic().getStorage(),
+                MegaInterfacePart.class);
+        event.register(AECapabilities.ME_STORAGE,
+                (part, context) -> part.getInterfaceLogic().getInventory(), MegaInterfacePart.class);
 
         event.register(Capabilities.ItemHandler.BLOCK, (part, context) -> part.getExposedApi(),
                 ItemP2PTunnelPart.class);
@@ -264,6 +325,13 @@ public final class InitCapabilityProviders {
 
         event.register(Capabilities.EnergyStorage.BLOCK, (part, context) -> part.getEnergyStorage(),
                 EnergyAcceptorPart.class);
+
+        if (ResourceType.SOURCE.isModLoaded()) {
+            ArsNouveauCompat.registerPartCapabilities(event);
+        }
+        if (ResourceType.MANA.isModLoaded()) {
+            BotaniaCompat.registerPartCapabilities(event);
+        }
     }
 
 }

@@ -28,6 +28,7 @@ import appeng.server.subcommands.SetupTestWorldCommand;
 import appeng.server.subcommands.SpatialStorageCommand;
 import appeng.server.subcommands.TestMeteoritesCommand;
 import appeng.server.subcommands.TickMonitoring;
+import appeng.server.subcommands.TypelessCellCommand;
 
 public enum Commands {
     // Admin
@@ -36,6 +37,7 @@ public enum Commands {
     CHANNEL_MODE(4, "channelmode", new ChannelModeCommand()),
     TICK_MONITORING(4, "tickmonitor", new TickMonitoring()),
     GRIDS(4, "grids", new GridsCommand()),
+    TYPELESS_CELL(0, "typelesscell", new TypelessCellCommand()),
 
     // Testing
     COMPASS(4, "compass", new TestCompassCommand(), true),

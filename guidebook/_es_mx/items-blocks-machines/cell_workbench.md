@@ -8,6 +8,7 @@ categories:
 - machines
 item_ids:
 - ae2:cell_workbench
+- ae2:portable_cell_workbench
 ---
 
 # El banco de trabajo de celdas
@@ -36,3 +37,11 @@ El banco de trabajo de celdas tiene algunos botones en la parte superior izquier
 ## Receta
 
 <RecipeFor id="cell_workbench" />
+
+# El banco de trabajo de celdas portátil
+
+<ItemImage id="portable_cell_workbench" scale="4" />
+
+Hace lo mismo, pero en la mano. Conserva la celda y la partición al cerrarlo.
+
+<RecipeFor id="portable_cell_workbench" />

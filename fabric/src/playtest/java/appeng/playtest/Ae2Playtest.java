@@ -105,6 +105,7 @@ import appeng.menu.locator.MenuLocators;
 import appeng.parts.reporting.CraftingTerminalPart;
 import appeng.platform.LoaderClientHooks;
 import appeng.platform.LoaderInfo;
+import appeng.resourcecells.ResourceIngredients;
 import appeng.server.testworld.TestWorldGenerator;
 
 /**
@@ -217,6 +218,9 @@ public class Ae2Playtest implements ClientModInitializer {
         }
         if (step("probe") && FabricLoader.getInstance().isModLoaded("theoneprobe")) {
             probe();
+        }
+        if (step("resources") && FabricLoader.getInstance().isModLoaded("jei")) {
+            resources();
         }
         if (step("recipes") && FabricLoader.getInstance().isModLoaded("jei")) {
             recipes();
@@ -650,6 +654,25 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     /**
+     * Resources such as energy are in JEI's list, next to the items.
+     */
+    private static void resources() {
+        check(JeiPlaytestPlugin.getResources().equals(ResourceIngredients.getAll()), "resources in JEI");
+        onClient(mc -> {
+            JeiPlaytestPlugin.search("energy");
+            mc.setScreen(new InventoryScreen(mc.player));
+            return null;
+        });
+        waitTicks(20);
+        screenshot("jei_resources");
+        onClient(mc -> {
+            JeiPlaytestPlugin.search("");
+            return null;
+        });
+        closeScreen();
+    }
+
+    /**
      * Every kind of recipe AE2 adds to JEI.
      */
     private static void recipes() {
@@ -689,7 +712,7 @@ public class Ae2Playtest implements ClientModInitializer {
 
     /**
      * Steps to run, from
-     * {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,sky_stone,wireless,knife,config,worn,events,keys,probe,recipes,plots,<plot id>}.
+     * {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,sky_stone,wireless,knife,config,worn,events,keys,probe,resources,recipes,plots,<plot id>}.
      * All by default.
      */
     private static boolean step(String name) {

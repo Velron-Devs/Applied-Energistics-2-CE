@@ -1,0 +1,16 @@
+{
+  "$schema": "schema.json",
+  "includes": ["inscriber_jobs.json"],
+  "helpTopic": "items-blocks-machines/inscriber.md",
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2.mega_advanced_inscriber"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

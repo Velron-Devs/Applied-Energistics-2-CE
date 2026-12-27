@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import appeng.api.stacks.AEKey;
-import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
+import appeng.blockentity.crafting.IAssemblerAnimationHost;
 import appeng.client.render.crafting.AssemblerAnimationStatus;
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.CustomAppEngPayload;
@@ -42,7 +42,7 @@ public record AssemblerAnimationPacket(BlockPos pos, byte rate, AEKey what) impl
     @Override
     public void handleOnClient(Player player) {
         BlockEntity te = player.getCommandSenderWorld().getBlockEntity(pos);
-        if (te instanceof MolecularAssemblerBlockEntity ma) {
+        if (te instanceof IAssemblerAnimationHost ma) {
             ma.setAnimationStatus(new AssemblerAnimationStatus(rate, what.wrapForDisplayOrFilter()));
         }
     }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "ae2:block/crafting/256k_storage"
+    "all": "ae2:block/crafting/64q_storage"
   }
 }

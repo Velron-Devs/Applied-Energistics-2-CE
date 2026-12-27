@@ -1,7 +1,6 @@
 package appeng.resourcecells;
 
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
 
 import appeng.api.behaviors.ContainerItemStrategy;
 import appeng.api.behaviors.GenericSlotCapacities;
@@ -29,10 +28,7 @@ public final class ResourceCellsSetup {
      */
     public static void init() {
         for (var cell : ResourceCells.CELLS) {
-            // Placeholder: the fluid cell models are used until these cells get their own
-            var tier = cell.tier().index() <= 5 ? cell.tier().idSuffix() : "256k";
-            StorageCellModels.registerModel(cell.cell(),
-                    ResourceLocation.parse("ae2:block/drive/cells/" + tier + "_fluid_cell"));
+            StorageCellModels.registerModel(cell.cell(), ResourceCells.driveModel(cell.resource(), cell.tier()));
             Upgrades.add(AEItems.VOID_CARD, cell.cell(), 1, GuiText.StorageCells.getTranslationKey());
         }
 

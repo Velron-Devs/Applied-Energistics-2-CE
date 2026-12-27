@@ -8,6 +8,7 @@ categories:
 - machines
 item_ids:
 - ae2:cell_workbench
+- ae2:portable_cell_workbench
 ---
 
 # The Cell Workbench
@@ -33,3 +34,11 @@ The cell workbench has a few buttons on the top-left:
 ## Recipe
 
 <RecipeFor id="cell_workbench" />
+
+# The Portable Cell Workbench
+
+<ItemImage id="portable_cell_workbench" scale="4" />
+
+Does the same, but in your hand. It keeps the cell and the partition when you close it.
+
+<RecipeFor id="portable_cell_workbench" />

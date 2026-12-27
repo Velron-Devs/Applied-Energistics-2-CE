@@ -26,6 +26,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 
 import appeng.api.parts.IPart;
+import appeng.client.render.CellDockPartRenderer;
+import appeng.parts.storage.CellDockPart;
 
 public class CableBusTESR implements BlockEntityRenderer<CableBusBlockEntity> {
 
@@ -43,6 +45,9 @@ public class CableBusTESR implements BlockEntityRenderer<CableBusBlockEntity> {
             IPart part = te.getPart(facing);
             if (part != null && part.requireDynamicRender()) {
                 part.renderDynamic(partialTicks, ms, buffers, combinedLightIn, combinedOverlayIn);
+                if (part instanceof CellDockPart dock) {
+                    CellDockPartRenderer.render(dock, partialTicks, ms, buffers, combinedLightIn);
+                }
             }
         }
     }

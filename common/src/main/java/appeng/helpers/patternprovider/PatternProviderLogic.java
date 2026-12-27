@@ -32,10 +32,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Nameable;
 import net.minecraft.world.entity.player.Player;
@@ -67,8 +69,12 @@ import appeng.api.networking.ticking.TickingRequest;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
+import appeng.api.upgrades.IUpgradeInventory;
+import appeng.api.upgrades.UpgradeInventories;
+import appeng.api.upgrades.Upgrades;
 import appeng.api.util.IConfigManager;
 import appeng.core.AELog;
+import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.PlayerMessages;
@@ -78,6 +84,7 @@ import appeng.me.helpers.MachineSource;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.InternalInventoryHost;
 import appeng.util.inv.PlayerInternalInventory;
+import appeng.util.inv.filter.IAEItemFilter;
 
 /**
  * Shared code between the pattern provider block and part.
@@ -92,6 +99,9 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
     public static final String NBT_SEND_LIST = "sendList";
     public static final String NBT_SEND_DIRECTION = "sendDirection";
     public static final String NBT_RETURN_INV = "returnInv";
+    private static final String NBT_PROVIDER_UPGRADES = "providerUpgrades";
+
+    private static final ResourceLocation SOUL_CARD = AppEng.makeId("soul_card");
 
     private final PatternProviderLogicHost host;
     private final IManagedGridNode mainNode;
@@ -123,6 +133,9 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
     @Nullable
     private GenericStack unlockStack;
     private int roundRobinIndex = 0;
+
+    @Nullable
+    private IUpgradeInventory providerUpgrades;
 
     @Nullable
     public PatternProviderLogic(IManagedGridNode mainNode, PatternProviderLogicHost host) {
@@ -188,6 +201,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         }
 
         tag.put(NBT_RETURN_INV, this.returnInv.writeToTag(registries));
+        getProviderUpgrades().writeToNBT(tag, NBT_PROVIDER_UPGRADES, registries);
     }
 
     public void readFromNBT(CompoundTag tag, HolderLookup.Provider registries) {
@@ -227,6 +241,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         }
 
         this.returnInv.readFromTag(tag.getList("returnInv", Tag.TAG_COMPOUND), registries);
+        getProviderUpgrades().readFromNBT(tag, NBT_PROVIDER_UPGRADES, registries);
     }
 
     public IConfigManager getConfigManager() {
@@ -574,12 +589,48 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         }
 
         this.returnInv.addDrops(drops, this.host.getBlockEntity().getLevel(), this.host.getBlockEntity().getBlockPos());
+
+        for (var upgrade : getProviderUpgrades()) {
+            drops.add(upgrade);
+        }
     }
 
     public void clearContent() {
         this.patternInventory.clear();
         this.sendList.clear();
         this.returnInv.clear();
+        getProviderUpgrades().clear();
+    }
+
+    /**
+     * The slot for a Soul Card, if this provider supports it. This is not called getUpgrades on purpose, since Applied
+     * Flux adds its own upgrades to pattern providers under that name.
+     */
+    public IUpgradeInventory getProviderUpgrades() {
+        if (providerUpgrades == null) {
+            providerUpgrades = createProviderUpgrades();
+        }
+        return providerUpgrades;
+    }
+
+    private IUpgradeInventory createProviderUpgrades() {
+        var machine = host.getTerminalIcon();
+        var soulCard = BuiltInRegistries.ITEM.getOptional(SOUL_CARD);
+        if (machine == null || soulCard.isEmpty()
+                || Upgrades.getMaxInstallable(soulCard.get(), machine.getItem()) == 0) {
+            return UpgradeInventories.empty();
+        }
+
+        var upgrades = UpgradeInventories.forMachine(machine.getItem(), 1, host::saveChanges);
+        if (upgrades instanceof AppEngInternalInventory inventory) {
+            inventory.setFilter(new IAEItemFilter() {
+                @Override
+                public boolean allowInsert(InternalInventory inv, int slot, ItemStack stack) {
+                    return stack.is(soulCard.get());
+                }
+            });
+        }
+        return upgrades;
     }
 
     public PatternProviderReturnInventory getReturnInv() {

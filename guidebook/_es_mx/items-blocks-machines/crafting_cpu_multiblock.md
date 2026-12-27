@@ -13,6 +13,7 @@ item_ids:
 - ae2:64k_crafting_storage
 - ae2:256k_crafting_storage
 - ae2:crafting_accelerator
+- ae2:mega_crafting_accelerator
 - ae2:crafting_monitor
 - ae2:crafting_unit
 ---
@@ -121,6 +122,10 @@ es tan relevante, porque normalmente tendrás más coprocesadores, solo por la v
 receta que se puedan hacer en paralelo.
 
 <RecipeFor id="crafting_accelerator" />
+
+La <ItemLink id="mega_crafting_accelerator" /> hace el trabajo de 4 coprocesadores en un solo bloque.
+
+<RecipeFor id="mega_crafting_accelerator" />
 
 # Monitor de fabricación
 

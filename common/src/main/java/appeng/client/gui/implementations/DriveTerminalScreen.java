@@ -211,8 +211,13 @@ public class DriveTerminalScreen<C extends DriveTerminalMenu> extends AEBaseScre
                     // Draw the fill bars above the item
                     guiGraphics.pose().pushPose();
                     guiGraphics.pose().translate(0, 0, 200);
-                    drawBar(guiGraphics, x, y + 13, cell.usedBytes(), cell.totalBytes(), cell.state());
-                    drawBar(guiGraphics, x, y + 15, cell.usedTypes(), cell.totalTypes(), cell.state());
+                    // Without a type limit there is only the bar of the bytes
+                    var hasTypes = cell.totalTypes() > 0;
+                    drawBar(guiGraphics, x, hasTypes ? y + 13 : y + 15, cell.usedBytes(), cell.totalBytes(),
+                            cell.state());
+                    if (hasTypes) {
+                        drawBar(guiGraphics, x, y + 15, cell.usedTypes(), cell.totalTypes(), cell.state());
+                    }
                     guiGraphics.pose().popPose();
                 }
             }
@@ -263,8 +268,10 @@ public class DriveTerminalScreen<C extends DriveTerminalMenu> extends AEBaseScre
                 lines.add(GuiText.DriveTerminalBytes
                         .text(formatBytes(cell.usedBytes()), formatBytes(cell.totalBytes()))
                         .copy().withStyle(ChatFormatting.GRAY));
-                lines.add(GuiText.DriveTerminalTypes.text(cell.usedTypes(), cell.totalTypes())
-                        .copy().withStyle(ChatFormatting.GRAY));
+                if (cell.totalTypes() > 0) {
+                    lines.add(GuiText.DriveTerminalTypes.text(cell.usedTypes(), cell.totalTypes())
+                            .copy().withStyle(ChatFormatting.GRAY));
+                }
             }
             if (cell.state() == CellState.FULL || cell.state() == CellState.TYPES_FULL) {
                 lines.add(GuiText.DriveTerminalFull.text().copy().withStyle(ChatFormatting.RED));

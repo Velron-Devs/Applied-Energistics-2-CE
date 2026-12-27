@@ -47,6 +47,12 @@ public class ResourceContainerStrategy<T extends SimpleKey>
         return isContainer(player.getInventory().getItem(slot)) ? new Context(player, null, slot) : null;
     }
 
+    @Nullable
+    @Override
+    public GenericStack getFilterForEmpty(ItemStack stack) {
+        return isContainer(stack) ? ResourceIngredients.toStack(resource.key()) : null;
+    }
+
     protected boolean isContainer(ItemStack stack) {
         return false;
     }

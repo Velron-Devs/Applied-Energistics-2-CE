@@ -53,6 +53,7 @@ public class UpgradeRecipes extends AE2RecipeProvider {
                 new UnitTransformTier(AEBlocks.CRAFTING_STORAGE_64K, AEItems.CELL_COMPONENT_64K),
                 new UnitTransformTier(AEBlocks.CRAFTING_STORAGE_256K, AEItems.CELL_COMPONENT_256K),
                 new UnitTransformTier(AEBlocks.CRAFTING_ACCELERATOR, AEItems.ENGINEERING_PROCESSOR),
+                new UnitTransformTier(AEBlocks.MEGA_CRAFTING_ACCELERATOR, AEItems.MILLION_PROCESSOR),
                 new UnitTransformTier(AEBlocks.CRAFTING_MONITOR, AEParts.STORAGE_MONITOR)));
 
         storageCellUpgradeRecipes(consumer);
@@ -104,7 +105,7 @@ public class UpgradeRecipes extends AE2RecipeProvider {
     /**
      * Limits direct upgrades to the next five sizes, since a recipe for every pair of the 25 sizes adds up quickly.
      */
-    private static final int MAX_UPGRADE_STEPS = 5;
+    static final int MAX_UPGRADE_STEPS = 5;
 
     private static List<CellUpgradeTier> withHighTiers(List<CellUpgradeTier> tiers, List<AEItems.HighTier> highTiers,
             Function<AEItems.HighTier, ItemDefinition<?>> cell) {

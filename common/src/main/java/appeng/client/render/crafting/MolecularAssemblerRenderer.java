@@ -34,8 +34,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
-import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
+import appeng.blockentity.crafting.IAssemblerAnimationHost;
 import appeng.client.render.effects.ParticleTypes;
 import appeng.core.AppEng;
 import appeng.core.AppEngClient;
@@ -45,7 +46,8 @@ import appeng.platform.model.ModelLocations;
 /**
  * Renders the item currently being crafted by the molecular assembler, as well as the light strip when it's powered.
  */
-public class MolecularAssemblerRenderer implements BlockEntityRenderer<MolecularAssemblerBlockEntity> {
+public class MolecularAssemblerRenderer<T extends BlockEntity & IAssemblerAnimationHost>
+        implements BlockEntityRenderer<T> {
 
     public static final ModelResourceLocation LIGHTS_MODEL = ModelLocations
             .standalone(AppEng.makeId("block/molecular_assembler_lights"));
@@ -56,7 +58,7 @@ public class MolecularAssemblerRenderer implements BlockEntityRenderer<Molecular
     }
 
     @Override
-    public void render(MolecularAssemblerBlockEntity molecularAssembler, float partialTicks, PoseStack ms,
+    public void render(T molecularAssembler, float partialTicks, PoseStack ms,
             MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
 
         AssemblerAnimationStatus status = molecularAssembler.getAnimationStatus();
@@ -93,7 +95,7 @@ public class MolecularAssemblerRenderer implements BlockEntityRenderer<Molecular
                 combinedOverlayIn);
     }
 
-    private void renderStatus(MolecularAssemblerBlockEntity molecularAssembler, PoseStack ms,
+    private void renderStatus(T molecularAssembler, PoseStack ms,
             MultiBufferSource bufferIn, int combinedLightIn, AssemblerAnimationStatus status) {
         double centerX = molecularAssembler.getBlockPos().getX() + 0.5f;
         double centerY = molecularAssembler.getBlockPos().getY() + 0.5f;

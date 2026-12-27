@@ -23,6 +23,15 @@ public interface ContainerItemStrategy<T extends AEKey, C> {
     @Nullable
     GenericStack getContainedStack(ItemStack stack);
 
+    /**
+     * What a filter is set to when this item is right-clicked into it while it is empty. Null if this item is no
+     * container, or could hold different things.
+     */
+    @Nullable
+    default GenericStack getFilterForEmpty(ItemStack stack) {
+        return null;
+    }
+
     @Nullable
     C findCarriedContext(Player player, AbstractContainerMenu menu);
 

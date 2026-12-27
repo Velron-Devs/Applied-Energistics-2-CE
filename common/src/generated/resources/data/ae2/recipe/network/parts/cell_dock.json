@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:ingots/copper"
+    },
+    "g": {
+      "tag": "ae2:glass_cable"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "ici",
+    " g "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:cell_dock"
+  }
+}

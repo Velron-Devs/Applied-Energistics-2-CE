@@ -35,12 +35,10 @@ import appeng.api.inventories.ISegmentedInventory;
 import appeng.api.inventories.InternalInventory;
 import appeng.api.storage.cells.ICellWorkbenchItem;
 import appeng.api.upgrades.IUpgradeInventory;
-import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.UpgradeInventories;
 import appeng.api.util.IConfigManager;
-import appeng.api.util.IConfigurableObject;
 import appeng.blockentity.AEBaseBlockEntity;
-import appeng.helpers.IConfigInvHost;
+import appeng.helpers.ICellWorkbenchHost;
 import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.util.ConfigInventory;
 import appeng.util.ConfigManager;
@@ -48,7 +46,7 @@ import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.InternalInventoryHost;
 
 public class CellWorkbenchBlockEntity extends AEBaseBlockEntity
-        implements IConfigurableObject, IUpgradeableObject, InternalInventoryHost, IConfigInvHost {
+        implements ICellWorkbenchHost, InternalInventoryHost {
 
     private final AppEngInternalInventory cell = new AppEngInternalInventory(this, 1);
     private final GenericStackInv config = new GenericStackInv(this::configChanged, GenericStackInv.Mode.CONFIG_TYPES,
@@ -65,6 +63,7 @@ public class CellWorkbenchBlockEntity extends AEBaseBlockEntity
         this.cell.setEnableClientEvents(true);
     }
 
+    @Override
     public ICellWorkbenchItem getCell() {
         if (this.cell.getStackInSlot(0).isEmpty()) {
             return null;

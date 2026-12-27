@@ -15,16 +15,16 @@
       "tag": "c:dusts/redstone"
     },
     "c": {
-      "item": "ae2:cell_component_1b"
+      "item": "minecraft:nether_wart"
     },
     "d": {
-      "item": "minecraft:nether_wart"
+      "item": "ae2:cell_component_1b"
     }
   },
   "pattern": [
     "aba",
-    "bcb",
-    "ddd"
+    "bdb",
+    "ccc"
   ],
   "result": {
     "count": 1,

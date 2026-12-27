@@ -12,6 +12,7 @@ item_ids:
 - ae2:calculation_processor_press
 - ae2:engineering_processor_press
 - ae2:name_press
+- ae2:universal_press
 ---
 
 # Prensas
@@ -58,3 +59,17 @@ Para fabricarla, haz clic derecho con el <ItemLink id="certus_quartz_cutting_kni
 <ItemLink id="nether_quartz_cutting_knife" /> e inserta un lingote de metal; luego escribe el nombre que quieras grabar
 en la placa y simplemente extrae la placa terminada. Puedes usar una o dos placas a la vez en el prensador. Si usas dos,
 imprimirá la combinación de ambos nombres: primero el de la ranura superior y luego el de la inferior.
+
+## Prensa universal
+
+<ItemImage id="universal_press" scale="4" />
+
+La prensa universal sustituye a cualquier prensa que imprima circuitos, incluidas las que añaden otros mods, así que un solo
+prensador puede hacer todos los circuitos. No sustituye a la prensa de nombres ni copia las demás prensas, pero ella misma se puede
+copiar con un bloque de hierro.
+
+<Row>
+  <Recipe id="materials/universal_press" />
+
+  <Recipe id="inscriber/universal_press" />
+</Row>

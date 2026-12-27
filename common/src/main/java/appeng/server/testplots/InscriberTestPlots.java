@@ -33,6 +33,19 @@ public final class InscriberTestPlots {
                 namePlate, ItemStack.EMPTY, ItemStack.EMPTY,
                 namedIngots);
 
+        addTest("universal_press", tests,
+                AEItems.UNIVERSAL_PRESS.stack(), new ItemStack(Items.DIAMOND, 2), ItemStack.EMPTY,
+                AEItems.UNIVERSAL_PRESS.stack(), ItemStack.EMPTY, ItemStack.EMPTY,
+                AEItems.ENGINEERING_PROCESSOR_PRINT.stack(2));
+        addTest("universal_press_in_bottom_slot", tests,
+                ItemStack.EMPTY, new ItemStack(Items.GOLD_INGOT, 2), AEItems.UNIVERSAL_PRESS.stack(),
+                ItemStack.EMPTY, ItemStack.EMPTY, AEItems.UNIVERSAL_PRESS.stack(),
+                AEItems.LOGIC_PROCESSOR_PRINT.stack(2));
+        addTest("universal_press_copies_itself", tests,
+                AEItems.UNIVERSAL_PRESS.stack(), new ItemStack(Items.IRON_BLOCK), ItemStack.EMPTY,
+                AEItems.UNIVERSAL_PRESS.stack(), ItemStack.EMPTY, ItemStack.EMPTY,
+                AEItems.UNIVERSAL_PRESS.stack());
+
         addPrintTest(tests, AEItems.SILICON, AEItems.SILICON_PRESS, AEItems.SILICON_PRINT);
         addPrintTest(tests, Items.GOLD_INGOT, AEItems.LOGIC_PROCESSOR_PRESS, AEItems.LOGIC_PROCESSOR_PRINT);
         addPrintTest(tests, Items.DIAMOND, AEItems.ENGINEERING_PROCESSOR_PRESS, AEItems.ENGINEERING_PROCESSOR_PRINT);

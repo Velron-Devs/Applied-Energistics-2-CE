@@ -13,6 +13,9 @@ item_ids:
 - ae2:fluid_p2p_tunnel
 - ae2:fe_p2p_tunnel
 - ae2:light_p2p_tunnel
+- ae2:mana_p2p_tunnel
+- ae2:source_p2p_tunnel
+- ae2:spell_p2p_tunnel
 ---
 
 # Point To Point Tunnels
@@ -72,10 +75,15 @@ P2P tunnels with certain items:
 - Fluid P2P tunnels are selected by right-clicking with a bucket or bottle.
 - Energy P2P tunnels are selected by right-clicking with almost any energy-containing item.
 - Light P2P tunnels are selected by right-clicking with a torch or glowstone
+- Mana P2P tunnels are selected by right-clicking with a petal, if Botania Revived is installed.
+- Source and Spell P2P tunnels are selected by right-clicking with a source gem or a spell book, if Ars Nouveau is installed.
 
 Some tunnel types have quirks. For instance, ME P2P tunnels' channels cannot pass through other ME P2P tunnels, and
 Energy P2P tunnels indirectly extract a 2.5% tax on FE flowing through themselves by increasing their
 [energy](../ae2-mechanics/energy.md) draw.
+
+The input of a Mana P2P tunnel also takes the mana out of the pool it faces, since pools don't push it out. A spell that hits the
+input of a Spell P2P tunnel flies on from one of its outputs.
 
 ## The Most-Used Form of P2P
 

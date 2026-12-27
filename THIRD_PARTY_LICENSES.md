@@ -34,6 +34,55 @@ Starforcraft.
 
 MIT License: [AE2ImportExportCard.txt](common/src/main/resources/META-INF/licenses/AE2ImportExportCard.txt)
 
+## Applied Botanics and Ars Énergistique
+
+How mana and source move in and out of blocks and items, crafting with the blocks of Botania, the Fluix Mana Pool, the ME
+Source Jar, the Source Acceptor, corporea support, the P2P tunnels for mana, source and spells, and the use of
+the network by the spells and machines of Ars Nouveau are adapted from:
+
+- [Applied Botanics](https://github.com/ramidzkh/Applied-Botanics) by ramidzkh, by way of AE2 Legacy Addons by
+  ArrivedBog593
+- [Ars Énergistique](https://github.com/62832/ArsEnergistique) by 62832
+
+Both under the LGPL-3.0, like this mod. These textures are also theirs:
+
+- From Applied Botanics, under CC BY-NC-SA 3.0: the mana cells, portable mana cells, creative mana cell, Fluix Mana Pool and
+  mana P2P tunnel
+- From Ars Énergistique: the source cells, portable source cells, ME Source Jar (modelled by Ridanisaurus), Source Acceptor
+  and the source and spell P2P tunnels
+
+## Applied Soul
+
+The Soul Collector, Soul Broadcast, their cards and tools, and the use of souls by the network are adapted from
+[Applied Soul](https://github.com/Y-Xiao233/AppliedSoul) by Y_Xiao233 (MIT, as declared in its metadata), by way of AE2 Legacy
+Addons by ArrivedBog593. The textures of the soul cells, blocks, cards and tools are by MHanHanBing.
+
+MIT License: [AppliedSoul.txt](common/src/main/resources/META-INF/licenses/AppliedSoul.txt)
+
+The idea of the Soul Card comes from ME Soul Card by yrley, without any of its code. How souls look in terminals follows
+Soulplied Energistics by Buuz135, the creator of Industrial Foregoing Souls.
+
+## MEGA Cells
+
+The textures and drive models of the cells, portable cells and cell components above 256k are from
+[MEGA Cells](https://github.com/62832/MEGACells) by 62832, under CC BY-NC-SA 3.0.
+
+The bulk cell with its compression card and decompression module, the ME Cell Dock, the Portable Cell Workbench, the
+Superdense Energy Cell, the Greater Energy Card and the MEGA interface, pattern provider and co-processing unit are adapted
+from the same mod (LGPL-3.0), by way of AE2 Legacy Addons by ArrivedBog593, with their textures.
+
+## Advanced inscribers, crystal growth chambers and MEGA Molecular Assembler
+
+These come by way of AE2 Legacy Addons by ArrivedBog593, and go back to:
+
+- [AE2 Things](https://github.com/ProjectET/AE2Things) by ProjectET (MIT, see above): the Advanced Inscriber and the Crystal
+  Growth Chamber
+- [ExtendedAE](https://github.com/GlodBlock/ExtendedAE) by GlodBlock, with art by Sea_Kerman (LGPL-3.0): the machines that work on
+  several jobs at once
+- [AE2 MEGA Things](https://github.com/Lapis256/AE2MEGAThings) by Lapis256 (CC BY-NC-SA 3.0): textures
+
+The idea of the Universal Inscriber Press comes from AE2 Universal Press by Aidenboss434_OFFICIAL, without any of its code.
+
 ## GuideME Community Edition
 
 Both jars contain [GuideME Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition), a fork of

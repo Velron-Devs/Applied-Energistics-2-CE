@@ -20,14 +20,20 @@ import appeng.api.stacks.AEKeyType;
 import appeng.api.storage.MEStorage;
 import appeng.me.storage.CompositeStorage;
 import appeng.parts.automation.StackWorldBehaviors;
+import appeng.resourcecells.ResourceType;
+import appeng.resourcecells.compat.ManaCraftingTarget;
 
 class PatternProviderTargetCache {
     private final BlockCapabilityCache<MEStorage, Direction> cache;
+    private final ServerLevel level;
+    private final BlockPos pos;
     private final IActionSource src;
     private final Map<AEKeyType, ExternalStorageStrategy> strategies;
 
     PatternProviderTargetCache(ServerLevel l, BlockPos pos, Direction direction, IActionSource src) {
         this.cache = BlockCapabilityCache.create(AECapabilities.ME_STORAGE, l, pos, direction);
+        this.level = l;
+        this.pos = pos;
         this.src = src;
         this.strategies = StackWorldBehaviors.createExternalStorageStrategies(l, pos, direction);
     }
@@ -38,6 +44,13 @@ class PatternProviderTargetCache {
         var meStorage = cache.getCapability();
         if (meStorage != null) {
             return wrapMeStorage(meStorage);
+        }
+
+        if (ResourceType.MANA.isModLoaded()) {
+            var craftingTarget = ManaCraftingTarget.find(level, pos);
+            if (craftingTarget != null) {
+                return wrapMeStorage(craftingTarget);
+            }
         }
 
         // otherwise fall back to the platform capability

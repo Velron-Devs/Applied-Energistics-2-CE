@@ -3,6 +3,7 @@ package appeng.compattest;
 import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
 import com.mojang.authlib.GameProfile;
@@ -17,6 +18,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -33,8 +35,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper;
+import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
+import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContext;
 import net.p3pp3rf1y.sophisticatedbackpacks.init.ModItems;
+import net.p3pp3rf1y.sophisticatedbackpacks.util.PlayerInventoryProvider;
 import net.p3pp3rf1y.sophisticatedcore.api.IStorageWrapper;
+import net.p3pp3rf1y.sophisticatedcore.common.gui.StorageContainerMenuBase;
 import net.p3pp3rf1y.sophisticatedcore.util.XpHelper;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageBlockEntity;
 import net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu;
@@ -233,6 +239,25 @@ public final class RemoteUpgradeTestPlots {
         });
     }
 
+    private static void insertByHand(TestPlotCollection plots, String name, RemoteKind kind, boolean fits,
+            BiFunction<PlotTestHelper, ServerPlayer, StorageContainerMenuBase<?>> open) {
+        plots.add("compat_remote_" + name, plot -> {
+            network(plot);
+            plot.test(helper -> {
+                var player = player(helper);
+                var menu = open.apply(helper, player);
+                player.containerMenu = menu;
+                var slot = menu.upgradeSlots.getFirst();
+                menu.setCarried(linked(helper, kind));
+                menu.clicked(slot.index, 0, ClickType.PICKUP, player);
+                helper.check(slot.hasItem() == fits, fits ? "should fit" : "should not fit");
+                helper.check(menu.getCarried().isEmpty() == fits, "should not lose or duplicate the upgrade");
+                helper.check(menu.getUpgradeContainers().isEmpty() != fits, "should have a tab if it fits");
+                helper.succeed();
+            });
+        });
+    }
+
     private static void press(RemoteUpgradeContainer container) {
         var data = new CompoundTag();
         data.putBoolean("action", true);
@@ -241,6 +266,18 @@ public final class RemoteUpgradeTestPlots {
 
     @TestPlotGenerator
     public static void upgrades(TestPlotCollection plots) {
+        // By hand, through the slot of the screen
+        for (var kind : RemoteKind.values()) {
+            insertByHand(plots, "chest_slot_" + kind.itemId(), kind, !kind.backpackOnly(),
+                    (helper, player) -> new StorageContainerMenu(1, player, helper.absolutePos(CHEST)));
+            insertByHand(plots, "backpack_slot_" + kind.itemId(), kind, true, (helper, player) -> {
+                var backpack = new ItemStack(ModItems.NETHERITE_BACKPACK.get());
+                player.getInventory().setItem(20, backpack);
+                BackpackWrapper.fromStack(backpack).setContentsUuid(UUID.randomUUID());
+                return new BackpackContainer(1, player,
+                        new BackpackContext.Item(PlayerInventoryProvider.MAIN_INVENTORY, 20));
+            });
+        }
         plots.add("compat_remote_link", plot -> {
             network(plot);
             plot.test(helper -> {

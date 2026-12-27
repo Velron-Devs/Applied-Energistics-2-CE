@@ -14,6 +14,7 @@ import appeng.recipes.game.StorageCellDisassemblyRecipeSerializer;
 import appeng.recipes.game.StorageCellUpgradeRecipeSerializer;
 import appeng.recipes.game.UniversalTerminalRecipe;
 import appeng.recipes.handlers.ChargerRecipeSerializer;
+import appeng.recipes.handlers.CrystalGrowthRecipe;
 import appeng.recipes.handlers.InscriberRecipeSerializer;
 import appeng.recipes.mattercannon.MatterCannonAmmoSerializer;
 import appeng.recipes.quartzcutting.QuartzCuttingRecipeSerializer;
@@ -34,6 +35,7 @@ public final class AERecipeSerializers {
         register("matter_cannon", MatterCannonAmmoSerializer.INSTANCE);
         register("transform", TransformRecipeSerializer.INSTANCE);
         register("charger", ChargerRecipeSerializer.INSTANCE);
+        register("crystal_growth", CrystalGrowthRecipe.SERIALIZER);
         register("storage_cell_upgrade", StorageCellUpgradeRecipeSerializer.INSTANCE);
         register("add_item_upgrade", AddItemUpgradeRecipeSerializer.INSTANCE);
         register("remove_item_upgrade", RemoveItemUpgradeRecipeSerializer.INSTANCE);

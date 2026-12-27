@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "includes": ["molecular_assembler.json"],
+  "helpTopic": "items-blocks-machines/molecular_assembler.md",
+  "background": {
+    "texture": "guis/mega_molecular_assembler.png",
+    "srcRect": [0, 0, 176, 199]
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2.mega_molecular_assembler"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "images": {
+    "progressBar": {
+      "texture": "guis/mega_molecular_assembler.png",
+      "srcRect": [176, 0, 6, 18]
+    }
+  }
+}

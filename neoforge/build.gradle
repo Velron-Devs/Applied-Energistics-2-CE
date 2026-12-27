@@ -119,6 +119,14 @@ neoForge {
             loadedMods = [mods."${mod_id}", mods."${mod_id}_compattest"]
             gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/compattest")
         }
+
+        // The game with those same mods, to try them by hand:
+        // ./gradlew :neoforge:runCompatClient
+        compatClient {
+            client()
+            sourceSet = sourceSets.compattest
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/compatclient")
+        }
     }
 
     unitTest {
@@ -160,11 +168,14 @@ dependencies {
     compattestImplementation "curse.maven:sophisticated-storage-${sophisticatedstorage_id}:${sophisticatedstorage_file_id}"
     compattestImplementation("com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}") { transitive = false }
     compattestImplementation "curse.maven:botania-revived-${botania_id}:${botania_file_id}"
-    compattestRuntimeOnly "maven.modrinth:neovitae:${neovitae_version}"
+    compattestImplementation "maven.modrinth:neovitae:${neovitae_version}"
+    compattestImplementation "maven.modrinth:industrial-foregoing-souls:${if_souls_version}"
+    compattestImplementation "maven.modrinth:industrial-foregoing:${industrial_foregoing_version}"
+    compattestImplementation "maven.modrinth:titanium:${titanium_version}"
     // What Ars Nouveau, Botania and Neo Vitae need to run.
     compattestRuntimeOnly "maven.modrinth:modonomicon:${modonomicon_version}"
     compattestRuntimeOnly("top.theillusivec4.curios:curios-neoforge:${curios_neoforge_runtime_version}") { transitive = false }
-    compattestRuntimeOnly("software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}") { transitive = false }
+    compattestImplementation("software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}") { transitive = false }
     compattestRuntimeOnly("vazkii.patchouli:Patchouli:${patchouli_version}") { transitive = false }
 
     guideExportOnly "org.bytedeco:ffmpeg-platform:${ffmpeg_version}"
@@ -181,7 +192,12 @@ dependencies {
     compileOnly "curse.maven:jade-324717:${jade_file_id}"
     compileOnly "mcjty.theoneprobe:theoneprobe:${top_version}"
     compileOnly("com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}") { transitive = false }
+    compileOnly("software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}") { transitive = false }
     compileOnly "curse.maven:botania-revived-${botania_id}:${botania_file_id}"
+    compileOnly "maven.modrinth:neovitae:${neovitae_version}"
+    compileOnly "maven.modrinth:industrial-foregoing-souls:${if_souls_version}"
+    compileOnly "maven.modrinth:industrial-foregoing:${industrial_foregoing_version}"
+    compileOnly "maven.modrinth:titanium:${titanium_version}"
     compileOnly "com.github.Modern-Mods:Modern-Mekanism:${modernmekanism_version}"
     compileOnly "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
 

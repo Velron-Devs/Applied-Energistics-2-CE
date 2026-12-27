@@ -8,10 +8,14 @@ import java.util.stream.Stream;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.resources.ResourceLocation;
+
 import appeng.core.AppEng;
 import appeng.items.materials.MaterialItem;
 import appeng.items.storage.BasicStorageCell;
 import appeng.items.storage.StorageTier;
+import appeng.items.tools.powered.PortableCellItem;
+import appeng.menu.me.common.MEStorageMenu;
 import appeng.resourcecells.ResourceType;
 import appeng.resourcecells.XpStorageCell;
 
@@ -29,9 +33,15 @@ public final class ResourceCells {
     public record Cell(ResourceType resource, StorageTier tier, ItemDefinition<BasicStorageCell> cell) {
     }
 
+    public record Portable(ResourceType resource, StorageTier tier, ItemDefinition<PortableCellItem> cell) {
+    }
+
     private static final Map<ResourceType, ItemDefinition<MaterialItem>> HOUSINGS = new EnumMap<>(ResourceType.class);
 
     public static final List<Cell> CELLS = register();
+
+    /** Only for the resources that have textures for them. */
+    public static final List<Portable> PORTABLES = registerPortables();
 
     private ResourceCells() {
     }
@@ -45,6 +55,13 @@ public final class ResourceCells {
     @Nullable
     public static ItemDefinition<MaterialItem> housing(ResourceType resource) {
         return HOUSINGS.get(resource);
+    }
+
+    /**
+     * @return The model shown in drives.
+     */
+    public static ResourceLocation driveModel(ResourceType resource, StorageTier tier) {
+        return AppEng.makeId("block/drive/cells/" + tier.idSuffix() + "_" + resource.id() + "_cell");
     }
 
     private static List<Cell> register() {
@@ -72,5 +89,22 @@ public final class ResourceCells {
             }
         }
         return List.copyOf(cells);
+    }
+
+    private static List<Portable> registerPortables() {
+        var portables = new ArrayList<Portable>();
+        for (var resource : List.of(ResourceType.SOURCE, ResourceType.MANA)) {
+            if (!resource.isAvailable()) {
+                continue;
+            }
+            for (var tier : TIERS) {
+                portables.add(new Portable(resource, tier, AEItems.item(
+                        tier.namePrefix() + " Portable " + resource.englishName() + " Cell",
+                        AppEng.makeId("portable_" + resource.id() + "_cell_" + tier.idSuffix()),
+                        p -> new PortableCellItem(resource.keyType(), 1, MEStorageMenu.PORTABLE_FLUID_CELL_TYPE, tier,
+                                p.stacksTo(1), 0x80caff))));
+            }
+        }
+        return List.copyOf(portables);
     }
 }

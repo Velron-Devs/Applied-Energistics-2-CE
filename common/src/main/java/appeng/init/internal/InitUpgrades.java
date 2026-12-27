@@ -46,6 +46,10 @@ public final class InitUpgrades {
         Upgrades.add(AEItems.CRAFTING_CARD, AEBlocks.INTERFACE, 1, interfaceGroup);
         Upgrades.add(AEItems.FUZZY_CARD, AEParts.INTERFACE, 1, interfaceGroup);
         Upgrades.add(AEItems.FUZZY_CARD, AEBlocks.INTERFACE, 1, interfaceGroup);
+        for (var megaInterface : List.of(AEParts.MEGA_INTERFACE, AEBlocks.MEGA_INTERFACE)) {
+            Upgrades.add(AEItems.CRAFTING_CARD, megaInterface, 1, interfaceGroup);
+            Upgrades.add(AEItems.FUZZY_CARD, megaInterface, 1, interfaceGroup);
+        }
 
         // Replenisher
         Upgrades.add(AEItems.CRAFTING_CARD, AEBlocks.REPLENISHER, 1);
@@ -118,6 +122,7 @@ public final class InitUpgrades {
             Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, portableCell, 1, portableCellGroup);
             Upgrades.add(AEItems.VOID_CARD, portableCell, 1, portableCellGroup);
             Upgrades.add(AEItems.ENERGY_CARD, portableCell, 2, portableCellGroup);
+            Upgrades.add(AEItems.GREATER_ENERGY_CARD, portableCell, 2, portableCellGroup);
         }
 
         var portableFluidCells = Stream.concat(Stream.of(
@@ -130,16 +135,24 @@ public final class InitUpgrades {
             Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, portableFluidCell, 1, portableCellGroup);
             Upgrades.add(AEItems.VOID_CARD, portableFluidCell, 1, portableCellGroup);
             Upgrades.add(AEItems.ENERGY_CARD, portableFluidCell, 2, portableCellGroup);
+            Upgrades.add(AEItems.GREATER_ENERGY_CARD, portableFluidCell, 2, portableCellGroup);
         }
 
         // Wireless Terminals
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_CRAFTING_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_CRAFTING_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_FILTER_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_FILTER_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_DRIVE_TERMINAL, 2, wirelessTerminalGroup);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_DRIVE_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_UNIVERSAL_TERMINAL, 4, wirelessTerminalGroup);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_UNIVERSAL_TERMINAL, 4, wirelessTerminalGroup);
         for (var card : List.of(AEItems.QUANTUM_BRIDGE_CARD, AEItems.MAGNET_CARD, AEItems.IMPORT_CARD,
                 AEItems.EXPORT_CARD)) {
             for (var terminal : List.of(AEItems.WIRELESS_TERMINAL, AEItems.WIRELESS_CRAFTING_TERMINAL,
@@ -180,11 +193,13 @@ public final class InitUpgrades {
 
         // Color Applicator
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.COLOR_APPLICATOR, 2);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.COLOR_APPLICATOR, 2);
         Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, AEItems.COLOR_APPLICATOR, 1);
         Upgrades.add(AEItems.VOID_CARD, AEItems.COLOR_APPLICATOR, 1);
 
         // Matter Cannon
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.MATTER_CANNON, 2);
+        Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.MATTER_CANNON, 2);
         Upgrades.add(AEItems.FUZZY_CARD, AEItems.MATTER_CANNON, 1);
         Upgrades.add(AEItems.INVERTER_CARD, AEItems.MATTER_CANNON, 1);
         Upgrades.add(AEItems.VOID_CARD, AEItems.MATTER_CANNON, 1);
@@ -192,9 +207,17 @@ public final class InitUpgrades {
 
         // Molecular Assembler
         Upgrades.add(AEItems.SPEED_CARD, AEBlocks.MOLECULAR_ASSEMBLER, 5);
+        Upgrades.add(AEItems.SPEED_CARD, AEBlocks.MEGA_MOLECULAR_ASSEMBLER, 5);
+        Upgrades.add(AEItems.COMPRESSION_CARD, AEItems.BULK_ITEM_CELL, 1);
 
         // Inscriber
         Upgrades.add(AEItems.SPEED_CARD, AEBlocks.INSCRIBER, 4);
+        Upgrades.add(AEItems.SPEED_CARD, AEBlocks.ADVANCED_INSCRIBER, 5);
+        for (var chamber : List.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER, AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER)) {
+            Upgrades.add(AEItems.SPEED_CARD, chamber, 3);
+            Upgrades.add(AEItems.REDSTONE_CARD, chamber, 1);
+        }
+        Upgrades.add(AEItems.SPEED_CARD, AEBlocks.MEGA_ADVANCED_INSCRIBER, 5);
 
         // Vibration Chamber
         Upgrades.add(AEItems.ENERGY_CARD, AEBlocks.VIBRATION_CHAMBER, 3);

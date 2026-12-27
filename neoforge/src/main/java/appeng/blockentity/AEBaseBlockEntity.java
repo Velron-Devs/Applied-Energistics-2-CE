@@ -445,6 +445,10 @@ public class AEBaseBlockEntity extends BlockEntity
         this.customName = Component.literal(name);
     }
 
+    public void setCustomName(@Nullable Component name) {
+        this.customName = name;
+    }
+
     @Override
     @Nullable
     @MustBeInvokedByOverriders

@@ -315,7 +315,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         }
 
         // See if we should offer the left-/right-click differentiation for setting a different filter
-        var emptyingAction = ContainerItemStrategies.getEmptyingAction(carried);
+        var emptyingAction = ContainerItemStrategies.getFilterAction(carried);
         if (emptyingAction != null) {
             var wrappedStack = GenericStack.wrapInItemStack(new GenericStack(emptyingAction.what(), 1));
             if (configInv.isItemValid(slot.slot, wrappedStack)) {

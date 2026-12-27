@@ -160,6 +160,10 @@ public abstract class AEBasePart
         return this.customName;
     }
 
+    public void setCustomName(@Nullable Component name) {
+        this.customName = name;
+    }
+
     @Override
     public void addEntityCrashInfo(CrashReportCategory crashreportcategory) {
         crashreportcategory.setDetail("Part Side", this.getSide());
@@ -349,7 +353,11 @@ public abstract class AEBasePart
         Item partItem = appeng.core.definitions.SkyStoneVariants.getBase(getPartItem());
 
         // Blocks and parts share the same soul!
-        if (AEParts.INTERFACE.asItem() == partItem) {
+        if (AEParts.MEGA_INTERFACE.asItem() == partItem) {
+            partItem = AEBlocks.MEGA_INTERFACE.asItem();
+        } else if (AEParts.MEGA_PATTERN_PROVIDER.asItem() == partItem) {
+            partItem = AEBlocks.MEGA_PATTERN_PROVIDER.asItem();
+        } else if (AEParts.INTERFACE.asItem() == partItem) {
             partItem = AEBlocks.INTERFACE.asItem();
         } else if (AEParts.PATTERN_PROVIDER.asItem() == partItem) {
             partItem = AEBlocks.PATTERN_PROVIDER.asItem();

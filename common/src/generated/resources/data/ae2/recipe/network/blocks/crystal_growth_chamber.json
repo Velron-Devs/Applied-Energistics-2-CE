@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:growth_accelerator"
+    },
+    "c": {
+      "tag": "c:chests/wooden"
+    },
+    "g": {
+      "tag": "ae2:glass_cable"
+    },
+    "h": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "pattern": [
+    "aha",
+    "aca",
+    "aga"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:crystal_growth_chamber"
+  }
+}

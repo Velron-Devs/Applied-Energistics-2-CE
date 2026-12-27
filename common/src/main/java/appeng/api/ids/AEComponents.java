@@ -1,5 +1,6 @@
 package appeng.api.ids;
 
+import java.math.BigInteger;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -7,6 +8,7 @@ import java.util.function.Consumer;
 
 import com.google.common.collect.Maps;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 
 import org.jetbrains.annotations.ApiStatus;
 
@@ -26,6 +28,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import appeng.api.components.ExportedUpgrades;
 import appeng.api.config.FuzzyMode;
 import appeng.api.implementations.items.MemoryCardColors;
+import appeng.api.stacks.AEKey;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.stacks.CellContentSummary;
 import appeng.api.stacks.GenericStack;
@@ -39,6 +42,8 @@ import appeng.crafting.pattern.EncodedSmithingTablePattern;
 import appeng.crafting.pattern.EncodedStonecuttingPattern;
 import appeng.crafting.pattern.PatternInputTags;
 import appeng.items.storage.SpatialPlotInfo;
+import appeng.me.cells.bulk.CompressionChain;
+import appeng.me.cells.bulk.DecompressionPattern;
 import appeng.platform.registries.DeferredRegister;
 
 public final class AEComponents {
@@ -283,6 +288,35 @@ public final class AEComponents {
                     .networkSynchronized(CellContentSummary.STREAM_CODEC));
 
     /**
+     * The item in a bulk cell.
+     */
+    public static final DataComponentType<AEKey> BULK_CELL_ITEM = register("bulk_cell_item",
+            builder -> builder.persistent(AEKey.CODEC).networkSynchronized(AEKey.STREAM_CODEC));
+
+    /**
+     * How much a bulk cell holds, counted in the smallest form of its item.
+     */
+    public static final DataComponentType<BigInteger> BULK_CELL_UNIT_COUNT = registerBigInteger("bulk_cell_unit_count");
+
+    /**
+     * How many of the smallest form the item in a bulk cell was worth when it was saved.
+     */
+    public static final DataComponentType<BigInteger> BULK_CELL_UNIT_FACTOR = registerBigInteger(
+            "bulk_cell_unit_factor");
+
+    /**
+     * The form that a bulk cell shows its content as, by its position in the {@link CompressionChain}.
+     */
+    public static final DataComponentType<Integer> BULK_CELL_CUTOFF = registerInt("bulk_cell_cutoff");
+
+    /**
+     * Identifies the pattern of a decompression module in a saved crafting job.
+     */
+    public static final DataComponentType<DecompressionPattern.Encoded> ENCODED_DECOMPRESSION_PATTERN = register(
+            "encoded_decompression_pattern", builder -> builder.persistent(DecompressionPattern.Encoded.CODEC)
+                    .networkSynchronized(DecompressionPattern.Encoded.STREAM_CODEC));
+
+    /**
      * Defines partitioning for a storage cell.
      */
     public static final DataComponentType<List<GenericStack>> STORAGE_CELL_CONFIG_INV = register(
@@ -356,6 +390,23 @@ public final class AEComponents {
     public static final DataComponentType<List<Integer>> TRANSFER_CARD_SLOTS = register("transfer_card_slots",
             builder -> builder.persistent(Codec.INT.listOf())
                     .networkSynchronized(ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list())));
+
+    // Souls
+    public static final DataComponentType<Integer> SOUL_CARD_MULTIPLIER = registerInt("soul_card_multiplier");
+    public static final DataComponentType<GlobalPos> BROADCAST_TARGET = register("broadcast_target",
+            builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+
+    private static DataComponentType<BigInteger> registerBigInteger(String name) {
+        return register(name, builder -> builder
+                .persistent(Codec.STRING.comapFlatMap(text -> {
+                    try {
+                        return DataResult.success(new BigInteger(text));
+                    } catch (NumberFormatException e) {
+                        return DataResult.error(() -> "Not a number: " + text);
+                    }
+                }, BigInteger::toString))
+                .networkSynchronized(ByteBufCodecs.BYTE_ARRAY.map(BigInteger::new, BigInteger::toByteArray)));
+    }
 
     private static DataComponentType<Integer> registerInt(String name) {
         return register(name,

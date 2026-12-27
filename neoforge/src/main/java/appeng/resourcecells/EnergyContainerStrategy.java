@@ -25,6 +25,14 @@ class EnergyContainerStrategy extends ResourceContainerStrategy<SimpleKey.Energy
 
     @Nullable
     @Override
+    public GenericStack getFilterForEmpty(ItemStack stack) {
+        // Tools use their energy up instead of giving it away
+        var energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        return energy != null && energy.canExtract() ? super.getFilterForEmpty(stack) : null;
+    }
+
+    @Nullable
+    @Override
     public GenericStack getContainedStack(ItemStack stack) {
         var storage = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (storage != null && storage.canExtract() && storage.getEnergyStored() > 0) {

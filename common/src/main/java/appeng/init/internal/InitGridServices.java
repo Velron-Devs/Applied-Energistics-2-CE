@@ -25,6 +25,7 @@ import appeng.api.networking.pathing.IPathingService;
 import appeng.api.networking.spatial.ISpatialService;
 import appeng.api.networking.storage.IStorageService;
 import appeng.api.networking.ticking.ITickManager;
+import appeng.me.cells.bulk.DecompressionService;
 import appeng.me.service.CraftingService;
 import appeng.me.service.EnergyService;
 import appeng.me.service.P2PService;
@@ -46,6 +47,7 @@ public final class InitGridServices {
         GridServices.register(P2PService.class, P2PService.class);
         GridServices.register(ISpatialService.class, SpatialPylonService.class);
         GridServices.register(ICraftingService.class, CraftingService.class);
+        GridServices.register(DecompressionService.class, DecompressionService.class);
         GridServices.register(StatisticsService.class, StatisticsService.class);
     }
 }

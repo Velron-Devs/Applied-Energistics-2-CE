@@ -748,7 +748,7 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
 
                 break;
             case EMPTY_ITEM: {
-                var emptyingAction = ContainerItemStrategies.getEmptyingAction(hand);
+                var emptyingAction = ContainerItemStrategies.getFilterAction(hand);
                 if (emptyingAction != null) {
                     fakeSlot.set(GenericStack.wrapInItemStack(emptyingAction.what(), emptyingAction.maxAmount()));
                 }

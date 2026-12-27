@@ -8,6 +8,7 @@ import appeng.util.SaturatingMath;
 public enum CraftingUnitType implements ICraftingUnitType {
     UNIT(0),
     ACCELERATOR(0),
+    MEGA_ACCELERATOR(0),
     STORAGE_1K(1),
     STORAGE_4K(4),
     STORAGE_16K(16),
@@ -48,7 +49,11 @@ public enum CraftingUnitType implements ICraftingUnitType {
 
     @Override
     public int getAcceleratorThreads() {
-        return this == ACCELERATOR ? 1 : 0;
+        return switch (this) {
+            case ACCELERATOR -> 1;
+            case MEGA_ACCELERATOR -> 4;
+            default -> 0;
+        };
     }
 
     @Override
@@ -56,6 +61,7 @@ public enum CraftingUnitType implements ICraftingUnitType {
         var definition = switch (this) {
             case UNIT -> AEBlocks.CRAFTING_UNIT;
             case ACCELERATOR -> AEBlocks.CRAFTING_ACCELERATOR;
+            case MEGA_ACCELERATOR -> AEBlocks.MEGA_CRAFTING_ACCELERATOR;
             case STORAGE_1K -> AEBlocks.CRAFTING_STORAGE_1K;
             case STORAGE_4K -> AEBlocks.CRAFTING_STORAGE_4K;
             case STORAGE_16K -> AEBlocks.CRAFTING_STORAGE_16K;

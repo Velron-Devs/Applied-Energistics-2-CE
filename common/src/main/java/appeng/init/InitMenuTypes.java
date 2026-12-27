@@ -25,8 +25,10 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 
+import appeng.menu.implementations.CellDockMenu;
 import appeng.menu.implementations.CellWorkbenchMenu;
 import appeng.menu.implementations.CondenserMenu;
+import appeng.menu.implementations.CrystalGrowthChamberMenu;
 import appeng.menu.implementations.DriveMenu;
 import appeng.menu.implementations.DriveTerminalMenu;
 import appeng.menu.implementations.EnergyLevelEmitterMenu;
@@ -37,7 +39,9 @@ import appeng.menu.implementations.IOPortMenu;
 import appeng.menu.implementations.InscriberMenu;
 import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.MEChestMenu;
+import appeng.menu.implementations.MegaMolecularAssemblerMenu;
 import appeng.menu.implementations.MolecularAssemblerMenu;
+import appeng.menu.implementations.MultiInscriberMenu;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.menu.implementations.PatternProviderMenu;
 import appeng.menu.implementations.PriorityMenu;
@@ -81,6 +85,8 @@ public final class InitMenuTypes {
         registerAll(registry,
                 BasicCellChestMenu.TYPE,
                 CellWorkbenchMenu.TYPE,
+                CellWorkbenchMenu.PORTABLE_TYPE,
+                CellDockMenu.TYPE,
                 MEChestMenu.TYPE,
                 CondenserMenu.TYPE,
                 CraftAmountMenu.TYPE,
@@ -95,13 +101,19 @@ public final class InitMenuTypes {
                 IOBusMenu.IMPORT_TYPE,
                 IOPortMenu.TYPE,
                 InscriberMenu.TYPE,
+                CrystalGrowthChamberMenu.TYPE,
+                CrystalGrowthChamberMenu.MEGA_TYPE,
+                MultiInscriberMenu.TYPE,
+                MultiInscriberMenu.MEGA_TYPE,
                 InterfaceMenu.TYPE,
+                InterfaceMenu.MEGA_TYPE,
                 ReplenisherMenu.TYPE,
                 MEStorageMenu.TYPE,
                 MEStorageMenu.PORTABLE_FLUID_CELL_TYPE,
                 MEStorageMenu.PORTABLE_ITEM_CELL_TYPE,
                 MEStorageMenu.WIRELESS_TYPE,
                 MolecularAssemblerMenu.TYPE,
+                MegaMolecularAssemblerMenu.TYPE,
                 NetworkStatusMenu.NETWORK_TOOL_TYPE,
                 NetworkStatusMenu.CONTROLLER_TYPE,
                 NetworkToolMenu.TYPE,
@@ -109,6 +121,7 @@ public final class InitMenuTypes {
                 FilterTerminalMenu.TYPE,
                 DriveTerminalMenu.TYPE,
                 PatternProviderMenu.TYPE,
+                PatternProviderMenu.MEGA_TYPE,
                 PatternEncodingTermMenu.TYPE,
                 PriorityMenu.TYPE,
                 QNBMenu.TYPE,

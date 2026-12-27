@@ -14,7 +14,10 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.ResourceCells;
 import appeng.datagen.providers.IAE2DataProvider;
+import appeng.items.storage.StorageTier;
+import appeng.resourcecells.ResourceType;
 
 public class ItemModelProvider extends net.neoforged.neoforge.client.model.generators.ItemModelProvider
         implements IAE2DataProvider {
@@ -62,6 +65,13 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         flatSingleLayer(AEItems.DEBUG_REPLICATOR_CARD, "item/debug/replicator_card");
         flatSingleLayer(AEItems.ENDER_DUST, "item/ender_dust");
         flatSingleLayer(AEItems.ENERGY_CARD, "item/card_energy");
+        flatSingleLayer(AEItems.GREATER_ENERGY_CARD, "item/greater_energy_card");
+        flatSingleLayer(AEItems.MEGA_UPGRADE, "item/mega_upgrade");
+        flatSingleLayer(AEItems.PORTABLE_CELL_WORKBENCH, "item/portable_cell_workbench");
+        flatSingleLayer(AEItems.COMPRESSION_CARD, "item/compression_card");
+        flatSingleLayer(AEItems.BULK_CELL_COMPONENT, "item/bulk_cell_component");
+        storageCell(AEItems.BULK_ITEM_CELL, "item/bulk_item_cell");
+        flatSingleLayer(AEItems.UNIVERSAL_PRESS, "item/universal_press");
         flatSingleLayer(AEItems.ENGINEERING_PROCESSOR, "item/engineering_processor");
         flatSingleLayer(AEItems.ENGINEERING_PROCESSOR_PRESS, "item/engineering_processor_press");
         flatSingleLayer(AEItems.ENGINEERING_PROCESSOR_PRINT, "item/printed_engineering_processor");
@@ -71,16 +81,16 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         storageCell(AEItems.FLUID_CELL_16K, "item/fluid_storage_cell_16k");
         storageCell(AEItems.FLUID_CELL_64K, "item/fluid_storage_cell_64k");
         storageCell(AEItems.FLUID_CELL_256K, "item/fluid_storage_cell_256k");
-        storageCell(AEItems.TYPELESS_ITEM_CELL_1K, "item/item_storage_cell_1k");
-        storageCell(AEItems.TYPELESS_ITEM_CELL_4K, "item/item_storage_cell_4k");
-        storageCell(AEItems.TYPELESS_ITEM_CELL_16K, "item/item_storage_cell_16k");
-        storageCell(AEItems.TYPELESS_ITEM_CELL_64K, "item/item_storage_cell_64k");
-        storageCell(AEItems.TYPELESS_ITEM_CELL_256K, "item/item_storage_cell_256k");
-        storageCell(AEItems.TYPELESS_FLUID_CELL_1K, "item/fluid_storage_cell_1k");
-        storageCell(AEItems.TYPELESS_FLUID_CELL_4K, "item/fluid_storage_cell_4k");
-        storageCell(AEItems.TYPELESS_FLUID_CELL_16K, "item/fluid_storage_cell_16k");
-        storageCell(AEItems.TYPELESS_FLUID_CELL_64K, "item/fluid_storage_cell_64k");
-        storageCell(AEItems.TYPELESS_FLUID_CELL_256K, "item/fluid_storage_cell_256k");
+        storageCell(AEItems.TYPELESS_ITEM_CELL_1K, "item/typeless_item_storage_cell_1k");
+        storageCell(AEItems.TYPELESS_ITEM_CELL_4K, "item/typeless_item_storage_cell_4k");
+        storageCell(AEItems.TYPELESS_ITEM_CELL_16K, "item/typeless_item_storage_cell_16k");
+        storageCell(AEItems.TYPELESS_ITEM_CELL_64K, "item/typeless_item_storage_cell_64k");
+        storageCell(AEItems.TYPELESS_ITEM_CELL_256K, "item/typeless_item_storage_cell_256k");
+        storageCell(AEItems.TYPELESS_FLUID_CELL_1K, "item/typeless_fluid_storage_cell_1k");
+        storageCell(AEItems.TYPELESS_FLUID_CELL_4K, "item/typeless_fluid_storage_cell_4k");
+        storageCell(AEItems.TYPELESS_FLUID_CELL_16K, "item/typeless_fluid_storage_cell_16k");
+        storageCell(AEItems.TYPELESS_FLUID_CELL_64K, "item/typeless_fluid_storage_cell_64k");
+        storageCell(AEItems.TYPELESS_FLUID_CELL_256K, "item/typeless_fluid_storage_cell_256k");
         flatSingleLayer(AEItems.FLUID_CELL_HOUSING, "item/fluid_cell_housing");
         flatSingleLayer(AEItems.FLUIX_CRYSTAL, "item/fluix_crystal");
         flatSingleLayer(AEItems.FLUIX_DUST, "item/fluix_dust");
@@ -139,8 +149,8 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         flatSingleLayer(AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, "item/wireless_pattern_encoding_terminal");
         flatSingleLayer(AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL, "item/wireless_pattern_access_terminal");
         // Placeholders until these terminals get their own textures
-        flatSingleLayer(AEItems.WIRELESS_FILTER_TERMINAL, "item/wireless_pattern_access_terminal");
-        flatSingleLayer(AEItems.WIRELESS_DRIVE_TERMINAL, "item/wireless_pattern_access_terminal");
+        flatSingleLayer(AEItems.WIRELESS_FILTER_TERMINAL, "item/wireless_filter_terminal");
+        flatSingleLayer(AEItems.WIRELESS_DRIVE_TERMINAL, "item/wireless_drive_terminal");
         flatSingleLayer(AEItems.WIRELESS_UNIVERSAL_TERMINAL, "item/wireless_universal_terminal");
         flatSingleLayer(AEItems.QUANTUM_BRIDGE_CARD, "item/quantum_bridge_card");
         flatSingleLayer(AEItems.MAGNET_CARD, "item/magnet_card");
@@ -157,45 +167,67 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         registerHandheld();
     }
 
-    // Placeholders until the resource cells get their own textures
     private void registerResourceCells() {
-        for (var resource : appeng.resourcecells.ResourceType.values()) {
-            flatSingleLayer(appeng.core.definitions.ResourceCells.housing(resource), "item/fluid_cell_housing");
+        for (var resource : ResourceType.values()) {
+            flatSingleLayer(ResourceCells.housing(resource), "item/" + resource.id() + "_cell_housing");
         }
-        for (var cell : appeng.core.definitions.ResourceCells.CELLS) {
-            var tier = cell.tier().index() <= 5 ? cell.tier().idSuffix() : "256k";
-            storageCell(cell.cell(), "item/fluid_storage_cell_" + tier);
+        for (var cell : ResourceCells.CELLS) {
+            var tier = cell.tier();
+            if (!isHighTier(tier)) {
+                storageCell(cell.cell(),
+                        "item/%s_storage_cell_%s".formatted(cell.resource().id(), tier.idSuffix()));
+            } else {
+                highStorageCell(cell.cell(), cell.resource().id(), tier);
+            }
+        }
+        for (var portable : ResourceCells.PORTABLES) {
+            var housing = portable.resource().id();
+            portableCell(portable.cell(), housing, portable.tier());
         }
     }
 
-    // Placeholders until the tiers above 256k get their own textures
+    private static boolean isHighTier(StorageTier tier) {
+        return tier.index() > StorageTier.SIZE_256K.index();
+    }
+
+    private void highStorageCell(ItemDefinition<?> item, String housing, StorageTier tier) {
+        storageCell(item, "item/high_%s_cell_housing".formatted(housing))
+                .texture("layer2", "item/storage_cell_side_" + tier.idSuffix());
+    }
+
+    private void portableCell(ItemDefinition<?> item, String housing, StorageTier tier) {
+        var prefix = isHighTier(tier) ? "high_portable_cell_" : "portable_cell_";
+        portableCellModel(item, prefix + housing + "_housing", tier.idSuffix());
+    }
+
     private void registerHighTiers() {
-        for (var tier : AEItems.HIGH_TIERS) {
-            flatSingleLayer(tier.component(), "item/cell_component_256k");
-            storageCell(tier.itemCell(), "item/item_storage_cell_256k");
-            storageCell(tier.typelessItemCell(), "item/item_storage_cell_256k");
-            storageCell(tier.fluidCell(), "item/fluid_storage_cell_256k");
-            storageCell(tier.typelessFluidCell(), "item/fluid_storage_cell_256k");
-            portableCell(tier.portableItemCell(), "item", "256k");
-            portableCell(tier.portableFluidCell(), "fluid", "256k");
+        for (var high : AEItems.HIGH_TIERS) {
+            var tier = high.tier();
+            flatSingleLayer(high.component(), "item/cell_component_" + tier.idSuffix());
+            highStorageCell(high.itemCell(), "item", tier);
+            typelessCell(high.typelessItemCell());
+            highStorageCell(high.fluidCell(), "fluid", tier);
+            typelessCell(high.typelessFluidCell());
+            portableCell(high.portableItemCell(), "item", tier);
+            portableCell(high.portableFluidCell(), "fluid", tier);
         }
-        for (var press : List.of(AEItems.MILLION_PROCESSOR_PRESS, AEItems.BILLION_PROCESSOR_PRESS,
-                AEItems.TRILLION_PROCESSOR_PRESS, AEItems.QUINTILLION_PROCESSOR_PRESS)) {
-            flatSingleLayer(press, "item/engineering_processor_press");
-        }
-        for (var print : List.of(AEItems.MILLION_PROCESSOR_PRINT, AEItems.BILLION_PROCESSOR_PRINT,
-                AEItems.TRILLION_PROCESSOR_PRINT, AEItems.QUINTILLION_PROCESSOR_PRINT)) {
-            flatSingleLayer(print, "item/printed_engineering_processor");
-        }
-        for (var processor : List.of(AEItems.MILLION_PROCESSOR, AEItems.BILLION_PROCESSOR,
+        for (var item : List.of(AEItems.MILLION_PROCESSOR_PRESS, AEItems.BILLION_PROCESSOR_PRESS,
+                AEItems.TRILLION_PROCESSOR_PRESS, AEItems.QUINTILLION_PROCESSOR_PRESS,
+                AEItems.MILLION_PROCESSOR_PRINT, AEItems.BILLION_PROCESSOR_PRINT,
+                AEItems.TRILLION_PROCESSOR_PRINT, AEItems.QUINTILLION_PROCESSOR_PRINT,
+                AEItems.MILLION_PROCESSOR, AEItems.BILLION_PROCESSOR,
                 AEItems.TRILLION_PROCESSOR, AEItems.QUINTILLION_PROCESSOR)) {
-            flatSingleLayer(processor, "item/engineering_processor");
+            flatSingleLayer(item, "item/" + item.id().getPath());
         }
     }
 
-    private void storageCell(ItemDefinition<?> item, String background) {
+    private void typelessCell(ItemDefinition<?> item) {
+        storageCell(item, "item/" + item.id().getPath());
+    }
+
+    private ItemModelBuilder storageCell(ItemDefinition<?> item, String background) {
         String id = item.id().getPath();
-        singleTexture(
+        return singleTexture(
                 id,
                 mcLoc("item/generated"),
                 "layer0",
@@ -204,15 +236,19 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
     }
 
     private void portableCell(ItemDefinition<?> item, String housingType, String tier) {
+        portableCellModel(item, "portable_cell_%s_housing".formatted(housingType), tier);
+    }
+
+    private void portableCellModel(ItemDefinition<?> item, String housing, String side) {
         String id = item.id().getPath();
         singleTexture(
                 id,
                 mcLoc("item/generated"),
                 "layer0",
-                makeId("item/portable_cell_%s_housing".formatted(housingType)))
+                makeId("item/" + housing))
                 .texture("layer1", "item/portable_cell_led")
                 .texture("layer2", "item/portable_cell_screen")
-                .texture("layer3", "item/portable_cell_side_%s".formatted(tier));
+                .texture("layer3", "item/portable_cell_side_" + side);
     }
 
     private void registerHandheld() {

@@ -46,6 +46,7 @@ import appeng.crafting.pattern.AEPatternDecoder;
 import appeng.crafting.pattern.AEProcessingPattern;
 import appeng.crafting.pattern.AESmithingTablePattern;
 import appeng.crafting.pattern.AEStonecuttingPattern;
+import appeng.me.cells.bulk.DecompressionPattern;
 
 public final class PatternDetailsHelper {
     private static final List<IPatternDetailsDecoder> DECODERS = new CopyOnWriteArrayList<>();
@@ -53,6 +54,7 @@ public final class PatternDetailsHelper {
     static {
         // Register support for our own stacks.
         registerDecoder(AEPatternDecoder.INSTANCE);
+        registerDecoder(new DecompressionPattern.Decoder());
     }
 
     public static void registerDecoder(IPatternDetailsDecoder decoder) {

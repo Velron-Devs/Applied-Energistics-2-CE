@@ -1,7 +1,6 @@
 package appeng.resourcecells;
 
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 import appeng.api.behaviors.ContainerItemStrategy;
@@ -14,6 +13,8 @@ import appeng.core.definitions.ResourceCells;
 import appeng.core.localization.GuiText;
 import appeng.resourcecells.compat.ArsNouveauCompat;
 import appeng.resourcecells.compat.BotaniaCompat;
+import appeng.resourcecells.compat.NeoVitaeCompat;
+import appeng.resourcecells.compat.soul.SoulCompat;
 
 public final class ResourceCellsSetup {
     private ResourceCellsSetup() {
@@ -32,11 +33,16 @@ public final class ResourceCellsSetup {
      */
     public static void init() {
         for (var cell : ResourceCells.CELLS) {
-            // Placeholder: the fluid cell models are used until these cells get their own
-            var tier = cell.tier().index() <= 5 ? cell.tier().idSuffix() : "256k";
-            StorageCellModels.registerModel(cell.cell(),
-                    ResourceLocation.parse("ae2:block/drive/cells/" + tier + "_fluid_cell"));
+            StorageCellModels.registerModel(cell.cell(), ResourceCells.driveModel(cell.resource(), cell.tier()));
             Upgrades.add(AEItems.VOID_CARD, cell.cell(), 1, GuiText.StorageCells.getTranslationKey());
+        }
+
+        for (var portable : ResourceCells.PORTABLES) {
+            StorageCellModels.registerModel(portable.cell(),
+                    ResourceCells.driveModel(portable.resource(), portable.tier()));
+            Upgrades.add(AEItems.VOID_CARD, portable.cell(), 1, GuiText.PortableCells.getTranslationKey());
+            Upgrades.add(AEItems.ENERGY_CARD, portable.cell(), 2, GuiText.PortableCells.getTranslationKey());
+            Upgrades.add(AEItems.GREATER_ENERGY_CARD, portable.cell(), 2, GuiText.PortableCells.getTranslationKey());
         }
 
         for (var resource : ResourceType.values()) {
@@ -54,19 +60,16 @@ public final class ResourceCellsSetup {
 
         if (ResourceType.SOURCE.isModLoaded()) {
             ArsNouveauCompat.init();
-            registerMarker(ResourceType.SOURCE, SimpleKey.Source.class);
         }
         if (ResourceType.MANA.isModLoaded()) {
             BotaniaCompat.init();
-            registerMarker(ResourceType.MANA, SimpleKey.Mana.class);
+        }
+        if (ResourceType.SOUL.isModLoaded()) {
+            SoulCompat.init();
         }
         if (ResourceType.BLOOD.isModLoaded()) {
             FluidResourceStrategy.registerBlood();
-            registerMarker(ResourceType.BLOOD, SimpleKey.Blood.class);
+            NeoVitaeCompat.init();
         }
-    }
-
-    private static <T extends SimpleKey> void registerMarker(ResourceType resource, Class<T> keyClass) {
-        ContainerItemStrategy.register(resource.keyType(), keyClass, new ResourceContainerStrategy<T>(resource));
     }
 }

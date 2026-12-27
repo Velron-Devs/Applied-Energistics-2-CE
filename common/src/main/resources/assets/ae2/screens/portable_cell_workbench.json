@@ -1,0 +1,16 @@
+{
+  "$schema": "schema.json",
+  "includes": ["cell_workbench.json"],
+  "helpTopic": "items-blocks-machines/cell_workbench.md",
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "item.ae2.portable_cell_workbench"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}
