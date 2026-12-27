@@ -63,7 +63,7 @@ What NeoForge gives and Fabric does not is made again in `fabric/`:
 
 What it does not have yet, compared to NeoForge:
 
-- Source, mana and blood cells, and the remote upgrades for Sophisticated Storage and Backpacks: they are written for the NeoForge versions of those mods.
+- Source, mana and blood cells, and the remote upgrades for Sophisticated Storage and Backpacks. Ars Nouveau and Neo Vitae have no Fabric version, and the unofficial Fabric ports of the Sophisticated mods are far behind the NeoForge ones (Core 1.2.9 against 1.5).
 
 What stays different because of the loader:
 
