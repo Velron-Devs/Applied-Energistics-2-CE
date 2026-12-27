@@ -10,7 +10,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 |---|---|---|
 | Cell sizes | 5 (1k to 256k) | 25 (1k to 256Q), with components, presses and crafting storages |
 | Cells without a type limit | No | Yes, in all 25 sizes |
-| What cells can store | Items and fluids | Items, fluids, energy and XP; on NeoForge also source, mana and blood |
+| What cells can store | Items and fluids | Items, fluids, energy and XP; on NeoForge also source, mana, blood and souls |
 | Full cell alert | No | Yes |
 | Channel modes | Default, x2, x3, x4, infinite | Default, x2 to x20, infinite |
 | Wireless terminals | Basic and crafting | Also pattern, pattern access, filter, drive and universal |
@@ -32,10 +32,14 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | EU energy unit and colored controllers | No | Yes |
 | Sky stone variants | No | Yes |
 | Sophisticated Storage and Backpacks Remote upgrades | No | On NeoForge |
+| MEGA interface, pattern provider, molecular assembler and co-processing unit | With an add-on | Yes, and an upgrade that turns placed machines into them |
+| Advanced Inscriber and Crystal Growth Chamber | With an add-on | Yes, also in MEGA size |
+| Bulk cells, ME Cell Dock and Portable Cell Workbench | With an add-on | Yes |
+| Network used by Botania, Ars Nouveau and Industrial Foregoing Souls | With add-ons | On NeoForge |
 | Loaders | NeoForge | NeoForge and Fabric |
 | Recipe viewer | EMI and REI (JEI with an add-on) | EMI, REI and JEI |
 
-Source cells need Ars Nouveau, mana cells Botania Revived and blood cells Neo Vitae.
+Source cells need Ars Nouveau, mana cells Botania Revived, blood cells Neo Vitae and soul cells Industrial Foregoing Souls.
 
 ## Layout
 
@@ -63,7 +67,7 @@ What NeoForge gives and Fabric does not is made again in `fabric/`:
 
 What it does not have yet, compared to NeoForge:
 
-- Source, mana and blood cells, and the remote upgrades for Sophisticated Storage and Backpacks. Ars Nouveau and Neo Vitae have no Fabric version, and the unofficial Fabric ports of the Sophisticated mods are far behind the NeoForge ones (Core 1.2.9 against 1.5).
+- Source, mana, blood and soul cells and what comes with them, and the remote upgrades for Sophisticated Storage and Backpacks. Ars Nouveau and Neo Vitae have no Fabric version, and the unofficial Fabric ports of the Sophisticated mods are far behind the NeoForge ones (Core 1.2.9 against 1.5).
 
 What stays different because of the loader:
 
