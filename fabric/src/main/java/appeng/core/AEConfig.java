@@ -70,6 +70,16 @@ public final class AEConfig {
     }
 
     /**
+     * NeoForge watches the config files. Here they are checked about once per second.
+     */
+    public void reloadIfChanged() {
+        client.spec.reloadIfChanged();
+        if (common.spec.reloadIfChanged()) {
+            common.sync();
+        }
+    }
+
+    /**
      * Re-reads both config files from disk (e.g. after they were edited while the game is running).
      */
     public void reload() {

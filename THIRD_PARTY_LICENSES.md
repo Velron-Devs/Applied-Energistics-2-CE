@@ -36,7 +36,7 @@ MIT License: [AE2ImportExportCard.txt](common/src/main/resources/META-INF/licens
 
 ## GuideME Community Edition
 
-The Fabric jar contains [GuideME Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition), a fork of
+Both jars contain [GuideME Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition), a fork of
 [GuideME](https://github.com/AppliedEnergistics/GuideME) by shartte and Team AppliedEnergistics.
 
 [LGPL-3.0](https://github.com/Velron-Devs/GuideME-Community-Edition/blob/Multi/1.21.1/LICENSE)

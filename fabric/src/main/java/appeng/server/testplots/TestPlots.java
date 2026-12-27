@@ -181,6 +181,7 @@ public final class TestPlots {
                 CrystalResonanceGeneratorTestPlots.class,
                 ExternalEnergyTestPlots.class,
                 GuidebookPlot.class,
+                ImportBusTestPlots.class,
                 InscriberTestPlots.class,
                 InterfaceTestPlots.class,
                 InvalidPatternTestPlot.class,
@@ -194,7 +195,8 @@ public final class TestPlots {
                 SpatialTestPlots.class,
                 SpawnExtraGridTestTools.class,
                 SubnetPlots.class,
-                TestPlots.class);
+                TestPlots.class,
+                VanillaInteractionTestPlots.class);
     }
 
     public static List<ResourceLocation> getPlotIds() {

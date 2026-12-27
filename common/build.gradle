@@ -50,12 +50,13 @@ dependencies {
             "me.shedaniel.cloth:basic-math:0.6.1",
             "dev.architectury:architectury-neoforge:13.0.1",
             "mcp.mobius.waila:wthit-api:mojmap-${wthit_version}",
-            "curse.maven:jade-324717:${jade_file_id}"
+            "curse.maven:jade-324717:${jade_file_id}",
+            "mcjty.theoneprobe:theoneprobe:${top_version}"
     ].each {
         compileOnly(it) { transitive = false }
     }
     // The NeoForge variant has the Markdown parser and all of the API.
-    compileOnly("io.github.velron-devs:guideme-neoforge:${guideme_fabric_version}+mc${minecraft_version}") {
+    compileOnly("io.github.velron-devs:guideme-neoforge:${guideme_version}+mc${minecraft_version}") {
         transitive = false
         attributes {
             attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'neoforge')
@@ -95,3 +96,7 @@ artifacts {
 // Regenerates the Mixin config on every IDE sync, as neoforge/ does its
 // neoforge.mods.toml.
 neoForge.ideSyncTask tasks.named('generateModMetadata')
+
+// Not published: the classes in src/stubs have no code, so a mod that used this
+// jar would fail. Each loader's jar has everything in here.
+tasks.withType(AbstractPublishToMaven).configureEach { enabled = false }

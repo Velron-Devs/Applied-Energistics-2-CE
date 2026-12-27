@@ -46,7 +46,7 @@ One branch per Minecraft version (`Multi/1.21.1`), on the [MultiLoader NeoFabric
 | `common/` | AE2's code and tests, the mod's resources, and what the data generators write (`src/generated`). It only sees plain Minecraft, so using a loader here fails to compile. New code goes here when it can. |
 | `neoforge/`, `fabric/` | What each loader needs its own version of. The same class is usually in both, under the same name: a change to one probably has to be made in the other too. NeoForge also has the data generators. |
 | `common/src/stubs/` | The classes that each loader has its own version of, with only the members `common/` uses and no code in them, so that it compiles. They are not in the mod's jars. When `common/` needs another member of one of them, add it here too. |
-| `guidebook/` | The pages of the in-game guide, shown by GuideME: the [official one](https://github.com/AppliedEnergistics/GuideME) on NeoForge, and [its Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition) on Fabric, inside the jar. |
+| `guidebook/` | The pages of the in-game guide, shown by [GuideME Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition), which is inside both jars. |
 | `build-logic/` | The Gradle plugins the modules share. |
 
 ### Fabric
@@ -56,12 +56,19 @@ The Fabric code starts from [AE2: Fabricated](https://github.com/Fatin-Ishraq/ae
 What NeoForge gives and Fabric does not is made again in `fabric/`:
 
 - The config screen, in `appeng.client.config`. It opens from [Mod Menu](https://modrinth.com/mod/modmenu); without it, the settings are in `config/ae2-client.toml` and `config/ae2-common.toml`.
-- Wearing wireless terminals and portable cells, which is Curios on NeoForge: with [Trinkets](https://modrinth.com/mod/trinkets) or [Accessories](https://modrinth.com/mod/accessories).
+- Wearing wireless terminals and portable cells, which is Curios on NeoForge: with [Curios Fabric](https://www.curseforge.com/minecraft/mc-mods/curios-refabric), [Trinkets](https://modrinth.com/mod/trinkets) or [Accessories](https://modrinth.com/mod/accessories).
+- Telling other mods that something was crafted, a tool broke or Tiny TNT exploded: `appeng.api.events.AEEvents`.
+- What NeoForge asks a block and vanilla does not, as mixins: pistons break budding quartz, and redstone dust only connects to the parts that use it.
+- Sharing a key: AE2 uses Shift and Ctrl along with sneaking and sprinting.
 
 What it does not have yet, compared to NeoForge:
 
-- The One Probe, which has no Fabric version.
 - Source, mana and blood cells, and the remote upgrades for Sophisticated Storage and Backpacks: they are written for the NeoForge versions of those mods.
+
+What stays different because of the loader:
+
+- Protection mods are not asked before a part or facade is placed: Fabric API has no event for it.
+- A glass bottle also attunes a fluid P2P tunnel, as Fabric counts it as a fluid container.
 
 Experience cells exchange experience with the tanks of other mods as a fluid tagged `c:experience`, at 20 mB per point, but only through import and export buses.
 
@@ -178,30 +185,36 @@ The API for Applied Energistics 2. It is open source to discuss changes, improve
 
 ### Maven
 
-Applied Energistics CE is served by [JitPack](https://jitpack.io/#Velron-Devs/Applied-Energistics-2-CE).
+Versions after 20.0.0 are in [this project's own repository](https://velron-devs.github.io/Applied-Energistics-2-CE/), for both loaders:
 
-Add the repository to your gradle build file:
-
-    repositories {
-        mavenCentral() // GuideME, which the whole mod needs
-        maven {
-            name = 'jitpack'
-            url = 'https://jitpack.io'
-            content { includeGroup 'com.github.Velron-Devs' }
-        }
+```groovy
+repositories {
+    maven {
+        name = 'AE2 Community Edition'
+        url = 'https://velron-devs.github.io/Applied-Energistics-2-CE/'
+        content { includeGroup 'io.github.velron-devs' }
     }
-
-Then add the dependency:
-
-    dependencies {
-        compileOnly "com.github.Velron-Devs:Applied-Energistics-2-CE:VERSION:api"
+    maven {
+        name = 'GuideME Community Edition' // Shows the guide: the whole mod needs it
+        url = 'https://velron-devs.github.io/GuideME-Community-Edition/'
+        content { includeGroup 'io.github.velron-devs' }
     }
+}
 
-`VERSION` is `<modversion>-neoforge-<mcversion>`. For example,
-`com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1:api` for the API only, or
-`com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1` for the whole mod.
+dependencies {
+    // NeoForge, only the API to compile against, and the whole mod to run the game:
+    compileOnly 'io.github.velron-devs:ae2-neoforge:VERSION:api'
+    runtimeOnly 'io.github.velron-devs:ae2-neoforge:VERSION'
+    // Fabric, with Loom (it has no jar with only the API):
+    modImplementation 'io.github.velron-devs:ae2-fabric:VERSION'
+}
+```
 
-The mod id stays `ae2`, so addons made for AE2 declare the same dependency in `neoforge.mods.toml`.
+`VERSION` is `<mod_version>+mc<minecraft_version>`: the page of the repository shows the newest one.
+
+20.0.0, for NeoForge only, is on [JitPack](https://jitpack.io/#Velron-Devs/Applied-Energistics-2-CE) (`https://jitpack.io`): `com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1:api` is the API, and without `:api` it is the whole mod.
+
+The mod id stays `ae2`, so addons made for AE2 declare the same dependency in `neoforge.mods.toml` or `fabric.mod.json`.
 
 ## Credits
 

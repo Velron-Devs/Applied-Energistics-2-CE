@@ -1,6 +1,10 @@
 package appeng.playtest;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -35,12 +39,17 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.BlockItem;
@@ -58,9 +67,11 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 
+import dev.arakiel.curiosfabric.api.CuriosApi;
 import dev.emi.trinkets.api.TrinketItem;
 
 import appeng.api.config.Actionable;
+import appeng.api.events.AEEvents;
 import appeng.api.features.HotkeyAction;
 import appeng.api.ids.AEComponents;
 import appeng.api.parts.IPartHost;
@@ -76,15 +87,24 @@ import appeng.client.render.overlay.IOverlayDataSource;
 import appeng.client.render.overlay.OverlayManager;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
+import appeng.core.AppEngClient;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.SkyStoneVariants;
+import appeng.crafting.CraftingEvent;
+import appeng.entity.TinyTNTPrimedEntity;
 import appeng.hotkeys.HotkeyActions;
 import appeng.integration.modules.accessories.WornItems;
 import appeng.items.parts.FacadeItem;
 import appeng.items.tools.powered.UniversalTerminalItem;
+import appeng.menu.MenuOpener;
+import appeng.menu.SlotSemantics;
+import appeng.menu.implementations.QuartzKnifeMenu;
+import appeng.menu.locator.MenuLocators;
 import appeng.parts.reporting.CraftingTerminalPart;
+import appeng.platform.LoaderClientHooks;
+import appeng.platform.LoaderInfo;
 import appeng.server.testworld.TestWorldGenerator;
 
 /**
@@ -184,9 +204,19 @@ public class Ae2Playtest implements ClientModInitializer {
         if (step("config")) {
             config();
         }
-        if (step("worn") && (FabricLoader.getInstance().isModLoaded("trinkets")
+        if (step("worn") && (FabricLoader.getInstance().isModLoaded("curiosfabric")
+                || FabricLoader.getInstance().isModLoaded("trinkets")
                 || FabricLoader.getInstance().isModLoaded("accessories"))) {
             worn();
+        }
+        if (step("keys")) {
+            keys();
+        }
+        if (step("events")) {
+            events();
+        }
+        if (step("probe") && FabricLoader.getInstance().isModLoaded("theoneprobe")) {
+            probe();
         }
         if (step("recipes") && FabricLoader.getInstance().isModLoaded("jei")) {
             recipes();
@@ -459,7 +489,12 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     private static void wear(ServerPlayer player, ItemStack stack) {
-        if (FabricLoader.getInstance().isModLoaded("accessories")) {
+        if (FabricLoader.getInstance().isModLoaded("curiosfabric")) {
+            var curios = CuriosApi.getCuriosInventory(player).orElseThrow();
+            var slot = curios.getCurios().values().iterator().next();
+            check(slot.getStacks().isItemValid(0, stack), "fits in Curios");
+            slot.getStacks().setStackInSlot(0, stack);
+        } else if (FabricLoader.getInstance().isModLoaded("accessories")) {
             check(AccessoriesCapability.get(player).attemptToEquipAccessory(stack) != null, "fits in Accessories");
         } else {
             check(TrinketItem.equipItem(player, stack), "fits in Trinkets");
@@ -474,6 +509,112 @@ public class Ae2Playtest implements ClientModInitializer {
             }
         }
         return -1;
+    }
+
+    /**
+     * AE2's modifier keys leave their keys to the game, and an edited config file is read again.
+     */
+    private static void keys() {
+        onClient(mc -> {
+            for (var mapping : List.of(mc.options.keyShift, mc.options.keySprint, mc.options.keySwapOffhand)) {
+                var key = mapping.getDefaultKey();
+                KeyMapping.set(key, true);
+                check(mapping.isDown(), mapping.getName() + " still works");
+                KeyMapping.set(key, false);
+            }
+            KeyMapping.releaseAll();
+            check(!AppEngClient.PIN_ENTRY.same(mc.options.keySwapOffhand), "pinning is no conflict");
+            check(!LoaderClientHooks.isHeld(AppEngClient.MOUSE_WHEEL_ITEM_MODIFIER), "nobody holds shift");
+            return null;
+        });
+
+        var before = AEConfig.instance().isUseColoredCraftingStatus();
+        var file = LoaderInfo.getConfigDir().resolve("ae2-client.toml");
+        for (var value : List.of(!before, before)) {
+            try {
+                var text = Files.readString(file);
+                var edited = text.replace("useColoredCraftingStatus = " + !value,
+                        "useColoredCraftingStatus = " + value);
+                check(!text.equals(edited), "the config file has the option");
+                Files.writeString(file, edited);
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+            waitTicks(45);
+            check(AEConfig.instance().isUseColoredCraftingStatus() == value, "edited config file is used");
+        }
+    }
+
+    /**
+     * What AE2 tells other mods.
+     */
+    private static void events() {
+        var told = new ArrayList<String>();
+        AEEvents.ITEM_CRAFTED.register(
+                (player, crafted, grid) -> told.add("crafted " + crafted.getItemHolder().getRegisteredName()));
+        AEEvents.TOOL_BROKEN
+                .register((player, before) -> told.add("broke " + before.getItemHolder().getRegisteredName()));
+        AEEvents.TINY_TNT_DETONATE.register((level, explosion, entities) -> {
+            told.add("exploded near " + entities.stream().filter(Pig.class::isInstance).count());
+            entities.removeIf(entity -> entity.getTags().contains("protected"));
+        });
+        onServer(srv -> {
+            var level = srv.overworld();
+            var player = player(srv);
+            CraftingEvent.fireAutoCraftingEvent(level, null, new ItemStack(Items.STICK), new SimpleContainer(9));
+
+            player.setGameMode(GameType.SURVIVAL);
+            var knife = AEItems.CERTUS_QUARTZ_KNIFE.stack();
+            knife.setDamageValue(knife.getMaxDamage() - 1);
+            player.setItemInHand(InteractionHand.MAIN_HAND, knife);
+            check(MenuOpener.open(QuartzKnifeMenu.TYPE, player,
+                    MenuLocators.forHand(player, InteractionHand.MAIN_HAND)),
+                    "knife opened");
+            var menu = (QuartzKnifeMenu) player.containerMenu;
+            menu.setName("playtest");
+            menu.getSlots(SlotSemantics.MACHINE_INPUT).get(0).set(new ItemStack(Items.IRON_INGOT));
+            menu.getSlots(SlotSemantics.MACHINE_OUTPUT).get(0).remove(1);
+            check(player.getMainHandItem().isEmpty(), "knife is gone");
+            player.closeContainer();
+            player.setGameMode(GameType.CREATIVE);
+
+            var pos = new Vec3(30.5, level.getMinBuildHeight() + 4, 0.5);
+            var pigs = new ArrayList<Pig>();
+            for (var tag : List.of("protected", "hurt")) {
+                var pig = EntityType.PIG.create(level);
+                pig.setPos(pos);
+                pig.addTag(tag);
+                level.addFreshEntity(pig);
+                pigs.add(pig);
+            }
+            var tnt = new TinyTNTPrimedEntity(level, pos.x, pos.y, pos.z, player);
+            level.addFreshEntity(tnt);
+            tnt.explode();
+            tnt.discard();
+            check(pigs.get(0).getHealth() == pigs.get(0).getMaxHealth(), "a listener protects an entity");
+            check(pigs.get(1).getHealth() < pigs.get(1).getMaxHealth(), "the others are hurt");
+            return null;
+        });
+        LOG.info("Told: {}", told);
+        check(told.equals(List.of("crafted minecraft:stick", "broke " + AEItems.CERTUS_QUARTZ_KNIFE.id(),
+                "exploded near 2")), "every event once");
+        closeScreen();
+    }
+
+    /**
+     * AE2's information in The One Probe.
+     */
+    private static void probe() {
+        onServer(srv -> {
+            var probe = BuiltInRegistries.ITEM.get(ResourceLocation.parse("theoneprobe:creativeprobe"));
+            player(srv).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(probe));
+            return lookFrom(srv, -5.5, 1.1, -1.6, 0, 0);
+        });
+        waitTicks(60);
+        screenshot("probe_drive");
+        onServer(srv -> lookFrom(srv, 0.5, 0.1, -1.6, 0, 0));
+        waitTicks(60);
+        screenshot("probe_terminal");
     }
 
     private static AbstractWidget findWidget(ContainerEventHandler parent, Predicate<AbstractWidget> filter) {
@@ -548,7 +689,7 @@ public class Ae2Playtest implements ClientModInitializer {
 
     /**
      * Steps to run, from
-     * {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,sky_stone,wireless,knife,config,worn,recipes,plots,<plot id>}.
+     * {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,sky_stone,wireless,knife,config,worn,events,keys,probe,recipes,plots,<plot id>}.
      * All by default.
      */
     private static boolean step(String name) {

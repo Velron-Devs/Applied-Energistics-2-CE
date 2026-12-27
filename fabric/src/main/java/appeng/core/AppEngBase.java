@@ -20,11 +20,13 @@ package appeng.core;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Objects;
 
 import org.jetbrains.annotations.Nullable;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
@@ -128,6 +130,9 @@ public abstract class AppEngBase implements AppEng {
         InitBlockEntityMoveStrategies.init();
 
         AEParts.init();
+        // The order in which these are touched is the order in the creative tab
+        Objects.requireNonNull(AEBlocks.DR);
+        Objects.requireNonNull(AEItems.DR);
         ResourceCells.init();
 
         registerSounds(BuiltInRegistries.SOUND_EVENT);
@@ -162,6 +167,12 @@ public abstract class AppEngBase implements AppEng {
         TickHandler.instance().init();
 
         ServerLifecycleEvents.SERVER_STARTING.register(this::onServerAboutToStart);
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            // In singleplayer, the client does it
+            if (server.isDedicatedServer() && server.getTickCount() % 20 == 0) {
+                AEConfig.instance().reloadIfChanged();
+            }
+        });
         ServerLifecycleEvents.SERVER_STOPPED.register(this::serverStopped);
         ServerLifecycleEvents.SERVER_STOPPING.register(this::serverStopping);
         ServerWorldEvents.UNLOAD.register((server, level) -> ServerCompassService.onLevelUnload(level));

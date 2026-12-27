@@ -128,7 +128,8 @@ configurations {
 dependencies {
     guideExportOnly "org.bytedeco:ffmpeg-platform:${ffmpeg_version}"
 
-    implementation "org.appliedenergistics:guideme:${guideme_version}"
+    // Shows the guide. Inside the jar, so players install nothing extra.
+    jarJar(implementation("io.github.velron-devs:guideme-neoforge:${guideme_version}+mc${minecraft_version}"))
 
     // The mods AE2 integrates with.
     compileOnly "dev.emi:emi-neoforge:${emi_version}:api"

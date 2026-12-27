@@ -42,6 +42,8 @@ public final class ModConfigSpec {
     @Nullable
     private Path file;
 
+    private long lastModified;
+
     private ModConfigSpec(List<ConfigValue<?>> values) {
         this.values = values;
         for (var value : values) {
@@ -59,6 +61,31 @@ public final class ModConfigSpec {
      */
     public void load(Path file) {
         this.file = file;
+        read();
+        // Always write back to add new keys/comments and normalize values
+        save();
+    }
+
+    /**
+     * Reads the file again if somebody edited it while the game was running.
+     *
+     * @return If it was read again.
+     */
+    public boolean reloadIfChanged() {
+        if (file == null || getLastModified() == lastModified) {
+            return false;
+        }
+        read();
+        return true;
+    }
+
+    private long getLastModified() {
+        // 0 if there is no file
+        return file.toFile().lastModified();
+    }
+
+    private void read() {
+        lastModified = getLastModified();
         if (Files.exists(file)) {
             try {
                 var parsed = parse(Files.readAllLines(file, StandardCharsets.UTF_8));
@@ -77,8 +104,6 @@ public final class ModConfigSpec {
                 LOG.error("Failed to read config file {}", file, e);
             }
         }
-        // Always write back to add new keys/comments and normalize values
-        save();
     }
 
     public void save() {
@@ -88,6 +113,7 @@ public final class ModConfigSpec {
         try {
             Files.createDirectories(file.getParent());
             Files.writeString(file, serialize(), StandardCharsets.UTF_8);
+            lastModified = getLastModified();
         } catch (IOException e) {
             LOG.error("Failed to write config file {}", file, e);
         }

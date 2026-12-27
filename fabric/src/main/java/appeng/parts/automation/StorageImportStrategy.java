@@ -1,5 +1,7 @@
 package appeng.parts.automation;
 
+import java.util.LinkedHashSet;
+
 import net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache;
 import net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -52,71 +54,59 @@ public class StorageImportStrategy<V extends TransferVariant<?>> implements Stac
                 * (long) conversion.getKeyType().getAmountPerOperation();
 
         var inv = context.getInternalStorage();
-        try (var tx = Transaction.openOuter()) {
+        // Find every resource that fits our filter
+        var candidates = new LinkedHashSet<AEKey>();
+        for (var view : adjacentStorage) {
+            var key = conversion.getKey(view.getResource());
+            if (key != null && context.isInFilter(key) != context.isInverted()) {
+                candidates.add(key);
+            }
+        }
 
-            // Try to find an extractable resource that fits our filter, and if we've found at least one,
-            // continue until we've filled the desired amount per transfer
-            AEKey extractable = null;
-            long extractableAmount = 0;
-            for (var view : adjacentStorage) {
-                var resource = view.getResource();
-                var resourceKey = conversion.getKey(resource);
-                if (resourceKey == null
-                        // After the first extractable resource, we're just trying to get enough to fill our
-                        // transfer quota.
-                        || extractable != null && !extractable.equals(resourceKey)
-                        // Regard a filter that is set on the bus
-                        || context.isInFilter(resourceKey) == context.isInverted()) {
+        // Continue with the next resource until we've filled the desired amount per transfer
+        for (var what : candidates) {
+            if (remainingTransferAmount <= 0) {
+                break;
+            }
+
+            // Check how much of *this* resource we can actually insert into the network, it might be 0
+            // if the cells are partitioned or there's not enough types left, etc.
+            var amountForThisResource = inv.getInventory().insert(what, remainingTransferAmount,
+                    Actionable.SIMULATE,
+                    context.getActionSource());
+            if (amountForThisResource <= 0) {
+                continue;
+            }
+
+            try (var tx = Transaction.openOuter()) {
+                var amount = adjacentStorage.extract(conversion.getVariant(what), amountForThisResource, tx);
+                if (amount <= 0) {
                     continue;
                 }
 
-                // Check how much of *this* resource we can actually insert into the network, it might be 0
-                // if the cells are partitioned or there's not enough types left, etc.
-                var amountForThisResource = inv.getInventory().insert(resourceKey, remainingTransferAmount,
-                        Actionable.SIMULATE,
+                var inserted = inv.getInventory().insert(what, amount, Actionable.MODULATE,
                         context.getActionSource());
 
-                // Try to extract it
-                var amount = view.extract(resource, amountForThisResource, tx);
-                if (amount > 0) {
-                    if (extractable != null) {
-                        extractableAmount += amount;
-                    } else {
-                        extractable = resourceKey;
-                        extractableAmount += amount;
-                    }
-                    remainingTransferAmount -= amount;
-                    if (remainingTransferAmount <= 0) {
-                        // We got enough to fill our transfer quota
-                        break;
+                if (inserted < amount) {
+                    // Be nice and try to give the overflow back
+                    long leftover = amount - inserted;
+                    leftover -= adjacentStorage.insert(conversion.getVariant(what), leftover, tx);
+                    if (leftover > 0) {
+                        AELog.warn("Extracted %dx%s from adjacent storage and voided it because network refused insert",
+                                leftover, what);
                     }
                 }
+
+                var opsUsed = Math.max(1, inserted / conversion.getKeyType().getAmountPerOperation());
+                context.reduceOperationsRemaining(opsUsed);
+                remainingTransferAmount -= inserted;
+
+                tx.commit();
             }
-
-            // We might have found nothing to extract
-            if (extractable == null) {
-                return false;
-            }
-
-            var inserted = inv.getInventory().insert(extractable, extractableAmount, Actionable.MODULATE,
-                    context.getActionSource());
-
-            if (inserted < extractableAmount) {
-                // Be nice and try to give the overflow back
-                long leftover = extractableAmount - inserted;
-                leftover -= adjacentStorage.insert(conversion.getVariant(extractable), leftover, tx);
-                if (leftover > 0) {
-                    AELog.warn("Extracted %dx%s from adjacent storage and voided it because network refused insert",
-                            leftover, extractable);
-                }
-            }
-
-            var opsUsed = Math.max(1, inserted / conversion.getKeyType().getAmountPerOperation());
-            context.reduceOperationsRemaining(opsUsed);
-
-            tx.commit();
-            return true;
         }
+
+        // Whatever is left of the operations can be used for the other types of resources
+        return false;
     }
 
     public static StackImportStrategy createItem(ServerLevel level, BlockPos fromPos, Direction fromSide) {

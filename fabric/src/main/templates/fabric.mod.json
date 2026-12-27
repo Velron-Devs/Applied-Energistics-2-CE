@@ -37,6 +37,9 @@
     "jade": [
       "appeng.integration.modules.jade.JadeModule"
     ],
+    "theoneprobe": [
+      "appeng.integration.modules.theoneprobe.TOP"
+    ],
     "modmenu": [
       "appeng.client.config.ModMenuIntegration"
     ]
@@ -48,12 +51,13 @@
   "depends": {
     "fabricloader": "${fabric_loader_requirement}",
     "fabric-api": "*",
-    "guideme": ">=${guideme_fabric_version}",
+    "guideme": ">=${guideme_version}",
     "minecraft": "${minecraft_version}",
     "java": ">=${java_version}"
   },
   "suggests": {
     "modmenu": "*",
+    "curiosfabric": "*",
     "trinkets": "*",
     "accessories": "*"
   },

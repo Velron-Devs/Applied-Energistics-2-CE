@@ -219,10 +219,9 @@ jobs:
           # the API rejects the whole upload). Types: requiredDependency,
           # optionalDependency, embeddedLibrary, tool, incompatible.
           FABRIC_API='{"slug": "fabric-api", "projectID": 306612, "type": "requiredDependency"}'
-          GUIDEME='{"slug": "guideme", "type": "requiredDependency"}'
           case "$LOADER" in
             fabric)   LOADER_NAME=Fabric;   RELATIONS="[$FABRIC_API]" ;;
-            neoforge) LOADER_NAME=NeoForge; RELATIONS="[$GUIDEME]" ;;
+            neoforge) LOADER_NAME=NeoForge; RELATIONS="[]" ;;
             *) echo "Unknown loader $LOADER"; exit 1 ;;
           esac
 
@@ -351,13 +350,11 @@ jobs:
 
           # Each version states its own dependencies. project_id is the
           # project's ID (not its slug); dependency_type is required,
-          # optional, incompatible or embedded. P7dR8mSH is Fabric API,
-          # Ck4E7v7R GuideME.
+          # optional, incompatible or embedded. P7dR8mSH is Fabric API.
           FABRIC_API='{"project_id": "P7dR8mSH", "dependency_type": "required"}'
-          GUIDEME='{"project_id": "Ck4E7v7R", "dependency_type": "required"}'
           case "$LOADER" in
             fabric)   LOADER_NAME=Fabric;   DEPENDENCIES="[$FABRIC_API]" ;;
-            neoforge) LOADER_NAME=NeoForge; DEPENDENCIES="[$GUIDEME]" ;;
+            neoforge) LOADER_NAME=NeoForge; DEPENDENCIES="[]" ;;
             *) echo "Unknown loader $LOADER"; exit 1 ;;
           esac
 

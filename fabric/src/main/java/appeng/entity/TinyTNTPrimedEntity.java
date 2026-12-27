@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+import appeng.api.events.AEEvents;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
@@ -141,7 +142,8 @@ public final class TinyTNTPrimedEntity extends PrimedTnt {
                 this.getX() + 1.5, this.getY() + 1.5, this.getZ() + 1.5);
         final List<Entity> list = this.level().getEntities(this, area);
 
-        // FABRIC: NeoForge fires EventHooks.onExplosionDetonate here; Fabric has no equivalent event.
+        // FABRIC: AE2's own event, since Fabric has none for NeoForge's EventHooks.onExplosionDetonate
+        AEEvents.TINY_TNT_DETONATE.invoker().onDetonate(this.level(), ex, list);
 
         for (Entity e : list) {
             e.hurt(level().damageSources().explosion(ex), 6);

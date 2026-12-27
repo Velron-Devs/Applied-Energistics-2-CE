@@ -10,7 +10,6 @@ import java.util.function.Predicate;
 
 import com.google.common.collect.Lists;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -188,13 +187,13 @@ public final class TransformLogic {
             if (success)
                 clearCache();
         });
-        CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> {
-            if (client) {
-                // a bit cheesy, but probably fine (technically we should be listening for recipes, not tags)
-                // TODO: PR client recipe load callback to fabric
-                clearCache();
-            }
-        });
+    }
+
+    /**
+     * Called by ClientRecipesMixin.
+     */
+    public static void onClientRecipesUpdated() {
+        clearCache();
     }
 
     private TransformLogic() {

@@ -35,6 +35,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
+import appeng.api.events.AEEvents;
 import appeng.block.misc.TinyTNTBlock;
 import appeng.core.definitions.AEAttachmentTypes;
 import appeng.hooks.CraftingPlayer;
@@ -70,9 +71,10 @@ public final class LoaderHooks {
     }
 
     /**
-     * Nothing to do on Fabric: it has no such event, so other mods do not hear about it.
+     * Tells other mods that a player crafted something. Fabric has no such event, so this is one of AE2's own.
      */
     public static void onItemCrafted(Player player, ItemStack crafted, Container grid) {
+        AEEvents.ITEM_CRAFTED.invoker().onItemCrafted(player, crafted, grid);
     }
 
     /**
@@ -83,9 +85,10 @@ public final class LoaderHooks {
     }
 
     /**
-     * Nothing to do on Fabric: it has no such event.
+     * Tells other mods that a player's tool broke, with a copy of it from before. Also one of AE2's own.
      */
     public static void onToolBroken(Player player, ItemStack before) {
+        AEEvents.TOOL_BROKEN.invoker().onToolBroken(player, before);
     }
 
     // Blocks and fluids

@@ -116,7 +116,8 @@ final class ResourcePortStrategy<A> implements StackImportStrategy, StackExportS
             }
         }
         context.reduceOperationsRemaining(Math.max(1, inserted / key.getType().getAmountPerOperation()));
-        return true;
+        // Whatever is left of the operations can be used for the other types of resources
+        return false;
     }
 
     /**

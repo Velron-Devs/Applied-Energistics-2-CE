@@ -18,13 +18,18 @@
 
 package appeng.init.client;
 
+import java.util.HashSet;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.BlockDefinition;
+import appeng.core.definitions.SkyStoneVariants;
 
 /**
  * Initializes which layers specific blocks render in.
@@ -71,12 +76,19 @@ public final class InitRenderTypes {
     }
 
     public static void init() {
+        var cutout = new HashSet<Item>();
         for (var definition : CUTOUT_BLOCKS) {
             BlockRenderLayerMap.INSTANCE.putBlock(definition.block(), RenderType.cutout());
+            cutout.add(definition.asItem());
+        }
+        // The sky stone variants look like the blocks they are made from
+        for (var variant : SkyStoneVariants.getVariants()) {
+            if (cutout.contains(variant.base().asItem()) && variant.skyStone().asItem() instanceof BlockItem item) {
+                BlockRenderLayerMap.INSTANCE.putBlock(item.getBlock(), RenderType.cutout());
+            }
         }
 
-        // Cable bus multiblock renders in all layers
-        // TODO FABRIC 117 Fabric does not support rendering into multiple render layers simultaneously.
+        // Only the default: its model emits each quad for its own layer (see IDynamicBakedModel)
         BlockRenderLayerMap.INSTANCE.putBlock(AEBlocks.CABLE_BUS.block(), RenderType.cutout());
     }
 

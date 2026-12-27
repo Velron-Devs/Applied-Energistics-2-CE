@@ -35,11 +35,11 @@ dependencies {
     }
 
     // Shows the guide. Inside the jar too.
-    include(modImplementation("io.github.velron-devs:guideme-fabric:${guideme_fabric_version}+mc${minecraft_version}"))
+    include(modImplementation("io.github.velron-devs:guideme-fabric:${guideme_version}+mc${minecraft_version}"))
     // Only for exporting the guide, and not shipped.
     localRuntime "org.bytedeco:ffmpeg-platform:${ffmpeg_version}"
 
-    // The mods AE2 integrates with. The One Probe has no Fabric version.
+    // The mods AE2 integrates with.
     modCompileOnly "dev.emi:emi-fabric:${emi_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
@@ -52,7 +52,9 @@ dependencies {
         exclude group: 'net.fabricmc.fabric-api'
     }
     modCompileOnly "maven.modrinth:jade:${jade_fabric_version}"
+    modCompileOnly("mcjty.theoneprobe:theoneprobe:${top_fabric_version}") { transitive = false }
     // What Curios is on NeoForge: the slots to wear a wireless terminal in.
+    modCompileOnly("io.github.fromthearakiel:curiosfabric:${curios_fabric_version}") { transitive = false }
     modCompileOnly("dev.emi:trinkets:${trinkets_version}") {
         exclude group: 'net.fabricmc'
         exclude group: 'net.fabricmc.fabric-api'
@@ -75,8 +77,15 @@ dependencies {
             break
     }
 
+    if (runtime_tooltip_mod == 'top') {
+        modLocalRuntime("mcjty.theoneprobe:theoneprobe:${top_fabric_version}") { transitive = false }
+        modLocalRuntime "maven.modrinth:forge-config-api-port:${forge_config_api_port_version}"
+        // Inside that mod's jar, which dev runs do not look into.
+        localRuntime "com.electronwill.night-config:toml:3.8.0"
+    }
     if (runtime_curio == 'true') {
-        modLocalRuntime "dev.emi:trinkets:${trinkets_version}"
+        modLocalRuntime "io.github.fromthearakiel:curiosfabric:${curios_fabric_version}"
+        modLocalRuntime "curse.maven:geminilib-1758873:${geminilib_file_id}"
     }
     modLocalRuntime "com.terraformersmc:modmenu:${modmenu_version}"
 
@@ -105,7 +114,10 @@ def convertGeneratedData = tasks.register('convertGeneratedData', Sync) {
         // InitVillager on Fabric.
         exclude 'data/neoforge/**', 'data/curios/**'
     }
-    // Curios' tag for what fits in any slot, as Trinkets and Accessories call it.
+    // Curios' tag for what fits in any slot, as the others call it.
+    from(new File(common, 'src/generated/resources/data/curios/tags/item/curio.json')) {
+        into 'data/curiosfabric/tags/item'
+    }
     from(new File(common, 'src/generated/resources/data/curios/tags/item/curio.json')) {
         into 'data/trinkets/tags/item'
         rename { 'all.json' }

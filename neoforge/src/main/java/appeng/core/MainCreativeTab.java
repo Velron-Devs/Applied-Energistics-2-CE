@@ -21,7 +21,7 @@ package appeng.core;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.google.common.collect.HashMultimap;
+import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 
 import net.minecraft.core.Registry;
@@ -39,7 +39,7 @@ import appeng.items.AEBaseItem;
 
 public final class MainCreativeTab {
 
-    private static final Multimap<ResourceKey<CreativeModeTab>, ItemDefinition<?>> externalItemDefs = HashMultimap
+    private static final Multimap<ResourceKey<CreativeModeTab>, ItemDefinition<?>> externalItemDefs = LinkedHashMultimap
             .create();
     private static final List<ItemDefinition<?>> itemDefs = new ArrayList<>();
 

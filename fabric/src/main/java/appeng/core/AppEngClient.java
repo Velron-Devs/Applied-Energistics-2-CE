@@ -125,6 +125,7 @@ import appeng.init.client.InitRenderTypes;
 import appeng.init.client.InitScreens;
 import appeng.init.client.InitStackRenderHandlers;
 import appeng.items.storage.StorageCellTooltipComponent;
+import appeng.platform.LoaderClientHooks;
 import appeng.platform.network.PacketDistributor;
 import appeng.siteexport.AESiteExporter;
 import appeng.spatial.SpatialStorageDimensionIds;
@@ -152,11 +153,11 @@ public class AppEngClient extends AppEngBase {
     /**
      * This modifier key has to be held to activate mouse wheel items.
      */
-    private static final KeyMapping MOUSE_WHEEL_ITEM_MODIFIER = new KeyMapping(
+    public static final KeyMapping MOUSE_WHEEL_ITEM_MODIFIER = new KeyMapping(
             "key.ae2.mouse_wheel_item_modifier", InputConstants.Type.KEYSYM,
             InputConstants.KEY_LSHIFT, "key.ae2.category");
 
-    private static final KeyMapping PART_PLACEMENT_OPPOSITE = new KeyMapping(
+    public static final KeyMapping PART_PLACEMENT_OPPOSITE = new KeyMapping(
             "key.ae2.part_placement_opposite", InputConstants.Type.KEYSYM,
             InputConstants.KEY_LCONTROL, "key.ae2.category");
 
@@ -172,6 +173,8 @@ public class AppEngClient extends AppEngBase {
             InputConstants.KEY_LCONTROL, "key.ae2.category");
 
     private final Guide guide;
+
+    private int configCheckTicks;
 
     public AppEngClient() {
         super();
@@ -216,6 +219,9 @@ public class AppEngClient extends AppEngBase {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             tickPinnedKeys(client);
+            if (++configCheckTicks % 20 == 0) {
+                AEConfig.instance().reloadIfChanged();
+            }
             Hotkeys.checkHotkeys();
             ctrlEvent();
         });
@@ -310,6 +316,9 @@ public class AppEngClient extends AppEngBase {
     }
 
     private void clientSetup(Minecraft minecraft) {
+        // Without an options file, the game does not do this on its own
+        KeyMapping.resetMapping();
+
         try {
             postClientSetup(minecraft);
         } catch (Throwable e) {
@@ -372,7 +381,7 @@ public class AppEngClient extends AppEngBase {
 
         final Minecraft mc = Minecraft.getInstance();
         final Player player = mc.player;
-        if (player != null && MOUSE_WHEEL_ITEM_MODIFIER.isDown()) {
+        if (player != null && LoaderClientHooks.isHeld(MOUSE_WHEEL_ITEM_MODIFIER)) {
             var mainHand = player.getItemInHand(InteractionHand.MAIN_HAND)
                     .getItem() instanceof IMouseWheelItem;
             var offHand = player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof IMouseWheelItem;
@@ -394,7 +403,7 @@ public class AppEngClient extends AppEngBase {
         var player = Minecraft.getInstance().player;
 
         if (player != null) {
-            var isDown = PART_PLACEMENT_OPPOSITE.isDown();
+            var isDown = LoaderClientHooks.isHeld(PART_PLACEMENT_OPPOSITE);
             var previousIsDown = player.getAttachedOrElse(AEAttachmentTypes.HOLDING_CTRL, false);
             if (previousIsDown != isDown) {
                 player.setAttached(AEAttachmentTypes.HOLDING_CTRL, isDown);

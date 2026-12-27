@@ -22,6 +22,8 @@
     "OnNeighborUpdateMixin",
     "FireIgnitionMixin",
     "MapColorMixin",
+    "PistonPushMixin",
+    "RedstoneConnectionMixin",
     "WirelessPickupMixin",
     "WirelessRestockBowMixin",
     "WirelessRestockDropMixin",
@@ -31,6 +33,8 @@
   "client": [
     "AbstractContainerScreenMixin",
     "MouseWheelMixin",
+    "KeyMappingMixin",
+    "ClientRecipesMixin",
     "PickBlockMixin",
     "BlockParticleEffectsMixin",
     "GuiGraphicsMixin",
