@@ -132,6 +132,11 @@ jobs:
       - name: Build
         run: ./gradlew build "$GRADLE_JDK"
 
+      # On both loaders, as build.yml does: a tag can be pushed before the build
+      # of its commit has finished, or after it failed.
+      - name: Run game tests
+        run: ./gradlew :neoforge:runGameTestServer :fabric:runGametest "$GRADLE_JDK"
+
       # One jar per loader module this branch has, named exactly: a glob such
       # as */build/libs/*.jar would also pick up common/'s jar and the
       # sources and javadoc jars. The release notes travel with them, so the

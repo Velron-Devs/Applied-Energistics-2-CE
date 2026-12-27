@@ -160,7 +160,8 @@ jobs:
   # type other than none. One upload per loader. The changelog is the English
   # part of changelogs/changelog-<version>.md or, without it, the body of the
   # commit message. Needs the CURSEFORGE_TOKEN secret and the
-  # CURSEFORGE_PROJECT_ID variable. Its own job, so only it gets write access.
+  # CURSEFORGE_PROJECT_ID variable (or secret). Its own job, so only it gets
+  # write access.
   publish-curseforge:
     needs: build
     if: >-
@@ -195,7 +196,7 @@ jobs:
       - name: Publish to CurseForge
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || secrets.CURSEFORGE_PROJECT_ID }}
           # The environments the mod runs in, as CurseForge names them. A
           # client-only mod lists Client alone.
           CURSEFORGE_SIDES: "Client,Server"
@@ -249,6 +250,14 @@ jobs:
           tag="curseforge-$LOADER-$MC-$MOD_VERSION"
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null 2>&1; then
             echo "$LOADER_NAME $MC $MOD_VERSION is already on CurseForge (tag $tag), not uploading it again"
+            exit 0
+          fi
+
+          # The Neo/<minecraft> branches upload only NeoForge, and mark it with a
+          # ref of their own.
+          marker="refs/curseforge/$MC-$MOD_VERSION"
+          if [ "$LOADER" = neoforge ] && git ls-remote --exit-code origin "$marker" > /dev/null 2>&1; then
+            echo "$LOADER_NAME $MC $MOD_VERSION is already on CurseForge ($marker), not uploading it again"
             exit 0
           fi
 
