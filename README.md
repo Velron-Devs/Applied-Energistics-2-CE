@@ -46,7 +46,7 @@ One branch per Minecraft version (`Multi/1.21.1`), on the [MultiLoader NeoFabric
 | `common/` | Code that only needs Minecraft, and the mod's resources. It has no loader on its classpath, so using one fails to compile. New code goes here when it can. |
 | `shared/` | AE2's code and tests, and what the data generators write, that are the same on both loaders, but depend on classes that are not. Each loader compiles it, instead of `common/`. It shrinks as code moves to `common/`. |
 | `neoforge/`, `fabric/` | What each loader needs its own version of. The same class is usually in both, under the same name: a change to one probably has to be made in the other too. NeoForge also has the data generators. |
-| `guidebook/` | The pages of the in-game guide, shown by GuideME: the [official one](https://github.com/AppliedEnergistics/GuideME) on NeoForge, and [its Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition) on Fabric. |
+| `guidebook/` | The pages of the in-game guide, shown by GuideME: the [official one](https://github.com/AppliedEnergistics/GuideME) on NeoForge, and [its Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition) on Fabric, inside the jar. |
 | `build-logic/` | The Gradle plugins the modules share. |
 
 ### Fabric
@@ -66,8 +66,6 @@ Fluids are counted in Fabric's units, 81000 per bucket instead of 1000, so a wor
 ## Building
 
 Gradle runs on Java 25 and compiles for Java 21; it downloads both if they are missing.
-
-Fabric needs GuideME Community Edition, which is not in a Maven repository yet: clone [its repository](https://github.com/Velron-Devs/GuideME-Community-Edition) and run `./gradlew :fabric:publishToMavenLocal` in it once.
 
 - `./gradlew build`: the jars, in `neoforge/build/libs` and `fabric/build/libs`, with the unit tests and the code style check.
 - `./gradlew spotlessApply`: fixes the code style.
