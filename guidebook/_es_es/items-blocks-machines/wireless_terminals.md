@@ -113,3 +113,40 @@ con Mayús + rueda del ratón mientras la sostiene. Se pueden añadir más del m
 
 Con la reposición activada en los ajustes de la terminal, o con su tecla, los montones que gaste se rellenan desde la
 red.
+
+La barra de acceso rápido muestra cuánto queda de cada objeto en la red.
+
+# Elegir bloque
+
+Al usar "elegir bloque" (normalmente el clic central) en un bloque que no lleva en el inventario, sale un montón de la
+red y se pone en su barra de acceso rápido. La terminal tiene que estar conectada, pero no hace falta tenerla en la mano.
+
+Viene activado. Los ajustes inalámbricos, un botón de la barra lateral de la terminal, permiten desactivarlo, y también
+tienen **Fabricar si falta**: si la red no tiene ninguno pero lo puede fabricar, pregunta cuántos quiere.
+
+# Modos del imán
+
+Con una <ItemLink id="magnet_card" /> instalada, su tecla pasa por estos modos:
+
+| Modo | Objetos cercanos | Objetos que recoge |
+| --- | --- | --- |
+| Apagado | Se quedan en su sitio | Van al inventario |
+| Recoger al inventario | Los atrae | Van al inventario |
+| Recoger a la red | Los atrae | Van a la red |
+| Imán apagado, recoger a la red | Se quedan en su sitio | Van a la red |
+
+El filtro del imán, en los ajustes inalámbricos, elige qué objetos atrae y cuáles van a la red.
+
+# Teclas
+
+Están en los controles del juego, en Applied Energistics 2. No tienen tecla hasta que usted elija una:
+
+* Abrir cada terminal inalámbrica, o una celda portátil, sin tenerla en la mano
+* Activar o desactivar la reposición
+* Cambiar el modo del imán
+* Guardar en la red lo que tiene en la mano
+
+# Llevar puesta la terminal
+
+Las terminales inalámbricas y las celdas portátiles también se pueden llevar puestas, y siguen funcionando: con Curios
+en NeoForge, y con Curios Fabric, Trinkets o Accessories en Fabric. Las teclas de arriba también las abren desde ahí.

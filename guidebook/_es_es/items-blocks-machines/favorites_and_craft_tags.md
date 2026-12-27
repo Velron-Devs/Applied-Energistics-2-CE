@@ -14,7 +14,7 @@ En una [terminal](terminals.md), mantenga Ctrl izquierdo y haga clic derecho en 
 con Ctrl izquierdo y clic izquierdo se quita. Los favoritos se muestran en filas propias, debajo de los objetos fijados.
 La tecla se puede cambiar en los controles del juego.
 
-El número de filas se cambia con la opción `favoriteRows` de la configuración del cliente (de 0 a 20; 2 por defecto).
+El número de filas se cambia con la opción `favoriteRows` de la configuración del cliente (de 0 a 20; 1 por defecto).
 
 Con JEI instalado, las terminales también pueden ordenar primero sus marcadores de JEI.
 

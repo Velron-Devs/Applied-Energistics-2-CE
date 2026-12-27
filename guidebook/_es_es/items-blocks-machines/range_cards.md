@@ -32,7 +32,7 @@ Estas tarjetas van en su propia ranura de un <ItemLink id="wireless_access_point
 
 Mientras un punto de acceso tenga una de estas tarjetas, mantiene cargados su chunk y los de su red, hasta 128 chunks
 por punto de acceso. Una red mayor solo se carga en parte. Lo que solo se alcance por un puente cuántico o un túnel P2P
-con el otro extremo descargado puede quedar sin cargar. La configuración del servidor permite desactivarlo o cambiar el
+con el otro extremo descargado puede quedar sin cargar. La configuración común permite desactivarlo o cambiar el
 límite.
 
 <RecipeFor id="infinite_range_card" />

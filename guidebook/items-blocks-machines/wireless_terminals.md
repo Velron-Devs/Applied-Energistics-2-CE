@@ -119,3 +119,38 @@ All wireless terminals accept these cards:
 
 With restock enabled in the terminal settings, or with its hotkey, stacks you use up are refilled from the network.
 The hotbar shows how much of each item is left in the network.
+
+# Pick Block
+
+Using "pick block" (usually middle-click) on a block that you don't have in your inventory takes a stack of it out of the
+network and puts it in your hotbar. The terminal has to be connected; it does not have to be in your hand.
+
+This is on by default. The wireless settings, a button in the side bar of the terminal, can turn it off, and also have
+**Craft if missing**: when the network has none left but can craft it, it asks how many to craft.
+
+# Magnet Modes
+
+With a <ItemLink id="magnet_card" /> installed, its hotkey goes through these modes:
+
+| Mode | Nearby items | Items you pick up |
+| --- | --- | --- |
+| Off | Stay where they are | Go to your inventory |
+| Pickup to inventory | Are pulled in | Go to your inventory |
+| Pickup to network | Are pulled in | Go to the network |
+| Magnet off, pickup to network | Stay where they are | Go to the network |
+
+The magnet filter, in the wireless settings, chooses which items are pulled in and which go to the network.
+
+# Hotkeys
+
+These are in the game's controls, under Applied Energistics 2. They have no key until you choose one:
+
+*   Open each wireless terminal, or a portable cell, without holding it
+*   Turn restock on or off
+*   Change the mode of the magnet
+*   Stow the stack in your hand in the network
+
+# Wearing Terminals
+
+Wireless terminals and portable cells can also be worn, and keep working there: with Curios on NeoForge, and with Curios
+Fabric, Trinkets or Accessories on Fabric. The hotkeys above open them from there too.

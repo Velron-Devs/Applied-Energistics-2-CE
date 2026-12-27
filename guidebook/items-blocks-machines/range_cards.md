@@ -32,7 +32,7 @@ and it counts for every wireless terminal that connects through it.
 
 While an access point holds one of these cards, it keeps itself and the chunks of its network loaded, up to 128 chunks
 per access point. A larger network is only loaded in part. Parts that are only reached through a quantum bridge or P2P
-tunnel whose other end is unloaded may stay unloaded. The server config can turn this off or change the limit.
+tunnel whose other end is unloaded may stay unloaded. The common config can turn this off or change the limit.
 
 <RecipeFor id="infinite_range_card" />
 

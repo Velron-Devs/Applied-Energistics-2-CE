@@ -14,7 +14,7 @@ In a [terminal](terminals.md), hold Left Ctrl and right-click an item or fluid t
 and left-click removes it. Favorites are shown in their own rows, below the pinned entries. The key can be changed in
 the game's controls.
 
-The number of rows is the `favoriteRows` client setting (0 to 20; 2 by default).
+The number of rows is the `favoriteRows` client setting (0 to 20; 1 by default).
 
 With JEI installed, terminals can also be sorted with your JEI bookmarks first.
 
