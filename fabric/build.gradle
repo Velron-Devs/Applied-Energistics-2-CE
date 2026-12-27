@@ -1,5 +1,6 @@
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
+import net.fabricmc.loom.task.RemapJarTask
 
 plugins {
     id 'multiloader-loader'
@@ -289,11 +290,38 @@ tasks.named('jar', Jar) {
 }
 
 // What addons compile against: only appeng.api, as in neoforge/.
+def publicApi = { spec ->
+    spec.exclude '**/*Internal.*', '**/*Internal$*.*'
+    spec.include 'appeng/api/**'
+}
+
 tasks.named('javadoc', Javadoc) {
     classpath = sourceSets.main.compileClasspath + sourceSets.main.output
-    exclude '**/*Internal.*', '**/*Internal$*.*'
-    include 'appeng/api/**'
+    publicApi(it)
 }
+
+// Classes and sources in one jar. This one has Mojang's names: apiJar below
+// turns them into the intermediary ones that mods are published with.
+def apiDevJar = tasks.register('apiDevJar', Jar) {
+    archiveClassifier = 'api-dev'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+    from sourceSets.main.output
+    from sourceSets.main.allJava
+    from configurations.commonJava
+    publicApi(it)
+}
+def apiJar = tasks.register('apiJar', RemapJarTask) {
+    group = 'build'
+    description = "Builds the jar with AE2's public API."
+    archiveClassifier = 'api'
+    inputFile = apiDevJar.flatMap { it.archiveFile }
+    addNestedDependencies = false
+    // It has no fabric.mod.json, so it is not taken for a second copy of the
+    // mod. Without one, Loom only remaps it for an addon if this says so.
+    manifest { attributes('Fabric-Loom-Remap': 'true') }
+}
+tasks.named('assemble') { dependsOn apiJar }
+publishing.publications.named('mavenJava') { artifact apiJar }
 
 // What NeoForge's dev server does on its own, through a patch that Fabric,
 // which leaves Minecraft as it is, does not have: the EULA taken as agreed,

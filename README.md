@@ -205,12 +205,13 @@ dependencies {
     // NeoForge, only the API to compile against, and the whole mod to run the game:
     compileOnly 'io.github.velron-devs:ae2-neoforge:VERSION:api'
     runtimeOnly 'io.github.velron-devs:ae2-neoforge:VERSION'
-    // Fabric, with Loom (it has no jar with only the API):
-    modImplementation 'io.github.velron-devs:ae2-fabric:VERSION'
+    // Fabric, the same, with Loom:
+    modCompileOnly 'io.github.velron-devs:ae2-fabric:VERSION:api'
+    modLocalRuntime 'io.github.velron-devs:ae2-fabric:VERSION'
 }
 ```
 
-`VERSION` is `<mod_version>+mc<minecraft_version>`: the page of the repository shows the newest one.
+`VERSION` is `<mod_version>+mc<minecraft_version>`: the page of the repository shows the newest one. 20.1.0 and 20.1.1 have no `:api` for Fabric: there, use `modImplementation` with the whole mod.
 
 20.0.0, for NeoForge only, is on [JitPack](https://jitpack.io/#Velron-Devs/Applied-Energistics-2-CE) (`https://jitpack.io`): `com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1:api` is the API, and without `:api` it is the whole mod.
 
