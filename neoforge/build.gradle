@@ -6,17 +6,35 @@ plugins {
 def common = rootProject.file('common')
 def guidebook = rootProject.file('guidebook')
 
+// Tests with other mods installed, as a mod of their own. Not part of the jar.
+sourceSets {
+    compattest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output
+    }
+}
+
 neoForge {
     version = neo_version
 
     // The same file common/ compiles with (see common/build.gradle).
     accessTransformers.from(file('src/main/resources/META-INF/accesstransformer.cfg').absolutePath)
     validateAccessTransformers = true
+    addModdingDependenciesTo(sourceSets.compattest)
 
     if (project.hasProperty('parchment_mappings_version')) {
         parchment {
             mappingsVersion = parchment_mappings_version
             minecraftVersion = parchment_minecraft_version
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        "${mod_id}_compattest" {
+            sourceSet(sourceSets.compattest)
         }
     }
 
@@ -33,6 +51,8 @@ neoForge {
             // The guide reloads as the files in guidebook/ are saved.
             systemProperty 'guideme.ae2.guide.sources', guidebook.absolutePath
             logLevel = org.slf4j.event.Level.INFO
+            // Not the tests with other mods, which only compatTest has.
+            loadedMods = [mods."${mod_id}"]
         }
 
         // run/<minecraft>/<loader>/<side> at the root, as in fabric/: run/
@@ -90,11 +110,14 @@ neoForge {
             type = 'gameTestServer'
             gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/gametest")
         }
-    }
 
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
+        // The game tests again, together with the mods AE2 integrates with, and
+        // the tests of src/compattest: ./gradlew :neoforge:runCompatTest
+        compatTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.compattest
+            loadedMods = [mods."${mod_id}", mods."${mod_id}_compattest"]
+            gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/compattest")
         }
     }
 
@@ -125,7 +148,25 @@ configurations {
     buildtoolsImplementation.extendsFrom compileClasspath
 }
 
+configurations {
+    // Not localRuntime: Sophisticated Core refuses the JEI of the other runs.
+    compattestRuntimeClasspath.extendsFrom implementation, runtimeOnly
+}
+
 dependencies {
+    // What runCompatTest loads.
+    compattestImplementation "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
+    compattestImplementation "curse.maven:sophisticated-backpacks-${sophisticatedbackpacks_id}:${sophisticatedbackpacks_file_id}"
+    compattestImplementation "curse.maven:sophisticated-storage-${sophisticatedstorage_id}:${sophisticatedstorage_file_id}"
+    compattestImplementation("com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}") { transitive = false }
+    compattestImplementation "curse.maven:botania-revived-${botania_id}:${botania_file_id}"
+    compattestRuntimeOnly "maven.modrinth:neovitae:${neovitae_version}"
+    // What Ars Nouveau, Botania and Neo Vitae need to run.
+    compattestRuntimeOnly "maven.modrinth:modonomicon:${modonomicon_version}"
+    compattestRuntimeOnly("top.theillusivec4.curios:curios-neoforge:${curios_neoforge_runtime_version}") { transitive = false }
+    compattestRuntimeOnly("software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}") { transitive = false }
+    compattestRuntimeOnly("vazkii.patchouli:Patchouli:${patchouli_version}") { transitive = false }
+
     guideExportOnly "org.bytedeco:ffmpeg-platform:${ffmpeg_version}"
 
     // Shows the guide. Inside the jar, so players install nothing extra.
@@ -248,6 +289,20 @@ def apiJar = tasks.register('apiJar', Jar) {
 }
 tasks.named('assemble') { dependsOn apiJar }
 publishing.publications.named('mavenJava') { artifact apiJar }
+
+// The server also exits as if all were well when it cannot even start the
+// tests, so look for their result in its log.
+['GameTestServer': 'gametest', 'CompatTest': 'compattest'].each { run, folder ->
+    def log = rootProject.file("run/${minecraft_version}/neoforge/${folder}/logs/latest.log")
+    tasks.named("run${run}") {
+        doFirst { log.delete() }
+        doLast {
+            if (!log.exists() || !log.text.contains('required tests passed')) {
+                throw new GradleException("The game tests did not run to the end: see ${log}")
+            }
+        }
+    }
+}
 
 // Regenerates neoforge.mods.toml on every IDE sync, as the MDK does.
 neoForge.ideSyncTask tasks.named('generateModMetadata')

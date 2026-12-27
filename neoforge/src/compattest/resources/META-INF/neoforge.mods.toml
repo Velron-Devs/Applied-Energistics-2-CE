@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0-only"
+
+[[mods]]
+modId="ae2_compattest"
+version="1.0.0"
+displayName="AE2 compatibility tests"
+description="Tests of AE2 together with other mods. Development only, not shipped."
+
+[[dependencies.ae2_compattest]]
+    modId="ae2"
+    type="REQUIRED"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
