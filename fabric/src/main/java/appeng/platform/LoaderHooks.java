@@ -37,8 +37,12 @@ import net.minecraft.world.phys.HitResult;
 
 import appeng.block.misc.TinyTNTBlock;
 import appeng.core.definitions.AEAttachmentTypes;
+import appeng.hooks.CraftingPlayer;
 import appeng.hooks.ICustomPickBlock;
+import appeng.integration.modules.accessories.WornItems;
+import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.menu.locator.ItemMenuHostLocator;
+import appeng.menu.locator.MenuLocators;
 
 /**
  * What shared code asks of the loader, or tells it so that other mods hear about it. The other loader has the same
@@ -72,9 +76,10 @@ public final class LoaderHooks {
     }
 
     /**
-     * Nothing to do on Fabric: items have no way to ask who is crafting.
+     * Call this around working out what remains in a crafting grid, so that recipes can ask who is crafting.
      */
     public static void setCraftingPlayer(@Nullable Player player) {
+        CraftingPlayer.set(player);
     }
 
     /**
@@ -160,9 +165,15 @@ public final class LoaderHooks {
     }
 
     /**
-     * Nothing to do on Fabric: there is no Curios.
+     * Adds the wireless terminals that the player wears in the slots of Trinkets or Accessories.
      */
     public static void addWornTerminals(Player player, List<ItemMenuHostLocator> terminals) {
+        var worn = WornItems.get(player);
+        for (int i = 0; i < worn.size(); i++) {
+            if (worn.get(i).getItem() instanceof WirelessTerminalItem) {
+                terminals.add(MenuLocators.forCurioSlot(i));
+            }
+        }
     }
 
     // Game

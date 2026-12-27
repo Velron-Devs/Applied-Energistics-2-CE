@@ -6,14 +6,15 @@ plugins {
     id 'net.fabricmc.fabric-loom-remap'
 }
 
-def shared = rootProject.file('shared')
+def common = rootProject.file('common')
 def guidebook = rootProject.file('guidebook')
 
 sourceSets {
     // A mod that plays the game by itself and takes screenshots: see
     // runPlaytest below. Not part of the jar.
     playtest {
-        compileClasspath += main.compileClasspath + main.output
+        // The real classes before the ones in common/src/stubs.
+        compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.runtimeClasspath + main.output
     }
 }
@@ -38,8 +39,7 @@ dependencies {
     // Only for exporting the guide, and not shipped.
     localRuntime "org.bytedeco:ffmpeg-platform:${ffmpeg_version}"
 
-    // The mods AE2 integrates with. The One Probe and Curios have no Fabric
-    // version.
+    // The mods AE2 integrates with. The One Probe has no Fabric version.
     modCompileOnly "dev.emi:emi-fabric:${emi_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
@@ -52,6 +52,15 @@ dependencies {
         exclude group: 'net.fabricmc.fabric-api'
     }
     modCompileOnly "maven.modrinth:jade:${jade_fabric_version}"
+    // What Curios is on NeoForge: the slots to wear a wireless terminal in.
+    modCompileOnly("dev.emi:trinkets:${trinkets_version}") {
+        exclude group: 'net.fabricmc'
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    // Without the libraries it needs to run: only its API is used.
+    modCompileOnly("io.wispforest:accessories-fabric:${accessories_version}") { transitive = false }
+    // Opens the config screen.
+    modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
 
     // The ones the dev runs load: see gradle.properties.
     switch (runtime_itemlist_mod) {
@@ -66,6 +75,11 @@ dependencies {
             break
     }
 
+    if (runtime_curio == 'true') {
+        modLocalRuntime "dev.emi:trinkets:${trinkets_version}"
+    }
+    modLocalRuntime "com.terraformersmc:modmenu:${modmenu_version}"
+
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation platform("org.assertj:assertj-bom:${assertj_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter-api'
@@ -78,18 +92,27 @@ dependencies {
     testImplementation "net.fabricmc:fabric-loader-junit:${fabric_loader_version}"
 }
 
-// shared/src/generated is written by NeoForge's data generators
+// common/src/generated is written by NeoForge's data generators
 // (:neoforge:runData). This turns the few NeoForge-only parts in it into
 // Fabric's own, so that there is a single copy of the data, and it cannot fall
 // behind. Fails on a NeoForge construct it does not know: Fabric would ignore
 // it in silence.
 def convertGeneratedData = tasks.register('convertGeneratedData', Sync) {
     description = "Turns the generated data's NeoForge conditions and ingredients into Fabric's."
-    from(new File(shared, 'src/generated/resources')) {
+    from(new File(common, 'src/generated/resources')) {
         exclude '.cache/**'
         // Only NeoForge reads these. The gifts of the first one are in
         // InitVillager on Fabric.
         exclude 'data/neoforge/**', 'data/curios/**'
+    }
+    // Curios' tag for what fits in any slot, as Trinkets and Accessories call it.
+    from(new File(common, 'src/generated/resources/data/curios/tags/item/curio.json')) {
+        into 'data/trinkets/tags/item'
+        rename { 'all.json' }
+    }
+    from(new File(common, 'src/generated/resources/data/curios/tags/item/curio.json')) {
+        into 'data/accessories/tags/item'
+        rename { 'any.json' }
     }
     def converted = layout.buildDirectory.dir('generated/sources/convertedData')
     into converted

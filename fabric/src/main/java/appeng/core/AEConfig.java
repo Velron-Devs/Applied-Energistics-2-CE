@@ -83,6 +83,22 @@ public final class AEConfig {
         return instance;
     }
 
+    // FABRIC: For the config screen. NeoForge has one for the specs it knows.
+    public ModConfigSpec getClientSpec() {
+        return client.spec;
+    }
+
+    public ModConfigSpec getCommonSpec() {
+        return common.spec;
+    }
+
+    /**
+     * Call this after changing values in the specs.
+     */
+    public void onValuesChanged() {
+        common.sync();
+    }
+
     // Tunnels
     public double getP2PTunnelEnergyTax() {
         return common.p2pTunnelEnergyTax.get();

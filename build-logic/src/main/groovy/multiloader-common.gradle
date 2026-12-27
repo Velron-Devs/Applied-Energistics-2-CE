@@ -154,13 +154,15 @@ repositories {
                 url = 'https://velron-devs.github.io/GuideME-Community-Edition/'
             }
         }
-        filter { includeModule('io.github.velron-devs', 'guideme-fabric') }
+        filter { includeVersionByRegex('io\\.github\\.velron-devs', 'guideme-(neoforge|fabric)', '.*') }
     }
     // The mods AE2 works with.
     [
             ['Shedaniel', 'https://maven.shedaniel.me/', ['me.shedaniel', 'me.shedaniel.cloth', 'dev.architectury']],
             ['Bai', 'https://maven2.bai.lol', ['mcp.mobius.waila', 'lol.bai']],
-            ['TerraformersMC', 'https://maven.terraformersmc.com/', ['dev.emi']],
+            ['TerraformersMC', 'https://maven.terraformersmc.com/', ['dev.emi', 'com.terraformersmc']],
+            ['Ladysnake', 'https://maven.ladysnake.org/releases', ['org.ladysnake.cardinal-components-api']],
+            ['WispForest', 'https://maven.wispforest.io/releases', ['io.wispforest']],
             ['CurseMaven', 'https://www.cursemaven.com', ['curse.maven']],
             ['TOP', 'https://maven.k-4u.nl/', ['mcjty.theoneprobe']],
             ['Curios', 'https://maven.theillusivec4.top/', ['top.theillusivec4.curios']],

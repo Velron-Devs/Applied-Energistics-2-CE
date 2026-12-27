@@ -119,7 +119,7 @@ jobs:
           JAVA: ${{ steps.gradle_props.outputs.java_version }}
         run: ./gradlew :neoforge:runGameTestServer :fabric:runGametest "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_${JAVA}_${RUNNER_ARCH}"
 
-      # shared/src/generated is committed: fails when a change to the data
+      # common/src/generated is committed: fails when a change to the data
       # generators was pushed without what they write.
       - name: Check the generated data is up to date
         env:
@@ -127,9 +127,9 @@ jobs:
         run: |
           set -euo pipefail
           ./gradlew :neoforge:runData "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_${JAVA}_${RUNNER_ARCH}"
-          test -d shared/src/generated/resources/.cache
-          git add -A shared/src/generated
-          git diff --cached --stat --exit-code -- shared/src/generated
+          test -d common/src/generated/resources/.cache
+          git add -A common/src/generated
+          git diff --cached --stat --exit-code -- common/src/generated
 
       # Named exactly: a glob would also pick up the sources and javadoc jars.
       - name: Collect jars

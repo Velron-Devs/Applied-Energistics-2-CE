@@ -6,6 +6,13 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
+// src/stubs: the classes that each loader module has its own version of, because
+// they use that loader's API. Here, only the members that common/ uses, without
+// code, so that common/ compiles. They are not passed on to the loaders (see
+// commonJava below), which have the real ones. When common/ needs another member
+// of one of those classes, it has to be added here too.
+sourceSets.main.java.srcDir('src/stubs/java')
+
 neoForge {
     neoFormVersion = neo_form_version
 
@@ -32,10 +39,28 @@ dependencies {
     compileOnly "net.fabricmc:sponge-mixin:${mixin_version}"
     compileOnly "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
 
-    // A mod with an API for both loaders can be compiled against here. Use
-    // the NeoForge variant (same Mojang names as common/), not transitive,
-    // so NeoForge itself stays off common/'s classpath:
-    // compileOnly("maven.modrinth:some-mod:1.0.0-neoforge") { transitive = false }
+    // The mods AE2 integrates with, not transitive: so no loader ends up on
+    // common/'s classpath. Where a mod has no artifact for both loaders, the
+    // NeoForge one, which has the same Mojang names as common/.
+    [
+            "dev.emi:emi-xplat-mojmap:${emi_version}:api",
+            "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}",
+            "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}",
+            "me.shedaniel.cloth:cloth-config-neoforge:15.0.127",
+            "me.shedaniel.cloth:basic-math:0.6.1",
+            "dev.architectury:architectury-neoforge:13.0.1",
+            "mcp.mobius.waila:wthit-api:mojmap-${wthit_version}",
+            "curse.maven:jade-324717:${jade_file_id}"
+    ].each {
+        compileOnly(it) { transitive = false }
+    }
+    // The NeoForge variant has the Markdown parser and all of the API.
+    compileOnly("io.github.velron-devs:guideme-neoforge:${guideme_fabric_version}+mc${minecraft_version}") {
+        transitive = false
+        attributes {
+            attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'neoforge')
+        }
+    }
 }
 
 // What the data generators write (./gradlew :neoforge:runData, see
@@ -56,11 +81,10 @@ configurations {
 }
 
 artifacts {
-    commonJava sourceSets.main.java.sourceDirectories.singleFile
-    // src/generated/resources need not exist yet: a missing folder copies
-    // nothing.
+    commonJava file('src/main/java')
+    // Without src/generated/resources: Fabric translates it first, so each
+    // loader adds it on its own.
     commonResources file('src/main/resources')
-    commonResources file('src/generated/resources')
     // The Mixin config made from src/main/templates (multiloader-common.gradle):
     // builtBy, so the loaders' processResources runs the task first.
     commonResources(tasks.named('generateModMetadata').map { it.destinationDir }) {

@@ -7,6 +7,7 @@ import net.minecraft.world.phys.HitResult;
 
 import appeng.core.network.serverbound.PickBlockFromNetworkPacket;
 import appeng.hooks.ICustomPickBlock;
+import appeng.integration.modules.accessories.WornItems;
 import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.platform.network.PacketDistributor;
 
@@ -54,6 +55,6 @@ public final class PickBlockFromNetwork {
             }
         }
 
-        return false;
+        return WornItems.get(player).stream().anyMatch(stack -> stack.getItem() instanceof WirelessTerminalItem);
     }
 }

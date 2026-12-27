@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
-def shared = rootProject.file('shared')
+def common = rootProject.file('common')
 def guidebook = rootProject.file('guidebook')
 
 neoForge {
@@ -73,7 +73,7 @@ neoForge {
             gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/server")
         }
 
-        // ./gradlew :neoforge:runData writes into shared/src/generated/resources,
+        // ./gradlew :neoforge:runData writes into common/src/generated/resources,
         // which ships in both loaders' jars. Fabric's build translates its
         // NeoForge conditions and ingredients (convertGeneratedData in
         // fabric/build.gradle), and fails on one it does not know.
@@ -81,7 +81,7 @@ neoForge {
             data()
             gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/data")
             programArguments.addAll('--mod', mod_id, '--all',
-                    '--output', new File(shared, 'src/generated/resources/').absolutePath,
+                    '--output', new File(common, 'src/generated/resources/').absolutePath,
                     '--existing', rootProject.file('common/src/main/resources/').absolutePath)
         }
 
@@ -106,7 +106,7 @@ neoForge {
 
 sourceSets {
     // Written by runData, below.
-    main.resources.srcDir(new File(shared, 'src/generated/resources'))
+    main.resources.srcDir(new File(common, 'src/generated/resources'))
     // Checks run by the build itself (validateResources below).
     buildtools
 }

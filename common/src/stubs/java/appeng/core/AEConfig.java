@@ -1,0 +1,285 @@
+package appeng.core;
+
+import java.util.function.DoubleSupplier;
+
+import appeng.api.config.PowerUnit;
+import appeng.api.config.TerminalStyle;
+import appeng.api.networking.pathing.ChannelMode;
+
+public final class AEConfig {
+    public static AEConfig instance() {
+        throw new AssertionError();
+    }
+
+    public double wireless_getDrainRate(double range) {
+        throw new AssertionError();
+    }
+
+    public double wireless_getMaxRange(int boosters) {
+        throw new AssertionError();
+    }
+
+    public double wireless_getPowerDrain(int boosters) {
+        throw new AssertionError();
+    }
+
+    public boolean isSearchModNameInTooltips() {
+        throw new AssertionError();
+    }
+
+    public boolean isUseExternalSearch() {
+        throw new AssertionError();
+    }
+
+    public void setUseExternalSearch(boolean enable) {
+    }
+
+    public boolean isClearExternalSearchOnOpen() {
+        throw new AssertionError();
+    }
+
+    public void setClearExternalSearchOnOpen(boolean enable) {
+    }
+
+    public boolean isRememberLastSearch() {
+        throw new AssertionError();
+    }
+
+    public void setRememberLastSearch(boolean enable) {
+    }
+
+    public boolean isAutoFocusSearch() {
+        throw new AssertionError();
+    }
+
+    public void setAutoFocusSearch(boolean enable) {
+    }
+
+    public boolean isSyncWithExternalSearch() {
+        throw new AssertionError();
+    }
+
+    public void setSyncWithExternalSearch(boolean enable) {
+    }
+
+    public TerminalStyle getTerminalStyle() {
+        throw new AssertionError();
+    }
+
+    public void setTerminalStyle(TerminalStyle setting) {
+    }
+
+    public double getGridEnergyStoragePerNode() {
+        throw new AssertionError();
+    }
+
+    public double getCrystalResonanceGeneratorRate() {
+        throw new AssertionError();
+    }
+
+    public PowerUnit getSelectedEnergyUnit() {
+        throw new AssertionError();
+    }
+
+    public void nextEnergyUnit(boolean backwards) {
+    }
+
+    public boolean isDebugToolsEnabled() {
+        throw new AssertionError();
+    }
+
+    public int getFormationPlaneEntityLimit() {
+        throw new AssertionError();
+    }
+
+    public boolean isEnableEffects() {
+        throw new AssertionError();
+    }
+
+    public boolean isUseLargeFonts() {
+        throw new AssertionError();
+    }
+
+    public boolean isUseColoredCraftingStatus() {
+        throw new AssertionError();
+    }
+
+    public boolean isDisableColoredCableRecipesInRecipeViewer() {
+        throw new AssertionError();
+    }
+
+    public boolean isEnableFacadesInRecipeViewer() {
+        throw new AssertionError();
+    }
+
+    public boolean isEnableFacadeRecipesInRecipeViewer() {
+        throw new AssertionError();
+    }
+
+    public boolean isExposeNetworkInventoryToEmi() {
+        throw new AssertionError();
+    }
+
+    public boolean isNotifyMissingCraftingIngredients() {
+        throw new AssertionError();
+    }
+
+    public boolean isSpatialAnchorEnablesRandomTicks() {
+        throw new AssertionError();
+    }
+
+    public double getSpatialPowerExponent() {
+        throw new AssertionError();
+    }
+
+    public double getSpatialPowerMultiplier() {
+        throw new AssertionError();
+    }
+
+    public double getChargerChargeRate() {
+        throw new AssertionError();
+    }
+
+    public DoubleSupplier getWirelessTerminalBattery() {
+        throw new AssertionError();
+    }
+
+    public DoubleSupplier getEntropyManipulatorBattery() {
+        throw new AssertionError();
+    }
+
+    public DoubleSupplier getMatterCannonBattery() {
+        throw new AssertionError();
+    }
+
+    public DoubleSupplier getPortableCellBattery() {
+        throw new AssertionError();
+    }
+
+    public DoubleSupplier getColorApplicatorBattery() {
+        throw new AssertionError();
+    }
+
+    public DoubleSupplier getChargedStaffBattery() {
+        throw new AssertionError();
+    }
+
+    public boolean isShowDebugGuiOverlays() {
+        throw new AssertionError();
+    }
+
+    public boolean isMeteoriteCertusBlocksEnabled() {
+        throw new AssertionError();
+    }
+
+    public boolean isMeteoriteBuddingQuartzEnabled() {
+        throw new AssertionError();
+    }
+
+    public boolean isMeteoriteCraterEnabled() {
+        throw new AssertionError();
+    }
+
+    public boolean isSpawnPressesInMeteoritesEnabled() {
+        throw new AssertionError();
+    }
+
+    public boolean isSpawnFlawlessOnlyEnabled() {
+        throw new AssertionError();
+    }
+
+    public boolean isMatterCanonBlockDamageEnabled() {
+        throw new AssertionError();
+    }
+
+    public int getTypelessCellTypeLimit() {
+        throw new AssertionError();
+    }
+
+    public boolean isNotifyFullStorageCells() {
+        throw new AssertionError();
+    }
+
+    public int getGrowthAcceleratorSpeed() {
+        throw new AssertionError();
+    }
+
+    public boolean isBlockUpdateLogEnabled() {
+        throw new AssertionError();
+    }
+
+    public ChannelMode getChannelMode() {
+        throw new AssertionError();
+    }
+
+    public void setChannelModel(ChannelMode mode) {
+    }
+
+    public boolean isTooltipShowCellUpgrades() {
+        throw new AssertionError();
+    }
+
+    public boolean isTooltipShowCellContent() {
+        throw new AssertionError();
+    }
+
+    public int getTooltipMaxCellContentShown() {
+        throw new AssertionError();
+    }
+
+    public int getManualPinRows() {
+        throw new AssertionError();
+    }
+
+    public int getFavoriteRows() {
+        throw new AssertionError();
+    }
+
+    public boolean isPinAutoCraftedItems() {
+        throw new AssertionError();
+    }
+
+    public void setPinAutoCraftedItems(boolean enabled) {
+    }
+
+    public boolean isNotifyForFinishedCraftingJobs() {
+        throw new AssertionError();
+    }
+
+    public void setNotifyForFinishedCraftingJobs(boolean enabled) {
+    }
+
+    public boolean isChatMessageForFinishedCraftingJobs() {
+        throw new AssertionError();
+    }
+
+    public boolean isClearGridOnClose() {
+        throw new AssertionError();
+    }
+
+    public void setClearGridOnClose(boolean enabled) {
+    }
+
+    public boolean isDarkMode() {
+        throw new AssertionError();
+    }
+
+    public void setDarkMode(boolean enabled) {
+    }
+
+    public double getVibrationChamberBaseEnergyPerFuelTick() {
+        throw new AssertionError();
+    }
+
+    public int getVibrationChamberMinEnergyPerGameTick() {
+        throw new AssertionError();
+    }
+
+    public int getVibrationChamberMaxEnergyPerGameTick() {
+        throw new AssertionError();
+    }
+
+    public int getTerminalMargin() {
+        throw new AssertionError();
+    }
+}

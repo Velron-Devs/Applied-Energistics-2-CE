@@ -38,8 +38,8 @@ rootProject.name = 'Applied-Energistics-2-CE'
 includeBuild('build-logic')
 
 // One module per loader, plus the code they share. common/ sees plain
-// Minecraft only. shared/ is not a module: it is AE2's own code, compiled
-// into each loader (multiloader-loader.gradle) until it can move to common/.
+// Minecraft only; its sources are compiled into each loader
+// (multiloader-loader.gradle).
 include('common')
 include('fabric')
 include('neoforge')

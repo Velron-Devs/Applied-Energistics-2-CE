@@ -23,7 +23,6 @@ PER_VERSION=(
   ':(exclude)fabric/build.gradle'
   ':(exclude)neoforge/build.gradle'
   ':(exclude)common/src'
-  ':(exclude)shared/src'
   ':(exclude)fabric/src'
   ':(exclude)neoforge/src'
 )

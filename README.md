@@ -43,9 +43,9 @@ One branch per Minecraft version (`Multi/1.21.1`), on the [MultiLoader NeoFabric
 
 | Folder | What goes there |
 |---|---|
-| `common/` | Code that only needs Minecraft, and the mod's resources. It has no loader on its classpath, so using one fails to compile. New code goes here when it can. |
-| `shared/` | AE2's code and tests, and what the data generators write, that are the same on both loaders, but depend on classes that are not. Each loader compiles it, instead of `common/`. It shrinks as code moves to `common/`. |
+| `common/` | AE2's code and tests, the mod's resources, and what the data generators write (`src/generated`). It only sees plain Minecraft, so using a loader here fails to compile. New code goes here when it can. |
 | `neoforge/`, `fabric/` | What each loader needs its own version of. The same class is usually in both, under the same name: a change to one probably has to be made in the other too. NeoForge also has the data generators. |
+| `common/src/stubs/` | The classes that each loader has its own version of, with only the members `common/` uses and no code in them, so that it compiles. They are not in the mod's jars. When `common/` needs another member of one of them, add it here too. |
 | `guidebook/` | The pages of the in-game guide, shown by GuideME: the [official one](https://github.com/AppliedEnergistics/GuideME) on NeoForge, and [its Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition) on Fabric, inside the jar. |
 | `build-logic/` | The Gradle plugins the modules share. |
 
@@ -53,10 +53,14 @@ One branch per Minecraft version (`Multi/1.21.1`), on the [MultiLoader NeoFabric
 
 The Fabric code starts from [AE2: Fabricated](https://github.com/Fatin-Ishraq/ae2-fabricated), by Fatin-Ishraq, at commit [`1d5d638`](https://github.com/Fatin-Ishraq/ae2-fabricated/commit/1d5d638). Its changes to AE2's files are marked with `// FABRIC:`, and its [porting log](https://github.com/Fatin-Ishraq/ae2-fabricated/blob/main/NOTES.md) explains what replaces each NeoForge API.
 
+What NeoForge gives and Fabric does not is made again in `fabric/`:
+
+- The config screen, in `appeng.client.config`. It opens from [Mod Menu](https://modrinth.com/mod/modmenu); without it, the settings are in `config/ae2-client.toml` and `config/ae2-common.toml`.
+- Wearing wireless terminals and portable cells, which is Curios on NeoForge: with [Trinkets](https://modrinth.com/mod/trinkets) or [Accessories](https://modrinth.com/mod/accessories).
+
 What it does not have yet, compared to NeoForge:
 
-- A config screen: the settings are in `config/ae2-client.toml` and `config/ae2-common.toml`.
-- Curios and The One Probe, which have no Fabric version. Wireless terminals have to be in the inventory.
+- The One Probe, which has no Fabric version.
 - Source, mana and blood cells, and the remote upgrades for Sophisticated Storage and Backpacks: they are written for the NeoForge versions of those mods.
 
 Experience cells exchange experience with the tanks of other mods as a fluid tagged `c:experience`, at 20 mB per point, but only through import and export buses.
@@ -73,11 +77,11 @@ Gradle runs on Java 25 and compiles for Java 21; it downloads both if they are m
 - `./gradlew :neoforge:runGameTestServer`, `:fabric:runGametest`: the game tests.
 - `./gradlew :neoforge:runGuide`, `:fabric:runGuide`: the game, straight into the guide. `runGuideexport` instead saves it as a website in `build/guide` of each loader.
 - `./gradlew :fabric:runPlaytest`: opens the game, builds a small network and saves screenshots of it.
-- `./gradlew :neoforge:runData`: regenerates `shared/src/generated`, for both loaders: Fabric's build translates what only NeoForge understands.
+- `./gradlew :neoforge:runData`: regenerates `common/src/generated`, for both loaders: Fabric's build translates what only NeoForge understands.
 
 ## Translations
 
-The files in `shared/src/generated/resources/assets/ae2/lang/` are generated: change the classes in `appeng.datagen.providers.localization` instead, and run `./gradlew :neoforge:runData`.
+The files in `common/src/generated/resources/assets/ae2/lang/` are generated: change the classes in `appeng.datagen.providers.localization` instead, and run `./gradlew :neoforge:runData`.
 
 - **Other languages:** one class each, in `languages/`. Leave out what is not translated, and the game shows it in English. `SpanishLanguageProvider` has every Spanish variant: Spain's texts, and what each of the others says differently.
 - **English:** the texts are next to what they name (`AEBlocks`, `AEItems`, `GuiText`...); `LocalizationProvider` collects them.
@@ -143,7 +147,7 @@ git -c merge.directoryRenames=true cherry-pick -x 67d2a9b08..upstream/1.21.1
 
 After that, replace `67d2a9b08` in this section with the last commit brought. To bring only one change, give its commit instead of the range.
 
-Git follows the files that were moved, to `common/`, `shared/` or `neoforge/`, and that option puts the new ones next to them. Two things to check by hand:
+Git follows the files that were moved, to `common/` or `neoforge/`, and that option puts the new ones next to them. Two things to check by hand:
 
 - A change to a file in `neoforge/` that `fabric/` has too: make it there as well.
 - A new file that uses NeoForge: move it to `neoforge/`, and write its Fabric version.

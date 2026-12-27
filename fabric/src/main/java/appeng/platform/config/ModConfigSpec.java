@@ -280,6 +280,40 @@ public final class ModConfigSpec {
             }
         }
 
+        /**
+         * @return What the value does, or null.
+         */
+        @Nullable
+        public String getComment() {
+            return comment;
+        }
+
+        /**
+         * @return Which values are allowed, or null.
+         */
+        @Nullable
+        public String getRangeComment() {
+            return rangeComment();
+        }
+
+        /**
+         * @return The given value as it is typed in the config screen.
+         */
+        public String toText(T value) {
+            return String.valueOf(value);
+        }
+
+        /**
+         * @return If {@link #setFromText} takes this text without changing or refusing it.
+         */
+        public boolean isValid(String text) {
+            return true;
+        }
+
+        public void setFromText(String text) {
+            setFromString(text.strip());
+        }
+
         protected T validate(T value) {
             return value;
         }
@@ -318,6 +352,21 @@ public final class ModConfigSpec {
                     .map(entry -> entry.replace("\"", "").strip())
                     .filter(entry -> !entry.isEmpty())
                     .toList());
+        }
+
+        @Override
+        public String toText(List<? extends String> value) {
+            return value.stream().map(entry -> "\"" + entry + "\"").collect(Collectors.joining(", ", "[", "]"));
+        }
+
+        @Override
+        public boolean isValid(String text) {
+            var raw = text.strip();
+            return raw.length() >= 2 && raw.startsWith("[") && raw.endsWith("]")
+                    && Arrays.stream(raw.substring(1, raw.length() - 1).split(","))
+                            .map(entry -> entry.replace("\"", "").strip())
+                            .filter(entry -> !entry.isEmpty())
+                            .allMatch(validator);
         }
 
         @Override
@@ -363,6 +412,16 @@ public final class ModConfigSpec {
         }
 
         @Override
+        public boolean isValid(String text) {
+            try {
+                var number = Integer.parseInt(text.strip());
+                return number >= min && number <= max;
+            } catch (NumberFormatException e) {
+                return false;
+            }
+        }
+
+        @Override
         protected Integer validate(Integer value) {
             return Math.max(min, Math.min(max, value));
         }
@@ -393,6 +452,16 @@ public final class ModConfigSpec {
 
         public double getAsDouble() {
             return value;
+        }
+
+        @Override
+        public boolean isValid(String text) {
+            try {
+                var number = Double.parseDouble(text.strip());
+                return number >= min && number <= max;
+            } catch (NumberFormatException e) {
+                return false;
+            }
         }
 
         @Override

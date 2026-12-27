@@ -41,6 +41,8 @@ tasks.named('processResources', ProcessResources) {
 tasks.named('javadoc', Javadoc) {
     dependsOn(configurations.commonJava)
     source(configurations.commonJava)
+    // The license of appeng.api is next to its classes, and javadoc takes it for one.
+    exclude '**/LICENSE'
 }
 
 tasks.named('sourcesJar', Jar) {
@@ -50,18 +52,5 @@ tasks.named('sourcesJar', Jar) {
     from(configurations.commonResources)
 }
 
-// shared/: AE2's own code that is the same on every loader, but uses classes
-// that are not, so common/ cannot compile it; each loader compiles it as if it
-// were its own instead. A class the loaders need to differ in lives in each
-// loader module under the same name. What no longer needs those moves on to
-// common/. Its resources are the service files that name classes in it. Each
-// loader adds shared/src/generated/resources on its own.
-sourceSets {
-    main {
-        java.srcDir(rootProject.file('shared/src/main/java'))
-        resources.srcDir(rootProject.file('shared/src/main/resources'))
-    }
-    test {
-        java.srcDir(rootProject.file('shared/src/test/java'))
-    }
-}
+// The unit tests that need no loader: each one runs them.
+sourceSets.test.java.srcDir(project(':common').file('src/sharedTest/java'))

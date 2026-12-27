@@ -2,6 +2,7 @@ package appeng.playtest;
 
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
@@ -14,13 +15,21 @@ import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import io.wispforest.accessories.api.AccessoriesCapability;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -32,8 +41,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -46,7 +58,10 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 
+import dev.emi.trinkets.api.TrinketItem;
+
 import appeng.api.config.Actionable;
+import appeng.api.features.HotkeyAction;
 import appeng.api.ids.AEComponents;
 import appeng.api.parts.IPartHost;
 import appeng.api.parts.IPartItem;
@@ -56,13 +71,17 @@ import appeng.api.util.DimensionalBlockPos;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.blockentity.storage.MEChestBlockEntity;
+import appeng.client.config.ConfigScreen;
 import appeng.client.render.overlay.IOverlayDataSource;
 import appeng.client.render.overlay.OverlayManager;
+import appeng.core.AEConfig;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.SkyStoneVariants;
+import appeng.hotkeys.HotkeyActions;
+import appeng.integration.modules.accessories.WornItems;
 import appeng.items.parts.FacadeItem;
 import appeng.items.tools.powered.UniversalTerminalItem;
 import appeng.parts.reporting.CraftingTerminalPart;
@@ -158,6 +177,16 @@ public class Ae2Playtest implements ClientModInitializer {
         }
         if (step("wireless")) {
             wireless();
+        }
+        if (step("knife")) {
+            knife();
+        }
+        if (step("config")) {
+            config();
+        }
+        if (step("worn") && (FabricLoader.getInstance().isModLoaded("trinkets")
+                || FabricLoader.getInstance().isModLoaded("accessories"))) {
+            worn();
         }
         if (step("recipes") && FabricLoader.getInstance().isModLoaded("jei")) {
             recipes();
@@ -320,6 +349,166 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     /**
+     * The cutting knife wears out when a player crafts with it in survival, but not in creative.
+     */
+    private static void knife() {
+        for (var mode : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
+            var damage = onServer(srv -> {
+                var player = player(srv);
+                player.setGameMode(mode);
+                var menu = player.inventoryMenu;
+                menu.getSlot(1).set(AEItems.CERTUS_QUARTZ_KNIFE.stack());
+                menu.getSlot(2).set(new ItemStack(Items.IRON_INGOT));
+                var crafted = menu.getSlot(0).getItem().copy();
+                menu.clicked(0, 0, ClickType.PICKUP, player);
+                var knife = menu.getSlot(1).getItem();
+                LOG.info("Crafted {} in {}, and {} remains with damage {}", crafted, mode, knife,
+                        knife.getDamageValue());
+                menu.setCarried(ItemStack.EMPTY);
+                menu.getSlot(1).set(ItemStack.EMPTY);
+                return crafted.isEmpty() || knife.isEmpty() ? -1 : knife.getDamageValue();
+            });
+            check(damage == (mode == GameType.SURVIVAL ? 1 : 0), "knife in " + mode);
+        }
+    }
+
+    /**
+     * The config screen: changes a value with the mouse and saves it, and does not accept a wrong number.
+     */
+    private static void config() {
+        var before = AEConfig.instance().isUseColoredCraftingStatus();
+        onClient(mc -> {
+            mc.setScreen(new ConfigScreen(null));
+            return null;
+        });
+        waitTicks(5);
+        screenshot("config");
+        for (var file : List.of("Common", "Client")) {
+            clickButton(file);
+            waitTicks(5);
+            screenshot("config_" + file.toLowerCase(Locale.ROOT));
+            clickButton("Cancel");
+        }
+
+        clickButton("Client");
+        var row = "Use Colored Crafting Status";
+        onClient(mc -> {
+            var button = findWidget(mc.screen, widget -> widget instanceof CycleButton<?> cycle
+                    && cycle.createDefaultNarrationMessage().getString().contains(row));
+            ((CycleButton<?>) button).onPress();
+            return null;
+        });
+        clickButton("Done");
+        check(AEConfig.instance().isUseColoredCraftingStatus() != before, "config value changed");
+        AEConfig.instance().reload();
+        check(AEConfig.instance().isUseColoredCraftingStatus() != before, "config value saved");
+
+        clickButton("Client");
+        onClient(mc -> {
+            var box = (EditBox) findWidget(mc.screen, widget -> widget instanceof EditBox);
+            var done = findWidget(mc.screen, widget -> widget.getMessage().getString().equals("Done"));
+            check(done.active, "every value in the config is valid");
+            var text = box.getValue();
+            box.setValue("10000000000");
+            check(!done.active, "a wrong number is refused");
+            box.setValue(text);
+            var button = findWidget(mc.screen, widget -> widget instanceof CycleButton<?> cycle
+                    && cycle.createDefaultNarrationMessage().getString().contains(row));
+            ((CycleButton<?>) button).onPress();
+            return null;
+        });
+        clickButton("Done");
+        check(AEConfig.instance().isUseColoredCraftingStatus() == before, "config value restored");
+        clickButton("Common");
+        check(onClient(mc -> findWidget(mc.screen, w -> w.getMessage().getString().equals("Done")).active),
+                "every common value is valid");
+        closeScreen();
+    }
+
+    /**
+     * Wears a wireless terminal in a slot of Trinkets or Accessories, and opens it from there.
+     */
+    private static void worn() {
+        onServer(srv -> {
+            var player = player(srv);
+            player.getInventory().clearContent();
+            var stack = AEItems.PORTABLE_ITEM_CELL1K.stack();
+            AEItems.PORTABLE_ITEM_CELL1K.asItem().injectAEPower(stack, Double.MAX_VALUE, Actionable.MODULATE);
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            return null;
+        });
+        waitTicks(10);
+        // Using it opens it, so put it in the slot as the mod's own screen does
+        onServer(srv -> {
+            var player = player(srv);
+            wear(player, player.getMainHandItem().copy());
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            return null;
+        });
+        waitTicks(20);
+        var onServer = onServer(srv -> wornSlot(player(srv)));
+        var onClient = onClient(mc -> wornSlot(mc.player));
+        LOG.info("Worn slot: {} on the server, {} on the client", onServer, onClient);
+        check(onServer >= 0 && onServer.equals(onClient), "worn on both sides");
+        check(onServer(srv -> HotkeyActions.REGISTRY.get(HotkeyAction.PORTABLE_ITEM_CELL).stream()
+                .anyMatch(action -> action.run(player(srv)))), "hotkey opens it");
+        waitTicks(20);
+        check(onClient(mc -> mc.screen instanceof AbstractContainerScreen<?>), "screen opened");
+        screenshot("worn_portable_cell");
+        closeScreen();
+    }
+
+    private static void wear(ServerPlayer player, ItemStack stack) {
+        if (FabricLoader.getInstance().isModLoaded("accessories")) {
+            check(AccessoriesCapability.get(player).attemptToEquipAccessory(stack) != null, "fits in Accessories");
+        } else {
+            check(TrinketItem.equipItem(player, stack), "fits in Trinkets");
+        }
+    }
+
+    private static int wornSlot(Player player) {
+        var worn = WornItems.get(player);
+        for (int i = 0; i < worn.size(); i++) {
+            if (worn.get(i).is(AEItems.PORTABLE_ITEM_CELL1K.asItem())) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static AbstractWidget findWidget(ContainerEventHandler parent, Predicate<AbstractWidget> filter) {
+        for (var child : parent.children()) {
+            if (child instanceof AbstractWidget widget && filter.test(widget)) {
+                return widget;
+            }
+            if (child instanceof ContainerEventHandler container) {
+                var found = findWidget(container, filter);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static void clickButton(String text) {
+        onClient(mc -> {
+            var widget = findWidget(mc.screen, button -> button.getMessage().getString().equals(text));
+            check(widget != null, "button " + text);
+            ((Button) widget).onPress();
+            return null;
+        });
+        waitTicks(5);
+    }
+
+    private static void check(boolean condition, String what) {
+        if (!condition) {
+            throw new IllegalStateException("Check failed: " + what);
+        }
+        LOG.info("Check passed: {}", what);
+    }
+
+    /**
      * Every kind of recipe AE2 adds to JEI.
      */
     private static void recipes() {
@@ -359,8 +548,8 @@ public class Ae2Playtest implements ClientModInitializer {
 
     /**
      * Steps to run, from
-     * {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,sky_stone,wireless,recipes,plots,<plot id>}. All by
-     * default.
+     * {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,sky_stone,wireless,knife,config,worn,recipes,plots,<plot id>}.
+     * All by default.
      */
     private static boolean step(String name) {
         var steps = System.getProperty("ae2.playtest.steps", "").trim();

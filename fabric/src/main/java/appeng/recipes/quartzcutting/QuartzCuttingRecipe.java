@@ -12,6 +12,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.Level;
 
 import appeng.core.AppEng;
 import appeng.datagen.providers.tags.ConventionTags;
+import appeng.hooks.CraftingPlayer;
 import appeng.platform.recipes.RecipeMatcher;
 
 public class QuartzCuttingRecipe implements CraftingRecipe {
@@ -133,8 +135,9 @@ public class QuartzCuttingRecipe implements CraftingRecipe {
                 var result = item.copy();
 
                 var broken = new MutableBoolean(false);
-                // FABRIC: NeoForge knows the crafting player here (CommonHooks.getCraftingPlayer); Fabric does not.
-                {
+                if (CraftingPlayer.get() instanceof ServerPlayer serverPlayer) {
+                    result.hurtAndBreak(1, serverPlayer.serverLevel(), serverPlayer, ignored -> broken.setTrue());
+                } else {
                     var currentServer = AppEng.instance().getCurrentServer();
                     if (currentServer != null) {
                         result.hurtAndBreak(1, currentServer.overworld(), null, ignored -> broken.setTrue());
