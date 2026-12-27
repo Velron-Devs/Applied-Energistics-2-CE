@@ -45,7 +45,7 @@ cut-and-paste the flawless budding blocks around.
 Flawed, chipped, and damaged budding certus can be crafted by throwing the previous tier of budding block (or a <ItemLink id="quartz_block" />)
 in water with one or more <ItemLink id="charged_certus_quartz_crystal" />.
 
-Flawless budding certus cannot be crafted, only found in the world.
+Flawless budding certus can be found in the world, or crafted from flawed budding certus with a nether star.
 
 <Row>
   <RecipeFor id="damaged_budding_quartz" />
@@ -54,3 +54,5 @@ Flawless budding certus cannot be crafted, only found in the world.
 
   <RecipeFor id="flawed_budding_quartz" />
 </Row>
+
+<RecipeFor id="flawless_budding_quartz" />

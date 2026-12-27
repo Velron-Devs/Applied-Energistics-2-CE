@@ -158,9 +158,13 @@ meten y sacan de los bloques, y admiten una <ItemLink id="void_card" />. Hay tam
 | Maná | 8000 de maná | Botania |
 | Sangre | 8000 LP | Neo Vitae |
 
+Los discos de source, maná y sangre solo están en la versión de NeoForge.
+
 El disco de experiencia también se usa en la mano: clic derecho guarda su experiencia y agacharse + clic derecho la
 recupera.
 
 <RecipeFor id="energy_cell_housing" />
+
+<RecipeFor id="xp_cell_housing" />
 
 <RecipeFor id="energy_storage_cell_1k" />

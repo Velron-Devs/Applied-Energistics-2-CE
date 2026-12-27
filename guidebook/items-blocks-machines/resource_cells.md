@@ -158,8 +158,12 @@ it in and out of blocks, and a <ItemLink id="void_card" /> can be installed. Siz
 | Mana | 8000 Mana | Botania |
 | Blood | 8000 LP | Neo Vitae |
 
+The source, mana and blood cells are only in the NeoForge version.
+
 An experience cell can also be used by hand: right-click stores your experience, sneak + right-click takes it back.
 
 <RecipeFor id="energy_cell_housing" />
+
+<RecipeFor id="xp_cell_housing" />
 
 <RecipeFor id="energy_storage_cell_1k" />

@@ -25,11 +25,12 @@ Una vez que hayas encontrado un meteorito, mina hacia su centro. Encontrarás c�
 certus, [bloques de brotador de certus](items-blocks-machines/budding_certus.md) de varios tipos y un cubo misterioso en
 el centro.
 
-Mina los cúmulos de cuarzo certus y cualquier bloque de cuarzo certus que encuentres. También puedes recoger los bloques
-de brotador de certus, pero sin toque de seda se degradarán 1 nivel.
+Mina los cúmulos de cuarzo certus y cualquier bloque de cuarzo certus que encuentres. (El cuarzo certus también se
+obtiene de su [mena](items-blocks-machines/certus_quartz_ore.md).) También puedes recoger los bloques de brotador de
+certus, pero sin toque de seda se degradarán 1 nivel.
 
 No rompas ningún brotador de certus impecable, ya que incluso con toque de seda se degradará a brotador de certus
-defectuoso, y es imposible repararlo para que vuelva a ser impecable.
+defectuoso, y repararlo para que vuelva a ser impecable cuesta una estrella del Nether.
 
 Mina también el cubo misterioso del centro del meteorito para obtener las 4 prensas de inscripción.
 
@@ -58,8 +59,9 @@ bloque de brotador (o un bloque de cuarzo certus) al agua con uno o más <ItemLi
 <RecipeFor id="damaged_budding_quartz" />
 
 Los bloques de brotador de certus impecables no se degradan y generan certus de forma infinita. Sin embargo, no se
-pueden fabricar ni mover con un pico, ni siquiera con toque de seda. (Aunque *sí* se pueden mover con [almacenamiento
-espacial](ae2-mechanics/spatial-io.md)).
+pueden mover con un pico, ni siquiera con toque de seda (aunque *sí* con
+[almacenamiento espacial](ae2-mechanics/spatial-io.md)), y
+[fabricarlos](items-blocks-machines/budding_certus.md#recetas) cuesta una estrella del Nether.
 
 Por sí solos, los brotes de cuarzo certus crecen muy despacio. Por suerte, el <ItemLink id="growth_accelerator" />
 acelera enormemente este proceso cuando se coloca junto al bloque de brotador. Fabricar unos cuantos debería ser tu

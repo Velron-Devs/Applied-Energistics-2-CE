@@ -10,7 +10,7 @@ navigation:
 
 # Getting Started
 
-## Getting The Initial Materials)
+## Getting The Initial Materials
 
 <GameScene zoom="4" background="transparent">
   <ImportStructure src="assets/assemblies/meteor_interior.snbt" />
@@ -21,9 +21,10 @@ If you haven't, you can craft a <ItemLink id="meteorite_compass" />, which will 
 
 Once you have found a meteorite, mine into its center. You will find certus quartz clusters, certus quartz buds, [budding certus blocks](items-blocks-machines/budding_certus.md) of various types, and a Mysterious Cube in the center.
 
-Mine the certus quartz clusters and any certus quartz blocks you find. You can also pick up the budding certus blocks, but without silk touch they will degrade by 1 tier.
+Mine the certus quartz clusters and any certus quartz blocks you find. (Certus quartz can also be mined from
+[ore](items-blocks-machines/certus_quartz_ore.md).) You can also pick up the budding certus blocks, but without silk touch they will degrade by 1 tier.
 
-Do not break any flawless budding certus, as even with silk touch they will degrade to flawed budding certus, and it is impossible to repair them back to flawless.
+Do not break any flawless budding certus, as even with silk touch they will degrade to flawed budding certus, and repairing them back to flawless takes a nether star.
 
 Also mine the Mysterious Cube in the center of the meteorite to gain all 4 inscriber presses.
 
@@ -50,8 +51,9 @@ certus quartz block) in water with one or more <ItemLink id="charged_certus_quar
 
 <RecipeFor id="damaged_budding_quartz" />
 
-Flawless budding certus blocks will not degrade and will generate certus infinitely. However they cannot be crafted or moved
-with a pickaxe, even with silk touch. (they *can* be moved with [spatial storage](ae2-mechanics/spatial-io.md) though)
+Flawless budding certus blocks will not degrade and will generate certus infinitely. However they cannot be moved with
+a pickaxe, even with silk touch (they *can* be moved with [spatial storage](ae2-mechanics/spatial-io.md) though), and
+[crafting them](items-blocks-machines/budding_certus.md#recipes) takes a nether star.
 
 By themselves, certus quartz buds grow very slowly. Luckily the <ItemLink id="growth_accelerator" /> massively
 accelerates this process when placed adjacent to the budding block. You should build a few of these as your first priority.

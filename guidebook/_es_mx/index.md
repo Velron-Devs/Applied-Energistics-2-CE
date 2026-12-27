@@ -6,8 +6,6 @@ navigation:
 
 ![Logo](assets/logo.png)
 
-# ¿Qué es Applied Energistics 2?
-
 # Cómo usar esta guía
 
 * Accede a la barra lateral de la izquierda para encontrar una tabla de contenidos
@@ -29,6 +27,19 @@ transportar objetos por tu base.
 * [Mecánicas de AE2](ae2-mechanics/ae2-mechanics-index.md)
 * [Ejemplos de configuraciones](example-setups/example-setups-index.md)
 * [Objetos, bloques y máquinas](items-blocks-machines/items-blocks-machines-index.md)
+
+# Qué añade la Community Edition
+
+* Almacenamiento: [discos sin tipos y discos grandes](items-blocks-machines/typeless_and_large_cells.md),
+  [piezas de niveles grandes](items-blocks-machines/large_tiers.md), [discos de recursos](items-blocks-machines/resource_cells.md) y el
+  [reponedor ME](items-blocks-machines/replenisher.md)
+* Terminales: [terminales de discos y filtros](items-blocks-machines/management_terminals.md),
+  [extras de terminales y crafteo](items-blocks-machines/terminal_extras.md) y
+  [favoritos y etiquetas de crafteo](items-blocks-machines/favorites_and_craft_tags.md)
+* Inalámbrico: [tarjetas de alcance](items-blocks-machines/range_cards.md),
+  [tarjetas de importación y exportación](items-blocks-machines/transfer_cards.md) y [mejoras Remote](items-blocks-machines/remote_upgrades.md)
+* Mundo: [mena de cuarzo certus](items-blocks-machines/certus_quartz_ore.md),
+  [variantes de piedra del cielo](items-blocks-machines/sky_stone_variants.md) y [opciones del mundo](items-blocks-machines/world_options.md)
 
 <GameScene zoom="4" interactive={true}>
   <ImportStructure src="assets/assemblies/autocraft_setup_greebles.snbt" />

@@ -46,7 +46,8 @@ espacial](../ae2-mechanics/spatial-io.md) para cortarlos y pegarlos en otro siti
 El brotador de certus defectuoso, astillado y dañado se fabrica arrojando al agua el nivel anterior de bloque de
 brotador (o un <ItemLink id="quartz_block" />) con uno o más <ItemLink id="charged_certus_quartz_crystal" />.
 
-El brotador de certus impecable no se puede fabricar, solo se encuentra en el mundo.
+El brotador de certus impecable se encuentra en el mundo, o se fabrica a partir del defectuoso con una estrella del
+Nether.
 
 <Row>
   <RecipeFor id="damaged_budding_quartz" />
@@ -55,3 +56,5 @@ El brotador de certus impecable no se puede fabricar, solo se encuentra en el mu
 
   <RecipeFor id="flawed_budding_quartz" />
 </Row>
+
+<RecipeFor id="flawless_budding_quartz" />

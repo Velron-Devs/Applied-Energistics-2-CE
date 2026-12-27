@@ -6,8 +6,6 @@ navigation:
 
 ![Logo](assets/logo.png)
 
-# What is Applied Energistics 2?
-
 # How To Use This Guide
 
 * Access the sidebar on the left to find a table of contents
@@ -28,6 +26,18 @@ quantities of items in stock, crafting more as needed, or simply transfer items 
 * [AE2 Mechanics](ae2-mechanics/ae2-mechanics-index.md)
 * [Example Setups](example-setups/example-setups-index.md)
 * [Items, Blocks, and Machines](items-blocks-machines/items-blocks-machines-index.md)
+
+# What the Community Edition Adds
+
+* Storage: [typeless and large cells](items-blocks-machines/typeless_and_large_cells.md), [large tiers](items-blocks-machines/large_tiers.md),
+  [resource cells](items-blocks-machines/resource_cells.md) and the [ME Replenisher](items-blocks-machines/replenisher.md)
+* Terminals: [drive and filter terminals](items-blocks-machines/management_terminals.md),
+  [terminal and crafting extras](items-blocks-machines/terminal_extras.md) and
+  [favorites and craft tags](items-blocks-machines/favorites_and_craft_tags.md)
+* Wireless: [range cards](items-blocks-machines/range_cards.md), [import and export cards](items-blocks-machines/transfer_cards.md) and
+  [remote upgrades](items-blocks-machines/remote_upgrades.md)
+* World: [certus quartz ore](items-blocks-machines/certus_quartz_ore.md), [sky stone variants](items-blocks-machines/sky_stone_variants.md) and
+  [world options](items-blocks-machines/world_options.md)
 
 <GameScene zoom="4" interactive={true}>
   <ImportStructure src="assets/assemblies/autocraft_setup_greebles.snbt" />

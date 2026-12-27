@@ -14,6 +14,8 @@ Con Sophisticated Storage o Sophisticated Backpacks instalados, estas mejoras co
 ME. Ponga una en el almacén y enlácelo con Mayús + clic derecho en un <ItemLink id="wireless_access_point" />. Funciona
 mientras haya alcance y energía.
 
+Solo están en la versión de NeoForge.
+
 | Mejora | Qué hace |
 | --- | --- |
 | Terminal / crafteo remoto | Abre la red como terminal o terminal de crafteo |
