@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:ingots/netherite"
+    },
+    "h": {
+      "item": "ae2:fluid_cell_housing_b"
+    },
+    "m": {
+      "item": "minecraft:copper_block"
+    },
+    "p": {
+      "item": "ae2:trillion_processor"
+    },
+    "s": {
+      "item": "ae2:matter_ball"
+    }
+  },
+  "pattern": [
+    "cpc",
+    "shs",
+    "cmc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:fluid_cell_housing_t"
+  }
+}

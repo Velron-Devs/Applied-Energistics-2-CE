@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "industrialforegoingsouls" }
+  ],
+  "type": "industrialforegoing:dissolution_chamber",
+  "input": [
+    { "item": "ae2:soul_cell_housing_t" },
+    { "tag": "c:plastics" },
+    { "tag": "c:plastics" },
+    { "tag": "c:ingots/pink_slime" },
+    { "item": "minecraft:echo_shard" },
+    { "item": "minecraft:echo_shard" },
+    { "item": "minecraft:nether_star" },
+    { "tag": "industrialforegoing:machine_frame/supreme" }
+  ],
+  "inputFluid": { "amount": 2000, "fluid": "industrialforegoing:ether_gas" },
+  "output": { "count": 1, "id": "ae2:soul_cell_housing_q" },
+  "processingTime": 600
+}

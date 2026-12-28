@@ -3,10 +3,19 @@
 ### Both loaders
 
 - Storage cells and their parts are together in the creative tab, sorted by what they store, by kind and by size.
+- Item, fluid, energy and experience cells have a housing for each unit: k, M, B, T and Q. Each is crafted from the one before
+  it, and costs more: from Sky Stone for M to Nether Stars for Q. The recipe for a whole cell around a component is only left for
+  1k to 256k. Existing cells keep working.
+- To upgrade a cell to the next unit, such as from 256k to 1M, add the new housing. The old one is given back.
 - The settings screen of terminals is wider, so that longer texts fit.
 
 ### NeoForge
 
+- Source, mana, blood and soul cells have a housing for each unit: k, M, B, T and Q. Each is made from the one before it, in
+  the machines of its mod: the Enchanting Apparatus, the Terrestrial Agglomeration Plate, the altar of Neo Vitae and the
+  Dissolution Chamber. Existing cells keep working.
+- Mana cells and their first housing are made with manasteel instead of lapis lazuli, and those of source with source gems
+  instead of amethyst.
 - Fixed mana mirrors giving the mana of their pool twice in terminals.
 - Fixed a storage bus on a Fluix Mana Pool or ME Source Jar of its own network showing twice the mana or source.
 - Comparators next to a Fluix Mana Pool follow the mana in the network.

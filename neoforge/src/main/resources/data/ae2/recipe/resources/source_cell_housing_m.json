@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "ars_nouveau" }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    { "tag": "c:storage_blocks/source" },
+    { "tag": "c:storage_blocks/source" },
+    { "item": "ars_nouveau:manipulation_essence" },
+    { "item": "ars_nouveau:manipulation_essence" },
+    { "item": "ae2:sky_dust" },
+    { "item": "ae2:quartz_vibrant_glass" }
+  ],
+  "reagent": { "item": "ae2:source_cell_housing" },
+  "result": { "count": 1, "id": "ae2:source_cell_housing_m" },
+  "sourceCost": 2000
+}

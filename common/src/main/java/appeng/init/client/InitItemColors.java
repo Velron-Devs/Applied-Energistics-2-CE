@@ -18,8 +18,10 @@
 
 package appeng.init.client;
 
+import net.minecraft.Util;
 import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.util.FastColor;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -29,13 +31,16 @@ import appeng.client.render.StaticItemColor;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.ResourceCells;
 import appeng.items.misc.PaintBallItem;
 import appeng.items.parts.ColoredPartItem;
 import appeng.items.parts.PartItem;
 import appeng.items.storage.BasicStorageCell;
+import appeng.items.storage.StorageTier;
 import appeng.items.tools.MemoryCardItem;
 import appeng.items.tools.powered.ColorApplicatorItem;
 import appeng.items.tools.powered.PortableCellItem;
+import appeng.resourcecells.ResourceType;
 
 public final class InitItemColors {
     private InitItemColors() {
@@ -89,11 +94,17 @@ public final class InitItemColors {
                     tier.typelessFluidCell());
         }
 
-        for (var cell : appeng.core.definitions.ResourceCells.CELLS) {
-            registrar.register(BasicStorageCell::getColor, cell.cell());
+        for (var cell : ResourceCells.CELLS) {
+            registrar.register(withGaiaHousing(cell.resource(), cell.tier(), BasicStorageCell::getColor), cell.cell());
         }
-        for (var portable : appeng.core.definitions.ResourceCells.PORTABLES) {
-            registrar.register(PortableCellItem::getColor, portable.cell());
+        for (var portable : ResourceCells.PORTABLES) {
+            registrar.register(withGaiaHousing(portable.resource(), portable.tier(), PortableCellItem::getColor),
+                    portable.cell());
+        }
+        for (var tier : ResourceCells.TIERS) {
+            if (hasGaiaHousing(ResourceType.MANA, tier) && !ResourceCells.housings(ResourceType.MANA).isEmpty()) {
+                registrar.register(InitItemColors::getGaiaColor, ResourceCells.housing(ResourceType.MANA, tier));
+            }
         }
 
         // Automatically register colors for certain items we register
@@ -109,6 +120,26 @@ public final class InitItemColors {
                 registerPaintBall(registrar, (PaintBallItem) item);
             }
         }
+    }
+
+    private static boolean hasGaiaHousing(ResourceType resource, StorageTier tier) {
+        return resource == ResourceType.MANA && (tier.unit().equals("t") || tier.unit().equals("q"));
+    }
+
+    private static ItemColor withGaiaHousing(ResourceType resource, StorageTier tier, ItemColor itemColor) {
+        if (!hasGaiaHousing(resource, tier)) {
+            return itemColor;
+        }
+        return (stack, tintIndex) -> tintIndex == 0 ? getGaiaColor(stack, tintIndex)
+                : itemColor.getColor(stack, tintIndex);
+    }
+
+    /**
+     * Botania draws Gaia Spirits and their ingots in gray, and colors them with a hue that goes around once every 180
+     * ticks.
+     */
+    private static int getGaiaColor(ItemStack stack, int tintIndex) {
+        return tintIndex == 0 ? Mth.hsvToRgb(Util.getMillis() % 9000 / 9000f, 0.25f, 1) : -1;
     }
 
     /**

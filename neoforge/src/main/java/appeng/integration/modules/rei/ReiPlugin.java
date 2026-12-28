@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
@@ -163,8 +164,9 @@ public class ReiPlugin implements REIClientPlugin {
 
         return new DefaultCustomShapelessDisplay(
                 holder,
-                List.of(EntryIngredients.of(recipe.getInputCell()), EntryIngredients.of(recipe.getInputComponent())),
-                List.of(EntryIngredients.of(recipe.getResultCell()), EntryIngredients.of(recipe.getResultComponent())));
+                recipe.getInputs().stream().map(EntryIngredients::of).toList(),
+                Stream.concat(Stream.of(recipe.getResultCell()), recipe.getRemainders().stream())
+                        .map(EntryIngredients::of).toList());
     }
 
     @Override

@@ -20,7 +20,9 @@ package appeng.core.definitions;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.BiFunction;
@@ -265,8 +267,11 @@ public final class AEItems {
     public static final ItemDefinition<StorageComponentItem> CELL_COMPONENT_16K = item("16k ME Storage Component", AEItemIds.CELL_COMPONENT_16K, p -> new StorageComponentItem(p, 16));
     public static final ItemDefinition<StorageComponentItem> CELL_COMPONENT_64K = item("64k ME Storage Component", AEItemIds.CELL_COMPONENT_64K, p -> new StorageComponentItem(p, 64));
     public static final ItemDefinition<StorageComponentItem> CELL_COMPONENT_256K = item("256k ME Storage Component", AEItemIds.CELL_COMPONENT_256K, p -> new StorageComponentItem(p, 256));
-    public static final ItemDefinition<MaterialItem> ITEM_CELL_HOUSING = item("ME Item Cell Housing", AEItemIds.ITEM_CELL_HOUSING, MaterialItem::new);
-    public static final ItemDefinition<MaterialItem> FLUID_CELL_HOUSING = item("ME Fluid Cell Housing", AEItemIds.FLUID_CELL_HOUSING, MaterialItem::new);
+    /** By {@link StorageTier#unit()}, from small to large. */
+    public static final Map<String, ItemDefinition<MaterialItem>> ITEM_CELL_HOUSINGS = cellHousings("ME Item Cell Housing", AEItemIds.ITEM_CELL_HOUSING);
+    public static final Map<String, ItemDefinition<MaterialItem>> FLUID_CELL_HOUSINGS = cellHousings("ME Fluid Cell Housing", AEItemIds.FLUID_CELL_HOUSING);
+    public static final ItemDefinition<MaterialItem> ITEM_CELL_HOUSING = ITEM_CELL_HOUSINGS.get("k");
+    public static final ItemDefinition<MaterialItem> FLUID_CELL_HOUSING = FLUID_CELL_HOUSINGS.get("k");
     public static final ItemDefinition<MaterialItem> WIRELESS_RECEIVER = item("Wireless Receiver", AEItemIds.WIRELESS_RECEIVER, MaterialItem::new);
     public static final ItemDefinition<MaterialItem> WIRELESS_BOOSTER = item("Wireless Booster", AEItemIds.WIRELESS_BOOSTER, MaterialItem::new);
     public static final ItemDefinition<MaterialItem> FORMATION_CORE = item("Formation Core", AEItemIds.FORMATION_CORE, MaterialItem::new);
@@ -398,6 +403,20 @@ public final class AEItems {
                     item(fullName, entry.getValue(), p -> factory.apply(p, entry.getKey())));
         }
         return colors;
+    }
+
+    /**
+     * Registers a housing for each unit. The one for k has the given id, and the others have the unit after it.
+     */
+    static Map<String, ItemDefinition<MaterialItem>> cellHousings(String name, ResourceLocation id) {
+        var housings = new LinkedHashMap<String, ItemDefinition<MaterialItem>>();
+        for (var unit : List.of("k", "m", "b", "t", "q")) {
+            var first = unit.equals("k");
+            var label = first ? unit : unit.toUpperCase(Locale.ROOT);
+            housings.put(unit, item("%s (1%s-256%s)".formatted(name, label, label),
+                    first ? id : id.withSuffix("_" + unit), MaterialItem::new));
+        }
+        return Collections.unmodifiableMap(housings);
     }
 
     static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,

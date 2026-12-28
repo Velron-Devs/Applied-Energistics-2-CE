@@ -2,6 +2,8 @@
   "type": "ae2:storage_cell_upgrade",
   "input_cell": "ae2:fluid_storage_cell_64b",
   "input_component": "ae2:cell_component_4t",
+  "input_housing": "ae2:fluid_cell_housing_t",
   "result_cell": "ae2:fluid_storage_cell_4t",
-  "result_component": "ae2:cell_component_64b"
+  "result_component": "ae2:cell_component_64b",
+  "result_housing": "ae2:fluid_cell_housing_b"
 }

@@ -2,6 +2,8 @@
   "type": "ae2:storage_cell_upgrade",
   "input_cell": "ae2:item_storage_cell_1t",
   "input_component": "ae2:cell_component_1q",
+  "input_housing": "ae2:item_cell_housing_q",
   "result_cell": "ae2:item_storage_cell_1q",
-  "result_component": "ae2:cell_component_1t"
+  "result_component": "ae2:cell_component_1t",
+  "result_housing": "ae2:item_cell_housing_t"
 }

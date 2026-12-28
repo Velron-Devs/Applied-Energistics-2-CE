@@ -62,16 +62,31 @@ public final class ManaCraftingTestPlots {
                         List.of(BotaniaItems.manaPowder, BotaniaItems.manaSteel, Items.BONE_MEAL, Items.SUGAR_CANE,
                                 Items.FISHING_ROD, BotaniaBlocks.livingrock.asItem()),
                         BotaniaItems.runeWater, 2)));
-        plots.add("compat_mana_craft_plate", plot -> {
-            plot.block("[-1,1] 0 [2,4]", BotaniaBlocks.livingrock);
-            for (var pos : new String[] { "-1 0 3", "1 0 3", "0 0 2", "0 0 4" }) {
-                plot.block(pos, Blocks.LAPIS_BLOCK);
-            }
-            craft(plot, new Craft(BotaniaBlocks.terraPlate, 500000,
-                    List.of(BotaniaItems.manaSteel, BotaniaItems.manaPearl, BotaniaItems.manaDiamond),
-                    BotaniaItems.terrasteel, 1));
-        });
+        plots.add("compat_mana_craft_plate", plot -> craftOnPlate(plot, 500000,
+                List.of(BotaniaItems.manaSteel, BotaniaItems.manaPearl, BotaniaItems.manaDiamond),
+                BotaniaItems.terrasteel));
+        // Each housing for larger cells is made from the one before it
+        var housings = List.copyOf(ResourceCells.housings(ResourceType.MANA));
+        var materials = List.of(List.of(BotaniaItems.terrasteel),
+                List.of(BotaniaItems.elementium, BotaniaItems.dragonstone), List.of(BotaniaItems.gaiaIngot),
+                List.of(BotaniaItems.gaiaIngot, BotaniaItems.lifeEssence));
+        for (int i = 1; i < housings.size(); i++) {
+            var inputs = new ArrayList<Item>(materials.get(i - 1));
+            inputs.addAll(List.of(housings.get(i - 1).asItem(), AEItems.SKY_DUST.asItem(),
+                    AEBlocks.QUARTZ_VIBRANT_GLASS.asItem()));
+            var mana = 500000 << i;
+            var housing = housings.get(i);
+            plots.add("compat_" + housing.id().getPath(), plot -> craftOnPlate(plot, mana, inputs, housing.asItem()));
+        }
         plots.add("compat_mana_pattern_inputs", ManaCraftingTestPlots::patternInputs);
+    }
+
+    private static void craftOnPlate(PlotBuilder plot, int mana, List<Item> inputs, Item output) {
+        plot.block("[-1,1] 0 [2,4]", BotaniaBlocks.livingrock);
+        for (var pos : new String[] { "-1 0 3", "1 0 3", "0 0 2", "0 0 4" }) {
+            plot.block(pos, Blocks.LAPIS_BLOCK);
+        }
+        craft(plot, new Craft(BotaniaBlocks.terraPlate, mana, inputs, output, 1));
     }
 
     /**

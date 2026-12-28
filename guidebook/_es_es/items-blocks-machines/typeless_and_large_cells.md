@@ -7,6 +7,14 @@ navigation:
 categories:
 - tools
 item_ids:
+- ae2:item_cell_housing_m
+- ae2:item_cell_housing_b
+- ae2:item_cell_housing_t
+- ae2:item_cell_housing_q
+- ae2:fluid_cell_housing_m
+- ae2:fluid_cell_housing_b
+- ae2:fluid_cell_housing_t
+- ae2:fluid_cell_housing_q
 - ae2:typeless_item_storage_cell_1k
 - ae2:typeless_fluid_storage_cell_1k
 - ae2:typeless_item_storage_cell_4k
@@ -177,6 +185,36 @@ admite el juego.
 <RecipeFor id="cell_component_1m" />
 
 <RecipeFor id="item_storage_cell_1m" />
+
+Cada unidad tiene su propia <ItemLink id="item_cell_housing" /> y su propia <ItemLink id="fluid_cell_housing" />, que se fabrican a partir de
+la anterior. El coste crece con el tamaño de los discos:
+
+| Para | Cuatro de | Dos de | Un |
+| --- | --- | --- | --- |
+| 1M a 256M | Piedra del cielo | Polvo de fluix | Procesador Million |
+| 1B a 256B | Diamante | Polvo de ender | Procesador Billion |
+| 1T a 256T | Lingote de netherita | Bola de materia | Procesador Trillion |
+| 1Q a 256Q | Estrella del Nether | Singularidad | Procesador Quintillion |
+
+Las carcasas de objetos piden además un bloque de hierro cada vez, las de fluidos uno de cobre, las de energía uno de redstone y las de
+experiencia uno de esmeralda. Para subir un disco a la unidad siguiente en la mesa de trabajo, añada la carcasa nueva al componente.
+Recuperará la carcasa vieja.
+
+<RecipeFor id="item_cell_housing_m" />
+
+<RecipeFor id="item_cell_housing_b" />
+
+<RecipeFor id="item_cell_housing_t" />
+
+<RecipeFor id="item_cell_housing_q" />
+
+<RecipeFor id="fluid_cell_housing_m" />
+
+<RecipeFor id="fluid_cell_housing_b" />
+
+<RecipeFor id="fluid_cell_housing_t" />
+
+<RecipeFor id="fluid_cell_housing_q" />
 
 # Celdas sin tipos perdidas
 

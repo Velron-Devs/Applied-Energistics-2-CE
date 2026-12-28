@@ -15,7 +15,7 @@
       "tag": "c:dusts/redstone"
     },
     "c": {
-      "item": "minecraft:amethyst_shard"
+      "tag": "c:gems/source"
     },
     "d": {
       "item": "ae2:cell_component_256k"

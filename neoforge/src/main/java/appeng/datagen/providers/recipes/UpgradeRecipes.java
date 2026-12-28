@@ -2,6 +2,8 @@ package appeng.datagen.providers.recipes;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
@@ -17,6 +19,7 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.BlockDefinition;
 import appeng.core.definitions.ItemDefinition;
+import appeng.items.materials.MaterialItem;
 import appeng.recipes.game.AddItemUpgradeRecipe;
 import appeng.recipes.game.CraftingUnitTransformRecipe;
 import appeng.recipes.game.RemoveItemUpgradeRecipe;
@@ -36,6 +39,9 @@ public class UpgradeRecipes extends AE2RecipeProvider {
     }
 
     record CellUpgradeTier(String suffix, ItemDefinition<?> cell, ItemLike component) {
+        String unit() {
+            return suffix.substring(suffix.length() - 1);
+        }
     }
 
     @Override
@@ -69,7 +75,7 @@ public class UpgradeRecipes extends AE2RecipeProvider {
                         new CellUpgradeTier("64k", AEItems.ITEM_CELL_64K, AEItems.CELL_COMPONENT_64K),
                         new CellUpgradeTier("256k", AEItems.ITEM_CELL_256K, AEItems.CELL_COMPONENT_256K)),
                         AEItems.HIGH_TIERS, AEItems.HighTier::itemCell),
-                List.of(AEItems.ITEM_CELL_HOUSING));
+                AEItems.ITEM_CELL_HOUSINGS, List.of());
         storageCellUpgradeRecipes(
                 output,
                 withHighTiers(List.of(
@@ -79,7 +85,7 @@ public class UpgradeRecipes extends AE2RecipeProvider {
                         new CellUpgradeTier("64k", AEItems.FLUID_CELL_64K, AEItems.CELL_COMPONENT_64K),
                         new CellUpgradeTier("256k", AEItems.FLUID_CELL_256K, AEItems.CELL_COMPONENT_256K)),
                         AEItems.HIGH_TIERS, AEItems.HighTier::fluidCell),
-                List.of(AEItems.FLUID_CELL_HOUSING));
+                AEItems.FLUID_CELL_HOUSINGS, List.of());
         storageCellUpgradeRecipes(
                 output,
                 withHighTiers(List.of(
@@ -89,7 +95,7 @@ public class UpgradeRecipes extends AE2RecipeProvider {
                         new CellUpgradeTier("64k", AEItems.PORTABLE_ITEM_CELL64K, AEItems.CELL_COMPONENT_64K),
                         new CellUpgradeTier("256k", AEItems.PORTABLE_ITEM_CELL256K, AEItems.CELL_COMPONENT_256K)),
                         AEItems.HIGH_TIERS, AEItems.HighTier::portableItemCell),
-                List.of(AEBlocks.ME_CHEST, AEBlocks.ENERGY_CELL, AEItems.ITEM_CELL_HOUSING));
+                AEItems.ITEM_CELL_HOUSINGS, List.of(AEBlocks.ME_CHEST, AEBlocks.ENERGY_CELL));
         storageCellUpgradeRecipes(
                 output,
                 withHighTiers(List.of(
@@ -99,7 +105,7 @@ public class UpgradeRecipes extends AE2RecipeProvider {
                         new CellUpgradeTier("64k", AEItems.PORTABLE_FLUID_CELL64K, AEItems.CELL_COMPONENT_64K),
                         new CellUpgradeTier("256k", AEItems.PORTABLE_FLUID_CELL256K, AEItems.CELL_COMPONENT_256K)),
                         AEItems.HIGH_TIERS, AEItems.HighTier::portableFluidCell),
-                List.of(AEBlocks.ME_CHEST, AEBlocks.ENERGY_CELL, AEItems.FLUID_CELL_HOUSING));
+                AEItems.FLUID_CELL_HOUSINGS, List.of(AEBlocks.ME_CHEST, AEBlocks.ENERGY_CELL));
     }
 
     /**
@@ -117,20 +123,26 @@ public class UpgradeRecipes extends AE2RecipeProvider {
     }
 
     private void storageCellUpgradeRecipes(RecipeOutput output, List<CellUpgradeTier> tiers,
-            List<ItemLike> additionalDisassemblyItems) {
+            Map<String, ItemDefinition<MaterialItem>> housings, List<ItemLike> additionalDisassemblyItems) {
         for (int i = 0; i < tiers.size(); i++) {
             var fromTier = tiers.get(i);
             var inputCell = fromTier.cell().asItem();
             var inputId = fromTier.cell().id();
             var resultComponent = fromTier.component().asItem();
 
-            cellDisassembly(output, additionalDisassemblyItems, fromTier);
+            var housing = housings.get(fromTier.unit());
+
+            var disassemblyItems = new ArrayList<>(additionalDisassemblyItems);
+            disassemblyItems.add(housing);
+            cellDisassembly(output, disassemblyItems, fromTier);
 
             // Allow a direct upgrade to any higher tier
             for (int j = i + 1; j < Math.min(tiers.size(), i + 1 + MAX_UPGRADE_STEPS); j++) {
                 var toTier = tiers.get(j);
                 var resultCell = toTier.cell().asItem();
                 var inputComponent = toTier.component().asItem();
+                var newHousing = housings.get(toTier.unit());
+                var changed = housing != newHousing;
 
                 var recipeId = inputId.withPath(path -> "upgrade/" + path + "_to_" + toTier.suffix);
 
@@ -138,7 +150,9 @@ public class UpgradeRecipes extends AE2RecipeProvider {
                         recipeId,
                         new StorageCellUpgradeRecipe(
                                 inputCell, inputComponent,
-                                resultCell, resultComponent),
+                                resultCell, resultComponent,
+                                changed ? Optional.of(newHousing.asItem()) : Optional.empty(),
+                                changed ? Optional.of(housing.asItem()) : Optional.empty()),
                         null);
             }
         }

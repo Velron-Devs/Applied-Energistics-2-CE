@@ -1,6 +1,7 @@
 package appeng.datagen.providers.recipes;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 import org.jetbrains.annotations.Nullable;
@@ -20,8 +21,10 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.ItemDefinition;
 import appeng.core.definitions.ResourceCells;
 import appeng.datagen.providers.tags.ConventionTags;
+import appeng.items.storage.StorageTier;
 import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
 import appeng.resourcecells.ResourceType;
@@ -35,13 +38,20 @@ abstract class ResourceCellRecipes extends AE2RecipeProvider {
     private static final TagKey<Item> PINK_SLIME = ItemTags
             .create(ResourceLocation.fromNamespaceAndPath("c", "ingots/pink_slime"));
 
+    private static final TagKey<Item> MANASTEEL = ItemTags
+            .create(ResourceLocation.fromNamespaceAndPath("botania", "manasteel_ingots"));
+
+    private static final TagKey<Item> SOURCE_GEM = ItemTags
+            .create(ResourceLocation.fromNamespaceAndPath("c", "gems/source"));
+
     private ResourceCellRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
 
     static void addRecipes(RecipeOutput consumer) {
         for (var resource : ResourceType.values()) {
-            var housing = ResourceCells.housing(resource);
+            // Larger ones are made with the mod of the resource, see data/ae2/recipe/resources
+            var housing = ResourceCells.housings(resource).iterator().next();
             cell(housing, resource, null)
                     .unlockedBy("has_dusts/redstone", has(ConventionTags.REDSTONE))
                     .save(conditional(consumer, resource),
@@ -52,13 +62,15 @@ abstract class ResourceCellRecipes extends AE2RecipeProvider {
             var resource = entry.resource();
             var cell = entry.cell();
             var component = entry.tier().componentSupplier().get();
-            var housing = ResourceCells.housing(resource);
+            var housing = ResourceCells.housing(resource, entry.tier());
             var name = resource.id() + "_storage_cell_" + entry.tier().idSuffix();
             var output = conditional(consumer, resource);
 
-            cell(cell, resource, component)
-                    .unlockedBy("has_component", has(component))
-                    .save(output, AppEng.makeId("network/cells/" + name));
+            if (housing == ResourceCells.housings(resource).iterator().next()) {
+                cell(cell, resource, component)
+                        .unlockedBy("has_component", has(component))
+                        .save(output, AppEng.makeId("network/cells/" + name));
+            }
 
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, cell)
                     .requires(housing)
@@ -76,7 +88,7 @@ abstract class ResourceCellRecipes extends AE2RecipeProvider {
             var resource = portable.resource();
             var cell = portable.cell();
             var component = portable.tier().componentSupplier().get();
-            var housing = ResourceCells.housing(resource);
+            var housing = ResourceCells.housing(resource, portable.tier());
             var output = conditional(consumer, resource);
 
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, cell)
@@ -96,15 +108,13 @@ abstract class ResourceCellRecipes extends AE2RecipeProvider {
         }
 
         for (var resource : ResourceType.values()) {
-            addUpgrades(conditional(consumer, resource), ResourceCells.CELLS.stream()
+            addUpgrades(conditional(consumer, resource), resource, ResourceCells.CELLS.stream()
                     .filter(cell -> cell.resource() == resource)
-                    .map(cell -> new UpgradeRecipes.CellUpgradeTier(cell.tier().idSuffix(), cell.cell(),
-                            cell.tier().componentSupplier().get()))
+                    .map(cell -> new CellUpgrade(cell.tier(), cell.cell()))
                     .toList());
-            addUpgrades(conditional(consumer, resource), ResourceCells.PORTABLES.stream()
+            addUpgrades(conditional(consumer, resource), resource, ResourceCells.PORTABLES.stream()
                     .filter(cell -> cell.resource() == resource)
-                    .map(cell -> new UpgradeRecipes.CellUpgradeTier(cell.tier().idSuffix(), cell.cell(),
-                            cell.tier().componentSupplier().get()))
+                    .map(cell -> new CellUpgrade(cell.tier(), cell.cell()))
                     .toList());
         }
     }
@@ -124,8 +134,12 @@ abstract class ResourceCellRecipes extends AE2RecipeProvider {
                     .define('c', PLASTIC)
                     .define('e', PINK_SLIME);
         } else {
-            recipe.define('b', ConventionTags.REDSTONE)
-                    .define('c', resource.housingMaterial());
+            recipe.define('b', ConventionTags.REDSTONE);
+            switch (resource) {
+                case MANA -> recipe.define('c', MANASTEEL);
+                case SOURCE -> recipe.define('c', SOURCE_GEM);
+                default -> recipe.define('c', resource.housingMaterial());
+            }
         }
         if (component != null) {
             recipe.define('d', component);
@@ -133,16 +147,25 @@ abstract class ResourceCellRecipes extends AE2RecipeProvider {
         return recipe;
     }
 
+    private record CellUpgrade(StorageTier tier, ItemDefinition<?> cell) {
+    }
+
     /**
      * Upgrades a cell in the crafting grid without emptying it.
      */
-    private static void addUpgrades(RecipeOutput output, List<UpgradeRecipes.CellUpgradeTier> tiers) {
+    private static void addUpgrades(RecipeOutput output, ResourceType resource, List<CellUpgrade> tiers) {
         for (int i = 0; i < tiers.size(); i++) {
             var from = tiers.get(i);
             for (var to : tiers.subList(i + 1, Math.min(tiers.size(), i + 1 + UpgradeRecipes.MAX_UPGRADE_STEPS))) {
-                output.accept(from.cell().id().withPath(path -> "upgrade/" + path + "_to_" + to.suffix()),
-                        new StorageCellUpgradeRecipe(from.cell().asItem(), to.component().asItem(),
-                                to.cell().asItem(), from.component().asItem()),
+                var housing = ResourceCells.housing(resource, from.tier());
+                var newHousing = ResourceCells.housing(resource, to.tier());
+                var changed = housing != newHousing;
+                output.accept(
+                        from.cell().id().withPath(path -> "upgrade/" + path + "_to_" + to.tier().idSuffix()),
+                        new StorageCellUpgradeRecipe(from.cell().asItem(), to.tier().componentSupplier().get(),
+                                to.cell().asItem(), from.tier().componentSupplier().get(),
+                                changed ? Optional.of(newHousing.asItem()) : Optional.empty(),
+                                changed ? Optional.of(housing.asItem()) : Optional.empty()),
                         null);
             }
         }

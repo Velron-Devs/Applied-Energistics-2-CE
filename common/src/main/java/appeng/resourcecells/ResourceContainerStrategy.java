@@ -28,8 +28,7 @@ public class ResourceContainerStrategy<T extends SimpleKey>
     @Nullable
     @Override
     public GenericStack getContainedStack(ItemStack stack) {
-        var housing = ResourceCells.housing(resource);
-        if (housing != null && housing.is(stack)) {
+        if (ResourceCells.housings(resource).stream().anyMatch(housing -> housing.is(stack))) {
             return new GenericStack(resource.key(), resource.keyType().clickAmount());
         }
         return null;

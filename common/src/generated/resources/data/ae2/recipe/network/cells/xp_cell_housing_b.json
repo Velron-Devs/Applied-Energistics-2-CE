@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:gems/diamond"
+    },
+    "h": {
+      "item": "ae2:xp_cell_housing_m"
+    },
+    "m": {
+      "item": "minecraft:emerald_block"
+    },
+    "p": {
+      "item": "ae2:billion_processor"
+    },
+    "s": {
+      "item": "ae2:ender_dust"
+    }
+  },
+  "pattern": [
+    "cpc",
+    "shs",
+    "cmc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:xp_cell_housing_b"
+  }
+}

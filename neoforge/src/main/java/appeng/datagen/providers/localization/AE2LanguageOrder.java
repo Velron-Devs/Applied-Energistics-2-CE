@@ -300,6 +300,10 @@ public final class AE2LanguageOrder {
                 "item.ae2.cell_component_256k");
         ORDER.group(
                 "item.ae2.item_cell_housing",
+                "item.ae2.item_cell_housing_m",
+                "item.ae2.item_cell_housing_b",
+                "item.ae2.item_cell_housing_t",
+                "item.ae2.item_cell_housing_q",
                 "item.ae2.item_storage_cell_1k",
                 "item.ae2.item_storage_cell_4k",
                 "item.ae2.item_storage_cell_16k",
@@ -307,6 +311,10 @@ public final class AE2LanguageOrder {
                 "item.ae2.item_storage_cell_256k");
         ORDER.group(
                 "item.ae2.fluid_cell_housing",
+                "item.ae2.fluid_cell_housing_m",
+                "item.ae2.fluid_cell_housing_b",
+                "item.ae2.fluid_cell_housing_t",
+                "item.ae2.fluid_cell_housing_q",
                 "item.ae2.fluid_storage_cell_1k",
                 "item.ae2.fluid_storage_cell_4k",
                 "item.ae2.fluid_storage_cell_16k",
@@ -344,11 +352,35 @@ public final class AE2LanguageOrder {
         ORDER.group(tiers("item.ae2.typeless_fluid_storage_cell_%s", ALL_TIERS));
         ORDER.group(
                 "item.ae2.energy_cell_housing",
+                "item.ae2.energy_cell_housing_m",
+                "item.ae2.energy_cell_housing_b",
+                "item.ae2.energy_cell_housing_t",
+                "item.ae2.energy_cell_housing_q",
                 "item.ae2.xp_cell_housing",
+                "item.ae2.xp_cell_housing_m",
+                "item.ae2.xp_cell_housing_b",
+                "item.ae2.xp_cell_housing_t",
+                "item.ae2.xp_cell_housing_q",
                 "item.ae2.mana_cell_housing",
+                "item.ae2.mana_cell_housing_m",
+                "item.ae2.mana_cell_housing_b",
+                "item.ae2.mana_cell_housing_t",
+                "item.ae2.mana_cell_housing_q",
                 "item.ae2.source_cell_housing",
+                "item.ae2.source_cell_housing_m",
+                "item.ae2.source_cell_housing_b",
+                "item.ae2.source_cell_housing_t",
+                "item.ae2.source_cell_housing_q",
                 "item.ae2.blood_cell_housing",
-                "item.ae2.soul_cell_housing");
+                "item.ae2.blood_cell_housing_m",
+                "item.ae2.blood_cell_housing_b",
+                "item.ae2.blood_cell_housing_t",
+                "item.ae2.blood_cell_housing_q",
+                "item.ae2.soul_cell_housing",
+                "item.ae2.soul_cell_housing_m",
+                "item.ae2.soul_cell_housing_b",
+                "item.ae2.soul_cell_housing_t",
+                "item.ae2.soul_cell_housing_q");
         ORDER.group(tiers("item.ae2.energy_storage_cell_%s", ALL_TIERS));
         ORDER.group(tiers("item.ae2.xp_storage_cell_%s", ALL_TIERS));
         ORDER.group(tiers("item.ae2.mana_storage_cell_%s", ALL_TIERS));

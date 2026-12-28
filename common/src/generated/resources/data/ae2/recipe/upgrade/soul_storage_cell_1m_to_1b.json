@@ -8,6 +8,8 @@
   "type": "ae2:storage_cell_upgrade",
   "input_cell": "ae2:soul_storage_cell_1m",
   "input_component": "ae2:cell_component_1b",
+  "input_housing": "ae2:soul_cell_housing_b",
   "result_cell": "ae2:soul_storage_cell_1b",
-  "result_component": "ae2:cell_component_1m"
+  "result_component": "ae2:cell_component_1m",
+  "result_housing": "ae2:soul_cell_housing_m"
 }

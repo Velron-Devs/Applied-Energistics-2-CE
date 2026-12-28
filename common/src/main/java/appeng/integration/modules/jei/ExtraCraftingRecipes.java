@@ -39,7 +39,7 @@ final class ExtraCraftingRecipes {
         for (var holder : recipeManager.getAllRecipesFor(RecipeType.CRAFTING)) {
             if (holder.value() instanceof StorageCellUpgradeRecipe recipe) {
                 result.add(shapeless(holder.id(), new ItemStack(recipe.getResultCell()),
-                        Ingredient.of(recipe.getInputCell()), Ingredient.of(recipe.getInputComponent())));
+                        recipe.getIngredients().toArray(Ingredient[]::new)));
             }
         }
         return result;

@@ -17,11 +17,11 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_source_cell_housing": {
+    "has_source_cell_housing_b": {
       "conditions": {
         "items": [
           {
-            "items": "ae2:source_cell_housing"
+            "items": "ae2:source_cell_housing_b"
           }
         ]
       },
@@ -37,7 +37,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_source_cell_housing",
+      "has_source_cell_housing_b",
       "has_energy_cell"
     ]
   ],

@@ -17,11 +17,11 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_mana_cell_housing": {
+    "has_mana_cell_housing_t": {
       "conditions": {
         "items": [
           {
-            "items": "ae2:mana_cell_housing"
+            "items": "ae2:mana_cell_housing_t"
           }
         ]
       },
@@ -37,7 +37,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_mana_cell_housing",
+      "has_mana_cell_housing_t",
       "has_energy_cell"
     ]
   ],

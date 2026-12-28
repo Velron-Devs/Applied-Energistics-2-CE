@@ -1,6 +1,7 @@
 
 package appeng.datagen.providers.recipes;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -17,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 
 import appeng.api.stacks.AEKeyType;
@@ -26,10 +28,13 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.ResourceCells;
 import appeng.datagen.providers.tags.ConventionTags;
+import appeng.items.materials.MaterialItem;
 import appeng.items.tools.powered.PortableCellItem;
 import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import appeng.recipes.game.UniversalTerminalRecipe;
+import appeng.resourcecells.ResourceType;
 
 public class CraftingRecipes extends AE2RecipeProvider {
     public CraftingRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -561,6 +566,10 @@ public class CraftingRecipes extends AE2RecipeProvider {
 
         addFluidCells(consumer);
         addHighTiers(consumer);
+        addHousingUpgrades(consumer, AEItems.ITEM_CELL_HOUSINGS.values(), Items.IRON_BLOCK);
+        addHousingUpgrades(consumer, AEItems.FLUID_CELL_HOUSINGS.values(), Items.COPPER_BLOCK);
+        addHousingUpgrades(consumer, ResourceCells.housings(ResourceType.ENERGY), Items.REDSTONE_BLOCK);
+        addHousingUpgrades(consumer, ResourceCells.housings(ResourceType.XP), Items.EMERALD_BLOCK);
         addItemCells(consumer);
         addSpatialCells(consumer);
 
@@ -1006,9 +1015,9 @@ public class CraftingRecipes extends AE2RecipeProvider {
     private void portableCell(RecipeOutput consumer, ItemDefinition<PortableCellItem> cell) {
         ItemDefinition<?> housing;
         if (cell.get().getKeyType() == AEKeyType.items()) {
-            housing = AEItems.ITEM_CELL_HOUSING;
+            housing = AEItems.ITEM_CELL_HOUSINGS.get(cell.get().getTier().unit());
         } else if (cell.get().getKeyType() == AEKeyType.fluids()) {
-            housing = AEItems.FLUID_CELL_HOUSING;
+            housing = AEItems.FLUID_CELL_HOUSINGS.get(cell.get().getTier().unit());
         } else {
             throw new RuntimeException("No housing known for " + cell.get().getKeyType());
         }
@@ -1258,13 +1267,13 @@ public class CraftingRecipes extends AE2RecipeProvider {
                             AppEng.makeId("network/cells/item_storage_components_cell_" + size + "_part"));
             previousComponent = component;
 
-            highCell(consumer, tier.itemCell(), component, AEItems.ITEM_CELL_HOUSING, "item_storage_cell_" + size,
-                    "ded");
-            highCell(consumer, tier.fluidCell(), component, AEItems.FLUID_CELL_HOUSING, "fluid_storage_cell_" + size,
-                    "ddd");
-            highTypelessCell(consumer, tier.typelessItemCell(), component, AEItems.ITEM_CELL_HOUSING,
+            var itemHousing = AEItems.ITEM_CELL_HOUSINGS.get(tier.tier().unit());
+            var fluidHousing = AEItems.FLUID_CELL_HOUSINGS.get(tier.tier().unit());
+            highCell(consumer, tier.itemCell(), component, itemHousing, "item_storage_cell_" + size);
+            highCell(consumer, tier.fluidCell(), component, fluidHousing, "fluid_storage_cell_" + size);
+            highTypelessCell(consumer, tier.typelessItemCell(), component, itemHousing,
                     "typeless_item_storage_cell_" + size);
-            highTypelessCell(consumer, tier.typelessFluidCell(), component, AEItems.FLUID_CELL_HOUSING,
+            highTypelessCell(consumer, tier.typelessFluidCell(), component, fluidHousing,
                     "typeless_fluid_storage_cell_" + size);
             portableCell(consumer, tier.portableItemCell());
             portableCell(consumer, tier.portableFluidCell());
@@ -1278,23 +1287,44 @@ public class CraftingRecipes extends AE2RecipeProvider {
         }
     }
 
-    private void highCell(RecipeOutput consumer, ItemDefinition<?> cell, ItemDefinition<?> component,
-            ItemDefinition<?> housing, String name, String bottomRow) {
-        var shaped = ShapedRecipeBuilder.shaped(RecipeCategory.MISC, cell)
-                .pattern("aba")
-                .pattern("bcb")
-                .pattern(bottomRow)
-                .define('a', AEBlocks.QUARTZ_GLASS)
-                .define('b', ConventionTags.REDSTONE)
-                .define('c', component);
-        if (bottomRow.equals("ded")) {
-            shaped.define('d', ConventionTags.IRON_INGOT).define('e', ConventionTags.COPPER_INGOT);
-        } else {
-            shaped.define('d', ConventionTags.COPPER_INGOT);
-        }
-        shaped.unlockedBy("has_component", has(component))
-                .save(consumer, AppEng.makeId("network/cells/" + name));
+    private record HousingUpgrade(Ingredient corner, ItemLike side, ItemLike processor) {
+    }
 
+    /**
+     * Makes the housing of each unit from the one before it. The costs grow with the units, like those of the
+     * components.
+     */
+    private void addHousingUpgrades(RecipeOutput consumer, Collection<ItemDefinition<MaterialItem>> housings,
+            ItemLike material) {
+        var upgrades = List.of(
+                new HousingUpgrade(Ingredient.of(AEBlocks.SKY_STONE_BLOCK), AEItems.FLUIX_DUST,
+                        AEItems.MILLION_PROCESSOR),
+                new HousingUpgrade(Ingredient.of(Tags.Items.GEMS_DIAMOND), AEItems.ENDER_DUST,
+                        AEItems.BILLION_PROCESSOR),
+                new HousingUpgrade(Ingredient.of(Tags.Items.INGOTS_NETHERITE), AEItems.MATTER_BALL,
+                        AEItems.TRILLION_PROCESSOR),
+                new HousingUpgrade(Ingredient.of(Items.NETHER_STAR), AEItems.SINGULARITY,
+                        AEItems.QUINTILLION_PROCESSOR));
+        var sizes = List.copyOf(housings);
+        for (int i = 0; i < upgrades.size(); i++) {
+            var upgrade = upgrades.get(i);
+            var housing = sizes.get(i + 1);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, housing)
+                    .pattern("cpc")
+                    .pattern("shs")
+                    .pattern("cmc")
+                    .define('c', upgrade.corner())
+                    .define('p', upgrade.processor())
+                    .define('s', upgrade.side())
+                    .define('h', sizes.get(i))
+                    .define('m', material)
+                    .unlockedBy("has_processor", has(upgrade.processor()))
+                    .save(consumer, AppEng.makeId("network/cells/" + housing.id().getPath()));
+        }
+    }
+
+    private void highCell(RecipeOutput consumer, ItemDefinition<?> cell, ItemDefinition<?> component,
+            ItemDefinition<?> housing, String name) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, cell)
                 .requires(housing)
                 .requires(component)
@@ -1310,7 +1340,6 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .requires(AEItems.ENGINEERING_PROCESSOR)
                 .unlockedBy("has_component", has(component))
                 .save(consumer, AppEng.makeId("network/cells/" + name + "_storage"));
-        shapedTypelessCell(consumer, cell, component, housing == AEItems.FLUID_CELL_HOUSING, name);
         consumer.accept(AppEng.makeId("upgrade/" + name + "_disassembly"),
                 new StorageCellDisassemblyRecipe(cell.asItem(),
                         List.of(component.stack(), AEItems.ENGINEERING_PROCESSOR.stack(), housing.stack())),

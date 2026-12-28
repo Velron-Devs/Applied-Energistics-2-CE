@@ -7,6 +7,14 @@ navigation:
 categories:
 - tools
 item_ids:
+- ae2:item_cell_housing_m
+- ae2:item_cell_housing_b
+- ae2:item_cell_housing_t
+- ae2:item_cell_housing_q
+- ae2:fluid_cell_housing_m
+- ae2:fluid_cell_housing_b
+- ae2:fluid_cell_housing_t
+- ae2:fluid_cell_housing_q
 - ae2:typeless_item_storage_cell_1k
 - ae2:typeless_fluid_storage_cell_1k
 - ae2:typeless_item_storage_cell_4k
@@ -176,6 +184,35 @@ count of 16Q and larger cells is capped at the largest number the game can handl
 <RecipeFor id="cell_component_1m" />
 
 <RecipeFor id="item_storage_cell_1m" />
+
+Each unit has its own <ItemLink id="item_cell_housing" /> and <ItemLink id="fluid_cell_housing" />, made from the one before it. The cost grows with the size of the cells:
+
+| For | Four of | Two of | One |
+| --- | --- | --- | --- |
+| 1M to 256M | Sky Stone | Fluix Dust | Million Processor |
+| 1B to 256B | Diamond | Ender Dust | Billion Processor |
+| 1T to 256T | Netherite Ingot | Matter Ball | Trillion Processor |
+| 1Q to 256Q | Nether Star | Singularity | Quintillion Processor |
+
+Housings for items also take an iron block each time, those for fluids a copper block, those for energy a redstone block, and those
+for experience an emerald block. To upgrade a cell to the next unit in the crafting grid, add the new housing to the component. You
+get the old housing back.
+
+<RecipeFor id="item_cell_housing_m" />
+
+<RecipeFor id="item_cell_housing_b" />
+
+<RecipeFor id="item_cell_housing_t" />
+
+<RecipeFor id="item_cell_housing_q" />
+
+<RecipeFor id="fluid_cell_housing_m" />
+
+<RecipeFor id="fluid_cell_housing_b" />
+
+<RecipeFor id="fluid_cell_housing_t" />
+
+<RecipeFor id="fluid_cell_housing_q" />
 
 # Lost Typeless Cells
 

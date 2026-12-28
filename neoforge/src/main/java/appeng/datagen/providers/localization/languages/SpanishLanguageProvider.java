@@ -303,14 +303,22 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.cell_component_64k", "Componente de almacenamiento ME de 64k");
         add("item.ae2.cell_component_256k", "Componente de almacenamiento ME de 256k");
 
-        add("item.ae2.item_cell_housing", "Carcasa de celda de objetos ME");
+        add("item.ae2.item_cell_housing", "Carcasa de celda de objetos ME (1k-256k)");
+        add("item.ae2.item_cell_housing_m", "Carcasa de celda de objetos ME (1M-256M)");
+        add("item.ae2.item_cell_housing_b", "Carcasa de celda de objetos ME (1B-256B)");
+        add("item.ae2.item_cell_housing_t", "Carcasa de celda de objetos ME (1T-256T)");
+        add("item.ae2.item_cell_housing_q", "Carcasa de celda de objetos ME (1Q-256Q)");
         add("item.ae2.item_storage_cell_1k", "Celda de almacenamiento de objetos ME de 1k");
         add("item.ae2.item_storage_cell_4k", "Celda de almacenamiento de objetos ME de 4k");
         add("item.ae2.item_storage_cell_16k", "Celda de almacenamiento de objetos ME de 16k");
         add("item.ae2.item_storage_cell_64k", "Celda de almacenamiento de objetos ME de 64k");
         add("item.ae2.item_storage_cell_256k", "Celda de almacenamiento de objetos ME de 256k");
 
-        add("item.ae2.fluid_cell_housing", "Carcasa de celda de fluidos ME");
+        add("item.ae2.fluid_cell_housing", "Carcasa de celda de fluidos ME (1k-256k)");
+        add("item.ae2.fluid_cell_housing_m", "Carcasa de celda de fluidos ME (1M-256M)");
+        add("item.ae2.fluid_cell_housing_b", "Carcasa de celda de fluidos ME (1B-256B)");
+        add("item.ae2.fluid_cell_housing_t", "Carcasa de celda de fluidos ME (1T-256T)");
+        add("item.ae2.fluid_cell_housing_q", "Carcasa de celda de fluidos ME (1Q-256Q)");
         add("item.ae2.fluid_storage_cell_1k", "Celda de almacenamiento de fluidos ME de 1k");
         add("item.ae2.fluid_storage_cell_4k", "Celda de almacenamiento de fluidos ME de 4k");
         add("item.ae2.fluid_storage_cell_16k", "Celda de almacenamiento de fluidos ME de 16k");
@@ -358,12 +366,36 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         addTiers("item.ae2.typeless_fluid_storage_cell_%s", "Celda de almacenamiento de fluidos sin tipos ME de %s",
                 AE2LanguageOrder.ALL_TIERS);
 
-        add("item.ae2.energy_cell_housing", "Carcasa de celda de energía ME");
-        add("item.ae2.xp_cell_housing", "Carcasa de celda de experiencia ME");
-        add("item.ae2.mana_cell_housing", "Carcasa de celda de maná ME");
-        add("item.ae2.source_cell_housing", "Carcasa de celda de Source ME");
-        add("item.ae2.blood_cell_housing", "Carcasa de celda de sangre ME");
-        add("item.ae2.soul_cell_housing", "Carcasa de celda de almas ME");
+        add("item.ae2.energy_cell_housing", "Carcasa de celda de energía ME (1k-256k)");
+        add("item.ae2.energy_cell_housing_m", "Carcasa de celda de energía ME (1M-256M)");
+        add("item.ae2.energy_cell_housing_b", "Carcasa de celda de energía ME (1B-256B)");
+        add("item.ae2.energy_cell_housing_t", "Carcasa de celda de energía ME (1T-256T)");
+        add("item.ae2.energy_cell_housing_q", "Carcasa de celda de energía ME (1Q-256Q)");
+        add("item.ae2.xp_cell_housing", "Carcasa de celda de experiencia ME (1k-256k)");
+        add("item.ae2.xp_cell_housing_m", "Carcasa de celda de experiencia ME (1M-256M)");
+        add("item.ae2.xp_cell_housing_b", "Carcasa de celda de experiencia ME (1B-256B)");
+        add("item.ae2.xp_cell_housing_t", "Carcasa de celda de experiencia ME (1T-256T)");
+        add("item.ae2.xp_cell_housing_q", "Carcasa de celda de experiencia ME (1Q-256Q)");
+        add("item.ae2.mana_cell_housing", "Carcasa de celda de maná ME (1k-256k)");
+        add("item.ae2.mana_cell_housing_m", "Carcasa de celda de maná ME (1M-256M)");
+        add("item.ae2.mana_cell_housing_b", "Carcasa de celda de maná ME (1B-256B)");
+        add("item.ae2.mana_cell_housing_t", "Carcasa de celda de maná ME (1T-256T)");
+        add("item.ae2.mana_cell_housing_q", "Carcasa de celda de maná ME (1Q-256Q)");
+        add("item.ae2.source_cell_housing", "Carcasa de celda de Source ME (1k-256k)");
+        add("item.ae2.source_cell_housing_m", "Carcasa de celda de Source ME (1M-256M)");
+        add("item.ae2.source_cell_housing_b", "Carcasa de celda de Source ME (1B-256B)");
+        add("item.ae2.source_cell_housing_t", "Carcasa de celda de Source ME (1T-256T)");
+        add("item.ae2.source_cell_housing_q", "Carcasa de celda de Source ME (1Q-256Q)");
+        add("item.ae2.blood_cell_housing", "Carcasa de celda de sangre ME (1k-256k)");
+        add("item.ae2.blood_cell_housing_m", "Carcasa de celda de sangre ME (1M-256M)");
+        add("item.ae2.blood_cell_housing_b", "Carcasa de celda de sangre ME (1B-256B)");
+        add("item.ae2.blood_cell_housing_t", "Carcasa de celda de sangre ME (1T-256T)");
+        add("item.ae2.blood_cell_housing_q", "Carcasa de celda de sangre ME (1Q-256Q)");
+        add("item.ae2.soul_cell_housing", "Carcasa de celda de almas ME (1k-256k)");
+        add("item.ae2.soul_cell_housing_m", "Carcasa de celda de almas ME (1M-256M)");
+        add("item.ae2.soul_cell_housing_b", "Carcasa de celda de almas ME (1B-256B)");
+        add("item.ae2.soul_cell_housing_t", "Carcasa de celda de almas ME (1T-256T)");
+        add("item.ae2.soul_cell_housing_q", "Carcasa de celda de almas ME (1Q-256Q)");
 
         addTiers("item.ae2.energy_storage_cell_%s", "Celda de almacenamiento de energía ME de %s",
                 AE2LanguageOrder.ALL_TIERS);

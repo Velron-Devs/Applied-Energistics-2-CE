@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "minecraft:nether_star"
+    },
+    "h": {
+      "item": "ae2:energy_cell_housing_t"
+    },
+    "m": {
+      "item": "minecraft:redstone_block"
+    },
+    "p": {
+      "item": "ae2:quintillion_processor"
+    },
+    "s": {
+      "item": "ae2:singularity"
+    }
+  },
+  "pattern": [
+    "cpc",
+    "shs",
+    "cmc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:energy_cell_housing_q"
+  }
+}

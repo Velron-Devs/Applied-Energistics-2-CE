@@ -8,6 +8,8 @@
   "type": "ae2:storage_cell_upgrade",
   "input_cell": "ae2:portable_mana_cell_16k",
   "input_component": "ae2:cell_component_16m",
+  "input_housing": "ae2:mana_cell_housing_m",
   "result_cell": "ae2:portable_mana_cell_16m",
-  "result_component": "ae2:cell_component_16k"
+  "result_component": "ae2:cell_component_16k",
+  "result_housing": "ae2:mana_cell_housing"
 }

@@ -75,6 +75,14 @@ public record StorageTier(int index, String namePrefix, long bytes, double idleD
         return namePrefix.toLowerCase(Locale.ROOT);
     }
 
+    /**
+     * @return The letter of this tiers size: k, m, b, t or q.
+     */
+    public String unit() {
+        var suffix = idSuffix();
+        return suffix.substring(suffix.length() - 1);
+    }
+
     public long kilobytes() {
         // Rounds up, so that clamped tiers stay clamped when converted back into bytes
         return bytes / 1024 + (bytes % 1024 != 0 ? 1 : 0);

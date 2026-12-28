@@ -11,11 +11,11 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_fluid_cell_housing": {
+    "has_fluid_cell_housing_m": {
       "conditions": {
         "items": [
           {
-            "items": "ae2:fluid_cell_housing"
+            "items": "ae2:fluid_cell_housing_m"
           }
         ]
       },
@@ -31,7 +31,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fluid_cell_housing",
+      "has_fluid_cell_housing_m",
       "has_energy_cell"
     ]
   ],

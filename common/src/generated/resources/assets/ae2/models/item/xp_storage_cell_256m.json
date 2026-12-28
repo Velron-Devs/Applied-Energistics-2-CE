@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ae2:item/high_xp_cell_housing",
+    "layer0": "ae2:item/xp_cell_housing_m",
     "layer1": "ae2:item/storage_cell_led",
     "layer2": "ae2:item/storage_cell_side_256m"
   }

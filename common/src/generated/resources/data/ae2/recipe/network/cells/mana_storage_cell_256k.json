@@ -15,7 +15,7 @@
       "tag": "c:dusts/redstone"
     },
     "c": {
-      "item": "minecraft:lapis_lazuli"
+      "tag": "botania:manasteel_ingots"
     },
     "d": {
       "item": "ae2:cell_component_256k"

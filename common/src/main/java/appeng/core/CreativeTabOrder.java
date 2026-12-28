@@ -29,7 +29,7 @@ final class CreativeTabOrder {
     private static final Pattern SIZED_CELL = Pattern
             .compile("(typeless_|portable_)?([a-z]+)_(?:storage_)?cell_(\\d+)([kmbtq]?)");
     private static final Pattern SIZED_COMPONENT = Pattern.compile("(?:([a-z]+)_)?cell_component_(\\d+)([kmbtq]?)");
-    private static final Pattern CELL_HOUSING = Pattern.compile("([a-z]+)_cell_housing");
+    private static final Pattern CELL_HOUSING = Pattern.compile("([a-z]+)_cell_housing(?:_([mbtq]))?");
 
     private CreativeTabOrder() {
     }
@@ -89,7 +89,8 @@ final class CreativeTabOrder {
         }
         var housing = CELL_HOUSING.matcher(id);
         if (housing.matches()) {
-            return getPosition(housing.group(1), HOUSING, 0);
+            return getPosition(housing.group(1), HOUSING,
+                    getSize("0", housing.group(2) == null ? "" : housing.group(2)));
         }
         var component = SIZED_COMPONENT.matcher(id);
         if (component.matches()) {

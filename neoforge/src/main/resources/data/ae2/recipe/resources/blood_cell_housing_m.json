@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "neovitae" }
+  ],
+  "type": "neovitae:ara_vitae_recipe",
+  "bloodNeeded": 5000,
+  "craftSpeed": 5,
+  "drainSpeed": 5,
+  "input": { "item": "ae2:blood_cell_housing" },
+  "minTier": 1,
+  "output": { "count": 1, "id": "ae2:blood_cell_housing_m" }
+}

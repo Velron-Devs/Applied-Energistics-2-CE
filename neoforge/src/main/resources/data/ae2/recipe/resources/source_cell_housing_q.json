@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "ars_nouveau" }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    { "tag": "c:storage_blocks/source" },
+    { "tag": "c:storage_blocks/source" },
+    { "item": "ars_nouveau:wilden_tribute" },
+    { "item": "ars_nouveau:wilden_tribute" },
+    { "item": "minecraft:nether_star" },
+    { "item": "ae2:sky_dust" },
+    { "item": "ae2:quartz_vibrant_glass" }
+  ],
+  "reagent": { "item": "ae2:source_cell_housing_t" },
+  "result": { "count": 1, "id": "ae2:source_cell_housing_q" },
+  "sourceCost": 10000
+}

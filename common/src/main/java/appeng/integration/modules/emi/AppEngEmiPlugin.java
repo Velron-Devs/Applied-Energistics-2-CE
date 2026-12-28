@@ -1,5 +1,6 @@
 package appeng.integration.modules.emi;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
@@ -155,8 +156,14 @@ public class AppEngEmiPlugin implements EmiPlugin {
         var recipe = holder.value();
         var cellStack = EmiStack.of(recipe.getInputCell());
         cellStack.setRemainder(EmiStack.of(recipe.getResultComponent()));
+        var inputs = new ArrayList<EmiIngredient>(List.of(cellStack, EmiStack.of(recipe.getInputComponent())));
+        recipe.getInputHousing().ifPresent(housing -> {
+            var housingStack = EmiStack.of(housing);
+            recipe.getResultHousing().ifPresent(result -> housingStack.setRemainder(EmiStack.of(result)));
+            inputs.add(housingStack);
+        });
         return new EmiCraftingRecipe(
-                List.of(cellStack, EmiStack.of(recipe.getInputComponent())),
+                inputs,
                 EmiStack.of(recipe.getResultCell()),
                 holder.id(),
                 true) {

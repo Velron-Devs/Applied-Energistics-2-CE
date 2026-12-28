@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:sky_stone_block"
+    },
+    "h": {
+      "item": "ae2:energy_cell_housing"
+    },
+    "m": {
+      "item": "minecraft:redstone_block"
+    },
+    "p": {
+      "item": "ae2:million_processor"
+    },
+    "s": {
+      "item": "ae2:fluix_dust"
+    }
+  },
+  "pattern": [
+    "cpc",
+    "shs",
+    "cmc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:energy_cell_housing_m"
+  }
+}

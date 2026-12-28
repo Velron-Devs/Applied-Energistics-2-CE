@@ -1,12 +1,11 @@
 package appeng.core.definitions;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
-
-import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -36,7 +35,9 @@ public final class ResourceCells {
     public record Portable(ResourceType resource, StorageTier tier, ItemDefinition<PortableCellItem> cell) {
     }
 
-    private static final Map<ResourceType, ItemDefinition<MaterialItem>> HOUSINGS = new EnumMap<>(ResourceType.class);
+    /** By resource and unit. */
+    private static final Map<ResourceType, Map<String, ItemDefinition<MaterialItem>>> HOUSINGS = new EnumMap<>(
+            ResourceType.class);
 
     public static final List<Cell> CELLS = register();
 
@@ -52,9 +53,18 @@ public final class ResourceCells {
     public static void init() {
     }
 
-    @Nullable
-    public static ItemDefinition<MaterialItem> housing(ResourceType resource) {
-        return HOUSINGS.get(resource);
+    /**
+     * @return The housing for cells of the given size.
+     */
+    public static ItemDefinition<MaterialItem> housing(ResourceType resource, StorageTier tier) {
+        return HOUSINGS.get(resource).get(tier.unit());
+    }
+
+    /**
+     * @return All housings from small to large, or none if the mod of the resource is missing.
+     */
+    public static Collection<ItemDefinition<MaterialItem>> housings(ResourceType resource) {
+        return HOUSINGS.getOrDefault(resource, Map.of()).values();
     }
 
     /**
@@ -71,8 +81,8 @@ public final class ResourceCells {
                 continue;
             }
 
-            HOUSINGS.put(resource, AEItems.item("ME " + resource.englishName() + " Cell Housing",
-                    AppEng.makeId(resource.id() + "_cell_housing"), MaterialItem::new));
+            HOUSINGS.put(resource, AEItems.cellHousings("ME " + resource.englishName() + " Cell Housing",
+                    AppEng.makeId(resource.id() + "_cell_housing")));
 
             for (var tier : TIERS) {
                 var kb = tier.kilobytes();

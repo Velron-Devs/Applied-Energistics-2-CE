@@ -176,6 +176,7 @@ public final class TestPlots {
         return List.of(
                 AnnihilationPlaneTests.class,
                 AutoCraftingTestPlots.class,
+                CellHousingTestPlots.class,
                 ChannelTests.class,
                 CraftingTerminalTestPlots.class,
                 CrystalResonanceGeneratorTestPlots.class,
