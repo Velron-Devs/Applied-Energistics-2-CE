@@ -1,0 +1,104 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "astralsorcery:block/marble_raw",
+    "array": "ae2:block/astral/me_lumen_array",
+    "glow": "ae2:block/astral/me_lumen_array_glow"
+  },
+  "elements": [
+    {
+      "name": "Lower machined rim",
+      "from": [0.75,0,0.75],
+      "to": [15.25,0.3,15.25],
+      "faces": {
+        "north": {
+          "uv": [0,7.5,3.75,7.75],
+          "texture": "#array"
+        },
+        "east": {
+          "uv": [0,7.5,3.75,7.75],
+          "texture": "#array"
+        },
+        "south": {
+          "uv": [0,7.5,3.75,7.75],
+          "texture": "#array"
+        },
+        "west": {
+          "uv": [0,7.5,3.75,7.75],
+          "texture": "#array"
+        },
+        "up": {
+          "uv": [0,0,3.75,3.75],
+          "texture": "#array"
+        },
+        "down": {
+          "uv": [4,0,7.75,3.75],
+          "texture": "#array"
+        }
+      }
+    },
+    {
+      "name": "Recessed sooty marble chassis",
+      "from": [1,0.3,1],
+      "to": [15,1.2,15],
+      "faces": {
+        "north": {
+          "uv": [0,8,3.5,8.25],
+          "texture": "#array"
+        },
+        "east": {
+          "uv": [0,8,3.5,8.25],
+          "texture": "#array"
+        },
+        "south": {
+          "uv": [0,8,3.5,8.25],
+          "texture": "#array"
+        },
+        "west": {
+          "uv": [0,8,3.5,8.25],
+          "texture": "#array"
+        },
+        "up": {
+          "uv": [15.5,0.5,15.75,0.75],
+          "texture": "#array"
+        },
+        "down": {
+          "uv": [15.5,0.5,15.75,0.75],
+          "texture": "#array"
+        }
+      }
+    },
+    {
+      "name": "Upper machined rim",
+      "from": [0.75,1.2,0.75],
+      "to": [15.25,1.5,15.25],
+      "faces": {
+        "north": {
+          "uv": [0,7.5,3.75,7.75],
+          "texture": "#array"
+        },
+        "east": {
+          "uv": [0,7.5,3.75,7.75],
+          "texture": "#array"
+        },
+        "south": {
+          "uv": [0,7.5,3.75,7.75],
+          "texture": "#array"
+        },
+        "west": {
+          "uv": [0,7.5,3.75,7.75],
+          "texture": "#array"
+        },
+        "up": {
+          "uv": [0,0,3.75,3.75],
+          "texture": "#array"
+        },
+        "down": {
+          "uv": [4,0,7.75,3.75],
+          "texture": "#array"
+        }
+      }
+    }
+  ]
+}

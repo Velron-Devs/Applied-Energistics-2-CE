@@ -1,0 +1,8 @@
+Wireless Terminal Color! by Fooba
+https://www.curseforge.com/minecraft/mc-mods/wireless-terminal-color
+
+Licensed under the GNU Lesser General Public License, version 3.0 only (LGPL-3.0-only), as declared in the
+metadata of the released mod. License text: https://www.gnu.org/licenses/lgpl-3.0.txt
+
+The terminal coloring code (the color subpackages of appeng) and the dye mask textures
+(assets/ae2/textures/item/terminal_dye) were adapted from that mod for Applied Energistics CE.

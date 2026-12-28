@@ -123,6 +123,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
     private final boolean supportsViewCells;
     private TabButton craftingStatusBtn;
     private final AETextField searchField;
+    private boolean swallowTypedChar;
     private final SearchSuggestions suggestions;
     private int rows = 0;
     private SettingToggleButton<ViewItems> viewModeToggle;
@@ -188,6 +189,9 @@ public class MEStorageScreen<C extends MEStorageMenu>
             this.addToLeftToolbar(
                     KeyTypeSelectionButton.create(this, menu.getHost(), GuiText.ConfigureVisibleTypes.text()));
         }
+
+        this.addToLeftToolbar(new appeng.client.gui.widgets.StorageWarningButton(
+                () -> switchToScreen(new StorageWarningTypesScreen<>(this))));
 
         this.addToLeftToolbar(this.sortDirToggle = new SettingToggleButton<>(
                 Settings.SORT_DIRECTION, getSortDir(), this::toggleServerSetting));
@@ -821,6 +825,12 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     public boolean charTyped(char character, int modifiers) {
+        // The key that searched for a recipe viewer ingredient must not also be typed
+        if (swallowTypedChar) {
+            swallowTypedChar = false;
+            return true;
+        }
+
         if (character == ' ' && this.searchField.getValue().isEmpty()) {
             return true;
         }
@@ -833,6 +843,20 @@ public class MEStorageScreen<C extends MEStorageMenu>
         return result;
     }
 
+    private boolean searchViewerIngredient() {
+        var name = ItemListMod.getHoveredIngredientName();
+        if (name == null || name.isBlank()) {
+            return false;
+        }
+        if (this.searchField.isVisible()) {
+            this.searchField.setValue(name);
+        } else {
+            // With the external search, the terminal follows the search of the recipe viewer
+            ItemListMod.setSearchText(name);
+        }
+        return true;
+    }
+
     private boolean shouldAutoFocus() {
         return config.isAutoFocusSearch()
                 && !config.isUseExternalSearch();
@@ -840,6 +864,13 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int p_keyPressed_3_) {
+        swallowTypedChar = false;
+        if (AppEngClient.SEARCH_VIEWER_INGREDIENT.isActiveAndMatches(InputConstants.getKey(keyCode, scanCode))
+                && searchViewerIngredient()) {
+            swallowTypedChar = true;
+            return true;
+        }
+
         if (this.suggestions.keyPressed(keyCode)) {
             return true;
         }

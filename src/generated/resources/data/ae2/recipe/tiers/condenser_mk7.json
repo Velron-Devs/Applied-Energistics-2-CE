@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:condenser_mk6"
+    },
+    {
+      "item": "ae2:matter_ball"
+    },
+    {
+      "item": "ae2:quintillion_processor"
+    },
+    {
+      "item": "ae2:quintillion_processor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:condenser_mk7"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:ae_container_protection"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "E": {
+      "item": "ae2:level_emitter"
+    },
+    "M": {
+      "item": "ae2:controller"
+    },
+    "S": {
+      "item": "ae2:storage_bus"
+    },
+    "T": {
+      "item": "ae2:fluix_upgrade_smithing_template"
+    }
+  },
+  "pattern": [
+    "SES",
+    "TCT",
+    "SMS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:ae_container_protection"
+  }
+}

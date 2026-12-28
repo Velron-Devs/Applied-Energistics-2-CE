@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "ae2:feature_enabled",
+      "feature": "soul_cells"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:fluid_cell_housing"
+    },
+    {
+      "item": "ae2:cell_component_64k"
+    },
+    {
+      "item": "ae2:anima_processor"
+    },
+    {
+      "item": "occultism:afrit_essence"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:soul_storage_cell_64k"
+  }
+}

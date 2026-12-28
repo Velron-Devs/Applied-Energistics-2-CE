@@ -70,8 +70,14 @@ public class InitNetwork {
         clientbound(registrar, MockExplosionPacket.TYPE, MockExplosionPacket.STREAM_CODEC);
         clientbound(registrar, NetworkStatusPacket.TYPE, NetworkStatusPacket.STREAM_CODEC);
         clientbound(registrar, PatternAccessTerminalPacket.TYPE, PatternAccessTerminalPacket.STREAM_CODEC);
+        clientbound(registrar, appeng.core.network.tiers.PatternMirrorPayload.TYPE,
+                appeng.core.network.tiers.PatternMirrorPayload.STREAM_CODEC);
+        clientbound(registrar, appeng.core.network.upload.PatternProviderListPacket.TYPE,
+                appeng.core.network.upload.PatternProviderListPacket.STREAM_CODEC);
         clientbound(registrar, RestockCountsPacket.TYPE, RestockCountsPacket.STREAM_CODEC);
         clientbound(registrar, SetLinkStatusPacket.TYPE, SetLinkStatusPacket.STREAM_CODEC);
+        clientbound(registrar, appeng.core.network.clientbound.StorageWarningPacket.TYPE,
+                appeng.core.network.clientbound.StorageWarningPacket.STREAM_CODEC);
         clientbound(registrar, WirelessTerminalModePacket.TYPE, WirelessTerminalModePacket.STREAM_CODEC);
         clientbound(registrar, ExportedGridContent.TYPE, ExportedGridContent.STREAM_CODEC);
 

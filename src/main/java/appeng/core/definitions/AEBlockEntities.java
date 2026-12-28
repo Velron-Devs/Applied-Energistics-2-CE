@@ -92,6 +92,9 @@ public final class AEBlockEntities {
     public static final DeferredBlockEntityType<ChargerBlockEntity> CHARGER = create("charger",
             ChargerBlockEntity.class,
             ChargerBlockEntity::new, AEBlocks.CHARGER);
+    public static final DeferredBlockEntityType<appeng.blockentity.networking.WirelessTransceiverBlockEntity> WIRELESS_TRANSCEIVER = create(
+            "wireless_transceiver", appeng.blockentity.networking.WirelessTransceiverBlockEntity.class,
+            appeng.blockentity.networking.WirelessTransceiverBlockEntity::new, AEBlocks.WIRELESS_TRANSCEIVER);
     public static final DeferredBlockEntityType<QuantumBridgeBlockEntity> QUANTUM_BRIDGE = create("quantum_ring",
             QuantumBridgeBlockEntity.class, QuantumBridgeBlockEntity::new, AEBlocks.QUANTUM_RING,
             AEBlocks.QUANTUM_LINK);
@@ -226,7 +229,7 @@ public final class AEBlockEntities {
 
     @SuppressWarnings("unchecked")
     @SafeVarargs
-    private static <T extends AEBaseBlockEntity> DeferredBlockEntityType<T> create(String shortId,
+    public static <T extends AEBaseBlockEntity> DeferredBlockEntityType<T> create(String shortId,
             Class<T> entityClass,
             BlockEntityFactory<T> factory,
             BlockDefinition<? extends AEBaseEntityBlock<?>>... blockDefinitions) {
@@ -278,7 +281,7 @@ public final class AEBlockEntities {
     }
 
     @FunctionalInterface
-    interface BlockEntityFactory<T extends AEBaseBlockEntity> {
+    public interface BlockEntityFactory<T extends AEBaseBlockEntity> {
         T create(BlockEntityType<T> type, BlockPos pos, BlockState state);
     }
 }

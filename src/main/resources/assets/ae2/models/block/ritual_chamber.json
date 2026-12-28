@@ -1,0 +1,10 @@
+{
+  "parent": "ae2:block/ritual_chamber_base",
+  "textures": {
+    "front": "ae2:block/ritual_chamber_front",
+    "back": "ae2:block/ritual_chamber_back",
+    "side": "ae2:block/ritual_chamber_side",
+    "top": "ae2:block/ritual_chamber_top",
+    "bottom": "ae2:block/ritual_chamber_bottom"
+  }
+}

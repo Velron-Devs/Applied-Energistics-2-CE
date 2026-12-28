@@ -1,0 +1,13 @@
+{
+  "parent": "ae2:block/ritual_chamber_lit",
+  "textures": {
+    "front": "ae2:block/soul_distiller_side",
+    "back": "ae2:block/soul_distiller_side",
+    "side": "ae2:block/soul_distiller_side",
+    "top": "ae2:block/soul_distiller_top",
+    "bottom": "ae2:block/soul_distiller_bottom",
+    "front_glow": "ae2:block/soul_distiller_side_glow",
+    "side_glow": "ae2:block/soul_distiller_side_glow",
+    "top_glow": "ae2:block/soul_distiller_top_glow"
+  }
+}

@@ -36,6 +36,9 @@ public final class InitP2PAttunements {
         P2PTunnelAttunement.registerAttunementTag(AEParts.FLUID_P2P_TUNNEL);
         P2PTunnelAttunement.registerAttunementTag(AEParts.ITEM_P2P_TUNNEL);
         P2PTunnelAttunement.registerAttunementTag(AEParts.LIGHT_P2P_TUNNEL);
+        if (appeng.core.definitions.MekanismDevices.p2pTunnel() != null) {
+            P2PTunnelAttunement.registerAttunementTag(appeng.core.definitions.MekanismDevices.p2pTunnel());
+        }
 
         P2PTunnelAttunement.registerAttunementApi(P2PTunnelAttunement.ENERGY_TUNNEL,
                 Capabilities.EnergyStorage.ITEM,

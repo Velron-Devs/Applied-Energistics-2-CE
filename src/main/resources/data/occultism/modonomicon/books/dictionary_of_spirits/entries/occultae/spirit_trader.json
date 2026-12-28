@@ -1,0 +1,52 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "occultae/spirit_crystallizer"
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.spirit_trader.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "ae2:spirit_trader"
+  },
+  "name": "book.ae2.dictionary_of_spirits.ae2.spirit_trader.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "ae2:spirit_trader"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.spirit_trader.page0.text",
+      "title": ""
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:spirit_trader",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/spirit_crystallizer",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 5,
+  "x": -9,
+  "y": 6
+}

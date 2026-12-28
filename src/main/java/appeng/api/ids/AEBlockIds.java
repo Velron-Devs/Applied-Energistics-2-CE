@@ -66,6 +66,7 @@ public final class AEBlockIds {
     ///
     public static final ResourceLocation INSCRIBER = id("inscriber");
     public static final ResourceLocation WIRELESS_ACCESS_POINT = id("wireless_access_point");
+    public static final ResourceLocation WIRELESS_TRANSCEIVER = id("wireless_transceiver");
     public static final ResourceLocation CHARGER = id("charger");
     public static final ResourceLocation QUANTUM_RING = id("quantum_ring");
     public static final ResourceLocation QUANTUM_LINK = id("quantum_link");
@@ -108,6 +109,7 @@ public final class AEBlockIds {
     public static final ResourceLocation CRAFTING_STORAGE_256K = id("256k_crafting_storage");
     public static final ResourceLocation CRAFTING_MONITOR = id("crafting_monitor");
     public static final ResourceLocation PATTERN_PROVIDER = id("pattern_provider");
+    public static final ResourceLocation DRACONIC_PATTERN_PROVIDER = id("draconic_pattern_provider");
     public static final ResourceLocation MOLECULAR_ASSEMBLER = id("molecular_assembler");
 
     ///

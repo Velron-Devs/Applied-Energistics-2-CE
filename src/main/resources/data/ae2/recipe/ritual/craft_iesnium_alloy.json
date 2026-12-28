@@ -1,0 +1,63 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "type": "occultism:ritual",
+  "activation_item": {
+    "item": "occultism:book_of_binding_bound_marid"
+  },
+  "duration": 180,
+  "ingredients": [
+    {
+      "item": "occultism:iesnium_block"
+    },
+    {
+      "item": "occultism:iesnium_block"
+    },
+    {
+      "item": "ae2:anima_alloy_ingot"
+    },
+    {
+      "item": "ae2:anima_alloy_ingot"
+    },
+    {
+      "item": "ae2:anima_alloy_ingot"
+    },
+    {
+      "item": "ae2:spirit_quartz"
+    },
+    {
+      "item": "ae2:spirit_quartz"
+    },
+    {
+      "item": "occultism:afrit_essence"
+    },
+    {
+      "item": "occultism:spirit_attuned_gem"
+    },
+    {
+      "item": "occultism:otherworld_essence"
+    },
+    {
+      "item": "occultism:otherworld_essence"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ],
+  "pentacle_id": "ae2:anima_marid",
+  "result": {
+    "count": 1,
+    "id": "ae2:iesnium_alloy_ingot"
+  },
+  "ritual_dummy": {
+    "count": 1,
+    "id": "occultism:ritual_dummy/custom_ritual_craft"
+  },
+  "ritual_type": "occultism:craft",
+  "entity_to_sacrifice": {
+    "display_name": "ritual.ae2.sacrifice.conclave_offerings",
+    "tag": "ae2:conclave_offerings"
+  }
+}

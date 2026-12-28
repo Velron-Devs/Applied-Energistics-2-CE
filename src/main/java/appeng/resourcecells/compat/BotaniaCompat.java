@@ -1,5 +1,8 @@
 package appeng.resourcecells.compat;
 
+import appeng.api.integrations.botania.BotaniaMod;
+import appeng.api.integrations.botania.ManaSpace;
+import appeng.api.integrations.botania.NetworkManaPool;
 import appeng.resourcecells.ResourceType;
 import appeng.resourcecells.SingleResourceFacade;
 import appeng.resourcecells.SingleResourceStrategy;
@@ -10,7 +13,8 @@ import velrondevs.botania.api.mana.ManaReceiver;
 /**
  * Only load this class if Botania Revived is installed.
  * <p>
- * Only mana pools are supported: other mana receivers don't tell how much mana they can still take.
+ * Mana can only be taken from mana pools. It can be put into pools and into the receivers that tell how much mana they
+ * can still take, such as spreaders and altars. Pools that show the mana of an ME network are left alone.
  */
 public final class BotaniaCompat {
     private BotaniaCompat() {
@@ -30,31 +34,32 @@ public final class BotaniaCompat {
 
         @Override
         protected long getStored() {
-            return receiver instanceof ManaPool pool ? pool.getCurrentMana() : 0;
+            return canExtractAny() ? ((ManaPool) receiver).getCurrentMana() : 0;
         }
 
         @Override
         protected boolean canExtractAny() {
-            return receiver instanceof ManaPool;
+            return receiver instanceof ManaPool && !(receiver instanceof NetworkManaPool);
         }
 
         @Override
         protected int insertAmount(int amount, boolean simulate) {
-            if (!(receiver instanceof ManaPool pool)) {
+            if (receiver instanceof NetworkManaPool || !(receiver instanceof ManaPool) && !BotaniaMod.isActive()) {
                 return 0;
             }
-            var accepted = Math.max(0, Math.min(amount, pool.getMaxMana() - pool.getCurrentMana()));
+            var accepted = Math.max(0, Math.min(amount, ManaSpace.of(receiver)));
             if (accepted > 0 && !simulate) {
-                pool.receiveMana(accepted);
+                receiver.receiveMana(accepted);
             }
             return accepted;
         }
 
         @Override
         protected int extractAmount(int amount, boolean simulate) {
-            if (!(receiver instanceof ManaPool pool)) {
+            if (!canExtractAny()) {
                 return 0;
             }
+            var pool = (ManaPool) receiver;
             var extracted = Math.max(0, Math.min(amount, pool.getCurrentMana()));
             if (extracted > 0 && !simulate) {
                 pool.receiveMana(-extracted);

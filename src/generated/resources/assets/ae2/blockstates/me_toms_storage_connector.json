@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ae2:block/me_toms_storage_connector"
+    }
+  }
+}

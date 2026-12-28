@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "ae2:block/astral/astral_fluix_cluster/astral_fluix_cluster_0"
+    },
+    "stage=1": {
+      "model": "ae2:block/astral/astral_fluix_cluster/astral_fluix_cluster_1"
+    },
+    "stage=2": {
+      "model": "ae2:block/astral/astral_fluix_cluster/astral_fluix_cluster_2"
+    },
+    "stage=3": {
+      "model": "ae2:block/astral/astral_fluix_cluster/astral_fluix_cluster_3"
+    },
+    "stage=4": {
+      "model": "ae2:block/astral/astral_fluix_cluster/astral_fluix_cluster_4"
+    }
+  }
+}

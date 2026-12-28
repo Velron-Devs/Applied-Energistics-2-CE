@@ -1,0 +1,52 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "pentacles/anima_afrit"
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.smelting_tool.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:iron_shovel"
+  },
+  "name": "book.ae2.dictionary_of_spirits.ae2.smelting_tool.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "minecraft:iron_shovel"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.smelting_tool.page0.text",
+      "title": ""
+    },
+    {
+      "type": "occultism:ritual_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:ritual/infuse_smelting_tool",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/reaping_blade",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 26,
+  "x": 3,
+  "y": 4
+}

@@ -1,0 +1,33 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "ae2:block/summoner"
+      }
+    },
+    {
+      "when": {
+        "ascension": "djinni"
+      },
+      "apply": {
+        "model": "ae2:block/ascension_djinni"
+      }
+    },
+    {
+      "when": {
+        "ascension": "afrit"
+      },
+      "apply": {
+        "model": "ae2:block/ascension_afrit"
+      }
+    },
+    {
+      "when": {
+        "ascension": "marid"
+      },
+      "apply": {
+        "model": "ae2:block/ascension_marid"
+      }
+    }
+  ]
+}

@@ -39,5 +39,9 @@ public class FluidTagsProvider extends net.minecraft.data.tags.FluidTagsProvider
     protected void addTags(HolderLookup.Provider registries) {
         // Provide an empty fluid blacklist
         tag(AETags.ANNIHILATION_PLANE_FLUID_BLACKLIST);
+
+        tag(net.neoforged.neoforge.common.Tags.Fluids.EXPERIENCE)
+                .add(appeng.core.definitions.spawner.SpawnerModule.EXPERIENCE.get(),
+                        appeng.core.definitions.spawner.SpawnerModule.EXPERIENCE_FLOWING.get());
     }
 }

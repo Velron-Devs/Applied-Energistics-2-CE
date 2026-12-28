@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astralsorcery"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appliedas"
+      }
+    }
+  ],
+  "type": "astralsorcery:focal_transmutation",
+  "color": -8599297,
+  "duration": 400,
+  "input_display_stacks": [
+    {
+      "item": "ae2:mysterious_cube"
+    },
+    {
+      "item": "ae2:not_so_mysterious_cube"
+    }
+  ],
+  "input_predicates": [
+    {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "ae2:mysterious_cube",
+        "ae2:not_so_mysterious_cube"
+      ]
+    }
+  ],
+  "output_states": [
+    {
+      "data": {
+        "Name": "ae2:starlight_mysterious_cube"
+      },
+      "weight": 1
+    }
+  ],
+  "requires_focused_starlight": false
+}

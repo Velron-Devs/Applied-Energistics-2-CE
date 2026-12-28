@@ -113,3 +113,16 @@ con Mayús + rueda del ratón mientras la sostiene. Se pueden añadir más del m
 
 Con la reposición activada en los ajustes de la terminal, o con su tecla, los montones que gaste se rellenan desde la
 red.
+
+# Tarjeta de alimentación
+
+<ItemImage id="feeding_card" scale="4" />
+
+Tarjeta de mejora para las terminales inalámbricas. Cuando usted tiene hambre, saca comida de su red y lo alimenta. Nunca
+usa comida con efectos.
+
+<RecipeFor id="feeding_card" />
+
+## Color y nombre
+
+Puedes combinar una terminal inalámbrica con tintes para colorear su pantalla y la punta de la antena. Los colores se mezclan como en la armadura de cuero, un caldero con agua los quita y el fondo de la ventana toma un tono más claro. En sus ajustes hay un cuadro para renombrarla sin yunque. Una terminal que ha sido teñida con los 16 colores puede ser arcoíris si se llama jeb_.

@@ -32,6 +32,7 @@ public final class AERecipeTypes {
             "crafting_unit_transform");
     public static final RecipeType<StorageCellDisassemblyRecipe> CELL_DISASSEMBLY = register(
             "storage_cell_disassembly");
+    public static final RecipeType<appeng.recipes.condenser.CondenserRecipe> CONDENSER = register("condenser");
 
     private static <T extends Recipe<?>> RecipeType<T> register(String id) {
         RecipeType<T> type = RecipeType.simple(AppEng.makeId(id));

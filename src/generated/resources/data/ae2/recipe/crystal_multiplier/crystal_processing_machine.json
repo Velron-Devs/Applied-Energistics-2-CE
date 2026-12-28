@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "X": {
+      "item": "ae2:certus_quartz_crystal"
+    }
+  },
+  "pattern": [
+    "IRI",
+    "RXR",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:crystal_processing_machine"
+  }
+}

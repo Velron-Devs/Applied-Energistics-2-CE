@@ -1,0 +1,52 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "pentacles/anima_afrit"
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.reaping_blade.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:iron_sword"
+  },
+  "name": "book.ae2.dictionary_of_spirits.ae2.reaping_blade.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "minecraft:iron_sword"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.reaping_blade.page0.text",
+      "title": ""
+    },
+    {
+      "type": "occultism:ritual_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:ritual/infuse_reaping_blade",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/anima_afrit_link",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 25,
+  "x": 3,
+  "y": 2
+}

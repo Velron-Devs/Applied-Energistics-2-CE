@@ -2,7 +2,7 @@
   "$schema": "../schema.json",
   "includes": ["../common/common.json"],
   "generatedBackground": {
-    "width": 200,
+    "width": 400,
     "height": 232
   },
   "text": {
@@ -18,7 +18,7 @@
     "search_settings_title": {
       "position": {
         "left": 8,
-        "top": 126
+        "top": 119
       },
       "text": {
         "translate": "gui.ae2.SearchSettingsTitle"
@@ -27,65 +27,95 @@
   },
   "widgets": {
     "back": {
-      "left": 176,
+      "left": 376,
       "top": -5,
       "width": 20,
       "height": 20
     },
+    "restockBlankPatternsCheckbox": {
+      "left": 240,
+      "top": 25,
+      "width": 154
+    },
+    "returnPatternButtonCheckbox": {
+      "left": 240,
+      "top": 57,
+      "width": 154
+    },
+    "feedingCheckbox": {
+      "left": 240,
+      "top": 89,
+      "width": 154
+    },
+    "patternUploadButtonCheckbox": {
+      "left": 240,
+      "top": 121,
+      "width": 154
+    },
+    "patternUploadAutoCheckbox": {
+      "left": 240,
+      "top": 153,
+      "width": 154
+    },
+    "storageWarningsCheckbox": {
+      "left": 240,
+      "top": 185,
+      "width": 154
+    },
     "darkModeCheckbox": {
       "left": 10,
-      "top": 25,
-      "width": 180
+      "top": 22,
+      "width": 226
     },
     "pinAutoCraftedItemsCheckbox": {
       "left": 10,
-      "top": 41,
-      "width": 180
+      "top": 36,
+      "width": 226
     },
     "notifyForFinishedCraftingJobsCheckbox": {
       "left": 10,
-      "top": 66,
-      "width": 180
+      "top": 57,
+      "width": 226
     },
     "clearGridOnCloseCheckbox": {
       "left": 10,
-      "top": 98,
-      "width": 180
+      "top": 87,
+      "width": 226
     },
     "useInternalSearchRadio": {
       "left": 10,
-      "top": 140,
-      "width": 75
+      "top": 132,
+      "width": 100
     },
     "useExternalSearchRadio": {
-      "left": 95,
-      "top": 140,
-      "width": 75
+      "left": 120,
+      "top": 132,
+      "width": 100
     },
     "searchTooltipsCheckbox": {
       "left": 10,
-      "top": 160,
-      "width": 150
+      "top": 150,
+      "width": 226
     },
     "rememberCheckbox": {
       "left": 10,
-      "top": 176,
-      "width": 150
+      "top": 168,
+      "width": 226
     },
     "autoFocusCheckbox": {
       "left": 10,
-      "top": 192,
-      "width": 150
+      "top": 186,
+      "width": 226
     },
     "syncWithExternalCheckbox": {
       "left": 10,
-      "top": 208,
-      "width": 150
+      "top": 204,
+      "width": 226
     },
     "clearExternalCheckbox": {
       "left": 10,
-      "top": 176,
-      "width": 150
+      "top": 150,
+      "width": 226
     }
   }
 }

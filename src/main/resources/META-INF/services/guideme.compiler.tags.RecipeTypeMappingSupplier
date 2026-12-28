@@ -1,1 +1,4 @@
 appeng.client.guidebook.RecipeTypeContributions
+appeng.api.integrations.occultism.guide.RitualRecipeGuide
+
+appeng.api.integrations.astralsorcery.guide.AstralGuideRecipes

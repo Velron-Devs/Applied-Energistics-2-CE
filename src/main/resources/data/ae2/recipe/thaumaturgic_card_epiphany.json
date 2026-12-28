@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MSM",
+    "EBE",
+    " C "
+  ],
+  "key": {
+    "B": [
+      {
+        "item": "occultism:celestial_chalice"
+      },
+      {
+        "item": "occultism:eldritch_chalice"
+      }
+    ],
+    "C": {
+      "item": "ae2:thaumaturgic_card_celerity"
+    },
+    "S": {
+      "item": "ae2:singularity"
+    },
+    "M": {
+      "item": "occultism:marid_essence"
+    },
+    "E": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "result": {
+    "id": "ae2:thaumaturgic_card_epiphany",
+    "count": 1
+  }
+}

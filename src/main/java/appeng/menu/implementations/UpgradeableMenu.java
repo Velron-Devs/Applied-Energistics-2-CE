@@ -57,6 +57,11 @@ public abstract class UpgradeableMenu<T extends IUpgradeableObject> extends AEBa
 
     private final ToolboxMenu toolbox;
 
+    @GuiSync(900)
+    public int soulStatus = -1;
+    @GuiSync(901)
+    public int soulMultiplier = 1;
+
     public UpgradeableMenu(MenuType<?> menuType, int id, Inventory ip, T host) {
         super(menuType, id, ip, host);
         this.host = host;
@@ -75,6 +80,16 @@ public abstract class UpgradeableMenu<T extends IUpgradeableObject> extends AEBa
         this.setupConfig();
 
         this.createPlayerInventorySlots(ip);
+
+        registerClientAction(appeng.menu.soul.SoulMenus.ACTION, Integer.class, this::setSoulMultiplier);
+    }
+
+    public void setSoulMultiplier(int multiplier) {
+        if (isClientSide()) {
+            sendClientAction(appeng.menu.soul.SoulMenus.ACTION, multiplier);
+        } else {
+            appeng.menu.soul.SoulMenus.setMultiplier(getHost(), multiplier);
+        }
     }
 
     /**
@@ -117,6 +132,11 @@ public abstract class UpgradeableMenu<T extends IUpgradeableObject> extends AEBa
     public void broadcastChanges() {
         if (isServerSide() && getHost() instanceof IConfigurableObject configurableObject) {
             this.loadSettingsFromHost(configurableObject.getConfigManager());
+        }
+
+        if (isServerSide()) {
+            soulStatus = appeng.menu.soul.SoulMenus.status(getHost());
+            soulMultiplier = appeng.menu.soul.SoulMenus.multiplier(getHost());
         }
 
         toolbox.tick();

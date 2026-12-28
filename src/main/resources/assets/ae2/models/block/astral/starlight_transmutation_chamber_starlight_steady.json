@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/astral/starlight_transmutation_chamber_starlight",
+  "textures": {
+    "glow": "ae2:block/astral/starlight_transmutation_chamber_glow_tint_steady"
+  }
+}

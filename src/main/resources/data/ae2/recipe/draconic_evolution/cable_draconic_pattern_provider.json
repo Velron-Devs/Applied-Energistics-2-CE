@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:draconic_pattern_provider"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:cable_draconic_pattern_provider"
+  }
+}

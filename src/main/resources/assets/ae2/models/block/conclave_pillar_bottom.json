@@ -1,0 +1,486 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "ae2:block/conclave_pillar_plinth",
+    "shaft": "ae2:block/conclave_pillar_shaft",
+    "shaft_glow": "ae2:block/conclave_pillar_shaft_glow",
+    "plinth": "ae2:block/conclave_pillar_plinth",
+    "plinth_glow": "ae2:block/conclave_pillar_plinth_glow",
+    "end": "ae2:block/conclave_pillar_top",
+    "brass": "ae2:block/conclave_pillar_brass"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        2.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#plinth"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#plinth"
+        },
+        "east": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#plinth"
+        },
+        "west": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#plinth"
+        }
+      }
+    },
+    {
+      "from": [
+        0.99,
+        -0.01,
+        0.99
+      ],
+      "to": [
+        15.01,
+        2.01,
+        15.01
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#plinth_glow"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#plinth_glow"
+        },
+        "east": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#plinth_glow"
+        },
+        "west": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#plinth_glow"
+        }
+      },
+      "light_emission": 10
+    },
+    {
+      "from": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        2.0,
+        15.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#end"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#end"
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "to": [
+        14.0,
+        3.5,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12.5,
+            14,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            2,
+            12.5,
+            14,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            3,
+            12.5,
+            13,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            3,
+            12.5,
+            13,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        2.0,
+        2.0
+      ],
+      "to": [
+        13.0,
+        3.5,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            12.5,
+            13,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            3,
+            12.5,
+            13,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            2,
+            12.5,
+            14,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            2,
+            12.5,
+            14,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            3,
+            2,
+            13,
+            14
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            3,
+            2,
+            13,
+            14
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        3.5,
+        4.0
+      ],
+      "to": [
+        13.0,
+        16.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            12.5
+          ],
+          "texture": "#shaft"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            12.5
+          ],
+          "texture": "#shaft"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            12,
+            12.5
+          ],
+          "texture": "#shaft"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            12,
+            12.5
+          ],
+          "texture": "#shaft"
+        }
+      }
+    },
+    {
+      "from": [
+        2.99,
+        3.49,
+        3.99
+      ],
+      "to": [
+        13.01,
+        16.01,
+        12.01
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            12.5
+          ],
+          "texture": "#shaft_glow"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            12.5
+          ],
+          "texture": "#shaft_glow"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            12,
+            12.5
+          ],
+          "texture": "#shaft_glow"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            12,
+            12.5
+          ],
+          "texture": "#shaft_glow"
+        }
+      },
+      "light_emission": 12
+    },
+    {
+      "from": [
+        4.0,
+        3.5,
+        3.0
+      ],
+      "to": [
+        12.0,
+        16.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            12.5
+          ],
+          "texture": "#shaft"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            12.5
+          ],
+          "texture": "#shaft"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            13,
+            12.5
+          ],
+          "texture": "#shaft"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            13,
+            12.5
+          ],
+          "texture": "#shaft"
+        }
+      }
+    },
+    {
+      "from": [
+        3.99,
+        3.49,
+        2.99
+      ],
+      "to": [
+        12.01,
+        16.01,
+        13.01
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            12.5
+          ],
+          "texture": "#shaft_glow"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            12.5
+          ],
+          "texture": "#shaft_glow"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            13,
+            12.5
+          ],
+          "texture": "#shaft_glow"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            13,
+            12.5
+          ],
+          "texture": "#shaft_glow"
+        }
+      },
+      "light_emission": 12
+    }
+  ]
+}

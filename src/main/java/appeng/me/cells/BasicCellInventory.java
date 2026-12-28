@@ -364,6 +364,17 @@ public class BasicCellInventory implements StorageCell {
                 && this.storedItemCount < Long.MAX_VALUE;
     }
 
+    public AEKeyType getKeyType() {
+        return this.keyType;
+    }
+
+    /**
+     * @return True for typeless cells without a configured type limit.
+     */
+    public boolean hasUnlimitedTypes() {
+        return this.maxItemTypes == BasicStorageCell.UNLIMITED_TYPES;
+    }
+
     public long getTotalBytes() {
         return this.cellType.getBytesLong(this.i);
     }
@@ -457,7 +468,7 @@ public class BasicCellInventory implements StorageCell {
             return 0;
         }
 
-        if (this.cellType.isBlackListed(this.i, what)) {
+        if (what.isHazardous() || this.cellType.isBlackListed(this.i, what)) {
             return 0;
         }
 

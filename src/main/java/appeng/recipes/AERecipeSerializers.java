@@ -41,6 +41,7 @@ public final class AERecipeSerializers {
         register("crafting_unit_transform", CraftingUnitTransformRecipeSerializer.INSTANCE);
         register("storage_cell_disassembly", StorageCellDisassemblyRecipeSerializer.INSTANCE);
         register("universal_wireless_terminal", UniversalTerminalRecipe.SERIALIZER);
+        register("condenser", appeng.recipes.condenser.CondenserRecipeSerializer.INSTANCE);
     }
 
     private static void register(String id, RecipeSerializer<?> serializer) {

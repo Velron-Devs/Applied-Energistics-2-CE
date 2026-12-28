@@ -92,6 +92,8 @@ public class BlockDropProvider extends BlockLootSubProvider {
         return BuiltInRegistries.BLOCK
                 .stream()
                 .filter(entry -> entry.getLootTable().location().getNamespace().equals(AppEng.MOD_ID))
+                // Conditional loot tables, written by their own provider
+                .filter(entry -> !(entry instanceof appeng.block.OptionalBlock))
                 .toList();
     }
 

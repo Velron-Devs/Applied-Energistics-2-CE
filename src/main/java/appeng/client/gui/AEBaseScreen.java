@@ -47,6 +47,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
@@ -95,7 +96,9 @@ import appeng.core.localization.Tooltips;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.InventoryActionPacket;
 import appeng.core.network.serverbound.SwapSlotsPacket;
+import appeng.init.client.color.TerminalColorClient;
 import appeng.helpers.InventoryAction;
+import appeng.helpers.WirelessTerminalMenuHost;
 import appeng.items.tools.GuideItem;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.SlotSemantic;
@@ -276,6 +279,10 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     @MustBeInvokedByOverriders
     protected void updateBeforeRender() {
         helpButton.setVisibility(getHelpTopic() != null);
+        // Wireless terminals can be renamed while open
+        if (!(this instanceof AESubScreen) && menu.getTarget() instanceof WirelessTerminalMenuHost<?> wireless) {
+            setTextContent(TEXT_ID_DIALOG_TITLE, wireless.getItemStack().get(DataComponents.CUSTOM_NAME));
+        }
     }
 
     @Override
@@ -581,7 +588,11 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     protected final void renderBg(GuiGraphics guiGraphics, float f, int x,
             int y) {
 
+        var tinted = TerminalColorClient.startTint(menu);
         this.drawBG(guiGraphics, leftPos, topPos, x, y, f);
+        if (tinted) {
+            TerminalColorClient.endTint(guiGraphics);
+        }
 
         widgets.drawBackgroundLayer(guiGraphics, getBounds(true), new Point(x - leftPos, y - topPos));
 

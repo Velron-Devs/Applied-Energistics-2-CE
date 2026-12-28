@@ -37,6 +37,10 @@ public class JadeModule implements IWailaPlugin {
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
+        if (appeng.api.integrations.mekanism.MekanismSupport.isModLoaded()) {
+            hideChemicalTanks(registration);
+        }
+
         TooltipProviders.loadClient(new ClientRegistration() {
             @Override
             public <T extends BlockEntity> void addBlockEntityBody(Class<T> blockEntityClass,
@@ -69,6 +73,20 @@ public class JadeModule implements IWailaPlugin {
                     int priority) {
                 var adapter = new ModNameProviderAdapter<>(id, provider, blockEntityClass);
                 registration.registerBlockComponent(adapter, blockClass);
+            }
+        });
+    }
+
+    // Mekanism lists the chemical tanks of interfaces and pattern providers, which already show them as their slots
+    private static void hideChemicalTanks(IWailaClientRegistration registration) {
+        var chemicalLines = ResourceLocation.fromNamespaceAndPath(
+                appeng.api.integrations.mekanism.MekanismSupport.MOD_ID, "chemical");
+        registration.addTooltipCollectedCallback((box, accessor) -> {
+            if (accessor instanceof snownee.jade.api.BlockAccessor block
+                    && appeng.api.AECapabilities.GENERIC_INTERNAL_INV.getCapability(block.getLevel(),
+                            block.getPosition(), block.getBlockState(), block.getBlockEntity(),
+                            block.getSide()) != null) {
+                box.getTooltip().remove(chemicalLines);
             }
         });
     }

@@ -1,0 +1,226 @@
+{
+  "variants": {
+    "facing=east,sign=0": {
+      "model": "occultism:block/chalk_glyph/0"
+    },
+    "facing=east,sign=1": {
+      "model": "ae2:block/chalk_glyph_anima/1",
+      "y": 270
+    },
+    "facing=east,sign=10": {
+      "model": "ae2:block/chalk_glyph_anima/10",
+      "y": 270
+    },
+    "facing=east,sign=11": {
+      "model": "ae2:block/chalk_glyph_anima/11",
+      "y": 270
+    },
+    "facing=east,sign=12": {
+      "model": "ae2:block/chalk_glyph_anima/12",
+      "y": 270
+    },
+    "facing=east,sign=13": {
+      "model": "ae2:block/chalk_glyph_anima/13",
+      "y": 270
+    },
+    "facing=east,sign=14": {
+      "model": "ae2:block/chalk_glyph_anima/14",
+      "y": 270
+    },
+    "facing=east,sign=2": {
+      "model": "ae2:block/chalk_glyph_anima/2",
+      "y": 270
+    },
+    "facing=east,sign=3": {
+      "model": "ae2:block/chalk_glyph_anima/3",
+      "y": 270
+    },
+    "facing=east,sign=4": {
+      "model": "ae2:block/chalk_glyph_anima/4",
+      "y": 270
+    },
+    "facing=east,sign=5": {
+      "model": "ae2:block/chalk_glyph_anima/5",
+      "y": 270
+    },
+    "facing=east,sign=6": {
+      "model": "ae2:block/chalk_glyph_anima/6",
+      "y": 270
+    },
+    "facing=east,sign=7": {
+      "model": "ae2:block/chalk_glyph_anima/7",
+      "y": 270
+    },
+    "facing=east,sign=8": {
+      "model": "ae2:block/chalk_glyph_anima/8",
+      "y": 270
+    },
+    "facing=east,sign=9": {
+      "model": "ae2:block/chalk_glyph_anima/9",
+      "y": 270
+    },
+    "facing=north,sign=0": {
+      "model": "occultism:block/chalk_glyph/0"
+    },
+    "facing=north,sign=1": {
+      "model": "ae2:block/chalk_glyph_anima/1",
+      "y": 180
+    },
+    "facing=north,sign=10": {
+      "model": "ae2:block/chalk_glyph_anima/10",
+      "y": 180
+    },
+    "facing=north,sign=11": {
+      "model": "ae2:block/chalk_glyph_anima/11",
+      "y": 180
+    },
+    "facing=north,sign=12": {
+      "model": "ae2:block/chalk_glyph_anima/12",
+      "y": 180
+    },
+    "facing=north,sign=13": {
+      "model": "ae2:block/chalk_glyph_anima/13",
+      "y": 180
+    },
+    "facing=north,sign=14": {
+      "model": "ae2:block/chalk_glyph_anima/14",
+      "y": 180
+    },
+    "facing=north,sign=2": {
+      "model": "ae2:block/chalk_glyph_anima/2",
+      "y": 180
+    },
+    "facing=north,sign=3": {
+      "model": "ae2:block/chalk_glyph_anima/3",
+      "y": 180
+    },
+    "facing=north,sign=4": {
+      "model": "ae2:block/chalk_glyph_anima/4",
+      "y": 180
+    },
+    "facing=north,sign=5": {
+      "model": "ae2:block/chalk_glyph_anima/5",
+      "y": 180
+    },
+    "facing=north,sign=6": {
+      "model": "ae2:block/chalk_glyph_anima/6",
+      "y": 180
+    },
+    "facing=north,sign=7": {
+      "model": "ae2:block/chalk_glyph_anima/7",
+      "y": 180
+    },
+    "facing=north,sign=8": {
+      "model": "ae2:block/chalk_glyph_anima/8",
+      "y": 180
+    },
+    "facing=north,sign=9": {
+      "model": "ae2:block/chalk_glyph_anima/9",
+      "y": 180
+    },
+    "facing=south,sign=0": {
+      "model": "occultism:block/chalk_glyph/0"
+    },
+    "facing=south,sign=1": {
+      "model": "ae2:block/chalk_glyph_anima/1"
+    },
+    "facing=south,sign=10": {
+      "model": "ae2:block/chalk_glyph_anima/10"
+    },
+    "facing=south,sign=11": {
+      "model": "ae2:block/chalk_glyph_anima/11"
+    },
+    "facing=south,sign=12": {
+      "model": "ae2:block/chalk_glyph_anima/12"
+    },
+    "facing=south,sign=13": {
+      "model": "ae2:block/chalk_glyph_anima/13"
+    },
+    "facing=south,sign=14": {
+      "model": "ae2:block/chalk_glyph_anima/14"
+    },
+    "facing=south,sign=2": {
+      "model": "ae2:block/chalk_glyph_anima/2"
+    },
+    "facing=south,sign=3": {
+      "model": "ae2:block/chalk_glyph_anima/3"
+    },
+    "facing=south,sign=4": {
+      "model": "ae2:block/chalk_glyph_anima/4"
+    },
+    "facing=south,sign=5": {
+      "model": "ae2:block/chalk_glyph_anima/5"
+    },
+    "facing=south,sign=6": {
+      "model": "ae2:block/chalk_glyph_anima/6"
+    },
+    "facing=south,sign=7": {
+      "model": "ae2:block/chalk_glyph_anima/7"
+    },
+    "facing=south,sign=8": {
+      "model": "ae2:block/chalk_glyph_anima/8"
+    },
+    "facing=south,sign=9": {
+      "model": "ae2:block/chalk_glyph_anima/9"
+    },
+    "facing=west,sign=0": {
+      "model": "occultism:block/chalk_glyph/0"
+    },
+    "facing=west,sign=1": {
+      "model": "ae2:block/chalk_glyph_anima/1",
+      "y": 90
+    },
+    "facing=west,sign=10": {
+      "model": "ae2:block/chalk_glyph_anima/10",
+      "y": 90
+    },
+    "facing=west,sign=11": {
+      "model": "ae2:block/chalk_glyph_anima/11",
+      "y": 90
+    },
+    "facing=west,sign=12": {
+      "model": "ae2:block/chalk_glyph_anima/12",
+      "y": 90
+    },
+    "facing=west,sign=13": {
+      "model": "ae2:block/chalk_glyph_anima/13",
+      "y": 90
+    },
+    "facing=west,sign=14": {
+      "model": "ae2:block/chalk_glyph_anima/14",
+      "y": 90
+    },
+    "facing=west,sign=2": {
+      "model": "ae2:block/chalk_glyph_anima/2",
+      "y": 90
+    },
+    "facing=west,sign=3": {
+      "model": "ae2:block/chalk_glyph_anima/3",
+      "y": 90
+    },
+    "facing=west,sign=4": {
+      "model": "ae2:block/chalk_glyph_anima/4",
+      "y": 90
+    },
+    "facing=west,sign=5": {
+      "model": "ae2:block/chalk_glyph_anima/5",
+      "y": 90
+    },
+    "facing=west,sign=6": {
+      "model": "ae2:block/chalk_glyph_anima/6",
+      "y": 90
+    },
+    "facing=west,sign=7": {
+      "model": "ae2:block/chalk_glyph_anima/7",
+      "y": 90
+    },
+    "facing=west,sign=8": {
+      "model": "ae2:block/chalk_glyph_anima/8",
+      "y": 90
+    },
+    "facing=west,sign=9": {
+      "model": "ae2:block/chalk_glyph_anima/9",
+      "y": 90
+    }
+  }
+}

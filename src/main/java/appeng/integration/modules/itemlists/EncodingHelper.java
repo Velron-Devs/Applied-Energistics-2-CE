@@ -18,8 +18,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import appeng.api.integrations.extendedcrafting.CompressorPatternInputs;
+import appeng.api.integrations.reavaritia.NeutronCompressorPatternInputs;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
@@ -47,6 +50,22 @@ public final class EncodingHelper {
 
     private static Boolean isUndamaged(GridInventoryEntry entry) {
         return !(entry.getWhat() instanceof AEItemKey itemKey) || !itemKey.isDamaged();
+    }
+
+    /**
+     * The inputs of a compressor of another mod, whose recipe viewer pages do not show what a pattern needs.
+     *
+     * @return the inputs to encode, or null to use the ones shown by the viewer
+     */
+    @Nullable
+    public static List<List<GenericStack>> compressorInputs(@Nullable Object recipe) {
+        if (ModList.get().isLoaded("extendedcrafting")) {
+            var inputs = CompressorPatternInputs.of(recipe);
+            if (inputs != null) {
+                return inputs;
+            }
+        }
+        return ModList.get().isLoaded("avaritia") ? NeutronCompressorPatternInputs.of(recipe) : null;
     }
 
     public static void encodeProcessingRecipe(PatternEncodingTermMenu menu, List<List<GenericStack>> genericIngredients,

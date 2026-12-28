@@ -1,0 +1,8 @@
+{
+  "credit": "tools/gen_spirit_machines.py",
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "ae2:block/spirit_quartz_cluster"
+  }
+}

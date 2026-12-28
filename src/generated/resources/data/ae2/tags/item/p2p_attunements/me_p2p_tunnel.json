@@ -4,6 +4,12 @@
     "#ae2:covered_dense_cable",
     "#ae2:glass_cable",
     "#ae2:smart_cable",
-    "#ae2:smart_dense_cable"
+    "#ae2:smart_dense_cable",
+    "#ae2:super_dense_cable",
+    "#ae2:hyper_dense_cable",
+    "#ae2:ultra_dense_cable",
+    "#ae2:super_smart_cable",
+    "#ae2:hyper_smart_cable",
+    "#ae2:ultra_smart_cable"
   ]
 }

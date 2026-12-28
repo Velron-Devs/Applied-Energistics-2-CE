@@ -132,6 +132,19 @@ public final class InitUpgrades {
             Upgrades.add(AEItems.ENERGY_CARD, portableFluidCell, 2, portableCellGroup);
         }
 
+        for (var chemical : appeng.core.definitions.ChemicalCells.cells()) {
+            for (var cell : List.of(chemical.cell(), chemical.typelessCell())) {
+                Upgrades.add(AEItems.INVERTER_CARD, cell, 1, storageCellGroup);
+                Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, cell, 1, storageCellGroup);
+                Upgrades.add(AEItems.VOID_CARD, cell, 1, storageCellGroup);
+            }
+            var portableCell = chemical.portableCell();
+            Upgrades.add(AEItems.INVERTER_CARD, portableCell, 1, portableCellGroup);
+            Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, portableCell, 1, portableCellGroup);
+            Upgrades.add(AEItems.VOID_CARD, portableCell, 1, portableCellGroup);
+            Upgrades.add(AEItems.ENERGY_CARD, portableCell, 2, portableCellGroup);
+        }
+
         // Wireless Terminals
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_CRAFTING_TERMINAL, 2, wirelessTerminalGroup);
@@ -141,7 +154,7 @@ public final class InitUpgrades {
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_DRIVE_TERMINAL, 2, wirelessTerminalGroup);
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_UNIVERSAL_TERMINAL, 4, wirelessTerminalGroup);
         for (var card : List.of(AEItems.QUANTUM_BRIDGE_CARD, AEItems.MAGNET_CARD, AEItems.IMPORT_CARD,
-                AEItems.EXPORT_CARD)) {
+                AEItems.EXPORT_CARD, AEItems.FEEDING_CARD)) {
             for (var terminal : List.of(AEItems.WIRELESS_TERMINAL, AEItems.WIRELESS_CRAFTING_TERMINAL,
                     AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL,
                     AEItems.WIRELESS_FILTER_TERMINAL, AEItems.WIRELESS_DRIVE_TERMINAL,

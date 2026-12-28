@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "type": "occultism:ritual",
+  "activation_item": {
+    "item": "occultism:book_of_binding_bound_afrit"
+  },
+  "duration": 90,
+  "ingredients": [
+    {
+      "item": "ae2:anima_processor"
+    },
+    {
+      "item": "ae2:anima_processor"
+    },
+    {
+      "item": "occultism:iesnium_ingot"
+    },
+    {
+      "item": "occultism:iesnium_ingot"
+    },
+    {
+      "item": "occultism:afrit_essence"
+    },
+    {
+      "item": "ae2:spirit_quartz"
+    },
+    {
+      "item": "ae2:spirit_quartz"
+    }
+  ],
+  "pentacle_id": "ae2:anima_afrit",
+  "result": {
+    "count": 1,
+    "id": "ae2:ascension_seal_afrit"
+  },
+  "ritual_dummy": {
+    "count": 1,
+    "id": "occultism:ritual_dummy/custom_ritual_craft"
+  },
+  "ritual_type": "occultism:craft",
+  "entity_to_sacrifice": {
+    "display_name": "ritual.ae2.sacrifice.anima_donors",
+    "tag": "ae2:anima_donors"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "occultism:item/otherstone_tablet_occultae_vazio",
+    "layer1": "ae2:item/ascension_seal_djinni_overlay"
+  }
+}

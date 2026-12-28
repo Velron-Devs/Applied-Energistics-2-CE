@@ -57,6 +57,7 @@ import appeng.client.gui.me.items.PatternEncodingTermScreen;
 import appeng.core.definitions.AEItems;
 import appeng.crafting.pattern.AECraftingPattern;
 import appeng.crafting.pattern.AEProcessingPattern;
+import appeng.crafting.pattern.PatternFaces;
 import appeng.crafting.pattern.PatternInputTags;
 import appeng.helpers.IPatternTerminalMenuHost;
 import appeng.menu.SlotSemantics;
@@ -89,6 +90,15 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
     private static final String ACTION_SET_STONECUTTING_RECIPE_ID = "setStonecuttingRecipeId";
     private static final String ACTION_CYCLE_PROCESSING_OUTPUT = "cycleProcessingOutput";
     private static final String ACTION_SET_INPUT_TAG = "setInputTag";
+    private static final String ACTION_SET_FACES_ENABLED = "setFacesEnabled";
+    private static final String ACTION_SET_INPUT_FACE = "setInputFace";
+    private static final String ACTION_RETURN_PATTERN = "returnPattern";
+    private static final String ACTION_SET_BLANK_RESTOCK = "setBlankRestock";
+    private static final String ACTION_REQUEST_PROVIDERS = "requestPatternProviders";
+    private static final String ACTION_UPLOAD_PATTERN = "uploadPattern";
+    private static final String ACTION_AUTO_UPLOAD_PATTERN = "autoUploadPattern";
+    private final appeng.helpers.upload.PatternUpload patternUpload = new appeng.helpers.upload.PatternUpload();
+    private boolean restockBlanks = true;
 
     public static final MenuType<PatternEncodingTermMenu> TYPE = MenuTypeBuilder
             .create(PatternEncodingTermMenu::new, IPatternTerminalMenuHost.class)
@@ -129,6 +139,16 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
     @GuiSync(93)
     public String inputTags = "";
     private String parsedTagsSource = "";
+    /**
+     * Whether processing patterns are encoded with the insertion faces of their inputs.
+     */
+    @GuiSync(92)
+    public boolean facesEnabled = false;
+    /**
+     * The faces of the processing inputs, one character per slot: '-' for none, otherwise the face value.
+     */
+    @GuiSync(91)
+    public String inputFaces = "";
     private Map<Integer, ResourceLocation> parsedTags = Map.of();
 
     private final List<RecipeHolder<StonecutterRecipe>> stonecuttingRecipes = new ArrayList<>();
@@ -200,6 +220,11 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
         this.encodedPatternSlot.setStackLimit(1);
 
         registerClientAction(ACTION_ENCODE, this::encode);
+        registerClientAction(ACTION_RETURN_PATTERN, this::returnEncodedPattern);
+        registerClientAction(ACTION_REQUEST_PROVIDERS, this::requestPatternProviders);
+        registerClientAction(ACTION_UPLOAD_PATTERN, Integer.class, this::uploadPattern);
+        registerClientAction(ACTION_AUTO_UPLOAD_PATTERN, Integer.class, this::autoUploadPattern);
+        registerClientAction(ACTION_SET_BLANK_RESTOCK, Boolean.class, this::setRestockBlanks);
         registerClientAction(ACTION_SET_STONECUTTING_RECIPE_ID, ResourceLocation.class,
                 encodingLogic::setStonecuttingRecipeId);
         registerClientAction(ACTION_CLEAR, this::clear);
@@ -208,6 +233,8 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
         registerClientAction(ACTION_SET_FLUID_SUBSTITUTION, Boolean.class, encodingLogic::setFluidSubstitution);
         registerClientAction(ACTION_CYCLE_PROCESSING_OUTPUT, this::cycleProcessingOutput);
         registerClientAction(ACTION_SET_INPUT_TAG, String.class, this::receiveInputTag);
+        registerClientAction(ACTION_SET_FACES_ENABLED, Boolean.class, encodingLogic::setFacesEnabled);
+        registerClientAction(ACTION_SET_INPUT_FACE, String.class, this::receiveInputFace);
 
         updateStonecuttingRecipes();
     }
@@ -321,14 +348,14 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
     }
 
     /**
-     * Refills the blank pattern slot if it is empty by pulling one from the grid storage
+     * Refills the blank pattern slot if it is empty by pulling a stack from the grid storage
      */
     public void refillBlank() {
         if (this.blankPatternSlot.getItem().isEmpty()) {
             long extracted = Objects.requireNonNull(this.getGridNode()).getGrid().getStorageService()
                     .getInventory().extract(
                             AEItemKey.of(AEItems.BLANK_PATTERN),
-                            1,
+                            restockBlanks ? AEItems.BLANK_PATTERN.stack().getMaxStackSize() : 1,
                             Actionable.MODULATE,
                             IActionSource.ofMachine(this.getActionHost()));
 
@@ -337,6 +364,85 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
             } else {
                 this.blankPatternSlot.set(ItemStack.EMPTY);
             }
+        }
+    }
+
+    public void setRestockBlanks(boolean restock) {
+        this.restockBlanks = restock;
+        if (isClientSide()) {
+            sendClientAction(ACTION_SET_BLANK_RESTOCK, restock);
+        }
+    }
+
+    /**
+     * Turns the encoded pattern back into a blank one. It goes into the blank pattern slot, else into the network, else
+     * to the player.
+     */
+    public void returnEncodedPattern() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_RETURN_PATTERN);
+            return;
+        }
+
+        var encoded = this.encodedPatternSlot.getItem();
+        if (!PatternDetailsHelper.isEncodedPattern(encoded)) {
+            return;
+        }
+
+        var blanks = AEItems.BLANK_PATTERN.stack(encoded.getCount());
+        this.encodedPatternSlot.set(ItemStack.EMPTY);
+
+        var inSlot = this.blankPatternSlot.getItem();
+        if (inSlot.isEmpty()) {
+            this.blankPatternSlot.set(blanks);
+            return;
+        }
+        if (AEItems.BLANK_PATTERN.is(inSlot) && inSlot.getCount() + blanks.getCount() <= inSlot.getMaxStackSize()) {
+            this.blankPatternSlot.set(inSlot.copyWithCount(inSlot.getCount() + blanks.getCount()));
+            return;
+        }
+
+        var inserted = Objects.requireNonNull(this.getGridNode()).getGrid().getStorageService().getInventory()
+                .insert(AEItemKey.of(AEItems.BLANK_PATTERN), blanks.getCount(), Actionable.MODULATE,
+                        IActionSource.ofMachine(this.getActionHost()));
+        blanks.shrink((int) inserted);
+        if (!blanks.isEmpty()) {
+            getPlayerInventory().placeItemBackInInventory(blanks);
+        }
+    }
+
+    /**
+     * Asks for the pattern providers the encoded pattern can be uploaded to.
+     */
+    public void requestPatternProviders() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_REQUEST_PROVIDERS);
+        } else {
+            patternUpload.sendProviders(this, (net.minecraft.server.level.ServerPlayer) getPlayer());
+        }
+    }
+
+    /**
+     * Uploads the encoded pattern to a provider of the list last sent to the client.
+     */
+    public void uploadPattern(int provider) {
+        if (isClientSide()) {
+            sendClientAction(ACTION_UPLOAD_PATTERN, provider);
+        } else {
+            patternUpload.upload(this, (net.minecraft.server.level.ServerPlayer) getPlayer(), encodedPatternSlot,
+                    provider, false);
+        }
+    }
+
+    /**
+     * Like {@link #uploadPattern}, but tells the player where the pattern went.
+     */
+    public void autoUploadPattern(int provider) {
+        if (isClientSide()) {
+            sendClientAction(ACTION_AUTO_UPLOAD_PATTERN, provider);
+        } else {
+            patternUpload.upload(this, (net.minecraft.server.level.ServerPlayer) getPlayer(), encodedPatternSlot,
+                    provider, true);
         }
     }
 
@@ -361,6 +467,9 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
         };
         if (pattern != null) {
             PatternInputTags.apply(pattern, getTagsToEncode());
+            if (this.mode == EncodingMode.PROCESSING) {
+                encodingLogic.applyInputFaces(pattern);
+            }
         }
         return pattern;
     }
@@ -479,6 +588,49 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
             if (tag != null) {
                 encodingLogic.setInputTag(slot, tag);
             }
+        }
+    }
+
+    public boolean isFacesEnabled() {
+        return facesEnabled && mode == EncodingMode.PROCESSING;
+    }
+
+    public void setFacesEnabled(boolean enabled) {
+        if (isClientSide()) {
+            sendClientAction(ACTION_SET_FACES_ENABLED, enabled);
+        } else {
+            encodingLogic.setFacesEnabled(enabled);
+        }
+    }
+
+    public int getInputFace(int slot) {
+        if (isServerSide()) {
+            return encodingLogic.getInputFace(slot);
+        }
+        if (slot < 0 || slot >= inputFaces.length() || inputFaces.charAt(slot) == '-') {
+            return PatternFaces.NONE;
+        }
+        return inputFaces.charAt(slot) - '0';
+    }
+
+    public void setInputFace(int slot, int face) {
+        if (isClientSide()) {
+            sendClientAction(ACTION_SET_INPUT_FACE, slot + "=" + face);
+        } else {
+            encodingLogic.setInputFace(slot, face);
+        }
+    }
+
+    // The client is not trusted: the slot and face are validated by the encoding logic
+    private void receiveInputFace(String value) {
+        var separator = value.indexOf('=');
+        if (separator <= 0) {
+            return;
+        }
+        try {
+            encodingLogic.setInputFace(Integer.parseInt(value.substring(0, separator)),
+                    Integer.parseInt(value.substring(separator + 1)));
+        } catch (NumberFormatException ignored) {
         }
     }
 
@@ -623,6 +775,13 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
 
             this.substitute = encodingLogic.isSubstitution();
             this.substituteFluids = encodingLogic.isFluidSubstitution();
+            this.facesEnabled = encodingLogic.isFacesEnabled();
+            var faces = new StringBuilder();
+            for (int slot = 0; slot < encodedInputsInv.size(); slot++) {
+                var face = encodingLogic.getInputFace(slot);
+                faces.append(face == PatternFaces.NONE ? "-" : String.valueOf(face));
+            }
+            this.inputFaces = faces.toString();
             this.stonecuttingRecipeId = encodingLogic.getStonecuttingRecipeId();
             this.inputTags = encodingLogic.getInputTags().entrySet().stream()
                     .map(e -> e.getKey() + "=" + e.getValue())

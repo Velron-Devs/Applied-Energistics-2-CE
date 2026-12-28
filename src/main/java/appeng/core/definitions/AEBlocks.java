@@ -176,6 +176,7 @@ public final class AEBlocks {
 
     public static final BlockDefinition<InscriberBlock> INSCRIBER = block("Inscriber", AEBlockIds.INSCRIBER, () -> new InscriberBlock(metalProps().noOcclusion()));
     public static final BlockDefinition<WirelessAccessPointBlock> WIRELESS_ACCESS_POINT = block("ME Wireless Access Point", AEBlockIds.WIRELESS_ACCESS_POINT, WirelessAccessPointBlock::new);
+    public static final BlockDefinition<appeng.block.networking.WirelessTransceiverBlock> WIRELESS_TRANSCEIVER = block("ME Wireless Transceiver", AEBlockIds.WIRELESS_TRANSCEIVER, appeng.block.networking.WirelessTransceiverBlock::new);
     public static final BlockDefinition<ChargerBlock> CHARGER = block("Charger", AEBlockIds.CHARGER, ChargerBlock::new);
 
     public static final BlockDefinition<TinyTNTBlock> TINY_TNT = block("Tiny TNT", AEBlockIds.TINY_TNT, () -> new TinyTNTBlock(defaultProps(MapColor.FIRE, SoundType.GRAVEL).strength(0).noOcclusion()));
@@ -362,12 +363,12 @@ public final class AEBlocks {
         return definition;
     }
 
-    private static <T extends Block> BlockDefinition<T> block(String englishName, ResourceLocation id,
+    public static <T extends Block> BlockDefinition<T> block(String englishName, ResourceLocation id,
             Supplier<T> blockSupplier) {
         return block(englishName, id, blockSupplier, null);
     }
 
-    private static <T extends Block> BlockDefinition<T> block(
+    public static <T extends Block> BlockDefinition<T> block(
             String englishName,
             ResourceLocation id,
             Supplier<T> blockSupplier,

@@ -36,6 +36,8 @@ import appeng.api.networking.IGrid;
 import appeng.api.networking.crafting.ICraftingPlan;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEKey;
+import appeng.crafting.compacting.PoolCollector;
+import appeng.crafting.compacting.PoolSnapshot;
 
 /**
  * A crafting plan intended to be sent to the client.
@@ -177,12 +179,18 @@ public class CraftingPlanSummary {
 
         var storage = grid.getStorageService().getInventory();
         var crafting = grid.getCraftingService();
+        var pools = job.simulation() ? PoolCollector.collect(storage) : PoolSnapshot.EMPTY;
 
         for (var out : plan.entrySet()) {
             long missingAmount;
             long storedAmount;
             if (job.simulation() && !crafting.canEmitFor(out.getKey())) {
                 storedAmount = storage.extract(out.getKey(), out.getValue().stored, Actionable.SIMULATE, actionSource);
+                // Checking item by item would count a compacting drawer's stock once per tier
+                if (pools.contains(out.getKey())) {
+                    long missing = job.missingItems().get(out.getKey());
+                    storedAmount = Math.min(storedAmount, Math.max(0, out.getValue().stored - missing));
+                }
                 missingAmount = out.getValue().stored - storedAmount;
             } else {
                 storedAmount = out.getValue().stored;

@@ -112,6 +112,12 @@
     "encodePattern": {
       "left": 147,
       "bottom": 145
+    },
+    "patternFacesTab": {
+      "left": 173,
+      "bottom": 90,
+      "width": 22,
+      "height": 22
     }
   }
 }

@@ -30,6 +30,43 @@ The matter condenser can be used as either a trash can or to create <ItemLink id
 Note that in the latter two modes where some resource is produced, the Matter Condenser *can* back up and will
 not accept any further input if both the energy and output item buffers are completely filled up.
 
+## Custom Recipes
+
+Data packs can add other outputs. The button next to the output switches between them, and the `>` button lists all of
+them. A recipe goes into `data/<namespace>/recipe/<name>.json`:
+
+```json
+{
+  "type": "ae2:condenser",
+  "result": {
+    "id": "minecraft:nether_star",
+    "count": 1
+  },
+  "required_power": 131072,
+  "catalyst": [
+    { "item": "minecraft:diamond" },
+    { "tag": "c:storage_blocks/gold" }
+  ]
+}
+```
+
+*   `result`: the item produced, with its count and, if wanted, its components.
+*   `required_power`: how much matter one result takes, counted in items or buckets.
+*   `catalyst` (optional): items or tags, one of which has to be in the top slot. Without it, any storage component big
+    enough to hold `required_power` is needed, as for matter balls.
+
+The same recipe with KubeJS:
+
+```js
+ServerEvents.recipes(event => {
+  event.recipes.ae2.condenser("minecraft:nether_star", 131072, ["minecraft:diamond"])
+})
+```
+
+Matter balls and singularities are the recipes `ae2:condenser/matter_ball` and `ae2:condenser/singularity`, so data
+packs can change or remove them too. As they have no `required_power`, they use the values from the AE2 config.
+The tiers MK1 to MK8 work with every recipe.
+
 ## Recipe
 
 <RecipeFor id="condenser" />

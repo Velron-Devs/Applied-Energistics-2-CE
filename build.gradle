@@ -70,27 +70,93 @@ dependencies {
     compileOnly "mcp.mobius.waila:wthit-api:neo-${project.wthit_version}"
     compileOnly "curse.maven:jade-324717:${project.jade_file_id}"
     compileOnly "mcjty.theoneprobe:theoneprobe:${project.top_version}"
-
-    // ars nouveau (opcional)
     compileOnly("com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${project.ars_nouveau_version}") { transitive = false }
-
-    // botania revived (opcional)
+    compileOnly "curse.maven:re-avaritia-${project.re_avaritia_id}:${project.re_avaritia_file_id}"
+    compileOnly "curse.maven:extended-crafting-${project.extendedcrafting_id}:${project.extendedcrafting_file_id}"
+    compileOnly "curse.maven:cucumber-${project.cucumber_id}:${project.cucumber_file_id}"
     compileOnly "curse.maven:botania-revived-${project.botania_id}:${project.botania_file_id}"
-
-    // modern mekanism
     compileOnly "com.github.Modern-Mods:Modern-Mekanism:${project.modernmekanism_version}"
-    // modern mekanism (CurseForge), solo en ejecucion de desarrollo
-    if (project.runtime_modern_mekanism == "true") {
-        localRuntimeOnly "curse.maven:modern-mekanism-${project.modernmekanism_id}:${project.modernmekanism_file_id}"
+    compileOnly "curse.maven:sophisticated-core-${project.sophisticatedcore_id}:${project.sophisticatedcore_file_id}"
+    // functional storage, ME connector (controllers and ender drawers) and compacting drawers in autocrafting
+    compileOnly "curse.maven:functional-storage-${project.functionalstorage_id}:${project.functionalstorage_file_id}"
+    // storage drawers, compacting drawers in autocrafting
+    compileOnly "curse.maven:storage-drawers-${project.storagedrawers_id}:${project.storagedrawers_file_id}"
+    compileOnly "curse.maven:occultism-${project.occultism_id}:${project.occultism_file_id}"
+    compileOnly "curse.maven:modonomicon-${project.modonomicon_id}:${project.modonomicon_file_id}"
+    compileOnly "curse.maven:smartbrainlib-${project.smartbrainlib_id}:${project.smartbrainlib_file_id}"
+    compileOnly "curse.maven:geckolib-${project.geckolib_id}:${project.geckolib_file_id}"
+    compileOnly "curse.maven:soulplied-energistics-${project.soulplied_energistics_id}:${project.soulplied_energistics_file_id}"
+    compileOnly "curse.maven:industrial-foregoing-souls-${project.industrialforegoingsouls_id}:${project.industrialforegoingsouls_file_id}"
+    compileOnly "curse.maven:titanium-${project.titanium_id}:${project.titanium_file_id}"
+    // create, schematicannon processing patterns
+    compileOnly("com.simibubi.create:create-${minecraft_version}:${project.create_version}:slim") { transitive = false }
+    // astral sorcery support and its AE2 JEI Integration lumen converter
+    compileOnly "hellfirepvp.astralsorcery:AstralSorcery:${project.astralsorcery_version}"
+    compileOnly "hellfirepvp.observerlib:ObserverLib:${project.observerlib_version}"
+    compileOnly "curse.maven:ae2-jei-integration-${project.ae2jeiintegration_id}:${project.ae2jeiintegration_file_id}"
+    // oritech ME addons and cores, and the architectury API its block entities implement
+    compileOnly "curse.maven:oritech-${project.oritech_id}:${project.oritech_file_id}"
+    compileOnly "dev.architectury:architectury-neoforge:${project.architectury_version}"
+    // draconic evolution fusion autocrafting, and the libraries its classes build on
+    compileOnly("com.brandon3055.draconicevolution:Draconic-Evolution:${minecraft_version}-${project.draconicevolution_version}") { transitive = false }
+    compileOnly("com.brandon3055.brandonscore:BrandonsCore:${minecraft_version}-${project.brandonscore_version}") { transitive = false }
+    compileOnly("io.codechicken:CodeChickenLib:${minecraft_version}-${project.codechickenlib_version}") { transitive = false }
+    // ME Spawner gem bonus
+    compileOnly "curse.maven:apotheosis-${project.apotheosis_id}:${project.apotheosis_file_id}"
+    compileOnly "curse.maven:placebo-${project.placebo_id}:${project.placebo_file_id}"
+
+    // modern mekanism, development runs only
+    if (project.runtime_modern_mekanism == "true" || project.runtime_compats == "true") {
+        localRuntimeOnly "com.github.Modern-Mods:Modern-Mekanism:${project.modernmekanism_version}"
     }
 
-    // sophisticated core (compat opcional), CurseForge
-    compileOnly "curse.maven:sophisticated-core-${project.sophisticatedcore_id}:${project.sophisticatedcore_file_id}"
-    // sophisticated core, backpacks y storage, solo en ejecucion de desarrollo
-    if (project.runtime_sophisticated == "true") {
+    // sophisticated core, backpacks and storage, development runs only
+    if (project.runtime_sophisticated == "true" || project.runtime_compats == "true") {
         localRuntimeOnly "curse.maven:sophisticated-core-${project.sophisticatedcore_id}:${project.sophisticatedcore_file_id}"
         localRuntimeOnly "curse.maven:sophisticated-backpacks-${project.sophisticatedbackpacks_id}:${project.sophisticatedbackpacks_file_id}"
         localRuntimeOnly "curse.maven:sophisticated-storage-${project.sophisticatedstorage_id}:${project.sophisticatedstorage_file_id}"
+    }
+
+    // occultism, development runs only
+    if (project.runtime_occultism == "true" || project.runtime_compats == "true") {
+        localRuntimeOnly "curse.maven:occultism-${project.occultism_id}:${project.occultism_file_id}"
+        localRuntimeOnly "curse.maven:modonomicon-${project.modonomicon_id}:${project.modonomicon_file_id}"
+        localRuntimeOnly "curse.maven:smartbrainlib-${project.smartbrainlib_id}:${project.smartbrainlib_file_id}"
+        localRuntimeOnly "curse.maven:geckolib-${project.geckolib_id}:${project.geckolib_file_id}"
+        localRuntimeOnly "curse.maven:curios-${project.curioscf_id}:${project.curioscf_file_id}"
+    }
+
+    // Soul Card: Soulplied Energistics, Industrial Foregoing (Souls) and Titanium, development runs only
+    if (project.runtime_soul == "true" || project.runtime_compats == "true") {
+        localRuntimeOnly "curse.maven:soulplied-energistics-${project.soulplied_energistics_id}:${project.soulplied_energistics_file_id}"
+        localRuntimeOnly "curse.maven:industrial-foregoing-${project.industrialforegoing_id}:${project.industrialforegoing_file_id}"
+        localRuntimeOnly "curse.maven:industrial-foregoing-souls-${project.industrialforegoingsouls_id}:${project.industrialforegoingsouls_file_id}"
+        localRuntimeOnly "curse.maven:titanium-${project.titanium_id}:${project.titanium_file_id}"
+    }
+
+    // every other optional mod, development runs only (-Pruntime_compats=true)
+    if (project.runtime_compats == "true") {
+        localRuntimeOnly "curse.maven:botania-revived-${project.botania_id}:${project.botania_file_id}"
+        localRuntimeOnly "curse.maven:patchouli-306770:7730942"
+        localRuntimeOnly "curse.maven:apothic-attributes-898963:9006294"
+        localRuntimeOnly "curse.maven:curios-${project.curioscf_id}:${project.curioscf_file_id}"
+        localRuntimeOnly "curse.maven:re-avaritia-${project.re_avaritia_id}:${project.re_avaritia_file_id}"
+        localRuntimeOnly "curse.maven:extended-crafting-${project.extendedcrafting_id}:${project.extendedcrafting_file_id}"
+        localRuntimeOnly "curse.maven:cucumber-${project.cucumber_id}:${project.cucumber_file_id}"
+        localRuntimeOnly "curse.maven:mystical-agriculture-246640:10120346"
+        localRuntimeOnly "curse.maven:functional-storage-${project.functionalstorage_id}:${project.functionalstorage_file_id}"
+        localRuntimeOnly "curse.maven:storage-drawers-${project.storagedrawers_id}:${project.storagedrawers_file_id}"
+        localRuntimeOnly("com.simibubi.create:create-${minecraft_version}:${project.create_version}") { transitive = false }
+        localRuntimeOnly "hellfirepvp.astralsorcery:AstralSorcery:${project.astralsorcery_version}"
+        localRuntimeOnly "hellfirepvp.observerlib:ObserverLib:${project.observerlib_version}"
+        localRuntimeOnly "curse.maven:ae2-jei-integration-${project.ae2jeiintegration_id}:${project.ae2jeiintegration_file_id}"
+        localRuntimeOnly "curse.maven:oritech-${project.oritech_id}:${project.oritech_file_id}"
+        localRuntimeOnly "dev.architectury:architectury-neoforge:${project.architectury_version}"
+        localRuntimeOnly("com.brandon3055.draconicevolution:Draconic-Evolution:${minecraft_version}-${project.draconicevolution_version}") { transitive = false }
+        localRuntimeOnly("com.brandon3055.brandonscore:BrandonsCore:${minecraft_version}-${project.brandonscore_version}") { transitive = false }
+        localRuntimeOnly("io.codechicken:CodeChickenLib:${minecraft_version}-${project.codechickenlib_version}") { transitive = false }
+        localRuntimeOnly "curse.maven:apotheosis-${project.apotheosis_id}:${project.apotheosis_file_id}"
+        localRuntimeOnly "curse.maven:placebo-${project.placebo_id}:${project.placebo_file_id}"
     }
 
     switch (project.runtime_itemlist_mod) {
@@ -98,7 +164,7 @@ dependencies {
             localRuntimeOnly "dev.emi:emi-neoforge:${emi_version}"
             break
         case "jei":
-            localRuntimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+            localRuntimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${project.runtime_compats == 'true' ? jei_compats_version : jei_version}"
             break
         case "rei":
             localRuntimeOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${project.rei_version}"
@@ -110,7 +176,7 @@ dependencies {
             localRuntimeOnly "mcp.mobius.waila:wthit:neo-${project.wthit_version}"
             break
         case "jade":
-            localRuntimeOnly "curse.maven:jade-324717:${project.jade_file_id}"
+            localRuntimeOnly "curse.maven:jade-324717:${project.runtime_compats == 'true' ? project.jade_compats_file_id : project.jade_file_id}"
             break
         case "top":
             localRuntimeOnly "mcjty.theoneprobe:theoneprobe:${project.top_version}"
@@ -170,6 +236,10 @@ neoForge {
         }
         client {
             client()
+            // -Pquickplay="World name" opens that world directly
+            if (project.hasProperty("quickplay")) {
+                programArguments.addAll("--quickPlaySingleplayer", project.property("quickplay"))
+            }
             systemProperty('appeng.tests', 'true')
         }
         gametestWorld {
@@ -235,7 +305,11 @@ final generateModMetadata = tasks.register('generateModMetadata', ProcessResourc
             'sophisticatedcore_version',
             'sophisticatedbackpacks_version',
             'sophisticatedstorage_version',
+            'occultism_version',
+            'astralsorcery_version_range',
             'jei_version_range',
+            'oritech_version',
+            'draconicevolution_version',
             'guideme_version'
     ].collectEntries { [it, project[it]] }
     // La version del mod sigue siendo la de AE2: los addons exigen ae2 [19.2,)
@@ -245,6 +319,16 @@ final generateModMetadata = tasks.register('generateModMetadata', ProcessResourc
     inputs.properties projectProperties
     expand projectProperties
 }
+// es_es is the source of the Latin American Spanish variants
+tasks.named('processResources', ProcessResources) {
+    ['es_ar', 'es_cl', 'es_co', 'es_mx'].each { locale ->
+        from('src/main/resources') {
+            include 'assets/*/lang/es_es.json'
+            rename 'es_es\\.json', "${locale}.json"
+        }
+    }
+}
+
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 

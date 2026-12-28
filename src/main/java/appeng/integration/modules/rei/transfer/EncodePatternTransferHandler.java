@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
@@ -58,14 +59,25 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu> ext
         }
 
         if (doTransfer) {
+            var category = display.getCategoryIdentifier();
+            me.shedaniel.rei.api.client.registry.category.CategoryRegistry.getInstance().tryGet(category)
+                    .ifPresent(config -> appeng.client.gui.upload.RecipeSearchKey.record(category.getIdentifier(),
+                            config.getCategory().getTitle().getString()));
             if (craftingRecipe && recipeId != null) {
                 EncodingHelper.encodeCraftingRecipe(menu,
                         new RecipeHolder<>(recipeId, recipe),
                         getGuiIngredientsForCrafting(display),
                         this::isIngredientVisible);
             } else {
+                // Displays wrapped from another viewer may only report the id of their recipe
+                Object source = recipe != null ? recipe
+                        : display.getDisplayLocation()
+                                .flatMap(id -> Minecraft.getInstance().level.getRecipeManager().byKey(id))
+                                .map(RecipeHolder::value)
+                                .orElse(null);
+                var compressorInputs = EncodingHelper.compressorInputs(source);
                 EncodingHelper.encodeProcessingRecipe(menu,
-                        GenericEntryStackHelper.ofInputs(display),
+                        compressorInputs != null ? compressorInputs : GenericEntryStackHelper.ofInputs(display),
                         GenericEntryStackHelper.ofOutputs(display));
             }
         } else {

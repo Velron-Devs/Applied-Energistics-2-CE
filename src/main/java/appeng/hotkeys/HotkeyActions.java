@@ -68,6 +68,10 @@ public class HotkeyActions {
         registerPortableCell(AEItems.PORTABLE_FLUID_CELL64K, PORTABLE_FLUID_CELL);
         registerPortableCell(AEItems.PORTABLE_FLUID_CELL256K, PORTABLE_FLUID_CELL);
 
+        for (var chemical : appeng.core.definitions.ChemicalCells.cells()) {
+            registerPortableCell(chemical.portableCell(), appeng.api.features.HotkeyAction.PORTABLE_CHEMICAL_CELL);
+        }
+
         for (var tier : AEItems.HIGH_TIERS) {
             registerPortableCell(tier.portableItemCell(), PORTABLE_ITEM_CELL);
             registerPortableCell(tier.portableFluidCell(), PORTABLE_FLUID_CELL);

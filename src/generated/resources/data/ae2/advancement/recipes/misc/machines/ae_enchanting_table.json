@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:ae_enchanting_table"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crafting_unit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:crafting_unit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2:machines/ae_enchanting_table"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crafting_unit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:machines/ae_enchanting_table"
+    ]
+  }
+}

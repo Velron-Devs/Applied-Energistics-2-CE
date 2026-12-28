@@ -52,6 +52,7 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
         // Black- and whitelist tags
         tag(AETags.SPATIAL_BLACKLIST)
                 .add(Blocks.BEDROCK)
+                .addOptional(appeng.core.AppEng.makeId("spatial_return_portal"))
                 .addOptionalTag(ConventionTags.IMMOVABLE_BLOCKS.location());
         tag(AETags.ANNIHILATION_PLANE_BLOCK_BLACKLIST);
         tag(AETags.FACADE_BLOCK_WHITELIST)
@@ -163,10 +164,56 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
             specialTags.put(skyStoneBlock, List.of(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL));
         }
         var defaultTags = List.of(BlockTags.MINEABLE_WITH_PICKAXE);
+        appeng.datagen.providers.recipes.AstralData.PICKAXE_BLOCKS
+                .forEach(tag(BlockTags.MINEABLE_WITH_PICKAXE)::addOptional);
+
+        // Occultism automation, these blocks only exist with Occultism installed
+        List.of(
+                "ritual_chamber",
+                "ritual_chamber_foliot",
+                "ritual_chamber_djinni",
+                "ritual_chamber_afrit",
+                "ritual_chamber_marid",
+                "soul_reliquary",
+                "lamp_warden",
+                "summoner",
+                "soul_distiller",
+                "ritual_terminal",
+                "summon_anchor",
+                "conclave_stone",
+                "conclave_pillar",
+                "conclave_throne",
+                "spirit_geode",
+                "small_spirit_quartz_bud",
+                "medium_spirit_quartz_bud",
+                "large_spirit_quartz_bud",
+                "spirit_quartz_cluster",
+                "spirit_mill",
+                "spirit_furnace",
+                "spirit_crystallizer",
+                "spirit_trader",
+                "ethereal_cable",
+                "ethereal_cable_dense",
+                "soul_emitter")
+                .forEach(id -> tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                        .addOptional(appeng.core.AppEng.makeId(id)));
+
+        // Only registered with Oritech installed, which data generation does not have
+        for (var type : appeng.core.definitions.OritechBlockType.values()) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(appeng.core.AppEng.makeId(type.id()));
+        }
+
+        // Only registered with Botania installed, which data generation does not have
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(appeng.core.AppEng.makeId("fluix_mana_pool"));
 
         for (var block : AEBlocks.getBlocks()) {
             for (var desiredTag : specialTags.getOrDefault(block, defaultTags)) {
-                tag(desiredTag).add(block.block());
+                // Blocks of other mods do not exist without them, their entry cannot be required
+                if (block.block() instanceof appeng.block.OptionalBlock) {
+                    tag(desiredTag).addOptional(block.id());
+                } else {
+                    tag(desiredTag).add(block.block());
+                }
             }
         }
 

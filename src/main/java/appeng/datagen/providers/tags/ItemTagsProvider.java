@@ -110,6 +110,12 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
             tag(ConventionTags.GLASS_CABLE).add(AEParts.GLASS_CABLE.item(color));
             tag(ConventionTags.COVERED_CABLE).add(AEParts.COVERED_CABLE.item(color));
             tag(ConventionTags.COVERED_DENSE_CABLE).add(AEParts.COVERED_DENSE_CABLE.item(color));
+            tag(ConventionTags.SUPER_DENSE_CABLE).add(AEParts.SUPER_DENSE_CABLE.item(color));
+            tag(ConventionTags.HYPER_DENSE_CABLE).add(AEParts.HYPER_DENSE_CABLE.item(color));
+            tag(ConventionTags.ULTRA_DENSE_CABLE).add(AEParts.ULTRA_DENSE_CABLE.item(color));
+            tag(ConventionTags.SUPER_SMART_CABLE).add(AEParts.SUPER_SMART_CABLE.item(color));
+            tag(ConventionTags.HYPER_SMART_CABLE).add(AEParts.HYPER_SMART_CABLE.item(color));
+            tag(ConventionTags.ULTRA_SMART_CABLE).add(AEParts.ULTRA_SMART_CABLE.item(color));
         }
 
         tag(ConventionTags.INSCRIBER_PRESSES)
@@ -117,6 +123,8 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
                 .add(AEItems.ENGINEERING_PROCESSOR_PRESS.asItem())
                 .add(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
                 .add(AEItems.SILICON_PRESS.asItem());
+        appeng.datagen.providers.recipes.AstralData.INSCRIBER_PRESSES
+                .forEach(tag(ConventionTags.INSCRIBER_PRESSES)::addOptional);
 
         for (AEColor color : AEColor.VALID_COLORS) {
             tag(ConventionTags.PAINT_BALLS).add(AEItems.COLORED_PAINT_BALL.item(color));
@@ -274,6 +282,11 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
             tag(ConventionTags.CURIOS).add(tier.portableItemCell().asItem(), tier.portableFluidCell().asItem());
         }
 
+        // The chemical cells only exist with Mekanism
+        for (var entry : appeng.core.definitions.ChemicalCells.cells()) {
+            tag(ConventionTags.CURIOS).addOptional(entry.portableCell().id());
+        }
+
         tag(ConventionTags.CAN_REMOVE_COLOR).add(Items.WATER_BUCKET, Items.SNOWBALL);
 
         tag(ConventionTags.NO_RESTOCK).addOptionalTag(ResourceLocation.parse("powah:reactors"));
@@ -282,6 +295,7 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         tag(ConventionTags.WRENCH).addOptional(ResourceLocation.parse("immersiveengineering:hammer"));
 
         addP2pAttunementTags();
+        addAstralTags();
     }
 
     // Copy the entries AE2 added to certain block tags over to item tags of the same name
@@ -296,6 +310,17 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
 
     private void mirrorBlockTag(ResourceLocation tagName) {
         copy(TagKey.create(Registries.BLOCK, tagName), TagKey.create(Registries.ITEM, tagName));
+    }
+
+    // Astral Sorcery support, the items only exist with it
+    private void addAstralTags() {
+        var plane = appeng.core.AppEng.makeId("non_empty_annihilation_plane");
+        tag(ItemTags.DURABILITY_ENCHANTABLE).addOptional(plane);
+        tag(ItemTags.MINING_ENCHANTABLE).addOptional(plane);
+        tag(ItemTags.MINING_LOOT_ENCHANTABLE).addOptional(plane);
+        tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                appeng.core.AppEng.makeId("p2p_attunements/starlight_p2p_tunnel")))
+                .addOptional(ResourceLocation.parse("astralsorcery:lens"));
     }
 
     private void addP2pAttunementTags() {
@@ -318,11 +343,25 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         tag(P2PTunnelAttunement.getAttunementTag(P2PTunnelAttunement.FLUID_TUNNEL))
                 .add(Items.BUCKET, Items.MILK_BUCKET, Items.WATER_BUCKET, Items.LAVA_BUCKET);
 
+        var chemicalTunnel = appeng.core.definitions.MekanismDevices.p2pTunnel();
+        if (chemicalTunnel != null) {
+            var chemicalTag = tag(P2PTunnelAttunement.getAttunementTag(chemicalTunnel));
+            for (var tier : new String[] { "basic", "advanced", "elite", "ultimate", "creative" }) {
+                chemicalTag.addOptional(ResourceLocation.fromNamespaceAndPath("mekanism", tier + "_chemical_tank"));
+            }
+        }
+
         tag(P2PTunnelAttunement.getAttunementTag(P2PTunnelAttunement.ME_TUNNEL))
                 .addTag(ConventionTags.COVERED_CABLE)
                 .addTag(ConventionTags.COVERED_DENSE_CABLE)
                 .addTag(ConventionTags.GLASS_CABLE)
                 .addTag(ConventionTags.SMART_CABLE)
-                .addTag(ConventionTags.SMART_DENSE_CABLE);
+                .addTag(ConventionTags.SMART_DENSE_CABLE)
+                .addTag(ConventionTags.SUPER_DENSE_CABLE)
+                .addTag(ConventionTags.HYPER_DENSE_CABLE)
+                .addTag(ConventionTags.ULTRA_DENSE_CABLE)
+                .addTag(ConventionTags.SUPER_SMART_CABLE)
+                .addTag(ConventionTags.HYPER_SMART_CABLE)
+                .addTag(ConventionTags.ULTRA_SMART_CABLE);
     }
 }

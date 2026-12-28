@@ -1,0 +1,29 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "occultae/afrit"
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.anima_afrit_link.description",
+  "entry_to_open": "pentacles/anima_afrit",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "ae2:chalk_anima"
+  },
+  "name": "book.occultism.dictionary_of_spirits.pentacles.anima_afrit.name",
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/afrit",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 24,
+  "type": "modonomicon:entry_link",
+  "x": 3,
+  "y": 0
+}

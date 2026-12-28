@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema.json",
+  "includes": ["../common/common.json"],
+  "generatedBackground": {
+    "width": 220
+  },
+  "text": {
+    "dialog_title": {
+      "position": {
+        "left": 8,
+        "top": 7
+      }
+    }
+  },
+  "widgets": {
+    "ignore": {
+      "left": 40,
+      "bottom": 28,
+      "width": 140,
+      "height": 20
+    }
+  }
+}

@@ -28,7 +28,6 @@ import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 
-import appeng.api.config.CondenserOutput;
 import appeng.api.features.P2PTunnelAttunementInternal;
 import appeng.api.ids.AEComponents;
 import appeng.api.integrations.jei.IngredientConverters;
@@ -51,6 +50,7 @@ import appeng.menu.me.items.CraftingTermMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
+import appeng.recipes.condenser.CondenserRecipes;
 import appeng.recipes.AERecipeTypes;
 
 @JeiPlugin
@@ -60,6 +60,9 @@ public class AppEngJeiPlugin implements IModPlugin {
     public AppEngJeiPlugin() {
         IngredientConverters.register(new ItemIngredientConverter());
         IngredientConverters.register(new FluidIngredientConverter());
+        if (appeng.api.integrations.mekanism.MekanismSupport.isModLoaded()) {
+            appeng.api.integrations.mekanism.ChemicalJeiConverter.register();
+        }
     }
 
     @Override
@@ -108,8 +111,7 @@ public class AppEngJeiPlugin implements IModPlugin {
         registration.addRecipes(ChargerCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.CHARGER));
         registration.addRecipes(TransformCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.TRANSFORM));
         registration.addRecipes(EntropyCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.ENTROPY));
-        registration.addRecipes(CondenserCategory.TYPE,
-                List.of(CondenserOutput.MATTER_BALLS, CondenserOutput.SINGULARITY));
+        registration.addRecipes(CondenserCategory.TYPE, CondenserRecipes.list(recipeManager));
         registration.addRecipes(AttunementCategory.TYPE, getAttunements(registration));
 
         registration.addRecipes(RecipeTypes.CRAFTING, ExtraCraftingRecipes.storageCellUpgrades(recipeManager));
@@ -165,6 +167,8 @@ public class AppEngJeiPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        appeng.api.integrations.jei.upload.JeiRecipeCategories.setRuntime(jeiRuntime);
+
         // If EMI or REI are installed, their adapters take precedence
         var modList = ModList.get();
         if (!modList.isLoaded("emi")
@@ -223,6 +227,8 @@ public class AppEngJeiPlugin implements IModPlugin {
         }
 
         addDescription(registration, AEBlocks.CRANK.stack(), ItemModText.CRANK_DESCRIPTION);
+        addDescription(registration, appeng.core.definitions.spawner.SpawnerModule.EXPERIENCE_CRYSTAL.stack(),
+                appeng.core.localization.SpawnerText.CrystalInfo);
     }
 
     private static void addDescription(IRecipeRegistration registration, ItemStack stack,

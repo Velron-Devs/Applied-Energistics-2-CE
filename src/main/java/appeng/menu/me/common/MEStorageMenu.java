@@ -109,6 +109,10 @@ public class MEStorageMenu extends AEBaseMenu
             .<MEStorageMenu, IPortableTerminal>create(MEStorageMenu::new, IPortableTerminal.class)
             .build("portable_fluid_cell");
 
+    public static final MenuType<MEStorageMenu> PORTABLE_CHEMICAL_CELL_TYPE = MenuTypeBuilder
+            .<MEStorageMenu, IPortableTerminal>create(MEStorageMenu::new, IPortableTerminal.class)
+            .build("portable_chemical_cell");
+
     public static final MenuType<MEStorageMenu> WIRELESS_TYPE = MenuTypeBuilder
             .<MEStorageMenu, IPortableTerminal>create(MEStorageMenu::new, IPortableTerminal.class)
             .build("wirelessterm");
@@ -134,6 +138,7 @@ public class MEStorageMenu extends AEBaseMenu
     @Nullable
     private Runnable gui;
     private IConfigManager serverCM;
+    private boolean storageChecked;
 
     protected final MEStorage storage;
 
@@ -240,6 +245,8 @@ public class MEStorageMenu extends AEBaseMenu
             this.updateLinkStatus();
 
             this.updateActiveCraftingJobs();
+
+            this.checkStorageCapacity();
 
             for (var set : this.serverCM.getSettings()) {
                 // The universal terminal also stores the settings of its other terminals
@@ -351,6 +358,28 @@ public class MEStorageMenu extends AEBaseMenu
             }
         }
         this.activeCraftingJobs = activeJobs;
+    }
+
+    /**
+     * Once after opening the terminal, warns the player if the storage is running out of space.
+     */
+    private void checkStorageCapacity() {
+        if (storageChecked) {
+            return;
+        }
+        storageChecked = true;
+
+        if (!getLinkStatus().connected()) {
+            return;
+        }
+
+        var node = getGridNode();
+        var warnings = appeng.helpers.StorageCapacityScanner.scan(node != null ? node.getGrid() : null,
+                itemMenuHost != null ? itemMenuHost.getItemStack() : ItemStack.EMPTY,
+                appeng.core.AEConfig.instance().getStorageWarningThreshold());
+        if (!warnings.isEmpty()) {
+            sendPacketToClient(new appeng.core.network.clientbound.StorageWarningPacket(containerId, warnings));
+        }
     }
 
     private void onSettingChanged(IConfigManager manager, Setting<?> setting) {

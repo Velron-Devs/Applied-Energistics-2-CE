@@ -109,6 +109,14 @@ public final class AEComponents {
      *
      * @see appeng.items.tools.MemoryCardItem
      */
+    /**
+     * Owner and frequency name copied from a wireless transceiver with the memory card.
+     */
+    public static final DataComponentType<appeng.api.components.TransceiverLink> EXPORTED_TRANSCEIVER_LINK = register(
+            "exported_transceiver_link",
+            builder -> builder.persistent(appeng.api.components.TransceiverLink.CODEC)
+                    .networkSynchronized(appeng.api.components.TransceiverLink.STREAM_CODEC));
+
     public static final DataComponentType<Short> EXPORTED_P2P_FREQUENCY = register("exported_p2p_frequency",
             builder -> builder.persistent(Codec.SHORT).networkSynchronized(ByteBufCodecs.SHORT));
 
@@ -236,6 +244,14 @@ public final class AEComponents {
     public static final DataComponentType<PatternInputTags> PATTERN_INPUT_TAGS = register("pattern_input_tags",
             builder -> builder.persistent(PatternInputTags.CODEC)
                     .networkSynchronized(PatternInputTags.STREAM_CODEC));
+
+    /**
+     * Insertion faces of the inputs of a processing pattern, used by the Mekanistic Pattern Provider.
+     */
+    public static final DataComponentType<appeng.crafting.pattern.PatternFaces> PATTERN_FACES = register(
+            "pattern_faces",
+            builder -> builder.persistent(appeng.crafting.pattern.PatternFaces.CODEC)
+                    .networkSynchronized(appeng.crafting.pattern.PatternFaces.STREAM_CODEC));
 
     /**
      * List of AE key types enabled in a terminal

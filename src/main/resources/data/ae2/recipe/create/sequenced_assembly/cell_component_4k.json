@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "create" }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ae2:calculation_processor"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "id": "ae2:cell_component_4k"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_cell_component_4k"
+        },
+        {
+          "item": "ae2:cell_component_1k"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_cell_component_4k"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_cell_component_4k"
+        },
+        {
+          "item": "minecraft:redstone"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_cell_component_4k"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ae2:incomplete_cell_component_4k"
+  }
+}

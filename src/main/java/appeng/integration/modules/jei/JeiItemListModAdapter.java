@@ -44,6 +44,19 @@ class JeiItemListModAdapter implements ItemListModAdapter {
     }
 
     @Override
+    public String getHoveredIngredientName() {
+        return runtime.getIngredientListOverlay().getIngredientUnderMouse()
+                .or(() -> runtime.getBookmarkOverlay().getIngredientUnderMouse())
+                .map(this::getDisplayName)
+                .orElse(null);
+    }
+
+    private <T> String getDisplayName(mezz.jei.api.ingredients.ITypedIngredient<T> ingredient) {
+        return runtime.getIngredientManager().getIngredientHelper(ingredient.getType())
+                .getDisplayName(ingredient.getIngredient());
+    }
+
+    @Override
     public boolean hasBookmarks() {
         return bookmarks.isAvailable();
     }

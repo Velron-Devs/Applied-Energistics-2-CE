@@ -1,0 +1,19 @@
+package appeng.mixins.protection;
+
+import appeng.helpers.protection.ProtectionService;
+
+import net.minecraft.world.Containers;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Containers.class)
+public abstract class ProtectionContainerDropsMixin {
+    // Capture the entire stack before vanilla creates dozens or millions of split ItemEntities.
+    @Inject(method = "dropItemStack", at = @At("HEAD"), cancellable = true)
+    private static void ae2$captureContents(Level level, double x, double y, double z, ItemStack stack, CallbackInfo ci) {
+        if (ProtectionService.captureStack(level, x, y, z, stack)) ci.cancel();
+    }
+}

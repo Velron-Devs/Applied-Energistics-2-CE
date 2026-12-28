@@ -1,0 +1,67 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:and",
+    "children": [
+      {
+        "type": "modonomicon:entry_read",
+        "entry_id": "pentacles/anima_marid"
+      },
+      {
+        "type": "modonomicon:entry_read",
+        "entry_id": "occultae/solomonic_brass"
+      }
+    ]
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.soul_aegis.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:diamond_chestplate"
+  },
+  "name": "book.ae2.dictionary_of_spirits.ae2.soul_aegis.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "minecraft:diamond_chestplate"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.soul_aegis.page0.text",
+      "title": ""
+    },
+    {
+      "type": "occultism:ritual_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:ritual/infuse_soul_aegis",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/anima_marid_link",
+      "line_enabled": true,
+      "line_reversed": false
+    },
+    {
+      "draw_arrow": true,
+      "entry": "occultae/solomonic_brass",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 32,
+  "x": 7,
+  "y": 2
+}

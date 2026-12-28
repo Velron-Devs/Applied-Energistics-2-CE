@@ -44,6 +44,23 @@ class ReiItemListModAdapter implements ItemListModAdapter {
     }
 
     @Override
+    public String getHoveredIngredientName() {
+        var overlay = runtime.getOverlay().orElse(null);
+        if (overlay == null) {
+            return null;
+        }
+        var stack = overlay.getEntryList().getFocusedStack();
+        if (stack.isEmpty()) {
+            var favorite = overlay.getFavoritesList().map(list -> list.getFocusedStack()).orElse(null);
+            if (favorite == null || favorite.isEmpty()) {
+                return null;
+            }
+            stack = favorite;
+        }
+        return stack.asFormattedText().getString();
+    }
+
+    @Override
     public boolean hasSearchFocus() {
         var searchField = this.runtime.getSearchTextField();
         return searchField != null && searchField.isFocused();

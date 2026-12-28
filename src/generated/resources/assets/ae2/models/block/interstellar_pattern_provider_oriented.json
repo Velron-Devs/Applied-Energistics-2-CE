@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "ae2:block/tiers/provider/interstellar_pattern_provider_alternate",
+    "east": "ae2:block/tiers/provider/interstellar_pattern_provider_alternate_arrow",
+    "north": "ae2:block/tiers/provider/interstellar_pattern_provider_alternate_arrow",
+    "particle": "ae2:block/tiers/provider/interstellar_pattern_provider",
+    "south": "ae2:block/tiers/provider/interstellar_pattern_provider_alternate_arrow",
+    "up": "ae2:block/tiers/provider/interstellar_pattern_provider_alternate_front",
+    "west": "ae2:block/tiers/provider/interstellar_pattern_provider_alternate_arrow"
+  }
+}

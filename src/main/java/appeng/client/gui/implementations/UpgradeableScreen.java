@@ -40,6 +40,8 @@ import appeng.menu.implementations.UpgradeableMenu;
  */
 public class UpgradeableScreen<T extends UpgradeableMenu<?>> extends AEBaseScreen<T> {
 
+    private final appeng.client.gui.soul.SoulCardButton soulCardButton;
+
     public UpgradeableScreen(T menu, Inventory playerInventory, Component title, ScreenStyle style) {
         super(menu, playerInventory, title, style);
 
@@ -49,6 +51,14 @@ public class UpgradeableScreen<T extends UpgradeableMenu<?>> extends AEBaseScree
         if (menu.getToolbox().isPresent()) {
             this.widgets.add("toolbox", new ToolboxPanel(style, menu.getToolbox().getName()));
         }
+        this.soulCardButton = new appeng.client.gui.soul.SoulCardButton(menu::setSoulMultiplier);
+        addToLeftToolbar(this.soulCardButton);
+    }
+
+    @Override
+    protected void updateBeforeRender() {
+        super.updateBeforeRender();
+        this.soulCardButton.setState(menu.soulStatus, menu.soulMultiplier);
     }
 
     /**

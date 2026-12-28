@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/mysterious_cube",
+  "textures": {
+    "particle": "ae2:block/astral/astral_fluix_cluster_core",
+    "core": "ae2:block/astral/astral_fluix_cluster_core"
+  }
+}

@@ -31,6 +31,7 @@ import appeng.core.AEConfig;
 import appeng.core.definitions.AEItems;
 import appeng.datagen.providers.tags.ConventionTags;
 import appeng.items.tools.powered.WirelessTerminalItem;
+import appeng.helpers.WirelessTerminalMenuHost;
 import appeng.me.helpers.PlayerSource;
 
 /**
@@ -39,6 +40,8 @@ import appeng.me.helpers.PlayerSource;
  */
 public final class WirelessFeatures {
     private static final int MAGNET_INTERVAL = 5;
+    private static final int FEEDING_INTERVAL = 20;
+    private static final int HUNGRY_POINTS = 6;
 
     private WirelessFeatures() {
     }
@@ -56,7 +59,9 @@ public final class WirelessFeatures {
         if (player.tickCount % RestockCounter.INTERVAL == 0) {
             RestockCounter.update(player);
         }
-        if (!magnet && !transfer) {
+        boolean feeding = player.tickCount % FEEDING_INTERVAL == 0 && !player.isCreative()
+                && player.getFoodData().needsFood() && !player.isUsingItem();
+        if (!magnet && !transfer && !feeding) {
             return;
         }
 
@@ -74,6 +79,15 @@ public final class WirelessFeatures {
             }
         }
 
+        if (feeding) {
+            var host = WirelessTerminals.findConnected(player, terminals,
+                    stack -> WirelessFlag.FEEDING.get(stack)
+                            && WirelessTerminals.hasCard(stack, AEItems.FEEDING_CARD));
+            if (host != null) {
+                feed(player, host);
+            }
+        }
+
         if (transfer) {
             for (var locator : terminals) {
                 var stack = locator.locateItem(player);
@@ -86,6 +100,52 @@ public final class WirelessFeatures {
                     TransferCards.tick(player, host);
                 }
             }
+        }
+    }
+
+    /**
+     * Eats one food from the network. Food with effects is never used, and food that would be partly wasted is only eaten
+     * once the player is really hungry.
+     */
+    private static void feed(ServerPlayer player, WirelessTerminalMenuHost<?> host) {
+        int missing = 20 - player.getFoodData().getFoodLevel();
+        AEItemKey fitting = null;
+        AEItemKey smallest = null;
+        int fittingNutrition = 0;
+        int smallestNutrition = Integer.MAX_VALUE;
+        for (var entry : host.getInventory().getAvailableStacks()) {
+            if (!(entry.getKey() instanceof AEItemKey key) || entry.getLongValue() <= 0) {
+                continue;
+            }
+            var food = key.toStack().getFoodProperties(player);
+            if (food == null || food.nutrition() <= 0 || !food.effects().isEmpty()) {
+                continue;
+            }
+            if (food.nutrition() <= missing && food.nutrition() > fittingNutrition) {
+                fitting = key;
+                fittingNutrition = food.nutrition();
+            }
+            if (food.nutrition() < smallestNutrition) {
+                smallest = key;
+                smallestNutrition = food.nutrition();
+            }
+        }
+
+        var chosen = fitting != null ? fitting : missing >= HUNGRY_POINTS ? smallest : null;
+        if (chosen == null || StorageHelper.poweredExtraction(host, host.getInventory(), chosen, 1,
+                new PlayerSource(player)) <= 0) {
+            return;
+        }
+
+        var rest = chosen.toStack().finishUsingItem(player.level(), player);
+        if (rest.isEmpty()) {
+            return;
+        }
+        var inserted = StorageHelper.poweredInsert(host, host.getInventory(), AEItemKey.of(rest), rest.getCount(),
+                new PlayerSource(player));
+        rest.shrink((int) inserted);
+        if (!rest.isEmpty()) {
+            player.getInventory().placeItemBackInInventory(rest);
         }
     }
 

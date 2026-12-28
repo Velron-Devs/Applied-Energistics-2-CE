@@ -53,9 +53,13 @@ public class DataComponentTypeTagProvider extends TagsProvider<DataComponentType
         addExportedComponentCategory("Tag Filter", AEComponents.EXPORTED_TAG_FILTER);
         addExportedComponentCategory("Settings", AEComponents.EXPORTED_SETTINGS);
         addExportedComponentCategory("Upgrades", AEComponents.EXPORTED_UPGRADES);
+        addExportedComponentCategory("Transceiver Frequency", AEComponents.EXPORTED_TRANSCEIVER_LINK);
 
         tag(ConventionTags.EXPORTED_SETTINGS).add(
                 BuiltInRegistries.DATA_COMPONENT_TYPE.wrapAsHolder(AEComponents.EXPORTED_SETTINGS_SOURCE).getKey());
+        tag(ConventionTags.EXPORTED_SETTINGS).addOptional(appeng.core.AppEng.makeId("machine_settings"));
+        tag(ConventionTags.EXPORTED_SETTINGS)
+                .addOptional(appeng.core.AppEng.makeId("occult_exported_settings"));
     }
 
     private void addExportedComponentCategory(String englishCategoryName, DataComponentType<?>... types) {

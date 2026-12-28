@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:ae_fish"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ae2:annihilation_plane"
+    },
+    "C": {
+      "item": "ae2:4k_crafting_storage"
+    },
+    "E": {
+      "item": "ae2:energy_cell"
+    },
+    "F": {
+      "item": "ae2:fluix_crystal"
+    },
+    "R": {
+      "item": "minecraft:fishing_rod"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    "WAW",
+    "FRF",
+    "CEC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:ae_fish"
+  }
+}

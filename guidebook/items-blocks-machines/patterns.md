@@ -55,6 +55,32 @@ Multiple <ItemLink id="pattern_provider" />s with identical patterns are support
 for example, 8 cobblestone = 8 stone instead of 1 cobblestone = 1 stone, and the pattern provider will insert 8 cobblestone into
 your smelting setup every operation instead of one at a time.
 
+## Uploading to a Pattern Provider
+
+The small arrow next to the encode button of the <ItemLink id="pattern_encoding_terminal" /> puts the encoded pattern
+into a <ItemLink id="pattern_provider" /> of the network, including the tiered ones, without carrying it there.
+
+*   The list shows the providers that have free slots and are visible in the pattern access terminal. Providers with
+    the same name are listed once, with their free slots and how many there are. Right-click an entry to pin it.
+*   After encoding a recipe from JEI, REI or EMI, the list is already searching for the recipe's category. If exactly
+    one provider matches, the pattern is uploaded right away. This can be turned off.
+*   If your providers are not named like the category, map the category, or its recipe type ID, to the name you use.
+
+Both the button and the automatic upload can be turned off in the terminal settings.
+
+While a terminal is open, pressing F over an item of JEI, REI or EMI searches the terminal for it.
+
+## Patterns from the Schematicannon
+
+With Create installed, the Schematicannon can write a <ItemLink id="processing_pattern" /> with the materials of a
+schematic. Put a blank pattern, or an already encoded one, in the slot where the book would go.
+
+*   The inputs are the materials still missing. The output is the schematic itself, named after its file.
+*   A pattern holds up to 81 different materials. With more than that, the pattern is left empty and says so.
+*   A different pattern waiting in the output slot is never overwritten: take it out to print the next one.
+
+The server configuration can include the materials already gathered, change the output item, or stop naming it.
+
 ## Recipe
 
 <RecipeFor id="blank_pattern" />

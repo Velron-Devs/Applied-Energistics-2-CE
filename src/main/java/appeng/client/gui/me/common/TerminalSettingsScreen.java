@@ -1,15 +1,20 @@
 package appeng.client.gui.me.common;
 
 import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import appeng.client.gui.AESubScreen;
 import appeng.client.gui.Icon;
 import appeng.client.gui.widgets.AECheckbox;
 import appeng.client.gui.widgets.TabButton;
 import appeng.core.localization.GuiText;
+import appeng.core.network.serverbound.WirelessTerminalActionPacket;
+import appeng.helpers.WirelessTerminalMenuHost;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.menu.SlotSemantics;
 import appeng.menu.me.common.MEStorageMenu;
+import appeng.menu.me.items.PatternEncodingTermMenu;
+import appeng.wireless.WirelessFlag;
 
 public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen<C, MEStorageScreen<C>> {
 
@@ -17,6 +22,12 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
     private final AECheckbox notifyForFinishedCraftingJobsCheckbox;
     private final AECheckbox clearGridOnCloseCheckbox;
     private final AECheckbox darkModeCheckbox;
+    private final AECheckbox restockBlankPatternsCheckbox;
+    private final AECheckbox returnPatternButtonCheckbox;
+    private final AECheckbox feedingCheckbox;
+    private final AECheckbox storageWarningsCheckbox;
+    private final AECheckbox patternUploadButtonCheckbox;
+    private final AECheckbox patternUploadAutoCheckbox;
 
     private final AECheckbox useInternalSearchRadio;
     private final AECheckbox useExternalSearchRadio;
@@ -53,6 +64,28 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
                 this::save);
         // Not offered without the dark mode textures
         darkModeCheckbox.visible = appeng.client.gui.style.Theme.isAvailable();
+
+        restockBlankPatternsCheckbox = widgets.addCheckbox("restockBlankPatternsCheckbox",
+                GuiText.TerminalSettingsRestockPatterns.text(), this::save);
+        returnPatternButtonCheckbox = widgets.addCheckbox("returnPatternButtonCheckbox",
+                GuiText.TerminalSettingsReturnPattern.text(), this::save);
+        var patternTerminal = menu instanceof PatternEncodingTermMenu;
+        restockBlankPatternsCheckbox.visible = patternTerminal;
+        returnPatternButtonCheckbox.visible = patternTerminal;
+
+        patternUploadButtonCheckbox = widgets.addCheckbox("patternUploadButtonCheckbox",
+                appeng.core.localization.UploadText.SettingButton.text(), this::save);
+        patternUploadAutoCheckbox = widgets.addCheckbox("patternUploadAutoCheckbox",
+                appeng.core.localization.UploadText.SettingAutoUpload.text(), this::save);
+        patternUploadButtonCheckbox.visible = patternTerminal;
+        patternUploadAutoCheckbox.visible = patternTerminal;
+
+        feedingCheckbox = widgets.addCheckbox("feedingCheckbox", GuiText.TerminalSettingsFeeding.text(),
+                this::saveFeeding);
+        feedingCheckbox.visible = menu.getHost() instanceof WirelessTerminalMenuHost<?>;
+
+        storageWarningsCheckbox = widgets.addCheckbox("storageWarningsCheckbox",
+                GuiText.TerminalSettingsStorageWarnings.text(), this::save);
 
         useInternalSearchRadio = widgets.addCheckbox("useInternalSearchRadio",
                 GuiText.SearchSettingsUseInternalSearch.text(), this::switchToAeSearch);
@@ -106,6 +139,15 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
         notifyForFinishedCraftingJobsCheckbox.setSelected(config.isNotifyForFinishedCraftingJobs());
         clearGridOnCloseCheckbox.setSelected(config.isClearGridOnClose());
         darkModeCheckbox.setSelected(config.isDarkMode());
+        restockBlankPatternsCheckbox.setSelected(config.isRestockBlankPatterns());
+        returnPatternButtonCheckbox.setSelected(config.isReturnPatternButton());
+        patternUploadButtonCheckbox.setSelected(config.isPatternUploadButton());
+        patternUploadAutoCheckbox.setSelected(config.isPatternUploadAuto());
+        if (menu.getHost() instanceof WirelessTerminalMenuHost<?> wireless) {
+            feedingCheckbox.setSelected(WirelessFlag.FEEDING.get(wireless.getItemStack()));
+        }
+
+        storageWarningsCheckbox.setSelected(config.isStorageWarnings());
 
         useInternalSearchRadio.setSelected(!config.isUseExternalSearch());
         useExternalSearchRadio.setSelected(config.isUseExternalSearch());
@@ -121,6 +163,16 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
         clearExternalCheckbox.visible = useExternalSearchRadio.isSelected();
     }
 
+    private void saveFeeding() {
+        // Stored on the terminal, since the card also works while the terminal is closed
+        var enabled = feedingCheckbox.isSelected();
+        if (menu.getHost() instanceof WirelessTerminalMenuHost<?> wireless) {
+            WirelessFlag.FEEDING.set(wireless.getItemStack(), enabled);
+        }
+        PacketDistributor.sendToServer(new WirelessTerminalActionPacket(WirelessTerminalActionPacket.Action.SET_FLAG,
+                WirelessFlag.FEEDING.ordinal(), enabled ? 1 : 0));
+    }
+
     private void save() {
         config.setUseExternalSearch(useExternalSearchRadio.isSelected());
         config.setRememberLastSearch(rememberCheckbox.isSelected());
@@ -131,6 +183,11 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
         config.setNotifyForFinishedCraftingJobs(notifyForFinishedCraftingJobsCheckbox.isSelected());
         config.setClearGridOnClose(clearGridOnCloseCheckbox.isSelected());
         config.setDarkMode(darkModeCheckbox.isSelected());
+        config.setRestockBlankPatterns(restockBlankPatternsCheckbox.isSelected());
+        config.setReturnPatternButton(returnPatternButtonCheckbox.isSelected());
+        config.setPatternUploadButton(patternUploadButtonCheckbox.isSelected());
+        config.setPatternUploadAuto(patternUploadAutoCheckbox.isSelected());
+        config.setStorageWarnings(storageWarningsCheckbox.isSelected());
 
         updateState();
     }

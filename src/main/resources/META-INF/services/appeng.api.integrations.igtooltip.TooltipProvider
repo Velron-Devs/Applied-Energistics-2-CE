@@ -1,1 +1,3 @@
 appeng.integration.modules.igtooltip.TooltipProviders
+appeng.api.integrations.astralsorcery.tooltip.AstralMachineTooltips
+appeng.api.integrations.botania.BotaniaTooltips

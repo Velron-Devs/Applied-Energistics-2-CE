@@ -1,0 +1,52 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "occultae/marid"
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.solomonic_brass.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "ae2:iesnium_alloy_ingot"
+  },
+  "name": "book.ae2.dictionary_of_spirits.ae2.solomonic_brass.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "ae2:iesnium_alloy_ingot"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.solomonic_brass.page0.text",
+      "title": ""
+    },
+    {
+      "type": "occultism:ritual_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:ritual/craft_iesnium_alloy",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/marid",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 28,
+  "x": 5,
+  "y": 0
+}

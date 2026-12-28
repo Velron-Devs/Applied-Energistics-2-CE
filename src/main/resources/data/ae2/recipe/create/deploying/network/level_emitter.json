@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "create" }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "ae2:calculation_processor"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    }
+  ],
+  "results": [
+    {
+      "id": "ae2:level_emitter"
+    }
+  ]
+}

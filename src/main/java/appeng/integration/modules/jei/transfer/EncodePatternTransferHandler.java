@@ -73,6 +73,7 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu>
         var inputViews = recipeSlots.getSlotViews(RecipeIngredientRole.INPUT);
 
         if (doTransfer) {
+            appeng.api.integrations.jei.upload.JeiRecipeCategories.record(recipeObject);
             if (craftingRecipe) {
                 EncodingHelper.encodeCraftingRecipe(menu,
                         holder,
@@ -81,7 +82,7 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu>
                                 .isIngredientVisible(VanillaTypes.ITEM_STACK, stack));
             } else {
                 EncodingHelper.encodeProcessingRecipe(menu,
-                        inputViews.stream().map(JeiStackHelper::toGenericStacks).toList(),
+                        getProcessingInputs(recipe != null ? recipe : recipeObject, inputViews),
                         getOutputs(recipeSlots));
             }
             return null;
@@ -115,6 +116,14 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu>
                 tooltip.add(text.text());
             }
         };
+    }
+
+    private static List<List<GenericStack>> getProcessingInputs(Object recipe, List<IRecipeSlotView> inputViews) {
+        var compressorInputs = EncodingHelper.compressorInputs(recipe);
+        if (compressorInputs != null) {
+            return compressorInputs;
+        }
+        return inputViews.stream().map(JeiStackHelper::toGenericStacks).toList();
     }
 
     private static List<List<GenericStack>> getCraftingInputs(List<IRecipeSlotView> inputViews) {

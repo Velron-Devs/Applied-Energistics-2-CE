@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "ae2:feature_enabled",
+      "feature": "infusions"
+    }
+  ],
+  "type": "occultism:ritual",
+  "activation_item": {
+    "tag": "ae2:infusable/chestplates"
+  },
+  "duration": 90,
+  "ingredients": [
+    {
+      "item": "occultism:marid_essence"
+    },
+    {
+      "item": "minecraft:totem_of_undying"
+    },
+    {
+      "item": "ae2:anima_processor"
+    },
+    {
+      "item": "ae2:iesnium_alloy_ingot"
+    },
+    {
+      "item": "ae2:iesnium_alloy_ingot"
+    }
+  ],
+  "pentacle_id": "ae2:anima_marid",
+  "result": {
+    "id": "occultism:repair_icon",
+    "components": {
+      "minecraft:item_name": "{\"translate\":\"item.ae2.ritual_dummy.infuse_soul_aegis\"}",
+      "minecraft:lore": [
+        "{\"translate\":\"item.ae2.ritual_dummy.infuse_soul_aegis.tooltip\"}"
+      ],
+      "ae2:ritual_infusion": "soul_aegis"
+    }
+  },
+  "ritual_dummy": {
+    "id": "occultism:ritual_dummy/custom_ritual_misc",
+    "components": {
+      "minecraft:item_name": "{\"translate\":\"item.ae2.ritual_dummy.infuse_soul_aegis\"}",
+      "minecraft:lore": [
+        "{\"translate\":\"item.ae2.ritual_dummy.infuse_soul_aegis.tooltip\"}"
+      ]
+    }
+  },
+  "ritual_type": "ae2:infuse"
+}

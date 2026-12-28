@@ -1,0 +1,61 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:and",
+    "children": [
+      {
+        "type": "modonomicon:entry_read",
+        "entry_id": "pentacles/anima_marid"
+      },
+      {
+        "type": "modonomicon:entry_read",
+        "entry_id": "occultae/solomonic_brass"
+      }
+    ]
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.gathering_greaves.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:diamond_leggings"
+  },
+  "name": "book.ae2.dictionary_of_spirits.ae2.gathering_greaves.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "minecraft:diamond_leggings"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.gathering_greaves.page0.text",
+      "title": ""
+    },
+    {
+      "type": "occultism:ritual_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:ritual/infuse_gathering_greaves",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/soul_aegis",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 33,
+  "x": 7,
+  "y": 4
+}

@@ -31,6 +31,7 @@ public enum PlayerMessages implements LocalizationEnum {
     LinkedNetworkNotFound("Linked network cannot be found"),
     DeviceNotPowered("Device is low on power."),
     MissingBlankPatterns("Not enough blank pattern to restore patterns (missing %s)."),
+    TransceiverNotOwner("Only the owner of this wireless transceiver can use it."),
     MissingUpgrades("Not enough %s to restore upgrades (missing %s)."),
     InvalidMachine("Could not load configuration from an incompatible device."),
     InvalidMachinePartiallyRestored("Partially loaded configuration: %s."),

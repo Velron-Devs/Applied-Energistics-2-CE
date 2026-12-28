@@ -1,0 +1,7 @@
+{
+  "credit": "tools/gen_spirit_machines.py",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2:block/small_spirit_quartz_bud"
+  }
+}

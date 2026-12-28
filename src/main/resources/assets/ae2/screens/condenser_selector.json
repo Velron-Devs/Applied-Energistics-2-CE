@@ -1,0 +1,39 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json"],
+  "generatedBackground": {
+    "width": 190,
+    "height": 172
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.ae2.CondenserSelectOutput"
+      },
+      "position": {
+        "left": 8,
+        "top": 8
+      }
+    }
+  },
+  "widgets": {
+    "back": {
+      "left": 164,
+      "top": 0,
+      "width": 20,
+      "height": 20
+    },
+    "outputs": {
+      "left": 8,
+      "top": 24,
+      "width": 160,
+      "height": 140
+    },
+    "scrollbar": {
+      "left": 174,
+      "top": 24,
+      "width": 7,
+      "height": 140
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OFO",
+    "QPQ",
+    "OEO"
+  ],
+  "key": {
+    "O": {
+      "item": "occultism:otherstone"
+    },
+    "F": {
+      "item": "ae2:formation_core"
+    },
+    "Q": {
+      "item": "ae2:spirit_quartz"
+    },
+    "P": {
+      "item": "ae2:pattern_provider"
+    },
+    "E": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ae2:ritual_terminal"
+  }
+}

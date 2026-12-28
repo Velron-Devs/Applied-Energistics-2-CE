@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astralsorcery"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appliedas"
+      }
+    }
+  ],
+  "type": "ae2:storage_cell_disassembly",
+  "cell": "ae2:lumen_storage_cell_64k",
+  "cell_disassembly_items": [
+    {
+      "count": 1,
+      "id": "ae2:lumen_cell_housing"
+    },
+    {
+      "count": 1,
+      "id": "ae2:lumen_storage_component_64k"
+    }
+  ]
+}

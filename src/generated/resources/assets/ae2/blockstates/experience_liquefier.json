@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "ae2:block/experience_liquefier"
+    },
+    "online=true": {
+      "model": "ae2:block/experience_liquefier_online"
+    }
+  }
+}

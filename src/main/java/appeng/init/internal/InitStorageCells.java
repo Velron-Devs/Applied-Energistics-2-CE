@@ -98,6 +98,15 @@ public final class InitStorageCells {
         StorageCellModels.registerModel(AEItems.TYPELESS_FLUID_CELL_256K, MODEL_CELL_FLUIDS_256K);
         StorageCellModels.registerModel(AEItems.CREATIVE_CELL, MODEL_CELL_CREATIVE);
 
+        // The tiers above 256k use the 256k drive model
+        for (var chemical : appeng.core.definitions.ChemicalCells.cells()) {
+            var size = chemical.tier().index() <= 5 ? chemical.tier().idSuffix() : "256k";
+            var model = appeng.core.AppEng.makeId("block/drive/cells/" + size + "_chemical_cell");
+            StorageCellModels.registerModel(chemical.cell(), model);
+            StorageCellModels.registerModel(chemical.typelessCell(), model);
+            StorageCellModels.registerModel(chemical.portableCell(), model);
+        }
+
         // Placeholder: the tiers above 256k use the 256k drive models until they get their own
         for (var tier : AEItems.HIGH_TIERS) {
             for (var cell : List.of(tier.itemCell(), tier.typelessItemCell())) {

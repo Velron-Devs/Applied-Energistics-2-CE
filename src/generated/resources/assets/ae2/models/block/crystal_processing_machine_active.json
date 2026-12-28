@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "ae2:block/multiplier/processing_top",
+    "east": "ae2:block/multiplier/processing_side",
+    "north": "ae2:block/multiplier/processing_front_active",
+    "particle": "ae2:block/multiplier/processing_side",
+    "south": "ae2:block/multiplier/processing_side",
+    "up": "ae2:block/multiplier/processing_top",
+    "west": "ae2:block/multiplier/processing_side"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "create" }
+  ],
+  "type": "create:mixing",
+    "ingredients": [
+      {
+        "item": "minecraft:calcite"
+      },
+      {
+        "item": "minecraft:iron_ingot"
+      },
+      {
+        "type": "neoforge:single",
+        "amount": 250,
+        "fluid": "minecraft:lava"
+      }
+  ],
+  "results": [
+    {
+      "id": "minecraft:basalt"
+    }
+  ]
+}

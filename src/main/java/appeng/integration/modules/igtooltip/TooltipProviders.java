@@ -169,10 +169,25 @@ public final class TooltipProviders implements TooltipProvider {
                 AppEng.makeId("pattern_provider"),
                 PatternProviderBlockEntity.class,
                 new PatternProviderDataProvider());
+        if (net.neoforged.fml.ModList.get().isLoaded(appeng.core.definitions.OritechBlockType.MOD_ID)) {
+            appeng.api.integrations.oritech.OritechTooltips.registerCommon(registration);
+        }
+        registration.addBlockEntityData(
+                AppEng.makeId("spawner"),
+                appeng.blockentity.spawner.MESpawnerBlockEntity.class,
+                new appeng.api.integrations.igtooltip.spawner.SpawnerTooltips.Spawner());
+        registration.addBlockEntityData(
+                AppEng.makeId("spawner_controller"),
+                appeng.blockentity.spawner.SpawnerControllerBlockEntity.class,
+                new appeng.api.integrations.igtooltip.spawner.SpawnerTooltips.Controller());
     }
 
     @Override
     public void registerClient(ClientRegistration registration) {
+        registerSpawnerBodies(registration);
+        if (net.neoforged.fml.ModList.get().isLoaded(appeng.core.definitions.OritechBlockType.MOD_ID)) {
+            appeng.api.integrations.oritech.OritechTooltips.registerClient(registration);
+        }
         registration.addBlockEntityBody(
                 CrystalResonanceGeneratorBlockEntity.class,
                 CrystalResonanceGeneratorBlock.class,
@@ -193,6 +208,20 @@ public final class TooltipProviders implements TooltipProvider {
                 PatternProviderBlock.class,
                 TooltipIds.PATTERN_PROVIDER,
                 new PatternProviderDataProvider());
+    }
+
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private static void registerSpawnerBodies(ClientRegistration registration) {
+        registration.addBlockEntityBody(
+                appeng.blockentity.spawner.MESpawnerBlockEntity.class,
+                (Class) appeng.block.spawner.SpawnerMachineBlock.class,
+                AppEng.makeId("spawner"),
+                new appeng.api.integrations.igtooltip.spawner.SpawnerTooltips.Spawner());
+        registration.addBlockEntityBody(
+                appeng.blockentity.spawner.SpawnerControllerBlockEntity.class,
+                (Class) appeng.block.spawner.SpawnerMachineBlock.class,
+                AppEng.makeId("spawner_controller"),
+                new appeng.api.integrations.igtooltip.spawner.SpawnerTooltips.Controller());
     }
 
     @Override

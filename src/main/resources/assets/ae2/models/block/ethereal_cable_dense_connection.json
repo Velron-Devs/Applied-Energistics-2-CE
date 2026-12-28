@@ -1,0 +1,145 @@
+{
+  "textures": {
+    "base": "ae2:part/cable/smart/purple",
+    "solid": "ae2:block/ethereal_cable_base",
+    "particle": "ae2:part/cable/smart/purple"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        11,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#solid",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#solid",
+          "uv": [
+            0,
+            5,
+            4,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#solid",
+          "uv": [
+            11,
+            5,
+            5,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#solid",
+          "uv": [
+            4,
+            5,
+            0,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#solid",
+          "uv": [
+            5,
+            0,
+            11,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#solid",
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.99,
+        4.99,
+        -0.01
+      ],
+      "to": [
+        11.01,
+        11.01,
+        4.01
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#base",
+          "uv": [
+            0,
+            5,
+            4,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#base",
+          "uv": [
+            11,
+            5,
+            5,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#base",
+          "uv": [
+            4,
+            5,
+            0,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#base",
+          "uv": [
+            5,
+            0,
+            11,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#base",
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

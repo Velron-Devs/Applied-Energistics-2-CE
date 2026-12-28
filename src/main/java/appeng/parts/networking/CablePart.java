@@ -182,22 +182,32 @@ public abstract class CablePart extends AEBasePart implements ICablePart {
         }
     }
 
+    /**
+     * @return The item of this kind of cable in the given color.
+     */
+    @Nullable
+    protected IPartItem<?> getPartItemForColor(AEColor color) {
+        return switch (this.getCableConnectionType()) {
+            case GLASS -> AEParts.GLASS_CABLE.item(color);
+            case COVERED -> AEParts.COVERED_CABLE.item(color);
+            case SMART -> AEParts.SMART_CABLE.item(color);
+            case DENSE_COVERED -> AEParts.COVERED_DENSE_CABLE.item(color);
+            case DENSE_SMART -> AEParts.SMART_DENSE_CABLE.item(color);
+            case NONE -> null;
+        };
+    }
+
+    /**
+     * @return The upgrade tier of this cable, used to select its textures.
+     */
+    public CableTier getCableTier() {
+        return CableTier.NONE;
+    }
+
     @Override
     public boolean changeColor(AEColor newColor, Player who) {
         if (this.getCableColor() != newColor) {
-            IPartItem<?> newPart = null;
-
-            if (this.getCableConnectionType() == AECableType.GLASS) {
-                newPart = AEParts.GLASS_CABLE.item(newColor);
-            } else if (this.getCableConnectionType() == AECableType.COVERED) {
-                newPart = AEParts.COVERED_CABLE.item(newColor);
-            } else if (this.getCableConnectionType() == AECableType.SMART) {
-                newPart = AEParts.SMART_CABLE.item(newColor);
-            } else if (this.getCableConnectionType() == AECableType.DENSE_COVERED) {
-                newPart = AEParts.COVERED_DENSE_CABLE.item(newColor);
-            } else if (this.getCableConnectionType() == AECableType.DENSE_SMART) {
-                newPart = AEParts.SMART_DENSE_CABLE.item(newColor);
-            }
+            IPartItem<?> newPart = getPartItemForColor(newColor);
 
             if (newPart != null) {
                 if (isClientSide()) {

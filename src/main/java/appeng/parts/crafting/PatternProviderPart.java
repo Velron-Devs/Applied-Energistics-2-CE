@@ -122,12 +122,37 @@ public class PatternProviderPart extends AEBasePart implements PatternProviderLo
     public void addAdditionalDrops(List<ItemStack> drops, boolean wrenched) {
         super.addAdditionalDrops(drops, wrenched);
         this.logic.addDrops(drops);
+        var soulSlot = getSoulSlot();
+        if (soulSlot != null) {
+            for (var stack : soulSlot) {
+                drops.add(stack);
+            }
+        }
     }
 
     @Override
     public void clearContent() {
         super.clearContent();
         logic.clearContent();
+        var soulSlot = getSoulSlot();
+        if (soulSlot != null) {
+            soulSlot.clear();
+        }
+    }
+
+    @Nullable
+    private appeng.api.upgrades.IUpgradeInventory getSoulSlot() {
+        return getSoulDistributor() != null ? getSoulDistributor().getOwnSlot() : null;
+    }
+
+    @Nullable
+    @Override
+    public appeng.api.inventories.InternalInventory getSubInventory(net.minecraft.resources.ResourceLocation id) {
+        var soulSlot = getSoulSlot();
+        if (soulSlot != null && id.equals(appeng.api.inventories.ISegmentedInventory.UPGRADES)) {
+            return soulSlot;
+        }
+        return super.getSubInventory(id);
     }
 
     @Override

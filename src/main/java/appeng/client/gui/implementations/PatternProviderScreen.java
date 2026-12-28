@@ -32,6 +32,7 @@ import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.ToggleButton;
 import appeng.core.localization.GuiText;
+import appeng.core.localization.OritechText;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.ConfigButtonPacket;
 import appeng.menu.implementations.PatternProviderMenu;
@@ -42,6 +43,8 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
     private final SettingToggleButton<LockCraftingMode> lockCraftingModeButton;
     private final ToggleButton showInPatternAccessTerminalButton;
     private final PatternProviderLockReason lockReason;
+    private final ToggleButton autoReturnButton;
+    private final appeng.client.gui.soul.SoulCardButton soulCardButton;
 
     public PatternProviderScreen(C menu, Inventory playerInventory, Component title,
             ScreenStyle style) {
@@ -61,14 +64,37 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
                 btn -> selectNextPatternProviderMode());
         this.addToLeftToolbar(this.showInPatternAccessTerminalButton);
 
+        this.autoReturnButton = new ToggleButton(Icon.AUTO_EXPORT_ON, Icon.AUTO_EXPORT_OFF,
+                OritechText.AutoReturn.text(), OritechText.AutoReturnHint.text(), state -> menu.toggleAutoReturn());
+        this.addToLeftToolbar(this.autoReturnButton);
+
         this.lockReason = new PatternProviderLockReason(this);
         widgets.add("lockReason", this.lockReason);
+
+        this.soulCardButton = new appeng.client.gui.soul.SoulCardButton(menu::setSoulMultiplier);
+        this.addToLeftToolbar(this.soulCardButton);
+
+        var upgradeSlots = menu.getSlots(appeng.menu.SlotSemantics.UPGRADE);
+        if (!upgradeSlots.isEmpty()) {
+            widgets.add("upgrades", new appeng.client.gui.widgets.UpgradesPanel(upgradeSlots, () -> {
+                var lines = new java.util.ArrayList<Component>();
+                lines.add(GuiText.CompatibleUpgrades.text());
+                var card = appeng.core.definitions.soul.SoulCardModule.card();
+                if (card != null) {
+                    lines.add(card.asItem().getDescription());
+                }
+                return lines;
+            }));
+        }
     }
 
     @Override
     protected void updateBeforeRender() {
         super.updateBeforeRender();
 
+        this.autoReturnButton.setVisibility(menu.autoReturn >= 0);
+        this.autoReturnButton.setState(menu.autoReturn == 1);
+        this.soulCardButton.setState(menu.soulStatus, menu.soulMultiplier);
         this.lockReason.setVisible(menu.getLockCraftingMode() != LockCraftingMode.NONE);
         this.blockingModeButton.set(this.menu.getBlockingMode());
         this.lockCraftingModeButton.set(this.menu.getLockCraftingMode());

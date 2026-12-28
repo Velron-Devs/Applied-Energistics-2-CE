@@ -65,6 +65,7 @@ public class BlockModelProvider extends AE2BlockStateProvider {
 
         crystalResonanceGenerator();
         wirelessAccessPoint();
+        wirelessTransceiver();
         craftingMonitor();
         quartzGrowthAccelerator();
         meChest();
@@ -280,6 +281,28 @@ public class BlockModelProvider extends AE2BlockStateProvider {
                         .select(true, Variant.variant().with(VariantProperties.MODEL, onModel.getLocation())));
 
         itemModels().withExistingParent(modelPath(AEBlocks.VIBRATION_CHAMBER), offModel.getLocation());
+    }
+
+    private void wirelessTransceiver() {
+        // Placeholder look made of existing AE2 textures
+        var off = wirelessTransceiverModel("off", "block/quantum_ring");
+        var on = wirelessTransceiverModel("on", "block/energy_acceptor");
+        var linked = wirelessTransceiverModel("linked", "block/quantum_link");
+
+        multiVariantGenerator(AEBlocks.WIRELESS_TRANSCEIVER)
+                .with(PropertyDispatch.property(appeng.block.networking.WirelessTransceiverBlock.STATE)
+                        .select(appeng.block.networking.WirelessTransceiverBlock.State.OFF,
+                                Variant.variant().with(VariantProperties.MODEL, off))
+                        .select(appeng.block.networking.WirelessTransceiverBlock.State.ON,
+                                Variant.variant().with(VariantProperties.MODEL, on))
+                        .select(appeng.block.networking.WirelessTransceiverBlock.State.LINKED,
+                                Variant.variant().with(VariantProperties.MODEL, linked)));
+
+        itemModels().withExistingParent(modelPath(AEBlocks.WIRELESS_TRANSCEIVER), off);
+    }
+
+    private net.minecraft.resources.ResourceLocation wirelessTransceiverModel(String state, String texture) {
+        return models().cubeAll("block/wireless_transceiver_" + state, AppEng.makeId(texture)).getLocation();
     }
 
     private void spatialAnchor() {

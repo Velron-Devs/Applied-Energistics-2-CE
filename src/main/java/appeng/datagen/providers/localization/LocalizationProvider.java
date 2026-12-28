@@ -52,7 +52,30 @@ public class LocalizationProvider implements IAE2DataProvider {
         }
 
         addEnum(GuiText.class);
+        addEnum(appeng.core.localization.TierText.class);
+        addEnum(appeng.core.localization.AgricultureText.class);
+        addEnum(appeng.core.localization.MultiplierText.class);
         addEnum(appeng.resourcecells.ResourceText.class);
+        // Only registered with Botania installed, which data generation does not have
+        add("block.ae2.fluix_mana_pool", "Fluix Mana Pool");
+        add("item.ae2.mana_p2p_tunnel", "Mana P2P Tunnel");
+        for (var tier : java.util.List.of("1k", "4k", "16k", "64k", "256k")) {
+            add("item.ae2.portable_mana_cell_" + tier, tier + " Portable Mana Cell");
+        }
+        addEnum(appeng.api.integrations.mekanism.ChemicalText.class);
+        addEnum(appeng.core.localization.CraftingAssemblerText.class);
+        addEnum(appeng.core.localization.ConnectorText.class);
+        addEnum(appeng.core.localization.SoulCardText.class);
+        addEnum(appeng.core.localization.OritechText.class);
+        for (var type : appeng.core.definitions.OritechBlockType.values()) {
+            add("block.ae2." + type.id(), type.englishName());
+        }
+        addEnum(appeng.core.localization.InfinityText.class);
+        addEnum(appeng.core.localization.SpawnerText.class);
+        appeng.core.localization.MachinesText.addTo(this::add);
+        addEnum(appeng.core.localization.UploadText.class);
+        appeng.core.localization.AstralText.addTo(this::add);
+        addEnum(appeng.core.localization.SchematicannonText.class);
         addEnum(ButtonToolTips.class);
         addEnum(PlayerMessages.class);
         addEnum(InGameTooltip.class);
@@ -77,6 +100,14 @@ public class LocalizationProvider implements IAE2DataProvider {
         addJadeProviderDisplayName(TooltipIds.CRAFTING_MONITOR, "AE2 Crafting Monitor");
         addJadeProviderDisplayName(TooltipIds.PATTERN_PROVIDER, "AE2 Pattern Provider");
         addJadeProviderDisplayName(TooltipIds.CHARGER, "AE2 Charger");
+        addJadeProviderDisplayName(appeng.core.AppEng.makeId("spawner"), "AE2 ME Spawner");
+        addJadeProviderDisplayName(appeng.core.AppEng.makeId("spawner_controller"), "AE2 Spawner Controller");
+        addJadeProviderDisplayName(appeng.core.AppEng.makeId("oritech_addon_node"), "AE2 Oritech Addon Network");
+        addJadeProviderDisplayName(appeng.core.AppEng.makeId("oritech_addon_status"), "AE2 Oritech Addon Status");
+        addJadeProviderDisplayName(appeng.core.AppEng.makeId("oritech_addon_provider"), "AE2 Oritech Pattern Addon");
+        addJadeProviderDisplayName(appeng.core.AppEng.makeId("oritech_core_node"), "AE2 Oritech Core Network");
+        addJadeProviderDisplayName(appeng.core.AppEng.makeId("oritech_core_status"), "AE2 Oritech Core Status");
+        addJadeProviderDisplayName(appeng.core.AppEng.makeId("oritech_core_provider"), "AE2 Oritech Pattern Core");
         addJadeProviderDisplayName(TooltipIds.PART_NAME, "AE2 Part Name");
         addJadeProviderDisplayName(TooltipIds.PART_ICON, "AE2 Part Icon");
         addJadeProviderDisplayName(TooltipIds.PART_MOD_NAME, "AE2 Mod Name");
@@ -107,6 +138,9 @@ public class LocalizationProvider implements IAE2DataProvider {
     }
 
     private void generateTagLocalizations() {
+        add("tag.item.ae2.p2p_attunements.chemical_p2p_tunnel", "Chemical P2P Tunnel Attunement");
+        OccultEnglish.add(this::add);
+
         add("tag.item.ae2.all_certus_quartz", "All Certus Quartz");
         add("tag.item.ae2.all_fluix", "All Fluix");
         add("tag.item.ae2.all_nether_quartz", "All Nether Quartz");
@@ -124,6 +158,12 @@ public class LocalizationProvider implements IAE2DataProvider {
         add("tag.item.ae2.glass_cable", "Glass Cables");
         add("tag.item.ae2.smart_cable", "Smart Cables");
         add("tag.item.ae2.smart_dense_cable", "Dense Smart Cables");
+        add("tag.item.ae2.super_dense_cable", "Super Dense Cables");
+        add("tag.item.ae2.super_smart_cable", "Super Smart Cables");
+        add("tag.item.ae2.hyper_dense_cable", "Hyper Dense Cables");
+        add("tag.item.ae2.hyper_smart_cable", "Hyper Smart Cables");
+        add("tag.item.ae2.ultra_dense_cable", "Ultra Dense Cables");
+        add("tag.item.ae2.ultra_smart_cable", "Ultra Smart Cables");
         add("tag.item.ae2.illuminated_panel", "Illuminated Panels");
         add("tag.item.ae2.inscriber_presses", "Inscriber Presses");
         add("tag.item.ae2.interface", "ME Interfaces");
@@ -177,6 +217,7 @@ public class LocalizationProvider implements IAE2DataProvider {
                 "Can not be directly requested through the automated crafting system, but will be used before stored items in multi-step recipes.");
         add("gui.ae2.PatternEncoding.secondary_processing_result_tooltip", "Secondary Processing Result");
         add("key.ae2.category", "Applied Energistics 2");
+        add("key.ae2.portable_chemical_cell", "Open Portable Chemical Cell");
         add("key.ae2.portable_fluid_cell", "Open Portable Fluid Cell");
         add("key.ae2.portable_item_cell", "Open Portable Item Cell");
         add("key.ae2.wireless_terminal", "Open Wireless Terminal");
@@ -185,6 +226,7 @@ public class LocalizationProvider implements IAE2DataProvider {
         add("key.ae2.wireless_filter_terminal", "Open Wireless Filter Terminal");
         add("key.ae2.wireless_drive_terminal", "Open Wireless Drive Terminal");
         add("key.ae2.wireless_restock", "Toggle Restock");
+        add("key.ae2.search_viewer_ingredient", "Search Terminal for Hovered Ingredient");
         add("key.ae2.wireless_magnet", "Cycle Magnet Card Mode");
         add("key.ae2.wireless_stow", "Stow Held Stack into ME Network");
         add("key.ae2.guide", "Open Guide for Items");

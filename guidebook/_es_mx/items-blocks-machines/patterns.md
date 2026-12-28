@@ -62,6 +62,35 @@ hacer que un patrón diga, por ejemplo, 8 de piedra labrada = 8 de piedra en vez
 el proveedor de patrones meterá 8 bloques de piedra labrada en tu montaje de fundición en cada operación en vez de uno
 por uno.
 
+## Subir a un proveedor de patrones
+
+La flecha pequeña junto al botón de codificar de la <ItemLink id="pattern_encoding_terminal" /> mete el patrón
+codificado en un <ItemLink id="pattern_provider" /> de la red, también en los de nivel, sin tener que llevarlo.
+
+*   La lista muestra los proveedores que tienen espacios libres y son visibles en la terminal de acceso a patrones. Los
+    proveedores con el mismo nombre aparecen una sola vez, con sus espacios libres y cuántos son. Haz clic derecho en una
+    entrada para fijarla.
+*   Después de codificar una receta desde JEI, REI o EMI, la lista ya busca la categoría de la receta. Si solo coincide
+    un proveedor, el patrón se sube directamente. Se puede desactivar.
+*   Si tus proveedores no se llaman como la categoría, asocia la categoría, o el ID del tipo de receta, al nombre que
+    uses.
+
+El botón y la subida automática se pueden desactivar en la configuración de la terminal.
+
+Con una terminal abierta, presionar F sobre un objeto de JEI, REI o EMI lo busca en la terminal.
+
+## Patrones desde el cañón de esquemas
+
+Con Create instalado, el cañón de esquemas puede escribir un <ItemLink id="processing_pattern" /> con los materiales de
+un esquema. Coloca un patrón en blanco, o uno ya codificado, en la ranura donde iría el libro.
+
+*   Las entradas son los materiales que todavía faltan. La salida es el propio esquema, con el nombre de su archivo.
+*   Un patrón admite hasta 81 materiales distintos. Si hay más, el patrón queda vacío y lo indica.
+*   Nunca se sobrescribe un patrón distinto que esté en la ranura de salida: sácalo para imprimir el siguiente.
+
+La configuración del servidor permite incluir los materiales ya recolectados, cambiar el objeto de salida o no
+renombrarlo.
+
 ## Receta
 
 <RecipeFor id="blank_pattern" />

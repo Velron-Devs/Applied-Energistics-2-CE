@@ -138,6 +138,34 @@ public abstract class AppEngBase implements AppEng {
         InitStructures.register(modEventBus);
         AEAttachmentTypes.register(modEventBus);
         ResourceCells.init();
+        appeng.core.definitions.ChemicalCells.init();
+        appeng.helpers.color.TerminalColor.init(modEventBus);
+        appeng.core.definitions.tiers.ExtraTiers.init();
+        appeng.core.definitions.CraftingAssemblers.init(modEventBus);
+        appeng.core.definitions.DraconicPatternProviders.init(modEventBus);
+        appeng.core.definitions.MekanismDevices.init(modEventBus);
+        if (appeng.api.integrations.botania.BotaniaMod.isActive()) {
+            appeng.api.integrations.botania.BotaniaIntegration.init(modEventBus);
+        }
+
+        // Optional compat, the classes must not be loaded without the mod
+        if (appeng.api.integrations.mekanism.MekanismSupport.isModLoaded()) {
+            appeng.api.integrations.mekanism.MekanismIntegration.init(modEventBus);
+        }
+        appeng.api.integrations.create.CreateTransitionalItems.init();
+        appeng.core.definitions.connector.ConnectorModule.init(modEventBus, container);
+        appeng.core.definitions.soul.SoulCardModule.init();
+        appeng.core.definitions.infinity.InfinityCells.init();
+        appeng.core.definitions.spawner.SpawnerModule.init(modEventBus);
+        appeng.core.definitions.agriculture.AgricultureModule.init(modEventBus);
+        appeng.core.definitions.machines.MachinesModule.init(modEventBus, container);
+        appeng.core.definitions.multiplier.MultiplierModule.init(modEventBus);
+        if (appeng.core.definitions.astral.AstralModule.isActive()) {
+            appeng.core.definitions.astral.AstralModule.init(modEventBus, container);
+        }
+        if (appeng.core.definitions.occult.OccultModule.isActive()) {
+            appeng.core.definitions.occult.OccultModule.init(modEventBus, container);
+        }
 
         modEventBus.addListener(this::registerRegistries);
         modEventBus.addListener(MainCreativeTab::initExternal);
@@ -202,6 +230,12 @@ public abstract class AppEngBase implements AppEng {
         NeoForge.EVENT_BUS.addListener(WirelessChunkLoader::onServerAboutToStart);
         NeoForge.EVENT_BUS.addListener(WirelessChunkLoader::onServerStopping);
 
+        // Data generation writes the files of these blocks without Oritech, see OritechData
+        if (net.neoforged.fml.ModList.get().isLoaded(appeng.core.definitions.OritechBlockType.MOD_ID)
+                && !net.neoforged.neoforge.data.loading.DatagenModLoader.isRunningDataGen()) {
+            appeng.api.integrations.oritech.OritechIntegration.init(modEventBus, container);
+        }
+
         // Optional compat, the classes must not be loaded without the mod
         if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedcore")) {
             appeng.integration.modules.sophisticated.SophisticatedCompat.init(modEventBus);
@@ -232,13 +266,22 @@ public abstract class AppEngBase implements AppEng {
         InitDispenserBehavior.init();
 
         InitUpgrades.init();
+        appeng.core.definitions.tiers.ExtraTiers.initUpgrades();
+        appeng.core.definitions.soul.SoulCardModule.initUpgrades();
+        appeng.core.definitions.infinity.InfinityCells.initStorage();
         ResourceCellsSetup.init();
+        if (appeng.api.integrations.mekanism.MekanismSupport.isModLoaded()) {
+            appeng.api.integrations.mekanism.MekanismIntegration.postRegistrationInit();
+        }
     }
 
     public void registerKeyTypes(Registry<AEKeyType> registry) {
         Registry.register(registry, AEKeyType.items().getId(), AEKeyType.items());
         Registry.register(registry, AEKeyType.fluids().getId(), AEKeyType.fluids());
         ResourceCellsSetup.registerKeyTypes(registry);
+        if (appeng.api.integrations.mekanism.MekanismSupport.isModLoaded()) {
+            appeng.api.integrations.mekanism.MekanismIntegration.registerKeyType(registry);
+        }
     }
 
     public void registerCommands(RegisterCommandsEvent evt) {

@@ -42,7 +42,7 @@ dependencyResolutionManagement {
             }
         }
         maven {
-            // jade, modern mekanism (solo ejecucion dev), athena, sophisticated core/backpacks/storage
+            // jade, athena, sophisticated core/backpacks/storage, apotheosis, placebo
             name = 'cursemaven'
             url = 'https://www.cursemaven.com'
             content {
@@ -69,12 +69,39 @@ dependencyResolutionManagement {
                 includeGroup 'mezz.jei'
             }
         }
+        // create, only compiled against
+        maven {
+            name = 'createmod'
+            url = 'https://maven.createmod.net'
+            content {
+                includeGroup 'com.simibubi.create'
+            }
+        }
         // jitpack: modern mekanism
         maven {
             name = 'jitpack'
             url = 'https://jitpack.io'
             content {
                 includeGroup 'com.github.Modern-Mods'
+            }
+        }
+        // astral sorcery and observerlib, only compiled against
+        maven {
+            name = 'hellfirepvp'
+            url = 'https://maven.hellfiredev.net/'
+            content {
+                includeGroup 'hellfirepvp.astralsorcery'
+                includeGroup 'hellfirepvp.observerlib'
+            }
+        }
+        // draconic evolution, brandon's core and codechickenlib, only compiled against
+        maven {
+            name = 'covers1624'
+            url = 'https://maven.covers1624.net/'
+            content {
+                includeGroup 'com.brandon3055.draconicevolution'
+                includeGroup 'com.brandon3055.brandonscore'
+                includeGroup 'io.codechicken'
             }
         }
         mavenLocal() {

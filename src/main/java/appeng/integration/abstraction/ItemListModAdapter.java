@@ -2,6 +2,8 @@ package appeng.integration.abstraction;
 
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
 import appeng.api.stacks.GenericStack;
 
 public interface ItemListModAdapter {
@@ -19,6 +21,14 @@ public interface ItemListModAdapter {
 
     default boolean hasSearchFocus() {
         return false;
+    }
+
+    /**
+     * @return The name of the ingredient under the mouse cursor in the item list or bookmarks, or null.
+     */
+    @Nullable
+    default String getHoveredIngredientName() {
+        return null;
     }
 
     /**

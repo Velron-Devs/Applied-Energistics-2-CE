@@ -29,6 +29,21 @@ public class ConfigPlugin implements IMixinConfigPlugin {
         if ("appeng.mixins.PonderWorldMixin".equals(mixinClassName)) {
             return isModLoaded("create");
         }
+        if (mixinClassName.startsWith("appeng.mixins.schematicannon.")) {
+            return isModLoaded("create");
+        }
+        if (mixinClassName.startsWith("appeng.mixins.soul.")) {
+            return isModLoaded("industrialforegoingsouls");
+        }
+        if (mixinClassName.startsWith("appeng.mixins.astral.")) {
+            return isModLoaded("astralsorcery") && !isModLoaded("appliedas");
+        }
+        if (mixinClassName.startsWith("appeng.mixins.occult.")) {
+            return isModLoaded("occultism");
+        }
+        if (mixinClassName.startsWith("appeng.mixins.oritech.")) {
+            return isModLoaded("oritech");
+        }
         return true;
     }
 

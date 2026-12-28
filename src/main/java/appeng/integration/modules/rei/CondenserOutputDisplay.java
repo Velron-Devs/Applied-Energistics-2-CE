@@ -1,10 +1,11 @@
 package appeng.integration.modules.rei;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.display.Display;
@@ -13,28 +14,28 @@ import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 
-import appeng.api.config.CondenserOutput;
-import appeng.api.implementations.items.IStorageComponent;
-import appeng.blockentity.misc.CondenserBlockEntity;
-import appeng.core.definitions.AEItems;
+import appeng.recipes.condenser.CondenserRecipe;
+import appeng.recipes.condenser.CondenserRecipes;
 
 public class CondenserOutputDisplay implements Display {
 
-    private final CondenserOutput type;
+    private final RecipeHolder<CondenserRecipe> holder;
 
     private final List<EntryIngredient> output;
 
     private final List<EntryStack<ItemStack>> viableStorageComponents;
 
-    public CondenserOutputDisplay(CondenserOutput output) {
-        this.type = output;
-        this.output = Collections.singletonList(EntryIngredients.of(getOutput(type)));
-        this.viableStorageComponents = getViableStorageComponents(output);
+    public CondenserOutputDisplay(RecipeHolder<CondenserRecipe> holder) {
+        this.holder = holder;
+        this.output = List.of(EntryIngredients.of(holder.value().result()));
+        this.viableStorageComponents = CondenserRecipes.viableCatalysts(holder.value()).stream()
+                .map(EntryStacks::of)
+                .toList();
     }
 
     @Override
     public List<EntryIngredient> getInputEntries() {
-        return Collections.emptyList();
+        return List.of();
     }
 
     @Override
@@ -47,38 +48,13 @@ public class CondenserOutputDisplay implements Display {
         return CondenserCategory.ID;
     }
 
-    public CondenserOutput getType() {
-        return type;
+    @Override
+    public Optional<ResourceLocation> getDisplayLocation() {
+        return Optional.of(holder.id());
     }
 
-    private static ItemStack getOutput(CondenserOutput recipe) {
-        return switch (recipe) {
-            case MATTER_BALLS -> AEItems.MATTER_BALL.stack();
-            case SINGULARITY -> AEItems.SINGULARITY.stack();
-            default -> ItemStack.EMPTY;
-        };
-    }
-
-    private List<EntryStack<ItemStack>> getViableStorageComponents(CondenserOutput condenserOutput) {
-        List<EntryStack<ItemStack>> viableComponents = new ArrayList<>();
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_1K.stack());
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_4K.stack());
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_16K.stack());
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_64K.stack());
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_256K.stack());
-        for (var tier : AEItems.HIGH_TIERS) {
-            this.addViableComponent(condenserOutput, viableComponents, tier.component().stack());
-        }
-        return viableComponents;
-    }
-
-    private void addViableComponent(CondenserOutput condenserOutput, List<EntryStack<ItemStack>> viableComponents,
-            ItemStack itemStack) {
-        IStorageComponent comp = (IStorageComponent) itemStack.getItem();
-        double storage = comp.getBytesLong(itemStack) * (double) CondenserBlockEntity.BYTE_MULTIPLIER;
-        if (storage >= condenserOutput.requiredPower) {
-            viableComponents.add(EntryStacks.of(itemStack));
-        }
+    public RecipeHolder<CondenserRecipe> getRecipe() {
+        return holder;
     }
 
     public List<EntryStack<ItemStack>> getViableStorageComponents() {

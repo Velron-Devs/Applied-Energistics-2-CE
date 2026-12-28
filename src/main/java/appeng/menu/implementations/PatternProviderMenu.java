@@ -21,6 +21,7 @@ package appeng.menu.implementations;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 
+import appeng.helpers.AutoReturnHost;
 import appeng.api.config.LockCraftingMode;
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
@@ -44,7 +45,14 @@ public class PatternProviderMenu extends AEBaseMenu {
             .create(PatternProviderMenu::new, PatternProviderLogicHost.class)
             .build("pattern_provider");
 
+    public static final String ACTION_TOGGLE_AUTO_RETURN = "toggleAutoReturn";
+
+    /** 1 or 0 for hosts which can return the results of their machine, -1 for every other host. */
+    @GuiSync(902)
+    public int autoReturn = -1;
+
     protected final PatternProviderLogic logic;
+    private final PatternProviderLogicHost logicHost;
 
     @GuiSync(3)
     public YesNo blockingMode = YesNo.NO;
@@ -56,12 +64,17 @@ public class PatternProviderMenu extends AEBaseMenu {
     public LockCraftingMode craftingLockedReason = LockCraftingMode.NONE;
     @GuiSync(7)
     public GenericStack unlockStack = null;
+    @GuiSync(900)
+    public int soulStatus = -1;
+    @GuiSync(901)
+    public int soulMultiplier = 1;
 
     public PatternProviderMenu(MenuType<? extends PatternProviderMenu> menuType, int id, Inventory playerInventory,
             PatternProviderLogicHost host) {
         super(menuType, id, playerInventory, host);
         this.createPlayerInventorySlots(playerInventory);
 
+        this.logicHost = host;
         this.logic = host.getLogic();
 
         var patternInv = logic.getPatternInv();
@@ -78,6 +91,14 @@ public class PatternProviderMenu extends AEBaseMenu {
                 this.addSlot(new AppEngSlot(returnInv, i), SlotSemantics.STORAGE);
             }
         }
+
+        if (host instanceof appeng.parts.AEBasePart part && part.getSoulDistributor() != null
+                && part.getSoulDistributor().getOwnSlot() != null) {
+            this.addSlot(new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.UPGRADES,
+                    part.getSoulDistributor().getOwnSlot(), 0), SlotSemantics.UPGRADE);
+        }
+        registerClientAction(appeng.menu.soul.SoulMenus.ACTION, Integer.class, this::setSoulMultiplier);
+        registerClientAction(ACTION_TOGGLE_AUTO_RETURN, this::toggleAutoReturn);
     }
 
     @Override
@@ -88,9 +109,34 @@ public class PatternProviderMenu extends AEBaseMenu {
             lockCraftingMode = logic.getConfigManager().getSetting(Settings.LOCK_CRAFTING_MODE);
             craftingLockedReason = logic.getCraftingLockedReason();
             unlockStack = logic.getUnlockStack();
+            soulStatus = appeng.menu.soul.SoulMenus.status(logicHost);
+            soulMultiplier = appeng.menu.soul.SoulMenus.multiplier(logicHost);
         }
 
+        syncAutoReturn();
         super.broadcastChanges();
+    }
+
+    public void toggleAutoReturn() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_TOGGLE_AUTO_RETURN);
+        } else if (logicHost instanceof AutoReturnHost autoReturnHost) {
+            autoReturnHost.toggleAutoReturn();
+        }
+    }
+
+    private void syncAutoReturn() {
+        if (isServerSide() && logicHost instanceof AutoReturnHost autoReturnHost) {
+            autoReturn = autoReturnHost.isAutoReturn() ? 1 : 0;
+        }
+    }
+
+    public void setSoulMultiplier(int multiplier) {
+        if (isClientSide()) {
+            sendClientAction(appeng.menu.soul.SoulMenus.ACTION, multiplier);
+        } else {
+            appeng.menu.soul.SoulMenus.setMultiplier(logicHost, multiplier);
+        }
     }
 
     public GenericStackInv getReturnInv() {

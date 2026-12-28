@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "ae2:experience_crystal_block"
+    },
+    "D": {
+      "item": "ae2:dense_energy_cell"
+    },
+    "P": {
+      "item": "ae2:spatial_pylon"
+    },
+    "T": {
+      "item": "ae2:sky_stone_tank"
+    }
+  },
+  "pattern": [
+    "PTP",
+    "PBP",
+    "PDP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:experience_liquefier"
+  }
+}

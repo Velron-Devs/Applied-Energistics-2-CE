@@ -130,8 +130,8 @@ Then add the dependency:
     }
 
 `VERSION` is `<modversion>-neoforge-<mcversion>`. For example,
-`com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1:api` for the API only, or
-`com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1` for the whole mod.
+`com.github.Velron-Devs:Applied-Energistics-2-CE:21.1.0-neoforge-1.21.1:api` for the API only, or
+`com.github.Velron-Devs:Applied-Energistics-2-CE:21.1.0-neoforge-1.21.1` for the whole mod.
 
 The mod id stays `ae2`, so addons made for AE2 declare the same dependency in `neoforge.mods.toml`.
 

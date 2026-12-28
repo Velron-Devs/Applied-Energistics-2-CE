@@ -313,15 +313,17 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
             if (this.finalStep == 8) {
                 final InscriberRecipe out = this.getTask();
                 if (out != null) {
+                    final int batch = getBatchSize(out);
                     final ItemStack outputCopy = out.getResultItem().copy();
+                    outputCopy.setCount(outputCopy.getCount() * batch);
 
                     if (this.sideItemHandler.insertItem(1, outputCopy, false).isEmpty()) {
                         this.setProcessingTime(0);
                         if (out.getProcessType() == InscriberProcessType.PRESS) {
-                            this.topItemHandler.extractItem(0, 1, false);
-                            this.bottomItemHandler.extractItem(0, 1, false);
+                            this.topItemHandler.extractItem(0, batch, false);
+                            this.bottomItemHandler.extractItem(0, batch, false);
                         }
-                        this.sideItemHandler.extractItem(0, 1, false);
+                        this.sideItemHandler.extractItem(0, batch, false);
                     }
                 }
                 this.saveChanges();
@@ -378,6 +380,30 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
 
         return this.hasCraftWork() ? TickRateModulation.URGENT
                 : this.hasAutoExportWork() ? TickRateModulation.SLOWER : TickRateModulation.SLEEP;
+    }
+
+    /**
+     * How many operations a completed cycle may finish at once.
+     */
+    protected int getParallelOperations() {
+        return 1;
+    }
+
+    /** The operations that the inputs and the output slot allow, at least one. */
+    private int getBatchSize(InscriberRecipe recipe) {
+        int batch = Math.min(getParallelOperations(), this.sideItemHandler.getStackInSlot(0).getCount());
+        if (recipe.getProcessType() == InscriberProcessType.PRESS) {
+            // Empty optional ingredients are legal
+            for (var plate : new AppEngInternalInventory[] { this.topItemHandler, this.bottomItemHandler }) {
+                if (!plate.getStackInSlot(0).isEmpty()) {
+                    batch = Math.min(batch, plate.getStackInSlot(0).getCount());
+                }
+            }
+        }
+        var result = recipe.getResultItem();
+        var present = this.sideItemHandler.getStackInSlot(1);
+        int room = Math.min(result.getMaxStackSize(), this.sideItemHandler.getSlotLimit(1)) - present.getCount();
+        return Math.max(1, Math.min(batch, room / result.getCount()));
     }
 
     /**

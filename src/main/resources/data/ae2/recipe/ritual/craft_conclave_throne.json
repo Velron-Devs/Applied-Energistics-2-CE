@@ -1,0 +1,69 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "ae2:feature_enabled",
+      "feature": "conclave"
+    }
+  ],
+  "type": "occultism:ritual",
+  "activation_item": {
+    "item": "occultism:book_of_binding_bound_marid"
+  },
+  "duration": 360,
+  "ingredients": [
+    {
+      "item": "occultism:iesnium_block"
+    },
+    {
+      "item": "occultism:iesnium_block"
+    },
+    {
+      "item": "occultism:iesnium_block"
+    },
+    {
+      "item": "ae2:iesnium_alloy_ingot"
+    },
+    {
+      "item": "ae2:iesnium_alloy_ingot"
+    },
+    {
+      "item": "ae2:iesnium_alloy_ingot"
+    },
+    {
+      "item": "ae2:iesnium_alloy_ingot"
+    },
+    {
+      "item": "ae2:ascension_seal_marid"
+    },
+    {
+      "item": "ae2:anima_processor"
+    },
+    {
+      "item": "ae2:anima_processor"
+    },
+    {
+      "item": "occultism:marid_essence"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "pentacle_id": "ae2:anima_marid",
+  "result": {
+    "count": 1,
+    "id": "ae2:conclave_throne"
+  },
+  "ritual_dummy": {
+    "count": 1,
+    "id": "occultism:ritual_dummy/custom_ritual_craft"
+  },
+  "ritual_type": "occultism:craft",
+  "entity_to_sacrifice": {
+    "display_name": "ritual.ae2.sacrifice.conclave_offerings",
+    "tag": "ae2:conclave_offerings"
+  }
+}

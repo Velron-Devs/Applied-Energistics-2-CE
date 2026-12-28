@@ -24,7 +24,6 @@ import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 
-import appeng.api.config.CondenserOutput;
 import appeng.api.features.P2PTunnelAttunementInternal;
 import appeng.api.integrations.emi.EmiStackConverters;
 import appeng.api.upgrades.Upgrades;
@@ -44,6 +43,7 @@ import appeng.menu.me.items.CraftingTermMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
+import appeng.recipes.condenser.CondenserRecipes;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
 
@@ -58,6 +58,9 @@ public class AppEngEmiPlugin implements EmiPlugin {
 
         EmiStackConverters.register(new EmiItemStackConverter());
         EmiStackConverters.register(new EmiFluidStackConverter());
+        if (appeng.api.integrations.mekanism.MekanismSupport.isModLoaded()) {
+            appeng.api.integrations.mekanism.ChemicalEmiConverter.register();
+        }
 
         // Screen handling
         registry.addGenericExclusionArea(new EmiAeBaseScreenExclusionZones());
@@ -103,8 +106,8 @@ public class AppEngEmiPlugin implements EmiPlugin {
         // Condenser
         registry.addCategory(EmiCondenserRecipe.CATEGORY);
         registry.addWorkstation(EmiCondenserRecipe.CATEGORY, EmiStack.of(AEBlocks.CONDENSER));
-        registry.addRecipe(new EmiCondenserRecipe(CondenserOutput.MATTER_BALLS));
-        registry.addRecipe(new EmiCondenserRecipe(CondenserOutput.SINGULARITY));
+        CondenserRecipes.list(registry.getRecipeManager())
+                .forEach(holder -> registry.addRecipe(new EmiCondenserRecipe(holder)));
 
         // Entropy Manipulator
         registry.addCategory(EmiEntropyRecipe.CATEGORY);

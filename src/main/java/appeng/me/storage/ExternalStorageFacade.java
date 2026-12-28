@@ -1,6 +1,7 @@
 package appeng.me.storage;
 
 import java.util.Set;
+import java.util.function.Consumer;
 
 import javax.annotation.Nullable;
 
@@ -99,11 +100,16 @@ public abstract class ExternalStorageFacade implements MEStorage {
         this.extractableOnly = extractableOnly;
     }
 
-    private static class ItemHandlerFacade extends ExternalStorageFacade {
+    private static class ItemHandlerFacade extends ExternalStorageFacade implements ItemHandlerSource {
         private final IItemHandler handler;
 
         public ItemHandlerFacade(IItemHandler handler) {
             this.handler = handler;
+        }
+
+        @Override
+        public void visitItemHandlers(Consumer<IItemHandler> action, Set<MEStorage> visited) {
+            action.accept(handler);
         }
 
         @Override

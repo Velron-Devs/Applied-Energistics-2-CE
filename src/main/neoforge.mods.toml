@@ -85,6 +85,36 @@ config="ae2.mixins.json"
     ordering="AFTER"
     side="BOTH"
 
+[[dependencies.ae2]]
+    modId="occultism"
+    type="OPTIONAL"
+    versionRange="[${occultism_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ae2]]
+    modId="astralsorcery"
+    type="OPTIONAL"
+    versionRange="${astralsorcery_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+# Optional compat: Oritech ME addons and machine cores
+[[dependencies.ae2]]
+    modId="oritech"
+    type="OPTIONAL"
+    versionRange="[${oritech_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Optional compat: Draconic Evolution fusion autocrafting
+[[dependencies.ae2]]
+    modId="draconicevolution"
+    type="OPTIONAL"
+    versionRange="[${draconicevolution_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Its features are part of this mod, loading both would register them twice
 [[dependencies.ae2]]
     modId="ae2wtlib"

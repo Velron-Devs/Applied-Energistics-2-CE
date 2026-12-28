@@ -7,6 +7,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import appeng.api.behaviors.ContainerItemStrategy;
 import appeng.api.behaviors.GenericSlotCapacities;
 import appeng.api.client.StorageCellModels;
+import appeng.api.integrations.botania.BotaniaMod;
+import appeng.api.integrations.botania.ManaContainerStrategy;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEItems;
@@ -58,7 +60,12 @@ public final class ResourceCellsSetup {
         }
         if (ResourceType.MANA.isModLoaded()) {
             BotaniaCompat.init();
-            registerMarker(ResourceType.MANA, SimpleKey.Mana.class);
+            if (BotaniaMod.isActive()) {
+                ContainerItemStrategy.register(ResourceType.MANA.keyType(), SimpleKey.Mana.class,
+                        new ManaContainerStrategy());
+            } else {
+                registerMarker(ResourceType.MANA, SimpleKey.Mana.class);
+            }
         }
         if (ResourceType.BLOOD.isModLoaded()) {
             FluidResourceStrategy.registerBlood();

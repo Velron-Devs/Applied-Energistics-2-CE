@@ -52,14 +52,17 @@ public class EmiEncodePatternHandler<T extends PatternEncodingTermMenu> extends 
         }
 
         if (doTransfer) {
+            appeng.client.gui.upload.RecipeSearchKey.record(emiRecipe.getCategory().getId(),
+                    emiRecipe.getCategory().getName().getString());
             if (craftingRecipe && recipeId != null) {
                 EncodingHelper.encodeCraftingRecipe(menu,
                         new RecipeHolder<>(recipeId, recipe),
                         getGuiIngredientsForCrafting(emiRecipe),
                         stack -> true);
             } else {
+                var compressorInputs = EncodingHelper.compressorInputs(recipe);
                 EncodingHelper.encodeProcessingRecipe(menu,
-                        EmiStackHelper.ofInputs(emiRecipe),
+                        compressorInputs != null ? compressorInputs : EmiStackHelper.ofInputs(emiRecipe),
                         EmiStackHelper.ofOutputs(emiRecipe));
             }
         } else {

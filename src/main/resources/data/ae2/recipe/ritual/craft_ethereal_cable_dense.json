@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "ae2:feature_enabled",
+      "feature": "ethereal_cable"
+    }
+  ],
+  "type": "occultism:ritual",
+  "activation_item": {
+    "item": "occultism:book_of_binding_bound_djinni"
+  },
+  "duration": 90,
+  "ingredients": [
+    {
+      "item": "ae2:fluix_smart_dense_cable"
+    },
+    {
+      "item": "ae2:spirit_quartz"
+    },
+    {
+      "item": "ae2:spirit_quartz"
+    },
+    {
+      "item": "occultism:otherstone"
+    }
+  ],
+  "pentacle_id": "ae2:anima_djinni",
+  "result": {
+    "count": 2,
+    "id": "ae2:ethereal_cable_dense"
+  },
+  "ritual_dummy": {
+    "count": 1,
+    "id": "occultism:ritual_dummy/custom_ritual_craft"
+  },
+  "ritual_type": "occultism:craft"
+}

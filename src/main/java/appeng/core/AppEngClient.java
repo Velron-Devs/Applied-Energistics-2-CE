@@ -164,6 +164,13 @@ public class AppEngClient extends AppEngBase {
             "key.ae2.pin_entry", KeyConflictContext.GUI, InputConstants.Type.KEYSYM,
             InputConstants.KEY_F, "key.ae2.category");
 
+    /**
+     * Searches the terminal for the ingredient under the mouse cursor in the recipe viewer.
+     */
+    public static final KeyMapping SEARCH_VIEWER_INGREDIENT = new KeyMapping(
+            "key.ae2.search_viewer_ingredient", KeyConflictContext.GUI, InputConstants.Type.KEYSYM,
+            InputConstants.KEY_F, "key.ae2.category");
+
     public static final KeyMapping FAVORITE_ENTRY = new KeyMapping(
             "key.ae2.favorite_entry", KeyConflictContext.GUI, InputConstants.Type.KEYSYM,
             InputConstants.KEY_LCONTROL, "key.ae2.category");
@@ -189,7 +196,10 @@ public class AppEngClient extends AppEngBase {
         modEventBus.addListener(this::registerDimensionSpecialEffects);
         modEventBus.addListener(InitScreens::init);
         modEventBus.addListener(appeng.client.RestockCounterOverlay::register);
+        appeng.init.client.color.TerminalColorClient.init(modEventBus);
         modEventBus.addListener(this::enqueueImcMessages);
+        modEventBus.addListener(appeng.client.ClassicTextures::addPackFinder);
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> appeng.client.ClassicTextures.tick());
 
         BlockAttackHook.install();
         RenderBlockOutlineHook.install();
@@ -276,6 +286,7 @@ public class AppEngClient extends AppEngBase {
         e.register(PART_PLACEMENT_OPPOSITE);
         e.register(PIN_ENTRY);
         e.register(FAVORITE_ENTRY);
+        e.register(SEARCH_VIEWER_INGREDIENT);
         Hotkeys.finalizeRegistration(e::register);
     }
 

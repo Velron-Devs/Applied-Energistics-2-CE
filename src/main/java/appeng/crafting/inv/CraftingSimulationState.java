@@ -34,6 +34,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.crafting.CraftingCalculation;
 import appeng.crafting.CraftingPlan;
+import appeng.crafting.compacting.PoolSnapshot;
 
 public abstract class CraftingSimulationState implements ICraftingSimulationState {
     /**
@@ -59,6 +60,10 @@ public abstract class CraftingSimulationState implements ICraftingSimulationStat
      * modifiable).
      */
     private final KeyCounter requiredExtract;
+    /**
+     * Only used on the root state: set while a child state merges into its parent.
+     */
+    private boolean merging;
 
     protected CraftingSimulationState() {
         this.unmodifiedCache = new KeyCounter();
@@ -70,6 +75,52 @@ public abstract class CraftingSimulationState implements ICraftingSimulationStat
     protected abstract long simulateExtractParent(AEKey what, long amount);
 
     protected abstract Iterable<AEKey> findFuzzyParent(AEKey input);
+
+    /**
+     * The state this one was branched from, or null for the root state.
+     */
+    @Nullable
+    protected CraftingSimulationState getParentState() {
+        return null;
+    }
+
+    /**
+     * The compacting drawers of the network, only known to the root state.
+     */
+    protected PoolSnapshot getPoolSnapshot() {
+        return PoolSnapshot.EMPTY;
+    }
+
+    private CraftingSimulationState getRootState() {
+        var state = this;
+        while (state.getParentState() != null) {
+            state = state.getParentState();
+        }
+        return state;
+    }
+
+    /**
+     * Keeps the plan from taking a compacting drawer's stock once per tier.
+     */
+    private long limitSharedStock(AEKey what, long amount) {
+        var root = getRootState();
+        // A merge replays extractions the child already checked, in an arbitrary order: limiting them could fail it
+        if (root.merging || !root.getPoolSnapshot().contains(what)) {
+            return amount;
+        }
+        return root.getPoolSnapshot().limit(what, amount, this::netExtracted);
+    }
+
+    /**
+     * What this state and its parents have taken of a key.
+     */
+    private long netExtracted(AEKey key) {
+        long total = 0;
+        for (var state = this; state != null; state = state.getParentState()) {
+            total += state.unmodifiedCache.get(key) - state.modifiableCache.get(key);
+        }
+        return total;
+    }
 
     private void cacheFuzzy(AEKey what) {
         if (unmodifiedCache.findFuzzy(what, FuzzyMode.IGNORE_ALL).isEmpty()) {
@@ -115,7 +166,7 @@ public abstract class CraftingSimulationState implements ICraftingSimulationStat
         if (cachedAmount == 0)
             return 0;
 
-        long extracted = Math.min(cachedAmount, amount);
+        long extracted = Math.min(cachedAmount, limitSharedStock(what, amount));
         if (mode == Actionable.MODULATE) {
             modifiableCache.remove(what, extracted);
         }
@@ -157,6 +208,16 @@ public abstract class CraftingSimulationState implements ICraftingSimulationStat
     }
 
     public void applyDiff(CraftingSimulationState parent) {
+        var root = parent.getRootState();
+        root.merging = true;
+        try {
+            mergeInto(parent);
+        } finally {
+            root.merging = false;
+        }
+    }
+
+    private void mergeInto(CraftingSimulationState parent) {
         // It's important to apply this here to ensure that the extract below doesn't make us count some stacks twice.
         for (var entry : requiredExtract) {
             var key = entry.getKey();

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "tag": "c:plates/plastic"
+    },
+    "B": {
+      "item": "oritech:machine_extender"
+    },
+    "C": {
+      "item": "ae2:logic_processor"
+    },
+    "D": {
+      "tag": "oritech:plating"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "CDC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:me_dock"
+  }
+}

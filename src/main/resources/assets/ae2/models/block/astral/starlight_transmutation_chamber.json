@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "ae2:block/astral/starlight_transmutation_chamber"
+  },
+  "children": {
+    "frame": {
+      "render_type": "minecraft:solid",
+      "parent": "ae2:block/astral/starlight_transmutation_chamber_frame"
+    },
+    "glass": {
+      "render_type": "minecraft:translucent",
+      "parent": "ae2:block/astral/starlight_transmutation_chamber_glass"
+    }
+  },
+  "item_render_order": [
+    "frame",
+    "glass"
+  ]
+}

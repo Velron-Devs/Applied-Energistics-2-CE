@@ -2,8 +2,11 @@ package appeng.me.storage;
 
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.function.Consumer;
 
 import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.items.IItemHandler;
 
 import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
@@ -17,7 +20,7 @@ import appeng.core.localization.GuiText;
 /**
  * Combines several ME storages that each handle only a given key-space.
  */
-public class CompositeStorage implements MEStorage, ITickingMonitor {
+public class CompositeStorage implements MEStorage, ITickingMonitor, ItemHandlerSource {
     private final InventoryCache cache;
 
     private Map<AEKeyType, MEStorage> storages;
@@ -61,6 +64,13 @@ public class CompositeStorage implements MEStorage, ITickingMonitor {
         }
 
         return extracted;
+    }
+
+    @Override
+    public void visitItemHandlers(Consumer<IItemHandler> action, Set<MEStorage> visited) {
+        for (var storage : storages.values()) {
+            ItemHandlerSource.visit(storage, action, visited);
+        }
     }
 
     /**

@@ -49,6 +49,7 @@ import appeng.parts.misc.CableAnchorPart;
 import appeng.parts.misc.InterfacePart;
 import appeng.parts.misc.InvertedToggleBusPart;
 import appeng.parts.misc.ToggleBusPart;
+import appeng.parts.networking.CableTier;
 import appeng.parts.networking.CoveredCablePart;
 import appeng.parts.networking.CoveredDenseCablePart;
 import appeng.parts.networking.EnergyAcceptorPart;
@@ -56,6 +57,8 @@ import appeng.parts.networking.GlassCablePart;
 import appeng.parts.networking.QuartzFiberPart;
 import appeng.parts.networking.SmartCablePart;
 import appeng.parts.networking.SmartDenseCablePart;
+import appeng.parts.networking.TieredDenseCablePart;
+import appeng.parts.networking.TieredSmartCablePart;
 import appeng.parts.p2p.FEP2PTunnelPart;
 import appeng.parts.p2p.FluidP2PTunnelPart;
 import appeng.parts.p2p.ItemP2PTunnelPart;
@@ -86,6 +89,12 @@ public final class AEParts {
     public static final ColoredItemDefinition<ColoredPartItem<GlassCablePart>> GLASS_CABLE = constructColoredDefinition("ME Glass Cable", "glass_cable", GlassCablePart.class, GlassCablePart::new);
     public static final ColoredItemDefinition<ColoredPartItem<CoveredDenseCablePart>> COVERED_DENSE_CABLE = constructColoredDefinition("ME Dense Covered Cable", "covered_dense_cable", CoveredDenseCablePart.class, CoveredDenseCablePart::new);
     public static final ColoredItemDefinition<ColoredPartItem<SmartDenseCablePart>> SMART_DENSE_CABLE = constructColoredDefinition("ME Dense Smart Cable", "smart_dense_cable", SmartDenseCablePart.class, SmartDenseCablePart::new);
+    public static final ColoredItemDefinition<ColoredPartItem<TieredDenseCablePart>> SUPER_DENSE_CABLE = constructColoredDefinition("ME Super Dense Cable", "super_dense_cable", TieredDenseCablePart.class, item -> new TieredDenseCablePart(item, CableTier.SUPER));
+    public static final ColoredItemDefinition<ColoredPartItem<TieredDenseCablePart>> HYPER_DENSE_CABLE = constructColoredDefinition("ME Hyper Dense Cable", "hyper_dense_cable", TieredDenseCablePart.class, item -> new TieredDenseCablePart(item, CableTier.HYPER));
+    public static final ColoredItemDefinition<ColoredPartItem<TieredDenseCablePart>> ULTRA_DENSE_CABLE = constructColoredDefinition("ME Ultra Dense Cable", "ultra_dense_cable", TieredDenseCablePart.class, item -> new TieredDenseCablePart(item, CableTier.ULTRA));
+    public static final ColoredItemDefinition<ColoredPartItem<TieredSmartCablePart>> SUPER_SMART_CABLE = constructColoredDefinition("ME Super Smart Cable", "super_smart_cable", TieredSmartCablePart.class, item -> new TieredSmartCablePart(item, CableTier.SUPER));
+    public static final ColoredItemDefinition<ColoredPartItem<TieredSmartCablePart>> HYPER_SMART_CABLE = constructColoredDefinition("ME Hyper Smart Cable", "hyper_smart_cable", TieredSmartCablePart.class, item -> new TieredSmartCablePart(item, CableTier.HYPER));
+    public static final ColoredItemDefinition<ColoredPartItem<TieredSmartCablePart>> ULTRA_SMART_CABLE = constructColoredDefinition("ME Ultra Smart Cable", "ultra_smart_cable", TieredSmartCablePart.class, item -> new TieredSmartCablePart(item, CableTier.ULTRA));
     public static final ItemDefinition<PartItem<QuartzFiberPart>> QUARTZ_FIBER = createPart("Quartz Fiber", AEPartIds.QUARTZ_FIBER, QuartzFiberPart.class, QuartzFiberPart::new);
     public static final ItemDefinition<PartItem<ToggleBusPart>> TOGGLE_BUS = createPart("ME Toggle Bus", AEPartIds.TOGGLE_BUS, ToggleBusPart.class, ToggleBusPart::new);
     public static final ItemDefinition<PartItem<InvertedToggleBusPart>> INVERTED_TOGGLE_BUS = createPart("ME Inverted Toggle Bus", AEPartIds.INVERTED_TOGGLE_BUS, InvertedToggleBusPart.class, InvertedToggleBusPart::new);
@@ -214,6 +223,24 @@ public final class AEParts {
         COLORED_PARTS.add(definition);
 
         return definition;
+    }
+
+    public static ColoredItemDefinition<ColoredPartItem<TieredDenseCablePart>> getTieredDenseCable(CableTier tier) {
+        return switch (tier) {
+            case SUPER -> SUPER_DENSE_CABLE;
+            case HYPER -> HYPER_DENSE_CABLE;
+            case ULTRA -> ULTRA_DENSE_CABLE;
+            case NONE -> throw new IllegalArgumentException("Not a tiered cable");
+        };
+    }
+
+    public static ColoredItemDefinition<ColoredPartItem<TieredSmartCablePart>> getTieredSmartCable(CableTier tier) {
+        return switch (tier) {
+            case SUPER -> SUPER_SMART_CABLE;
+            case HYPER -> HYPER_SMART_CABLE;
+            case ULTRA -> ULTRA_SMART_CABLE;
+            case NONE -> throw new IllegalArgumentException("Not a tiered cable");
+        };
     }
 
     // Used to control in which order static constructors are called

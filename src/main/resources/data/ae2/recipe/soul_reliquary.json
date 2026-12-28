@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "ae2:feature_enabled",
+      "feature": "altar"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OSO",
+    "GIG",
+    "OSO"
+  ],
+  "key": {
+    "O": {
+      "item": "occultism:otherstone"
+    },
+    "S": {
+      "item": "minecraft:sculk_catalyst"
+    },
+    "G": {
+      "item": "occultism:soul_gem"
+    },
+    "I": {
+      "item": "ae2:interface"
+    }
+  },
+  "result": {
+    "id": "ae2:soul_reliquary",
+    "count": 1
+  }
+}

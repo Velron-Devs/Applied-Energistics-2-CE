@@ -16,6 +16,7 @@ item_ids:
 - ae2:wireless_universal_terminal
 - ae2:quantum_bridge_card
 - ae2:magnet_card
+- ae2:feeding_card
 ---
 
 # Wireless Terminals
@@ -119,3 +120,16 @@ All wireless terminals accept these cards:
 
 With restock enabled in the terminal settings, or with its hotkey, stacks you use up are refilled from the network.
 The hotbar shows how much of each item is left in the network.
+
+# Feeding Card
+
+<ItemImage id="feeding_card" scale="4" />
+
+An upgrade card for wireless terminals. While you are hungry, it takes food from your network and feeds you. Food with
+effects is never used.
+
+<RecipeFor id="feeding_card" />
+
+## Color and name
+
+You can combine a wireless terminal with dyes to color its screen and antenna tip. Colors mix like leather armor, a water cauldron washes them off, and the screen background is tinted with a lighter shade. Its settings page has a box to rename the terminal, no anvil needed. A terminal that has been dyed with all 16 colors can cycle through the rainbow when named jeb_.

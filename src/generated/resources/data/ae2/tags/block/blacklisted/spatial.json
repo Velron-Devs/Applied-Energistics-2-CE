@@ -2,6 +2,10 @@
   "values": [
     "minecraft:bedrock",
     {
+      "id": "ae2:spatial_return_portal",
+      "required": false
+    },
+    {
       "id": "#c:relocation_not_supported",
       "required": false
     }

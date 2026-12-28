@@ -140,6 +140,9 @@ public final class InitScreens {
         register(event, SkyChestMenu.TYPE, SkyChestScreen::new, "/screens/sky_chest.json");
         register(event, MEChestMenu.TYPE, MEChestScreen::new, "/screens/me_chest.json");
         register(event, WirelessAccessPointMenu.TYPE, WirelessAccessPointScreen::new, "/screens/wireless_access_point.json");
+        register(event, appeng.menu.implementations.WirelessTransceiverMenu.TYPE,
+                appeng.client.gui.implementations.WirelessTransceiverScreen::new,
+                "/screens/wireless_transceiver.json");
         register(event, NetworkStatusMenu.NETWORK_TOOL_TYPE, NetworkStatusScreen::new, "/screens/network_status.json");
         register(event, NetworkStatusMenu.CONTROLLER_TYPE, NetworkStatusScreen::new, "/screens/network_status.json");
         register(event, CraftingCPUMenu.TYPE, CraftingCPUScreen<CraftingCPUMenu>::new, "/screens/crafting_cpu.json");
@@ -171,6 +174,9 @@ public final class InitScreens {
         register(event, PatternProviderMenu.TYPE, PatternProviderScreen<PatternProviderMenu>::new, "/screens/pattern_provider.json");
         register(event, MolecularAssemblerMenu.TYPE, MolecularAssemblerScreen::new, "/screens/molecular_assembler.json");
         register(event, CraftAmountMenu.TYPE, CraftAmountScreen::new, "/screens/craft_amount.json");
+        register(event, appeng.menu.tiers.TieredAssemblerMenu.TYPE, appeng.client.gui.tiers.TieredAssemblerScreen::new, "/screens/tiered_molecular_assembler.json");
+        register(event, appeng.menu.tiers.ProviderMenu.TYPE, appeng.client.gui.tiers.ProviderScreen::new, "/screens/tiered_pattern_provider.json");
+        register(event, appeng.menu.tiers.ProviderInterfaceMenu.TYPE, appeng.client.gui.tiers.ProviderInterfaceScreen::new, "/screens/tiered_provider_interface.json");
         register(event, CraftConfirmMenu.TYPE, CraftConfirmScreen::new, "/screens/craft_confirm.json");
         register(event, CraftingStatusMenu.TYPE, CraftingStatusScreen::new, "/screens/crafting_status.json");
         register(event, SpatialAnchorMenu.TYPE, SpatialAnchorScreen::new, "/screens/spatial_anchor.json");
@@ -192,6 +198,10 @@ public final class InitScreens {
                 MEStorageMenu.PORTABLE_FLUID_CELL_TYPE,
                 MEStorageScreen::new,
                 "/screens/terminals/portable_fluid_cell.json");
+        InitScreens.<MEStorageMenu, MEStorageScreen<MEStorageMenu>>register(event,
+                MEStorageMenu.PORTABLE_CHEMICAL_CELL_TYPE,
+                MEStorageScreen::new,
+                "/screens/terminals/portable_chemical_cell.json");
         InitScreens.<MEStorageMenu, MEStorageScreen<MEStorageMenu>>register(event,
                 MEStorageMenu.WIRELESS_TYPE,
                 MEStorageScreen::new,

@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "ae2:feature_enabled",
+      "feature": "summoner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OGO",
+    "GAG",
+    "OPO"
+  ],
+  "key": {
+    "O": {
+      "item": "occultism:otherstone"
+    },
+    "G": {
+      "item": "occultism:spirit_attuned_gem"
+    },
+    "A": {
+      "item": "occultism:afrit_essence"
+    },
+    "P": {
+      "item": "ae2:anima_processor"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "ae2:summon_anchor"
+  }
+}

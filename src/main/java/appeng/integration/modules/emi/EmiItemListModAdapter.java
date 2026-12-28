@@ -28,6 +28,12 @@ class EmiItemListModAdapter implements ItemListModAdapter {
     }
 
     @Override
+    public String getHoveredIngredientName() {
+        var stacks = EmiApi.getHoveredStack(false).getStack().getEmiStacks();
+        return stacks.isEmpty() || stacks.get(0).isEmpty() ? null : stacks.get(0).getName().getString();
+    }
+
+    @Override
     public boolean hasSearchFocus() {
         return EmiApi.isSearchFocused();
     }

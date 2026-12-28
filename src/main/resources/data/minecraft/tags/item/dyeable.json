@@ -1,0 +1,11 @@
+{
+  "values": [
+    "ae2:wireless_terminal",
+    "ae2:wireless_crafting_terminal",
+    "ae2:wireless_pattern_encoding_terminal",
+    "ae2:wireless_pattern_access_terminal",
+    "ae2:wireless_filter_terminal",
+    "ae2:wireless_drive_terminal",
+    "ae2:wireless_universal_terminal"
+  ]
+}

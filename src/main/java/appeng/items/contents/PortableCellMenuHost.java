@@ -27,6 +27,7 @@ import com.google.common.base.Preconditions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import appeng.api.ids.AEComponents;
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
 import appeng.api.config.Settings;
@@ -152,6 +153,8 @@ public class PortableCellMenuHost<T extends AbstractPortableCell> extends ItemMe
                 return HotkeyAction.PORTABLE_ITEM_CELL;
             } else if (cellItem.getKeyType().equals(AEKeyType.fluids())) {
                 return HotkeyAction.PORTABLE_FLUID_CELL;
+            } else if (cellItem.getKeyType().getId().equals(appeng.core.AppEng.makeId("chemical"))) {
+                return HotkeyAction.PORTABLE_CHEMICAL_CELL;
             }
         }
 
@@ -161,13 +164,18 @@ public class PortableCellMenuHost<T extends AbstractPortableCell> extends ItemMe
     private class CellStorageSupplier implements Supplier<MEStorage> {
         private MEStorage currentStorage;
         private ItemStack currentStack;
+        private Object currentContents;
 
         @Override
         public MEStorage get() {
             var stack = getItemStack();
-            if (stack != currentStack) {
+            // The contents also change without the screen, for example when Botania equipment draws mana from the
+            // cell. A cached inventory would then write the old amounts back.
+            var contents = stack.get(AEComponents.STORAGE_CELL_INV);
+            if (stack != currentStack || contents != currentContents) {
                 currentStorage = StorageCells.getCellInventory(stack, null);
                 currentStack = stack;
+                currentContents = contents;
             }
             return currentStorage;
         }

@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/molecular_assembler",
+  "textures": {
+    "base": "ae2:block/agriculture/biomaterial_synthesis_chamber",
+    "particle": "ae2:block/agriculture/biomaterial_synthesis_chamber"
+  }
+}

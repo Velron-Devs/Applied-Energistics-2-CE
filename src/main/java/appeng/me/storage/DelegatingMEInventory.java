@@ -1,8 +1,11 @@
 package appeng.me.storage;
 
 import java.util.Objects;
+import java.util.Set;
+import java.util.function.Consumer;
 
 import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.items.IItemHandler;
 
 import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
@@ -16,11 +19,16 @@ import appeng.api.storage.MEStorage;
  * <p/>
  * If no delegate is set, it will act like a {@link NullInventory}.
  */
-public class DelegatingMEInventory implements MEStorage {
+public class DelegatingMEInventory implements MEStorage, ItemHandlerSource {
     private MEStorage delegate;
 
     public DelegatingMEInventory(MEStorage delegate) {
         this.delegate = Objects.requireNonNull(delegate, "delegate");
+    }
+
+    @Override
+    public void visitItemHandlers(Consumer<IItemHandler> action, Set<MEStorage> visited) {
+        ItemHandlerSource.visit(getDelegate(), action, visited);
     }
 
     protected MEStorage getDelegate() {

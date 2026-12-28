@@ -70,6 +70,7 @@ public final class InitCapabilityProviders {
         initReplenisher(event);
         initPatternProvider(event);
         initCondenser(event);
+        appeng.core.definitions.tiers.ExtraTiers.registerCapabilities(event);
         initMEChest(event);
         initMisc(event);
         initPoweredItem(event);
@@ -214,6 +215,9 @@ public final class InitCapabilityProviders {
             registerPowerStorageItem(event, tier.portableItemCell());
             registerPowerStorageItem(event, tier.portableFluidCell());
         }
+        for (var cell : appeng.core.definitions.ChemicalCells.cells()) {
+            registerPowerStorageItem(event, cell.portableCell());
+        }
         registerPowerStorageItem(event, AEItems.MATTER_CANNON);
         registerPowerStorageItem(event, AEItems.WIRELESS_TERMINAL);
         registerPowerStorageItem(event, AEItems.WIRELESS_CRAFTING_TERMINAL);
@@ -244,6 +248,7 @@ public final class InitCapabilityProviders {
     }
 
     private static void registerPartCapabilities(RegisterPartCapabilitiesEvent event) {
+        appeng.core.definitions.tiers.ExtraTiers.registerPartCapabilities(event);
         event.register(Capabilities.ItemHandler.BLOCK,
                 (part, direction) -> part.getLogic().getBlankPatternInv().toItemHandler(),
                 PatternEncodingTerminalPart.class);

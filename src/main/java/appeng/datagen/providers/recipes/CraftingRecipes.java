@@ -28,6 +28,7 @@ import appeng.recipes.game.UniversalTerminalRecipe;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.ColoredItemDefinition;
 import appeng.core.definitions.ItemDefinition;
 import appeng.datagen.providers.tags.ConventionTags;
 import appeng.items.tools.powered.PortableCellItem;
@@ -45,6 +46,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput consumer) {
         ResourceCellRecipes.addRecipes(consumer);
+        ChemicalCellRecipes.addRecipes(consumer);
 
 
         // ====================================================
@@ -236,6 +238,17 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .define('c', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .unlockedBy("has_wireless_receiver", has(AEItems.WIRELESS_RECEIVER))
                 .save(consumer, AppEng.makeId("network/wireless_access_point"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.WIRELESS_TRANSCEIVER)
+                .pattern("iri")
+                .pattern("pfp")
+                .pattern("ici")
+                .define('i', ConventionTags.IRON_INGOT)
+                .define('r', AEItems.WIRELESS_RECEIVER)
+                .define('p', AEItems.ENGINEERING_PROCESSOR)
+                .define('f', AEItems.FLUIX_PEARL)
+                .define('c', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
+                .unlockedBy("has_wireless_receiver", has(AEItems.WIRELESS_RECEIVER))
+                .save(consumer, AppEng.makeId("network/wireless_transceiver"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEItems.WIRELESS_BOOSTER, 2)
                 .pattern("abc")
                 .pattern("ddd")
@@ -1099,6 +1112,11 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .define('i', AEItems.INFINITE_RANGE_CARD)
                 .unlockedBy("has_infinite_range_card", has(AEItems.INFINITE_RANGE_CARD))
                 .save(consumer, AppEng.makeId("materials/dimensional_card"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.FEEDING_CARD)
+                .requires(AEItems.ADVANCED_CARD)
+                .requires(Items.GOLDEN_CARROT)
+                .unlockedBy("has_advanced_card", has(AEItems.ADVANCED_CARD))
+                .save(consumer, AppEng.makeId("materials/feeding_card"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEItems.MAGNET_CARD)
                 .pattern("abc")
                 .pattern("ded")
@@ -1957,6 +1975,53 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .requires(ConventionTags.CAN_REMOVE_COLOR)
                 .unlockedBy("has_smart_cable", has(ConventionTags.SMART_CABLE))
                 .save(consumer, AppEng.makeId("network/cables/smart_fluix_clean"));
+
+        addTieredCable(consumer, AEParts.SUPER_DENSE_CABLE, ConventionTags.SUPER_DENSE_CABLE,
+                AEParts.SMART_DENSE_CABLE, 4);
+        addTieredCable(consumer, AEParts.HYPER_DENSE_CABLE, ConventionTags.HYPER_DENSE_CABLE,
+                AEParts.SUPER_DENSE_CABLE, 2);
+        addTieredCable(consumer, AEParts.ULTRA_DENSE_CABLE, ConventionTags.ULTRA_DENSE_CABLE,
+                AEParts.HYPER_DENSE_CABLE, 2);
+        addTieredCable(consumer, AEParts.SUPER_SMART_CABLE, ConventionTags.SUPER_SMART_CABLE,
+                AEParts.SMART_CABLE, 2);
+        addTieredCable(consumer, AEParts.HYPER_SMART_CABLE, ConventionTags.HYPER_SMART_CABLE,
+                AEParts.SUPER_SMART_CABLE, 2);
+        addTieredCable(consumer, AEParts.ULTRA_SMART_CABLE, ConventionTags.ULTRA_SMART_CABLE,
+                AEParts.HYPER_SMART_CABLE, 2);
+    }
+
+    /**
+     * Recipes of an upgraded cable: the fluix one is crafted from several cables of the previous tier, and it can be
+     * dyed and cleaned like any other cable.
+     */
+    private static void addTieredCable(RecipeOutput consumer, ColoredItemDefinition<?> cable, TagKey<Item> tag,
+            ColoredItemDefinition<?> ingredient, int ingredientCount) {
+        var fluix = cable.item(AEColor.TRANSPARENT);
+        var name = cable.id(AEColor.TRANSPARENT).getPath().substring(AEColor.TRANSPARENT.registryPrefix.length() + 1);
+
+        for (var color : AEColor.VALID_COLORS) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, cable.item(color), 8)
+                    .pattern("aaa")
+                    .pattern("aba")
+                    .pattern("aaa")
+                    .define('a', fluix)
+                    .define('b', ConventionTags.dye(color.dye))
+                    .unlockedBy("has_fluix_" + name, has(fluix))
+                    .save(consumer, AppEng.makeId("network/cables/" + name + "_" + color.registryPrefix));
+        }
+
+        var upgrade = ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, fluix);
+        for (int i = 0; i < ingredientCount; i++) {
+            upgrade.requires(ingredient.item(AEColor.TRANSPARENT));
+        }
+        upgrade.unlockedBy("has_ingredient", has(ingredient.item(AEColor.TRANSPARENT)))
+                .save(consumer, AppEng.makeId("network/cables/" + name + "_fluix"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, fluix)
+                .requires(tagExcept(tag, fluix))
+                .requires(ConventionTags.CAN_REMOVE_COLOR)
+                .unlockedBy("has_" + name, has(tag))
+                .save(consumer, AppEng.makeId("network/cables/" + name + "_fluix_clean"));
     }
 
     private void addPaintBalls(RecipeOutput consumer) {

@@ -54,7 +54,6 @@ import me.shedaniel.rei.plugin.common.displays.DefaultInformationDisplay;
 import me.shedaniel.rei.plugin.common.displays.crafting.DefaultCustomShapelessDisplay;
 
 import appeng.api.config.Actionable;
-import appeng.api.config.CondenserOutput;
 import appeng.api.features.P2PTunnelAttunementInternal;
 import appeng.api.integrations.rei.IngredientConverters;
 import appeng.client.gui.AEBaseScreen;
@@ -77,6 +76,7 @@ import appeng.items.parts.FacadeItem;
 import appeng.items.tools.powered.powersink.AEBasePoweredItem;
 import appeng.menu.me.items.CraftingTermMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
+import appeng.recipes.condenser.CondenserRecipes;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.entropy.EntropyRecipe;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
@@ -137,8 +137,8 @@ public class ReiPlugin implements REIClientPlugin {
         registry.registerRecipeFiller(StorageCellUpgradeRecipe.class, RecipeType.CRAFTING,
                 this::convertStorageCellUpgradeRecipe);
 
-        registry.add(new CondenserOutputDisplay(CondenserOutput.MATTER_BALLS));
-        registry.add(new CondenserOutputDisplay(CondenserOutput.SINGULARITY));
+        CondenserRecipes.list(registry.getRecipeManager())
+                .forEach(holder -> registry.add(new CondenserOutputDisplay(holder)));
 
         registerDescriptions(registry);
     }

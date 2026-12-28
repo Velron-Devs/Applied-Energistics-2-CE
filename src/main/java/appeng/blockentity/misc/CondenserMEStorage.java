@@ -37,7 +37,7 @@ class CondenserMEStorage implements MEStorage {
     @Override
     public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
         MEStorage.checkPreconditions(what, amount, mode, source);
-        if (!target.canAddOutput()) {
+        if (!target.canAddOutput() || what.isHazardous()) {
             return 0;
         }
         if (mode == Actionable.MODULATE) {

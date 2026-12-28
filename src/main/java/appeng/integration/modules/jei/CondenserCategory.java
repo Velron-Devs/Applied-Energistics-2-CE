@@ -1,14 +1,11 @@
 package appeng.integration.modules.jei;
 
-import java.util.ArrayList;
-import java.util.List;
 
 import com.google.common.base.Splitter;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
@@ -19,18 +16,17 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
 
-import appeng.api.config.CondenserOutput;
-import appeng.api.implementations.items.IStorageComponent;
-import appeng.blockentity.misc.CondenserBlockEntity;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
-import appeng.core.definitions.AEItems;
 import appeng.core.localization.ButtonToolTips;
+import appeng.core.localization.GuiText;
 import appeng.integration.modules.emi.EmiText;
+import appeng.recipes.condenser.CondenserRecipe;
+import appeng.recipes.condenser.CondenserRecipes;
 
-class CondenserCategory extends AbstractCategory<CondenserOutput> {
-    static final RecipeType<CondenserOutput> TYPE = RecipeType.create(AppEng.MOD_ID, "condenser",
-            CondenserOutput.class);
+class CondenserCategory extends AbstractCategory<RecipeHolder<CondenserRecipe>> {
+    static final RecipeType<RecipeHolder<CondenserRecipe>> TYPE = RecipeType
+            .createRecipeHolderType(AppEng.makeId("condenser"));
 
     private final IDrawable background;
     private final IDrawable progress;
@@ -53,71 +49,44 @@ class CondenserCategory extends AbstractCategory<CondenserOutput> {
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, CondenserOutput type, IFocusGroup focuses) {
-        builder.addOutputSlot(57, 27).addItemStack(getOutput(type));
-        builder.addInputSlot(53, 1).addItemStacks(getViableStorageComponents(type));
+    public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<CondenserRecipe> holder, IFocusGroup focuses) {
+        builder.addOutputSlot(57, 27).addItemStack(holder.value().result());
+        builder.addInputSlot(53, 1).addItemStacks(CondenserRecipes.viableCatalysts(holder.value()));
     }
 
     @Override
-    public void draw(CondenserOutput type, IRecipeSlotsView slots, GuiGraphics guiGraphics, double mouseX,
-            double mouseY) {
+    public void draw(RecipeHolder<CondenserRecipe> holder, IRecipeSlotsView slots, GuiGraphics guiGraphics,
+            double mouseX, double mouseY) {
         background.draw(guiGraphics, 0, 0);
         progress.draw(guiGraphics, 72, 0);
         trashButton.draw(guiGraphics, 4, 28);
         slotIcon.draw(guiGraphics, 80, 28);
-        if (type == CondenserOutput.MATTER_BALLS) {
+        if (holder.id().equals(CondenserRecipes.MATTER_BALL)) {
             matterBallIcon.draw(guiGraphics, 80, 28);
-        } else if (type == CondenserOutput.SINGULARITY) {
+        } else if (holder.id().equals(CondenserRecipes.SINGULARITY)) {
             singularityIcon.draw(guiGraphics, 80, 28);
+        } else {
+            guiGraphics.renderFakeItem(holder.value().result(), 80, 28);
         }
     }
 
     @Override
-    public void getTooltip(ITooltipBuilder tooltip, CondenserOutput type, IRecipeSlotsView slots, double mouseX,
-            double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<CondenserRecipe> holder, IRecipeSlotsView slots,
+            double mouseX, double mouseY) {
         if (mouseX < 80 || mouseX >= 96 || mouseY < 28 || mouseY >= 44) {
             return;
         }
 
-        var key = switch (type) {
-            case MATTER_BALLS -> ButtonToolTips.MatterBalls.getTranslationKey();
-            case SINGULARITY -> ButtonToolTips.Singularity.getTranslationKey();
-            default -> null;
-        };
-        if (key != null) {
-            for (var line : Splitter.on("\n")
-                    .split(Component.translatable(key, type.requiredPower).getString())) {
+        var requiredPower = holder.value().requiredPower();
+        if (holder.id().equals(CondenserRecipes.MATTER_BALL) || holder.id().equals(CondenserRecipes.SINGULARITY)) {
+            var key = holder.id().equals(CondenserRecipes.MATTER_BALL)
+                    ? ButtonToolTips.MatterBalls.getTranslationKey()
+                    : ButtonToolTips.Singularity.getTranslationKey();
+            for (var line : Splitter.on("\n").split(Component.translatable(key, requiredPower).getString())) {
                 tooltip.add(Component.literal(line));
             }
-        }
-    }
-
-    private static ItemStack getOutput(CondenserOutput type) {
-        return switch (type) {
-            case MATTER_BALLS -> AEItems.MATTER_BALL.stack();
-            case SINGULARITY -> AEItems.SINGULARITY.stack();
-            default -> ItemStack.EMPTY;
-        };
-    }
-
-    private static List<ItemStack> getViableStorageComponents(CondenserOutput output) {
-        var result = new ArrayList<ItemStack>();
-        addViableComponent(output, result, AEItems.CELL_COMPONENT_1K);
-        addViableComponent(output, result, AEItems.CELL_COMPONENT_4K);
-        addViableComponent(output, result, AEItems.CELL_COMPONENT_16K);
-        addViableComponent(output, result, AEItems.CELL_COMPONENT_64K);
-        addViableComponent(output, result, AEItems.CELL_COMPONENT_256K);
-        for (var tier : AEItems.HIGH_TIERS) {
-            addViableComponent(output, result, tier.component());
-        }
-        return result;
-    }
-
-    private static void addViableComponent(CondenserOutput output, List<ItemStack> result, ItemLike item) {
-        var component = (IStorageComponent) item.asItem();
-        double storage = component.getBytesLong(item.asItem().getDefaultInstance()) * (double) CondenserBlockEntity.BYTE_MULTIPLIER;
-        if (storage >= output.requiredPower) {
-            result.add(item.asItem().getDefaultInstance());
+        } else {
+            tooltip.add(GuiText.CondenserRequiredPower.text(requiredPower));
         }
     }
 }

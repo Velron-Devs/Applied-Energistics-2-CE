@@ -1,0 +1,54 @@
+package appeng.core;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+public final class AstralConfig {
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.IntValue AUTO_CHISEL_TICKS;
+    public static final ModConfigSpec.IntValue TRANSMUTATION_FOCAL_TICKS;
+    public static final ModConfigSpec.IntValue TRANSMUTATION_STARLIGHT_TICKS;
+    public static final ModConfigSpec.IntValue TRANSMUTATION_OVERCLOCK_TICKS;
+    public static final ModConfigSpec.IntValue ATTUNEMENT_TICKS;
+    public static final ModConfigSpec.IntValue AUTO_CHISEL_LUMEN_PER_CRAFT;
+    public static final ModConfigSpec.IntValue ATTUNEMENT_LUMEN_PER_CRAFT;
+
+    static {
+        var builder = new ModConfigSpec.Builder();
+        builder.comment("Machine processing times in ticks (20 ticks = 1 second).")
+                .translation("ae2.astral.configuration.processing").push("processing");
+        AUTO_CHISEL_TICKS = builder.comment("Automatic Starmetal Chisel duration, for both inventory and dropped items.")
+                .translation("ae2.astral.configuration.autoChiselTicks")
+                .defineInRange("autoChiselTicks", 40, 1, Integer.MAX_VALUE);
+        TRANSMUTATION_FOCAL_TICKS = builder.comment("Transmutation duration with unfocused focal-point starlight, directly or through P2P.")
+                .translation("ae2.astral.configuration.transmutationFocalTicks")
+                .defineInRange("transmutationFocalTicks", 1200, 1, Integer.MAX_VALUE);
+        TRANSMUTATION_STARLIGHT_TICKS = builder.comment(
+                          "Transmutation duration with focused crystal or lens starlight, including through P2P.",
+                          "Matching focused starlight takes priority over unfocused focal-point starlight.")
+                .translation("ae2.astral.configuration.transmutationStarlightTicks")
+                .defineInRange("transmutationStarlightTicks", 200, 1, Integer.MAX_VALUE);
+        TRANSMUTATION_OVERCLOCK_TICKS = builder.comment("Transmutation duration after paying the lumen overclock cost.")
+                .translation("ae2.astral.configuration.transmutationOverclockTicks")
+                .defineInRange("transmutationOverclockTicks", 20, 1, Integer.MAX_VALUE);
+        ATTUNEMENT_TICKS = builder.comment("Constellation Relay attunement duration; native attunement takes 500 ticks.")
+                .translation("ae2.astral.configuration.attunementTicks")
+                .defineInRange("attunementTicks", 500, 1, Integer.MAX_VALUE);
+        builder.pop();
+
+        builder.comment("Lumen consumed per completed operation.")
+                .translation("ae2.astral.configuration.lumenConsumption").push("lumenConsumption");
+        AUTO_CHISEL_LUMEN_PER_CRAFT = builder.comment(
+                        "Evorsio lumen per completed Automatic Starmetal Chisel operation, for both inventory and dropped items.")
+                .translation("ae2.astral.configuration.autoChiselLumenPerCraft")
+                .defineInRange("autoChiselLumenPerCraft", 25, 1, 2000);
+        ATTUNEMENT_LUMEN_PER_CRAFT = builder.comment(
+                        "Prismatic lumen per completed attunement that bypassed constellation or sky requirements.",
+                        "Requires the full amount to progress; consumes it once after the product is successfully emitted.")
+                .translation("ae2.astral.configuration.attunementLumenPerCraft")
+                .defineInRange("attunementLumenPerCraft", 50, 1, 16000);
+        builder.pop();
+        SPEC = builder.build();
+    }
+
+    private AstralConfig() {}
+}

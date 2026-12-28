@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2:item/calculation_processor_occultae_vazio",
+    "layer1": "ae2:item/anima_processor_overlay"
+  }
+}

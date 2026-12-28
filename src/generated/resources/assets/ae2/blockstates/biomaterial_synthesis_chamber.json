@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "ae2:block/biomaterial_synthesis_chamber"
+      }
+    },
+    {
+      "apply": {
+        "model": "ae2:block/agriculture_chamber_lights"
+      },
+      "when": {
+        "powered": "true"
+      }
+    }
+  ]
+}

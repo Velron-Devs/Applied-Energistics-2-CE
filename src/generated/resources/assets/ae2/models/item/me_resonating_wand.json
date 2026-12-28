@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "overrides": [
+    {
+      "model": "ae2:item/me_resonating_wand_linked",
+      "predicate": {
+        "ae2:linked": 1
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "ae2:item/charged_staff"
+  }
+}

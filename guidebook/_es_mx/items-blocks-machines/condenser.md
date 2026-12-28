@@ -33,6 +33,43 @@ almacenamiento.
 Ten en cuenta que, en los dos últimos modos, que producen algún recurso, el condensador de materia *sí puede* atascarse,
 y no aceptará nada más si tanto la reserva de energía como la de objetos de salida están completamente llenas.
 
+## Recetas propias
+
+Los paquetes de datos pueden añadir otros productos. El botón junto a la salida cambia entre ellos, y el botón `>`
+muestra la lista de todos. Una receta va en `data/<namespace>/recipe/<nombre>.json`:
+
+```json
+{
+  "type": "ae2:condenser",
+  "result": {
+    "id": "minecraft:nether_star",
+    "count": 1
+  },
+  "required_power": 131072,
+  "catalyst": [
+    { "item": "minecraft:diamond" },
+    { "tag": "c:storage_blocks/gold" }
+  ]
+}
+```
+
+*   `result`: el objeto que se produce, con su cantidad y, si hace falta, sus componentes.
+*   `required_power`: cuánta materia cuesta un resultado, contada en objetos o cubetas.
+*   `catalyst` (opcional): objetos o etiquetas; uno de ellos tiene que estar en la ranura superior. Sin él, se necesita
+    un componente de almacenamiento con capacidad para `required_power`, como con las bolas de materia.
+
+La misma receta con KubeJS:
+
+```js
+ServerEvents.recipes(event => {
+  event.recipes.ae2.condenser("minecraft:nether_star", 131072, ["minecraft:diamond"])
+})
+```
+
+Las bolas de materia y las singularidades son las recetas `ae2:condenser/matter_ball` y
+`ae2:condenser/singularity`, así que los paquetes de datos también pueden cambiarlas o quitarlas. Como no tienen
+`required_power`, usan los valores de la configuración de AE2. Los niveles MK1 a MK8 sirven con todas las recetas.
+
 ## Receta
 
 <RecipeFor id="condenser" />

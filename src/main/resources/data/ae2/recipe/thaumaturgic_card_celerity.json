@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PBP",
+    " A "
+  ],
+  "key": {
+    "B": [
+      {
+        "item": "occultism:iesnium_sacrificial_bowl"
+      },
+      {
+        "item": "occultism:dark_iesnium_sacrificial_bowl"
+      }
+    ],
+    "A": {
+      "item": "ae2:speed_card"
+    },
+    "S": {
+      "item": "occultism:spirit_attuned_crystal"
+    },
+    "P": {
+      "item": "ae2:calculation_processor"
+    }
+  },
+  "result": {
+    "id": "ae2:thaumaturgic_card_celerity",
+    "count": 1
+  }
+}

@@ -4,6 +4,106 @@
       "type": "directory",
       "source": "part",
       "prefix": "part/"
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "occultism:item/silver_ingot"
+      ],
+      "palette_key": "ae2:colormap/occultism_silver_ingot_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/occultism_silver_ingot_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "minecraft:item/copper_ingot"
+      ],
+      "palette_key": "ae2:colormap/minecraft_copper_ingot_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/minecraft_copper_ingot_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "ae2:item/certus_quartz_crystal"
+      ],
+      "palette_key": "ae2:colormap/ae2_certus_quartz_crystal_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/ae2_certus_quartz_crystal_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "ae2:item/calculation_processor_press"
+      ],
+      "palette_key": "ae2:colormap/ae2_calculation_processor_press_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/ae2_calculation_processor_press_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "ae2:item/printed_calculation_processor"
+      ],
+      "palette_key": "ae2:colormap/ae2_printed_calculation_processor_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/ae2_printed_calculation_processor_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "ae2:item/calculation_processor"
+      ],
+      "palette_key": "ae2:colormap/ae2_calculation_processor_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/ae2_calculation_processor_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "ae2:item/item_cell_housing"
+      ],
+      "palette_key": "ae2:colormap/ae2_item_cell_housing_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/ae2_item_cell_housing_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "ae2:item/advanced_card"
+      ],
+      "palette_key": "ae2:colormap/ae2_advanced_card_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/ae2_advanced_card_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "occultism:item/otherstone_tablet"
+      ],
+      "palette_key": "ae2:colormap/occultism_otherstone_tablet_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/occultism_otherstone_tablet_vazio"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "ae2:item/memory_card_base"
+      ],
+      "palette_key": "ae2:colormap/ae2_memory_card_base_key",
+      "permutations": {
+        "occultae_vazio": "ae2:colormap/ae2_memory_card_base_vazio"
+      }
     }
   ]
 }

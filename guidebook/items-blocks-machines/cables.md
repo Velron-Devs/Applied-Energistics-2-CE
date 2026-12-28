@@ -92,6 +92,108 @@ item_ids:
 - ae2:red_smart_dense_cable
 - ae2:black_smart_dense_cable
 - ae2:fluix_smart_dense_cable
+- ae2:white_super_dense_cable
+- ae2:orange_super_dense_cable
+- ae2:magenta_super_dense_cable
+- ae2:light_blue_super_dense_cable
+- ae2:yellow_super_dense_cable
+- ae2:lime_super_dense_cable
+- ae2:pink_super_dense_cable
+- ae2:gray_super_dense_cable
+- ae2:light_gray_super_dense_cable
+- ae2:cyan_super_dense_cable
+- ae2:purple_super_dense_cable
+- ae2:blue_super_dense_cable
+- ae2:brown_super_dense_cable
+- ae2:green_super_dense_cable
+- ae2:red_super_dense_cable
+- ae2:black_super_dense_cable
+- ae2:fluix_super_dense_cable
+- ae2:white_hyper_dense_cable
+- ae2:orange_hyper_dense_cable
+- ae2:magenta_hyper_dense_cable
+- ae2:light_blue_hyper_dense_cable
+- ae2:yellow_hyper_dense_cable
+- ae2:lime_hyper_dense_cable
+- ae2:pink_hyper_dense_cable
+- ae2:gray_hyper_dense_cable
+- ae2:light_gray_hyper_dense_cable
+- ae2:cyan_hyper_dense_cable
+- ae2:purple_hyper_dense_cable
+- ae2:blue_hyper_dense_cable
+- ae2:brown_hyper_dense_cable
+- ae2:green_hyper_dense_cable
+- ae2:red_hyper_dense_cable
+- ae2:black_hyper_dense_cable
+- ae2:fluix_hyper_dense_cable
+- ae2:white_ultra_dense_cable
+- ae2:orange_ultra_dense_cable
+- ae2:magenta_ultra_dense_cable
+- ae2:light_blue_ultra_dense_cable
+- ae2:yellow_ultra_dense_cable
+- ae2:lime_ultra_dense_cable
+- ae2:pink_ultra_dense_cable
+- ae2:gray_ultra_dense_cable
+- ae2:light_gray_ultra_dense_cable
+- ae2:cyan_ultra_dense_cable
+- ae2:purple_ultra_dense_cable
+- ae2:blue_ultra_dense_cable
+- ae2:brown_ultra_dense_cable
+- ae2:green_ultra_dense_cable
+- ae2:red_ultra_dense_cable
+- ae2:black_ultra_dense_cable
+- ae2:fluix_ultra_dense_cable
+- ae2:white_super_smart_cable
+- ae2:orange_super_smart_cable
+- ae2:magenta_super_smart_cable
+- ae2:light_blue_super_smart_cable
+- ae2:yellow_super_smart_cable
+- ae2:lime_super_smart_cable
+- ae2:pink_super_smart_cable
+- ae2:gray_super_smart_cable
+- ae2:light_gray_super_smart_cable
+- ae2:cyan_super_smart_cable
+- ae2:purple_super_smart_cable
+- ae2:blue_super_smart_cable
+- ae2:brown_super_smart_cable
+- ae2:green_super_smart_cable
+- ae2:red_super_smart_cable
+- ae2:black_super_smart_cable
+- ae2:fluix_super_smart_cable
+- ae2:white_hyper_smart_cable
+- ae2:orange_hyper_smart_cable
+- ae2:magenta_hyper_smart_cable
+- ae2:light_blue_hyper_smart_cable
+- ae2:yellow_hyper_smart_cable
+- ae2:lime_hyper_smart_cable
+- ae2:pink_hyper_smart_cable
+- ae2:gray_hyper_smart_cable
+- ae2:light_gray_hyper_smart_cable
+- ae2:cyan_hyper_smart_cable
+- ae2:purple_hyper_smart_cable
+- ae2:blue_hyper_smart_cable
+- ae2:brown_hyper_smart_cable
+- ae2:green_hyper_smart_cable
+- ae2:red_hyper_smart_cable
+- ae2:black_hyper_smart_cable
+- ae2:fluix_hyper_smart_cable
+- ae2:white_ultra_smart_cable
+- ae2:orange_ultra_smart_cable
+- ae2:magenta_ultra_smart_cable
+- ae2:light_blue_ultra_smart_cable
+- ae2:yellow_ultra_smart_cable
+- ae2:lime_ultra_smart_cable
+- ae2:pink_ultra_smart_cable
+- ae2:gray_ultra_smart_cable
+- ae2:light_gray_ultra_smart_cable
+- ae2:cyan_ultra_smart_cable
+- ae2:purple_ultra_smart_cable
+- ae2:blue_ultra_smart_cable
+- ae2:brown_ultra_smart_cable
+- ae2:green_ultra_smart_cable
+- ae2:red_ultra_smart_cable
+- ae2:black_ultra_smart_cable
+- ae2:fluix_ultra_smart_cable
 ---
 
 # Cables
@@ -212,3 +314,20 @@ These can also be colored in the same manner as <ItemLink id="fluix_glass_cable"
 <Recipe id="network/cables/dense_smart_fluix" />
 
 <RecipeFor id="blue_smart_cable" />
+
+## Upgraded Cables
+
+Super, hyper and ultra versions of the dense and smart cables carry more channels. They behave like the cable of their
+family in everything else, come in all 17 colors, and the channel mode multiplier of the server applies to them too.
+
+| Cable | Channels | Crafted from |
+| --- | --- | --- |
+| <ItemLink id="fluix_super_dense_cable" /> | 100 | 4 dense smart cables |
+| <ItemLink id="fluix_hyper_dense_cable" /> | 180 | 2 super dense cables |
+| <ItemLink id="fluix_ultra_dense_cable" /> | 400 | 2 hyper dense cables |
+| <ItemLink id="fluix_super_smart_cable" /> | 16 | 2 smart cables |
+| <ItemLink id="fluix_hyper_smart_cable" /> | 32 | 2 super smart cables |
+| <ItemLink id="fluix_ultra_smart_cable" /> | 64 | 2 hyper smart cables |
+
+The upgraded dense cables do not support buses, just like the dense cable. A path only carries as many channels as its
+weakest cable, and ME P2P tunnels and quantum bridges are still limited to 32.

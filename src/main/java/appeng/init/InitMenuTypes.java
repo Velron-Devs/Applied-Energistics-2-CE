@@ -129,6 +129,10 @@ public final class InitMenuTypes {
                 TransferCardMenu.IMPORT_TYPE,
                 TransferCardMenu.EXPORT_TYPE,
                 WirelessTrashMenu.TYPE,
+                appeng.menu.tiers.TieredAssemblerMenu.TYPE,
+                appeng.menu.tiers.ProviderMenu.TYPE,
+                appeng.menu.tiers.ProviderInterfaceMenu.TYPE,
+                appeng.menu.implementations.WirelessTransceiverMenu.TYPE,
                 WirelessAccessPointMenu.TYPE);
     }
 

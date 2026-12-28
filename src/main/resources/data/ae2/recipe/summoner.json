@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "ae2:feature_enabled",
+      "feature": "summoner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OFO",
+    "LBL",
+    "OPO"
+  ],
+  "key": {
+    "O": {
+      "item": "occultism:otherstone"
+    },
+    "F": {
+      "item": "ae2:formation_core"
+    },
+    "L": {
+      "item": "ae2:anima_alloy_ingot"
+    },
+    "B": {
+      "item": "occultism:golden_sacrificial_bowl"
+    },
+    "P": {
+      "item": "ae2:anima_processor"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ae2:summoner"
+  }
+}

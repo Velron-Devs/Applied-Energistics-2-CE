@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:cell_component_1m"
+    },
+    "h": {
+      "item": "ae2:item_cell_housing"
+    },
+    "m": {
+      "item": "minecraft:blue_dye"
+    }
+  },
+  "pattern": [
+    "mmm",
+    "mcm",
+    "mhm"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:infinity_blue_cell"
+  }
+}

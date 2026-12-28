@@ -62,6 +62,8 @@ public final class AEItemIds {
     public static final ResourceLocation INFINITE_RANGE_CARD = id("infinite_range_card");
     public static final ResourceLocation DIMENSIONAL_CARD = id("dimensional_card");
     public static final ResourceLocation MAGNET_CARD = id("magnet_card");
+    public static final ResourceLocation FEEDING_CARD = id("feeding_card");
+    public static final ResourceLocation SOUL_CARD = id("soul_card");
     public static final ResourceLocation IMPORT_CARD = id("import_card");
     public static final ResourceLocation EXPORT_CARD = id("export_card");
     public static final ResourceLocation WRAPPED_GENERIC_STACK = id("wrapped_generic_stack");

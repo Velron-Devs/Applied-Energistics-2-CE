@@ -1,0 +1,63 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "occultae/third_eye_helm"
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.ethereal_cable.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "ae2:ethereal_cable"
+  },
+  "name": "book.ae2.dictionary_of_spirits.ae2.ethereal_cable.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "ae2:ethereal_cable"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.ethereal_cable.page0.text",
+      "title": ""
+    },
+    {
+      "type": "occultism:ritual_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:ritual/craft_ethereal_cable",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "occultism:ritual_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:ritual/craft_ethereal_cable_dense",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/third_eye_helm",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 6,
+  "x": -7,
+  "y": 4
+}

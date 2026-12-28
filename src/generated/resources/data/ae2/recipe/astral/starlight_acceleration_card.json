@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astralsorcery"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appliedas"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:advanced_card"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "astralsorcery:attuned_constellation": {
+          "constellation": "astralsorcery:horologium"
+        }
+      },
+      "items": [
+        "astralsorcery:attuned_rock_crystal",
+        "astralsorcery:attuned_celestial_crystal"
+      ]
+    }
+  ],
+  "result": {
+    "id": "ae2:starlight_acceleration_card"
+  }
+}

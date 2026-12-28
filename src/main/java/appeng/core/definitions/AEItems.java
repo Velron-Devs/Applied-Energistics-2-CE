@@ -160,6 +160,7 @@ public final class AEItems {
     public static final ItemDefinition<Item> INFINITE_RANGE_CARD = item("Infinite Range Card", AEItemIds.INFINITE_RANGE_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<Item> DIMENSIONAL_CARD = item("Dimensional Card", AEItemIds.DIMENSIONAL_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<Item> MAGNET_CARD = item("Magnet Card", AEItemIds.MAGNET_CARD, Upgrades::createUpgradeCardItem);
+    public static final ItemDefinition<Item> FEEDING_CARD = item("Feeding Card", AEItemIds.FEEDING_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<Item> IMPORT_CARD = item("Import Card", AEItemIds.IMPORT_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<Item> EXPORT_CARD = item("Export Card", AEItemIds.EXPORT_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<ChargedStaffItem> CHARGED_STAFF = item("Charged Staff", AEItemIds.CHARGED_STAFF, p -> new ChargedStaffItem(p.stacksTo(1)));
@@ -390,12 +391,12 @@ public final class AEItems {
         return colors;
     }
 
-    static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,
+    public static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,
             Function<Item.Properties, T> factory) {
         return item(name, id, factory, AECreativeTabIds.MAIN);
     }
 
-    static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,
+    public static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,
             Function<Item.Properties, T> factory,
             @Nullable ResourceKey<CreativeModeTab> group) {
 

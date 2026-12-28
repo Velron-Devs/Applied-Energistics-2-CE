@@ -1,0 +1,13 @@
+{
+  "parent": "ae2:block/ritual_chamber_lit",
+  "textures": {
+    "front": "ae2:block/ritual_chamber_foliot_front",
+    "back": "ae2:block/ritual_chamber_foliot_back",
+    "side": "ae2:block/ritual_chamber_foliot_side",
+    "top": "ae2:block/ritual_chamber_foliot_top",
+    "bottom": "ae2:block/ritual_chamber_foliot_bottom",
+    "front_glow": "ae2:block/ritual_chamber_foliot_front_glow",
+    "side_glow": "ae2:block/ritual_chamber_foliot_side_glow",
+    "top_glow": "ae2:block/ritual_chamber_foliot_top_glow"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "create" }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:iron_sheet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ae2:blank_pattern"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_blank_pattern"
+        },
+        {
+          "item": "minecraft:glowstone_dust"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_blank_pattern"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_blank_pattern"
+        },
+        {
+          "item": "create:copper_sheet"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_blank_pattern"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_blank_pattern"
+        },
+        [
+          {
+            "item": "ae2:certus_quartz_crystal"
+          },
+          {
+            "item": "ae2:charged_certus_quartz_crystal"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_blank_pattern"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_blank_pattern"
+        },
+        {
+          "item": "minecraft:glowstone_dust"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_blank_pattern"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_blank_pattern"
+        },
+        {
+          "item": "ae2:quartz_glass"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_blank_pattern"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_blank_pattern"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_blank_pattern"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ae2:incomplete_blank_pattern"
+  }
+}

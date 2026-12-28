@@ -1,0 +1,75 @@
+{
+  "background_u_index": 2,
+  "background_v_index": 1,
+  "category": "occultae",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "occultae/foliot"
+  },
+  "description": "book.ae2.dictionary_of_spirits.ae2.spirit_quartz.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "ae2:spirit_quartz"
+  },
+  "name": "book.ae2.dictionary_of_spirits.ae2.spirit_quartz.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "ae2:spirit_quartz"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.spirit_quartz.page0.text",
+      "title": ""
+    },
+    {
+      "type": "occultism:spirit_fire_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:spirit_quartz",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "ae2:spirit_geode"
+      },
+      "text": "book.ae2.dictionary_of_spirits.ae2.spirit_quartz.page2.text",
+      "title": ""
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:spirit_geode",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "occultae/foliot",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 7,
+  "x": -7,
+  "y": 0
+}

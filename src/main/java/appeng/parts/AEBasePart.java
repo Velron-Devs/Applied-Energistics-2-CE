@@ -93,10 +93,20 @@ public abstract class AEBasePart
     private boolean clientSidePowered;
     private boolean clientSideMissingChannel;
 
+    @Nullable
+    private final appeng.api.integrations.industrialforegoingsouls.SoulDistributor soulDistributor;
+
     public AEBasePart(IPartItem<?> partItem) {
         this.partItem = Objects.requireNonNull(partItem, "partItem");
         this.mainNode = createMainNode().setVisualRepresentation(AEItemKey.of(this.partItem))
                 .setExposedOnSides(EnumSet.noneOf(Direction.class));
+        this.soulDistributor = appeng.core.definitions.soul.SoulCardModule.createDistributor(this);
+    }
+
+    /** The Soul Card logic, or null if this part does not take the card. */
+    @Nullable
+    public appeng.api.integrations.industrialforegoingsouls.SoulDistributor getSoulDistributor() {
+        return this.soulDistributor;
     }
 
     protected IManagedGridNode createMainNode() {
@@ -192,6 +202,9 @@ public abstract class AEBasePart
     @Override
     public void readFromNBT(CompoundTag data, HolderLookup.Provider registries) {
         this.mainNode.loadFromNBT(data);
+        if (this.soulDistributor != null) {
+            this.soulDistributor.readFromNBT(data, registries);
+        }
 
         if (data.contains("customName")) {
             try {
@@ -208,6 +221,9 @@ public abstract class AEBasePart
     @Override
     public void writeToNBT(CompoundTag data, HolderLookup.Provider registries) {
         this.mainNode.saveToNBT(data);
+        if (this.soulDistributor != null) {
+            this.soulDistributor.writeToNBT(data, registries);
+        }
 
         if (this.customName != null) {
             data.putString("customName", Component.Serializer.toJson(this.customName, registries));
@@ -326,8 +342,30 @@ public abstract class AEBasePart
 
         if (mode == SettingsFrom.MEMORY_CARD) {
             MemoryCardItem.exportGenericSettings(this, builder);
-            builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE, MemoryCardItem.getSettingsSourceName(getPartItem()));
+            builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE, getMemoryCardSourceName());
         }
+    }
+
+    private Component getMemoryCardSourceName() {
+        // Sky stone variants share the settings of their base variant
+        Item partItem = appeng.core.definitions.SkyStoneVariants.getBase(getPartItem());
+
+        // Blocks and parts share the same soul!
+        if (AEParts.INTERFACE.asItem() == partItem) {
+            partItem = AEBlocks.INTERFACE.asItem();
+        } else if (AEParts.PATTERN_PROVIDER.asItem() == partItem) {
+            partItem = AEBlocks.PATTERN_PROVIDER.asItem();
+        } else if (partItem instanceof appeng.items.tiers.TieredProviderPartItem tiered) {
+            partItem = appeng.core.definitions.tiers.ExtraTiers.PROVIDERS.get(tiered.tier()).asItem();
+        } else if (partItem instanceof appeng.items.parts.PartItem<?> other
+                && other.getPartClass() == appeng.parts.crafting.MekanisticPatternProviderPart.class) {
+            partItem = appeng.core.definitions.MekanismDevices.providerBlock().asItem();
+        } else if (partItem instanceof appeng.items.parts.PartItem<?> other
+                && other.getPartClass() == appeng.parts.crafting.DraconicPatternProviderPart.class) {
+            partItem = appeng.core.definitions.DraconicPatternProviders.block().asItem();
+        }
+
+        return MemoryCardItem.getSettingsSourceName(partItem);
     }
 
     public final DataComponentMap exportSettings(SettingsFrom mode) {
@@ -345,17 +383,7 @@ public abstract class AEBasePart
             return false;
         }
 
-        // Sky stone variants share the settings of their base variant
-        Item partItem = appeng.core.definitions.SkyStoneVariants.getBase(getPartItem());
-
-        // Blocks and parts share the same soul!
-        if (AEParts.INTERFACE.asItem() == partItem) {
-            partItem = AEBlocks.INTERFACE.asItem();
-        } else if (AEParts.PATTERN_PROVIDER.asItem() == partItem) {
-            partItem = AEBlocks.PATTERN_PROVIDER.asItem();
-        }
-
-        var name = MemoryCardItem.getSettingsSourceName(partItem);
+        var name = getMemoryCardSourceName();
 
         if (InteractionUtil.isInAlternateUseMode(player)) {
             var settings = exportSettings(SettingsFrom.MEMORY_CARD);

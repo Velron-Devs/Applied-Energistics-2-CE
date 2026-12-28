@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ae2:chest"
+    },
+    "B": {
+      "item": "ae2:spawner_cell_256k"
+    },
+    "C": {
+      "item": "ae2:energy_cell"
+    },
+    "D": {
+      "item": "ae2:item_cell_housing"
+    }
+  },
+  "pattern": [
+    "AB",
+    "CD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:monster_disk_256k"
+  }
+}

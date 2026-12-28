@@ -95,6 +95,18 @@ public final class AEConfig {
         return common.wirelessMagnetCardRange.get();
     }
 
+    public double getWirelessTransceiverPowerDrain() {
+        return common.wirelessTransceiverPowerDrain.get();
+    }
+
+    public double getWirelessTransceiverCrossDimensionDrain() {
+        return common.wirelessTransceiverCrossDimensionDrain.get();
+    }
+
+    public boolean isWirelessTransceiverCrossDimension() {
+        return common.wirelessTransceiverCrossDimension.get();
+    }
+
     public boolean isWirelessChunkLoading() {
         return common.wirelessChunkLoading.get();
     }
@@ -237,6 +249,30 @@ public final class AEConfig {
         return common.formationPlaneEntityLimit.get();
     }
 
+    public double getInfinityCellPowerDrain() {
+        return common.infinityCellPowerDrain.get();
+    }
+
+    public boolean isSchematicannonAddGathered() {
+        return common.schematicannonAddGathered.get();
+    }
+
+    public boolean isSchematicannonShowNotLoadedMessage() {
+        return common.schematicannonShowNotLoadedMessage.get();
+    }
+
+    public boolean isSchematicannonShowFileName() {
+        return common.schematicannonShowFileName.get();
+    }
+
+    public String getSchematicannonOutputItem() {
+        return common.schematicannonOutputItem.get();
+    }
+
+    public boolean isSoulAccelerationLock() {
+        return common.soulAccelerationLock.get();
+    }
+
     public boolean isEnableEffects() {
         return client.enableEffects.getAsBoolean();
     }
@@ -356,8 +392,44 @@ public final class AEConfig {
         return common.notifyFullStorageCells.get();
     }
 
+    public int getStorageWarningThreshold() {
+        return common.storageWarningThreshold.get();
+    }
+
+    public boolean isStorageWarnings() {
+        return client.storageWarnings.get();
+    }
+
+    public void setStorageWarnings(boolean enabled) {
+        if (enabled != client.storageWarnings.getAsBoolean()) {
+            client.storageWarnings.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isStorageWarningFor(ResourceLocation keyType) {
+        return !client.storageWarningDisabledTypes.get().contains(keyType.toString());
+    }
+
+    public void setStorageWarningFor(ResourceLocation keyType, boolean enabled) {
+        if (enabled != isStorageWarningFor(keyType)) {
+            var disabled = new java.util.ArrayList<String>(client.storageWarningDisabledTypes.get());
+            if (enabled) {
+                disabled.remove(keyType.toString());
+            } else {
+                disabled.add(keyType.toString());
+            }
+            client.storageWarningDisabledTypes.set(disabled);
+            client.spec.save();
+        }
+    }
+
     public boolean isTinyTntBlockDamageEnabled() {
         return common.tinyTntBlockDamage.get();
+    }
+
+    public int getSpawnerEnergyCost() {
+        return common.spawnerEnergyCost.get();
     }
 
     public int getGrowthAcceleratorSpeed() {
@@ -479,6 +551,61 @@ public final class AEConfig {
         }
     }
 
+    public boolean isRestockBlankPatterns() {
+        return client.restockBlankPatterns.get();
+    }
+
+    public void setRestockBlankPatterns(boolean enabled) {
+        if (enabled != client.restockBlankPatterns.getAsBoolean()) {
+            client.restockBlankPatterns.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isReturnPatternButton() {
+        return client.returnPatternButton.get();
+    }
+
+    public void setReturnPatternButton(boolean enabled) {
+        if (enabled != client.returnPatternButton.getAsBoolean()) {
+            client.returnPatternButton.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isPatternUploadButton() {
+        return client.patternUploadButton.get();
+    }
+
+    public void setPatternUploadButton(boolean enabled) {
+        if (enabled != client.patternUploadButton.getAsBoolean()) {
+            client.patternUploadButton.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isPatternUploadAuto() {
+        return client.patternUploadAuto.get();
+    }
+
+    public void setPatternUploadAuto(boolean enabled) {
+        if (enabled != client.patternUploadAuto.getAsBoolean()) {
+            client.patternUploadAuto.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isClassicTextures() {
+        return client.classicTextures.get();
+    }
+
+    public void setClassicTextures(boolean enabled) {
+        if (enabled != client.classicTextures.getAsBoolean()) {
+            client.classicTextures.set(enabled);
+            client.spec.save();
+        }
+    }
+
     public double getVibrationChamberBaseEnergyPerFuelTick() {
         return common.vibrationChamberBaseEnergyPerFuelTick.get();
     }
@@ -519,7 +646,14 @@ public final class AEConfig {
         public final IntValue favoriteRows;
         public final BooleanValue clearGridOnClose;
         public final BooleanValue darkMode;
+        public final BooleanValue classicTextures;
+        public final BooleanValue restockBlankPatterns;
+        public final BooleanValue returnPatternButton;
+        public final BooleanValue patternUploadButton;
+        public final BooleanValue patternUploadAuto;
         public final IntValue terminalMargin;
+        public final BooleanValue storageWarnings;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> storageWarningDisabledTypes;
 
         // Search Settings
         public final BooleanValue searchModNameInTooltips;
@@ -574,8 +708,24 @@ public final class AEConfig {
                     "Automatically clear the crafting/encoding grid when closing the terminal");
             this.darkMode = define(builder, "darkMode", false,
                     "Use the dark theme for AE2 screens");
+            this.classicTextures = define(builder, "classicTextures", false,
+                    "Use the AE2 textures from Minecraft 1.20.1");
+            this.restockBlankPatterns = define(builder, "restockBlankPatterns", true,
+                    "Refill the blank pattern slot of the pattern encoding terminal with a whole stack");
+            this.returnPatternButton = define(builder, "returnPatternButton", true,
+                    "Show the button that turns an encoded pattern back into a blank one");
+            this.patternUploadButton = define(builder, "patternUploadButton", true,
+                    "Show the button that uploads the encoded pattern to a pattern provider");
+            this.patternUploadAuto = define(builder, "patternUploadAuto", true,
+                    "Upload the pattern without asking when exactly one provider matches the recipe");
             this.terminalMargin = define(builder, "terminalMargin", 25,
                     "The vertical margin to apply when sizing terminals. Used to make room for centered item mod search bars");
+            this.storageWarnings = define(builder, "storageWarnings", true,
+                    "Warn when opening a terminal while the storage cells of its network are almost full");
+            this.storageWarningDisabledTypes = builder
+                    .comment("Resource types for which no storage warnings are shown, i.e. ae2:f for fluids")
+                    .defineListAllowEmpty("storageWarningDisabledTypes", List.of(), () -> "ae2:f",
+                            value -> value instanceof String id && ResourceLocation.tryParse(id) != null);
             builder.pop();
 
             // Search Settings
@@ -613,10 +763,17 @@ public final class AEConfig {
 
         // Misc
         public final IntValue formationPlaneEntityLimit;
+        public final BooleanValue soulAccelerationLock;
+        public final BooleanValue schematicannonAddGathered;
+        public final BooleanValue schematicannonShowNotLoadedMessage;
+        public final BooleanValue schematicannonShowFileName;
+        public final ModConfigSpec.ConfigValue<String> schematicannonOutputItem;
+        public final DoubleValue infinityCellPowerDrain;
         public final IntValue craftingCalculationTimePerTick;
         public final BooleanValue notifyMissingCraftingIngredients;
         public final BooleanValue debugTools;
         public final BooleanValue notifyFullStorageCells;
+        public final IntValue storageWarningThreshold;
         public final IntValue typelessCellTypeLimit;
         public final BooleanValue matterCannonBlockDamage;
         public final BooleanValue tinyTntBlockDamage;
@@ -624,6 +781,7 @@ public final class AEConfig {
         public final BooleanValue spatialAnchorEnableRandomTicks;
 
         public final IntValue growthAcceleratorSpeed;
+        public final IntValue spawnerEnergyCost;
         public final BooleanValue annihilationPlaneSkyDustGeneration;
 
         // Spatial IO/Dimension
@@ -664,6 +822,9 @@ public final class AEConfig {
         public final DoubleValue wirelessMagnetCardRange;
         public final IntValue wirelessTransferInterval;
         public final BooleanValue cardExportEnergy;
+        public final DoubleValue wirelessTransceiverPowerDrain;
+        public final DoubleValue wirelessTransceiverCrossDimensionDrain;
+        public final BooleanValue wirelessTransceiverCrossDimension;
         public final BooleanValue wirelessChunkLoading;
         public final IntValue wirelessChunkLoadingMaxChunks;
         public final ModConfigSpec.ConfigValue<List<? extends String>> cardExportBlockedItems;
@@ -698,6 +859,8 @@ public final class AEConfig {
             typelessCellTypeLimit = define(builder, "typelessCellTypeLimit", 0);
             notifyFullStorageCells = define(builder, "notifyFullStorageCells", true,
                     "Tell the owner of a drive or ME chest when one of its storage cells becomes full.");
+            storageWarningThreshold = define(builder, "storageWarningThreshold", 10, 0, 100,
+                    "Terminals warn when at most this percentage of the bytes or types of the network's cells is free.");
             matterCannonBlockDamage = define(builder, "matterCannonBlockDamage", true,
                     "Enables the ability of the Matter Cannon to break blocks.");
             tinyTntBlockDamage = define(builder, "tinyTntBlockDamage", true,
@@ -710,6 +873,10 @@ public final class AEConfig {
 
             builder.push("automation");
             formationPlaneEntityLimit = define(builder, "formationPlaneEntityLimit", 128);
+            infinityCellPowerDrain = define(builder, "infinityCellPowerDrain", 8.0, 0.0, 1_000_000.0,
+                    "Idle power drain of each infinity cell, in AE/t.");
+            soulAccelerationLock = define(builder, "soulAccelerationLock", true,
+                    "Only let one Soul Card accelerate a block at a time, and keep Soul Surges off that block.");
             builder.pop();
 
             builder.push("craftingCPU");
@@ -721,8 +888,22 @@ public final class AEConfig {
             builder.push("crafting");
             growthAcceleratorSpeed = define(builder, "growthAccelerator", 10, 1, 100,
                     "Number of ticks between two crystal growth accelerator ticks");
+            spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
+                    "AE used by the ME Spawner per mob and work cycle");
             annihilationPlaneSkyDustGeneration = define(builder, "annihilationPlaneSkyDustGeneration", true,
                     "If enabled, an annihilation placed face up at the maximum world height will generate sky stone passively.");
+            builder.pop();
+
+            builder.push("schematicannon");
+            schematicannonAddGathered = define(builder, "addGathered", false,
+                    "Also add the materials the cannon already gathered to its processing pattern.");
+            schematicannonShowNotLoadedMessage = define(builder, "showBlocksNotLoadedMessage", true,
+                    "Add a note to the pattern when some chunks of the schematic were not loaded.");
+            schematicannonShowFileName = define(builder, "showFileName", true,
+                    "Name the pattern output after the schematic file.");
+            schematicannonOutputItem = builder
+                    .comment("Placeholder output of the pattern, e.g. minecraft:paper. Empty uses the schematic itself.")
+                    .define("outputItem", "");
             builder.pop();
 
             builder.push("spatialio");
@@ -777,6 +958,14 @@ public final class AEConfig {
             this.wirelessTransferInterval = builder
                     .comment("Ticks between two runs of the import and export cards")
                     .defineInRange("cardTransferIntervalTicks", 1, 1, 1200);
+            this.wirelessTransceiverPowerDrain = builder
+                    .comment("AE/t drawn by each wireless transceiver")
+                    .defineInRange("wirelessTransceiverPowerDrain", 10.0, 0.0, 100000.0);
+            this.wirelessTransceiverCrossDimensionDrain = builder
+                    .comment("Extra AE/t drawn by a receiver whose sender is in another dimension")
+                    .defineInRange("wirelessTransceiverCrossDimensionDrain", 40.0, 0.0, 100000.0);
+            this.wirelessTransceiverCrossDimension = define(builder, "wirelessTransceiverCrossDimension", true,
+                    "Allow wireless transceivers to link across dimensions");
             this.wirelessChunkLoading = define(builder, "wirelessChunkLoading", true,
                     "Keep the network of a wireless access point with an infinite range or dimensional card loaded");
             this.wirelessChunkLoadingMaxChunks = builder

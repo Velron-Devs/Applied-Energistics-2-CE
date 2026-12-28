@@ -1,5 +1,201 @@
 {
   "values": [
+    {
+      "id": "ae2:iridescent_attunement_altar",
+      "required": false
+    },
+    {
+      "id": "ae2:constellation_relay",
+      "required": false
+    },
+    {
+      "id": "ae2:me_celestial_gateway",
+      "required": false
+    },
+    {
+      "id": "ae2:auto_starmetal_chisel",
+      "required": false
+    },
+    {
+      "id": "ae2:altar_automation_interface",
+      "required": false
+    },
+    {
+      "id": "ae2:me_lumen_filament",
+      "required": false
+    },
+    {
+      "id": "ae2:me_lumen_array",
+      "required": false
+    },
+    {
+      "id": "ae2:me_lumen_alchemy_array",
+      "required": false
+    },
+    {
+      "id": "ae2:me_chalice",
+      "required": false
+    },
+    {
+      "id": "ae2:me_tree_beacon",
+      "required": false
+    },
+    {
+      "id": "ae2:me_starlight_infuser",
+      "required": false
+    },
+    {
+      "id": "ae2:me_lumen_crystallizer",
+      "required": false
+    },
+    {
+      "id": "ae2:astral_fluix_cluster",
+      "required": false
+    },
+    {
+      "id": "ae2:astral_fluix_block",
+      "required": false
+    },
+    {
+      "id": "ae2:lumen_crystal_block",
+      "required": false
+    },
+    {
+      "id": "ae2:starlight_mysterious_cube",
+      "required": false
+    },
+    {
+      "id": "ae2:starlight_transmutation_chamber",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber_foliot",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber_djinni",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber_afrit",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber_marid",
+      "required": false
+    },
+    {
+      "id": "ae2:soul_reliquary",
+      "required": false
+    },
+    {
+      "id": "ae2:lamp_warden",
+      "required": false
+    },
+    {
+      "id": "ae2:summoner",
+      "required": false
+    },
+    {
+      "id": "ae2:soul_distiller",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_terminal",
+      "required": false
+    },
+    {
+      "id": "ae2:summon_anchor",
+      "required": false
+    },
+    {
+      "id": "ae2:conclave_stone",
+      "required": false
+    },
+    {
+      "id": "ae2:conclave_pillar",
+      "required": false
+    },
+    {
+      "id": "ae2:conclave_throne",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_geode",
+      "required": false
+    },
+    {
+      "id": "ae2:small_spirit_quartz_bud",
+      "required": false
+    },
+    {
+      "id": "ae2:medium_spirit_quartz_bud",
+      "required": false
+    },
+    {
+      "id": "ae2:large_spirit_quartz_bud",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_quartz_cluster",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_mill",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_furnace",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_crystallizer",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_trader",
+      "required": false
+    },
+    {
+      "id": "ae2:ethereal_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:ethereal_cable_dense",
+      "required": false
+    },
+    {
+      "id": "ae2:soul_emitter",
+      "required": false
+    },
+    {
+      "id": "ae2:me_dock",
+      "required": false
+    },
+    {
+      "id": "ae2:me_pattern_provider_addon",
+      "required": false
+    },
+    {
+      "id": "ae2:me_interface_addon",
+      "required": false
+    },
+    {
+      "id": "ae2:me_pattern_core",
+      "required": false
+    },
+    {
+      "id": "ae2:me_interface_core",
+      "required": false
+    },
+    {
+      "id": "ae2:fluix_mana_pool",
+      "required": false
+    },
     "ae2:flawless_budding_quartz",
     "ae2:flawed_budding_quartz",
     "ae2:chipped_budding_quartz",
@@ -34,6 +230,7 @@
     "ae2:not_so_mysterious_cube",
     "ae2:inscriber",
     "ae2:wireless_access_point",
+    "ae2:wireless_transceiver",
     "ae2:charger",
     "ae2:tiny_tnt",
     "ae2:quantum_ring",
@@ -159,6 +356,169 @@
     "ae2:sky_stone_pattern_provider",
     "ae2:sky_stone_molecular_assembler",
     "ae2:sky_stone_spatial_anchor",
-    "ae2:sky_stone_crank"
+    "ae2:sky_stone_crank",
+    "ae2:dense_molecular_assembler",
+    "ae2:hyperdense_molecular_assembler",
+    "ae2:quantum_molecular_assembler",
+    "ae2:interstellar_molecular_assembler",
+    "ae2:dense_pattern_provider",
+    "ae2:hyperdense_pattern_provider",
+    "ae2:quantum_pattern_provider",
+    "ae2:interstellar_pattern_provider",
+    "ae2:condenser_mk1",
+    "ae2:condenser_mk2",
+    "ae2:condenser_mk3",
+    "ae2:condenser_mk4",
+    "ae2:condenser_mk5",
+    "ae2:condenser_mk6",
+    "ae2:condenser_mk7",
+    "ae2:condenser_mk8",
+    {
+      "id": "ae2:assembler_sculk_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_nether_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_end_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_extreme_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_neutron_compressor",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_basic_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_advanced_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_elite_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_ultimate_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_ender_crafter",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_flux_crafter",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_quantum_compressor",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_combination_crafter",
+      "required": false
+    },
+    {
+      "id": "ae2:draconic_pattern_provider",
+      "required": false
+    },
+    {
+      "id": "ae2:mekanistic_pattern_provider",
+      "required": false
+    },
+    {
+      "id": "ae2:me_toms_storage_connector",
+      "required": false
+    },
+    {
+      "id": "ae2:me_sophisticated_storage_connector",
+      "required": false
+    },
+    {
+      "id": "ae2:me_sophisticated_backpack_connector",
+      "required": false
+    },
+    {
+      "id": "ae2:me_functional_storage_connector",
+      "required": false
+    },
+    "ae2:me_spawner",
+    "ae2:spawner_controller",
+    "ae2:experience_liquefier",
+    {
+      "id": "ae2:crop_assembly_chamber",
+      "required": false
+    },
+    {
+      "id": "ae2:biomaterial_synthesis_chamber",
+      "required": false
+    },
+    {
+      "id": "ae2:ae_enchanting_table",
+      "required": false
+    },
+    {
+      "id": "ae2:ae_fish",
+      "required": false
+    },
+    {
+      "id": "ae2:ae_brewing",
+      "required": false
+    },
+    {
+      "id": "ae2:ae_container_protection",
+      "required": false
+    },
+    {
+      "id": "ae2:inscriber_x8",
+      "required": false
+    },
+    {
+      "id": "ae2:inscriber_x64",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_multiplier",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_multiplier_advanced",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_multiplier_elite",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_multiplier_ultimate",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_processing_machine",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_processing_machine_advanced",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_processing_machine_elite",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_processing_machine_ultimate",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_crafting_machine",
+      "required": false
+    }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "keys": [
+    {
+      "name": "result",
+      "role": "output",
+      "type": "item_stack"
+    },
+    {
+      "name": "required_power",
+      "role": "input",
+      "type": "non_negative_int"
+    },
+    {
+      "name": "catalyst",
+      "role": "input",
+      "type": {
+        "type": "list",
+        "component": "ingredient",
+        "min": 0
+      },
+      "optional": []
+    }
+  ],
+  "unique": ["result"]
+}

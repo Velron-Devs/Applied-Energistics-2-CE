@@ -22,6 +22,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 
+import appeng.helpers.AutoReturnHost;
+import appeng.menu.guisync.GuiSync;
 import appeng.api.config.Settings;
 import appeng.api.util.IConfigManager;
 import appeng.client.gui.implementations.InterfaceScreen;
@@ -41,10 +43,17 @@ public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
             .create(InterfaceMenu::new, InterfaceLogicHost.class)
             .build("interface");
 
+    public static final String ACTION_TOGGLE_AUTO_RETURN = "toggleAutoReturn";
+
+    /** 1 or 0 for hosts which can return the results of their machine, -1 for every other host. */
+    @GuiSync(902)
+    public int autoReturn = -1;
+
     public InterfaceMenu(MenuType<? extends InterfaceMenu> menuType, int id, Inventory ip, InterfaceLogicHost host) {
         super(menuType, id, ip, host);
 
         registerClientAction(ACTION_OPEN_SET_AMOUNT, Integer.class, this::openSetAmountMenu);
+        registerClientAction(ACTION_TOGGLE_AUTO_RETURN, this::toggleAutoReturn);
 
         var logic = host.getInterfaceLogic();
 
@@ -57,6 +66,26 @@ public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
         for (int x = 0; x < storage.size(); x++) {
             this.addSlot(new AppEngSlot(storage, x), SlotSemantics.STORAGE);
         }
+    }
+
+    public void toggleAutoReturn() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_TOGGLE_AUTO_RETURN);
+        } else if (getHost() instanceof AutoReturnHost autoReturnHost) {
+            autoReturnHost.toggleAutoReturn();
+        }
+    }
+
+    private void syncAutoReturn() {
+        if (isServerSide() && getHost() instanceof AutoReturnHost autoReturnHost) {
+            autoReturn = autoReturnHost.isAutoReturn() ? 1 : 0;
+        }
+    }
+
+    @Override
+    public void broadcastChanges() {
+        syncAutoReturn();
+        super.broadcastChanges();
     }
 
     @Override

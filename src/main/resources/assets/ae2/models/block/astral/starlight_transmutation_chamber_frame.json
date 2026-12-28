@@ -1,0 +1,1717 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "particle": "ae2:block/astral/starlight_transmutation_chamber",
+    "tex": "ae2:block/astral/starlight_transmutation_chamber"
+  },
+  "elements": [
+    {
+      "name": "starlit foundation",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            0.75
+          ],
+          "texture": "#tex",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            0.75
+          ],
+          "texture": "#tex",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            0.75
+          ],
+          "texture": "#tex",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            0.75
+          ],
+          "texture": "#tex",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            1.0,
+            4.0,
+            5.0
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            4.0,
+            1.0,
+            8.0,
+            5.0
+          ],
+          "texture": "#tex",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "north-west pillar base",
+      "from": [
+        0.25,
+        3,
+        0.25
+      ],
+      "to": [
+        4.25,
+        4,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            5.0,
+            2.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "north-west pillar shaft",
+      "from": [
+        0.75,
+        4,
+        0.75
+      ],
+      "to": [
+        3.75,
+        13,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "north-west pillar capital",
+      "from": [
+        0.25,
+        13,
+        0.25
+      ],
+      "to": [
+        4.25,
+        14,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            5.0,
+            3.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "north-east pillar base",
+      "from": [
+        11.75,
+        3,
+        0.25
+      ],
+      "to": [
+        15.75,
+        4,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            5.0,
+            2.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "north-east pillar shaft",
+      "from": [
+        12.25,
+        4,
+        0.75
+      ],
+      "to": [
+        15.25,
+        13,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "north-east pillar capital",
+      "from": [
+        11.75,
+        13,
+        0.25
+      ],
+      "to": [
+        15.75,
+        14,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            5.0,
+            3.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "south-west pillar base",
+      "from": [
+        0.25,
+        3,
+        11.75
+      ],
+      "to": [
+        4.25,
+        4,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            5.0,
+            2.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "south-west pillar shaft",
+      "from": [
+        0.75,
+        4,
+        12.25
+      ],
+      "to": [
+        3.75,
+        13,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "south-west pillar capital",
+      "from": [
+        0.25,
+        13,
+        11.75
+      ],
+      "to": [
+        4.25,
+        14,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            5.0,
+            3.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "south-east pillar base",
+      "from": [
+        11.75,
+        3,
+        11.75
+      ],
+      "to": [
+        15.75,
+        4,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            0.0,
+            13.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            5.0,
+            2.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "south-east pillar shaft",
+      "from": [
+        12.25,
+        4,
+        12.25
+      ],
+      "to": [
+        15.25,
+        13,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            5.0,
+            0.75,
+            7.25
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "south-east pillar capital",
+      "from": [
+        11.75,
+        13,
+        11.75
+      ],
+      "to": [
+        15.75,
+        14,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            0.0,
+            14.0,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            5.0,
+            3.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "pedestal step",
+      "from": [
+        4.5,
+        3,
+        4.5
+      ],
+      "to": [
+        11.5,
+        4,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.25,
+            13.75,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.25,
+            13.75,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.25,
+            13.75,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            0.25,
+            13.75,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            5.0,
+            4.75,
+            6.75
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "pedestal crown",
+      "from": [
+        5,
+        4,
+        5
+      ],
+      "to": [
+        11,
+        5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.0,
+            0.0,
+            15.5,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            14.0,
+            0.0,
+            15.5,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            14.0,
+            0.0,
+            15.5,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            14.0,
+            0.0,
+            15.5,
+            0.25
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            5.0,
+            5.0,
+            6.5,
+            6.5
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "north cornice",
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            0.5
+          ],
+          "texture": "#tex",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            0.0,
+            5.0,
+            0.5
+          ],
+          "texture": "#tex",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            0.0,
+            8.0,
+            0.5
+          ],
+          "texture": "#tex",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            1.0,
+            12.0,
+            2.0
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            12.0,
+            4.0,
+            16.0,
+            5.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "south cornice",
+      "from": [
+        0,
+        14,
+        12
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            0.5
+          ],
+          "texture": "#tex",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            0.0,
+            8.0,
+            0.5
+          ],
+          "texture": "#tex",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            4.0,
+            0.0,
+            5.0,
+            0.5
+          ],
+          "texture": "#tex",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            4.0,
+            12.0,
+            5.0
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            12.0,
+            1.0,
+            16.0,
+            2.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "west cornice",
+      "from": [
+        0,
+        14,
+        4
+      ],
+      "to": [
+        4,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.0,
+            0.0,
+            12.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            5.0,
+            0.0,
+            7.0,
+            0.5
+          ],
+          "texture": "#tex",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            9.0,
+            0.0,
+            11.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            2.0,
+            9.0,
+            4.0
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            12.0,
+            2.0,
+            13.0,
+            4.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "east cornice",
+      "from": [
+        12,
+        14,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            11.0,
+            0.0,
+            12.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            9.0,
+            0.0,
+            11.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            0.0,
+            7.0,
+            0.5
+          ],
+          "texture": "#tex",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            11.0,
+            2.0,
+            12.0,
+            4.0
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            15.0,
+            2.0,
+            16.0,
+            4.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "north spoke",
+      "from": [
+        7.5,
+        15,
+        4
+      ],
+      "to": [
+        8.5,
+        16,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.0,
+            5.0,
+            1.25,
+            5.5
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            5.0,
+            2.25,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            13.75,
+            0.25,
+            14.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            13.75,
+            0.25,
+            14.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13.75,
+            0.25,
+            14.25,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13.75,
+            0.25,
+            14.25,
+            0.5
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "south spoke",
+      "from": [
+        7.5,
+        15,
+        10
+      ],
+      "to": [
+        8.5,
+        16,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.0,
+            5.0,
+            1.25,
+            5.5
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            5.0,
+            2.25,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            13.75,
+            0.25,
+            14.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            13.75,
+            0.25,
+            14.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13.75,
+            0.25,
+            14.25,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13.75,
+            0.25,
+            14.25,
+            0.5
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "west spoke",
+      "from": [
+        4,
+        15,
+        7.5
+      ],
+      "to": [
+        6,
+        16,
+        8.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.0,
+            5.0,
+            1.5,
+            5.25
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            5.0,
+            2.5,
+            5.25
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            13.75,
+            0.25,
+            14.25,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            13.75,
+            0.25,
+            14.25,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13.75,
+            0.25,
+            14.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13.75,
+            0.25,
+            14.0,
+            0.5
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "east spoke",
+      "from": [
+        10,
+        15,
+        7.5
+      ],
+      "to": [
+        12,
+        16,
+        8.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.0,
+            5.0,
+            1.5,
+            5.25
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            5.0,
+            2.5,
+            5.25
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            13.75,
+            0.25,
+            14.25,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            13.75,
+            0.25,
+            14.25,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13.75,
+            0.25,
+            14.0,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13.75,
+            0.25,
+            14.0,
+            0.5
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "starlight collector",
+      "from": [
+        6,
+        14,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.5,
+            13.0,
+            1.0
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.5,
+            13.0,
+            1.0
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.5,
+            13.0,
+            1.0
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            0.5,
+            13.0,
+            1.0
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            6.75,
+            5.0,
+            7.75,
+            6.0
+          ],
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            5.0,
+            9.0,
+            6.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "focus holder",
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.25,
+            0.25,
+            14.75,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            14.25,
+            0.25,
+            14.75,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            14.25,
+            0.25,
+            14.75,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            14.25,
+            0.25,
+            14.75,
+            0.5
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            5.0,
+            10.0,
+            5.5
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "focus crystal",
+      "from": [
+        7.25,
+        11.75,
+        7.25
+      ],
+      "to": [
+        8.75,
+        13,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            5.0,
+            10.5,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            10.0,
+            5.0,
+            10.5,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            10.0,
+            5.0,
+            10.5,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            10.0,
+            5.0,
+            10.5,
+            5.5
+          ],
+          "texture": "#tex"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          12,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "focus crystal tip",
+      "from": [
+        7.6,
+        11,
+        7.6
+      ],
+      "to": [
+        8.4,
+        11.75,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.0,
+            11.0,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.0,
+            11.0,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.0,
+            11.0,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.0,
+            11.0,
+            5.5
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.0,
+            11.0,
+            5.5
+          ],
+          "texture": "#tex"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          12,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    }
+  ]
+}

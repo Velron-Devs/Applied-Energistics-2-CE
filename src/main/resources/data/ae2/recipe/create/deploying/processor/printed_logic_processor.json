@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "create" }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "ae2:logic_processor_press"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "id": "ae2:printed_logic_processor"
+    }
+  ]
+}

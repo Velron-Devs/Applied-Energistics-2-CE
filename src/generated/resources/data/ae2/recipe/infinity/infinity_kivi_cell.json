@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "xycraft_world"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:cell_component_4m"
+    },
+    "h": {
+      "item": "ae2:item_cell_housing"
+    },
+    "m": {
+      "item": "xycraft_world:kivi"
+    }
+  },
+  "pattern": [
+    "mmm",
+    "mcm",
+    "mhm"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:infinity_kivi_cell"
+  }
+}

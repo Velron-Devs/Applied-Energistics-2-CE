@@ -11,6 +11,15 @@
     "ae2:exported_tag_filter",
     "ae2:exported_settings",
     "ae2:exported_upgrades",
-    "ae2:exported_settings_source"
+    "ae2:exported_transceiver_link",
+    "ae2:exported_settings_source",
+    {
+      "id": "ae2:machine_settings",
+      "required": false
+    },
+    {
+      "id": "ae2:occult_exported_settings",
+      "required": false
+    }
   ]
 }

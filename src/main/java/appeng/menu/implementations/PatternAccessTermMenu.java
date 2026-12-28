@@ -68,6 +68,8 @@ import appeng.util.inv.filter.IAEItemFilter;
  */
 public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAwareMenu {
 
+    private static final int MAX_SLOTS_PER_PACKET = 128;
+
     private final IPatternAccessTermMenuHost host;
     @GuiSync(1)
     public ShowPatternProviders showPatternProviders = ShowPatternProviders.VISIBLE;
@@ -319,7 +321,8 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
                 var icon = inv.group.icon();
                 // Keep molecular assembler iff pattern is supported by molecular assembler
                 boolean molecularAssembler = icon != null && appeng.core.definitions.SkyStoneVariants
-                        .getBase(icon.getItem()) == AEBlocks.MOLECULAR_ASSEMBLER.asItem();
+                        .getBase(icon.getItem()) == AEBlocks.MOLECULAR_ASSEMBLER.asItem()
+                        || icon != null && appeng.core.definitions.tiers.ExtraTiers.isAssembler(icon.getItem());
                 if (molecularAssemblerPattern == molecularAssembler) {
                     targets.add(inv);
                 }
@@ -368,7 +371,7 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
 
         for (var inv : this.diList.values()) {
             this.byId.put(inv.serverId, inv);
-            sendPacketToClient(inv.createFullPacket());
+            sendSlots(inv.createFullPacket());
         }
     }
 
@@ -376,9 +379,42 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
         for (var inv : this.diList.values()) {
             var packet = inv.createUpdatePacket();
             if (packet != null) {
-                sendPacketToClient(packet);
+                sendSlots(packet);
             }
         }
+    }
+
+    /**
+     * A packet holds at most {@value #MAX_SLOTS_PER_PACKET} slots, so big inventories are split into several. The first
+     * part keeps the type of the packet and the others are incremental updates of the same inventory.
+     */
+    private void sendSlots(PatternAccessTerminalPacket packet) {
+        if (packet.slots().size() <= MAX_SLOTS_PER_PACKET) {
+            sendPacketToClient(packet);
+            return;
+        }
+        boolean full = packet.fullUpdate();
+        // Packets are encoded later, so each part needs its own map
+        var part = new Int2ObjectArrayMap<ItemStack>(MAX_SLOTS_PER_PACKET);
+        for (var entry : packet.slots().int2ObjectEntrySet()) {
+            part.put(entry.getIntKey(), entry.getValue());
+            if (part.size() == MAX_SLOTS_PER_PACKET) {
+                sendPacketToClient(slotsPart(packet, full, part));
+                full = false;
+                part = new Int2ObjectArrayMap<>(MAX_SLOTS_PER_PACKET);
+            }
+        }
+        if (!part.isEmpty()) {
+            sendPacketToClient(slotsPart(packet, full, part));
+        }
+    }
+
+    private static PatternAccessTerminalPacket slotsPart(PatternAccessTerminalPacket packet, boolean full,
+            Int2ObjectArrayMap<ItemStack> slots) {
+        return full
+                ? PatternAccessTerminalPacket.fullUpdate(packet.inventoryId(), packet.inventorySize(), packet.sortBy(),
+                        packet.group(), slots)
+                : PatternAccessTerminalPacket.incrementalUpdate(packet.inventoryId(), slots);
     }
 
     private static class ContainerTracker {

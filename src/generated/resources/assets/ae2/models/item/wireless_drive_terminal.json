@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ae2:item/wireless_pattern_access_terminal"
+    "layer0": "ae2:item/wireless_pattern_access_terminal",
+    "layer1": "ae2:item/terminal_dye/wireless_pattern_access_terminal"
   }
 }

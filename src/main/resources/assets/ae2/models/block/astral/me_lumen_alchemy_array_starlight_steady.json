@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/astral/me_lumen_alchemy_array_starlight",
+  "textures": {
+    "glow": "ae2:block/astral/me_lumen_alchemy_array_starlight_steady"
+  }
+}

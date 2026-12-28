@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "ae2:feature_enabled",
+      "feature": "altar"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "OCO",
+    " O "
+  ],
+  "key": {
+    "L": {
+      "item": "ae2:anima_alloy_ingot"
+    },
+    "O": {
+      "item": "occultism:otherstone"
+    },
+    "C": {
+      "item": "ae2:capacity_card"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ae2:reliquary_card_range"
+  }
+}

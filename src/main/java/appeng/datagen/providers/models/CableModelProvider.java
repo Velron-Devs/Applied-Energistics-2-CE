@@ -10,6 +10,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import appeng.api.util.AEColor;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEParts;
+import appeng.parts.networking.CableTier;
 import appeng.core.definitions.ColoredItemDefinition;
 
 public class CableModelProvider extends AE2BlockStateProvider {
@@ -25,6 +26,16 @@ public class CableModelProvider extends AE2BlockStateProvider {
         buildCableItems(AEParts.COVERED_DENSE_CABLE, "item/covered_dense_cable_base", "part/cable/dense_covered/");
         buildCableItems(AEParts.SMART_CABLE, "item/smart_cable_base", "part/cable/smart/");
         buildCableItems(AEParts.SMART_DENSE_CABLE, "item/smart_dense_cable_base", "part/cable/dense_smart/");
+
+        for (var tier : CableTier.values()) {
+            if (tier == CableTier.NONE) {
+                continue;
+            }
+            buildCableItems(AEParts.getTieredDenseCable(tier), "item/smart_dense_cable_base",
+                    "part/cable/" + tier.id() + "_dense/");
+            buildCableItems(AEParts.getTieredSmartCable(tier), "item/smart_cable_base",
+                    "part/cable/" + tier.id() + "_smart/");
+        }
 
     }
 

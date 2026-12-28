@@ -33,6 +33,7 @@ import net.minecraft.core.Direction;
 import appeng.api.util.AECableType;
 import appeng.api.util.AEColor;
 import appeng.core.AppEng;
+import appeng.parts.networking.CableTier;
 
 /**
  * A helper class that builds quads for cable connections.
@@ -48,13 +49,17 @@ class CableBuilder {
     private final SmartCableTextures smartCableTextures;
 
     CableBuilder(Function<Material, TextureAtlasSprite> bakedTextureGetter) {
+        this(bakedTextureGetter, CableTier.NONE);
+    }
+
+    CableBuilder(Function<Material, TextureAtlasSprite> bakedTextureGetter, CableTier tier) {
         this.coreTextures = new EnumMap<>(CableCoreType.class);
 
         for (CableCoreType type : CableCoreType.values()) {
             EnumMap<AEColor, TextureAtlasSprite> colorTextures = new EnumMap<>(AEColor.class);
 
             for (AEColor color : AEColor.values()) {
-                colorTextures.put(color, bakedTextureGetter.apply(type.getTexture(color)));
+                colorTextures.put(color, bakedTextureGetter.apply(type.getTexture(color, tier)));
             }
 
             this.coreTextures.put(type, colorTextures);
@@ -66,7 +71,7 @@ class CableBuilder {
             EnumMap<AEColor, TextureAtlasSprite> colorTextures = new EnumMap<>(AEColor.class);
 
             for (AEColor color : AEColor.values()) {
-                colorTextures.put(color, bakedTextureGetter.apply(getConnectionTexture(type, color)));
+                colorTextures.put(color, bakedTextureGetter.apply(getConnectionTexture(type, color, tier)));
             }
 
             this.connectionTextures.put(type, colorTextures);
@@ -75,7 +80,7 @@ class CableBuilder {
         this.smartCableTextures = new SmartCableTextures(bakedTextureGetter);
     }
 
-    static Material getConnectionTexture(AECableType cableType, AEColor color) {
+    static Material getConnectionTexture(AECableType cableType, AEColor color, CableTier tier) {
         String textureFolder = switch (cableType) {
             case GLASS -> "part/cable/glass/";
             case COVERED -> "part/cable/covered/";
@@ -84,6 +89,15 @@ class CableBuilder {
             case DENSE_SMART -> "part/cable/dense_smart/";
             default -> throw new IllegalStateException("Cable type " + cableType + " does not support connections.");
         };
+
+        // Upgraded cables replace the textures of their own family
+        if (tier != CableTier.NONE) {
+            if (cableType == AECableType.SMART) {
+                textureFolder = "part/cable/" + tier.id() + "_smart/";
+            } else if (cableType == AECableType.DENSE_SMART || cableType == AECableType.DENSE_COVERED) {
+                textureFolder = "part/cable/" + tier.id() + "_dense/";
+            }
+        }
 
         return new Material(TextureAtlas.LOCATION_BLOCKS,
                 AppEng.makeId(textureFolder + color.name().toLowerCase(Locale.ROOT)));

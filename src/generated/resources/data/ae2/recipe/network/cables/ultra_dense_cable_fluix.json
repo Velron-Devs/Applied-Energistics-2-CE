@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:fluix_hyper_dense_cable"
+    },
+    {
+      "item": "ae2:fluix_hyper_dense_cable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:fluix_ultra_dense_cable"
+  }
+}

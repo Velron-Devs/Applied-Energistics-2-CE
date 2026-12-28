@@ -18,30 +18,32 @@
 
 package appeng.client.gui.implementations;
 
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-import appeng.api.config.CondenserOutput;
-import appeng.api.config.Settings;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.style.ScreenStyle;
+import appeng.client.gui.widgets.AE2Button;
+import appeng.client.gui.widgets.CondenserOutputButton;
 import appeng.client.gui.widgets.ProgressBar;
 import appeng.client.gui.widgets.ProgressBar.Direction;
-import appeng.client.gui.widgets.ServerSettingToggleButton;
-import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.core.localization.GuiText;
 import appeng.menu.implementations.CondenserMenu;
 
 public class CondenserScreen extends AEBaseScreen<CondenserMenu> {
 
-    private final SettingToggleButton<CondenserOutput> mode;
+    private final CondenserOutputButton mode;
 
     public CondenserScreen(CondenserMenu menu, Inventory playerInventory, Component title,
             ScreenStyle style) {
         super(menu, playerInventory, title, style);
 
-        this.mode = new ServerSettingToggleButton<>(Settings.CONDENSER_OUTPUT, this.menu.getOutput());
+        this.mode = new CondenserOutputButton(this.menu::cycleRecipe);
         widgets.add("mode", this.mode);
+        var selector = new AE2Button(Component.literal(">"), button -> switchToScreen(new CondenserOutputScreen(this)));
+        selector.setTooltip(Tooltip.create(GuiText.CondenserSelectOutput.text()));
+        widgets.add("selector", selector);
         widgets.add("progressBar", new ProgressBar(this.menu, style.getImage("progressBar"),
                 Direction.VERTICAL, GuiText.StoredEnergy.text()));
     }
@@ -50,6 +52,6 @@ public class CondenserScreen extends AEBaseScreen<CondenserMenu> {
     protected void updateBeforeRender() {
         super.updateBeforeRender();
 
-        this.mode.set(this.menu.getOutput());
+        this.mode.set(this.menu.getSelectedRecipe());
     }
 }

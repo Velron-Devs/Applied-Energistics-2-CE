@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    { "type": "neoforge:not", "value": { "type": "neoforge:mod_loaded", "modid": "occultae" } }
+  ],
+  "display": {
+    "icon": {
+      "id": "ae2:conclave_throne"
+    },
+    "title": {
+      "translate": "advancements.ae2.conclave.title"
+    },
+    "description": {
+      "translate": "advancements.ae2.conclave.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_conclave": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:conclave_throne"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_conclave"
+    ]
+  ],
+  "parent": "ae2:progression/ascension_marid"
+}

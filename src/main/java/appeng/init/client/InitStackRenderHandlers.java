@@ -55,6 +55,9 @@ public class InitStackRenderHandlers {
         AEKeyRendering.register(AEKeyType.items(), AEItemKey.class, new ItemKeyRenderHandler());
         AEKeyRendering.register(AEKeyType.fluids(), AEFluidKey.class, new FluidKeyRenderHandler());
         appeng.resourcecells.client.ResourceKeyRendering.init();
+        if (appeng.api.integrations.mekanism.MekanismSupport.isModLoaded()) {
+            appeng.api.integrations.mekanism.ChemicalRendering.init();
+        }
     }
 
     private static class ItemKeyRenderHandler implements AEKeyRenderHandler<AEItemKey> {

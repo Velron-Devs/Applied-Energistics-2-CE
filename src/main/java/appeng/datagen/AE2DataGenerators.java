@@ -103,6 +103,35 @@ public class AE2DataGenerators {
         pack.addProvider(packOutput -> new ItemModelProvider(packOutput, existingFileHelper));
         pack.addProvider(packOutput -> new CableModelProvider(packOutput, existingFileHelper));
         pack.addProvider(packOutput -> new PartModelProvider(packOutput, existingFileHelper));
+        pack.addProvider(packOutput -> new appeng.datagen.providers.models.CraftingAssemblerModels(packOutput,
+                existingFileHelper));
+        pack.addProvider(appeng.datagen.providers.recipes.CraftingAssemblerData::new);
+        pack.addProvider(
+                packOutput -> new appeng.datagen.providers.models.ConnectorModels(packOutput, existingFileHelper));
+        pack.addProvider(appeng.datagen.providers.recipes.ConnectorData::new);
+        pack.addProvider(
+                packOutput -> new appeng.datagen.providers.models.AgricultureModels(packOutput, existingFileHelper));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.AgricultureRecipes::new, registries));
+        pack.addProvider(appeng.datagen.providers.loot.AgricultureLootTables::new);
+        pack.addProvider(packOutput -> new appeng.datagen.providers.models.MultiplierModels(packOutput,
+                existingFileHelper));
+        pack.addProvider(appeng.datagen.providers.recipes.MultiplierData::new);
+        pack.addProvider(appeng.datagen.providers.recipes.SoulCardRecipes::new);
+        pack.addProvider(packOutput -> new appeng.datagen.providers.models.InfinityModels(packOutput, existingFileHelper));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.InfinityRecipes::new, registries));
+        pack.addProvider(appeng.datagen.providers.recipes.InfinityModRecipes::new);
+        pack.addProvider(packOutput -> new appeng.datagen.providers.models.TierModels(packOutput, existingFileHelper));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.TierRecipes::new, registries));
+        pack.addProvider(
+                packOutput -> new appeng.datagen.providers.models.SpawnerModels(packOutput, existingFileHelper));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.SpawnerRecipes::new, registries));
+        pack.addProvider(
+                packOutput -> new appeng.datagen.providers.models.MachinesModels(packOutput, existingFileHelper));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.MachinesRecipes::new, registries));
+        pack.addProvider(appeng.datagen.providers.loot.MachinesLootTables::new);
+        pack.addProvider(appeng.datagen.providers.OritechDataProvider::new);
+        pack.addProvider(appeng.datagen.providers.recipes.AstralData::new);
+        pack.addProvider(appeng.datagen.providers.recipes.AstralRecipes::new);
 
         // Misc
         pack.addProvider(packOutput -> new AdvancementProvider(packOutput, registries, existingFileHelper, List.of(
@@ -121,6 +150,7 @@ public class AE2DataGenerators {
         pack.addProvider(bindRegistries(ChargerRecipes::new, registries));
         pack.addProvider(bindRegistries(QuartzCuttingRecipesProvider::new, registries));
         pack.addProvider(bindRegistries(UpgradeRecipes::new, registries));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.CondenserRecipeProvider::new, registries));
 
         // DataMaps
         pack.addProvider(bindRegistries(RaidHeroGiftsProvider::new, registries));

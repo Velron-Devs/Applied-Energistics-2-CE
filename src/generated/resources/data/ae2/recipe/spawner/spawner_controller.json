@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "ae2:fluix_block"
+    },
+    "M": {
+      "item": "ae2:controller"
+    },
+    "S": {
+      "item": "ae2:me_spawner"
+    }
+  },
+  "pattern": [
+    "CSC",
+    "SMS",
+    "CSC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:spawner_controller"
+  }
+}

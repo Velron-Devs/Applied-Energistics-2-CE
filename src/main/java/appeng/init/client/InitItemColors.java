@@ -89,6 +89,11 @@ public final class InitItemColors {
                     tier.typelessFluidCell());
         }
 
+        for (var cell : appeng.core.definitions.ChemicalCells.cells()) {
+            registrar.register(BasicStorageCell::getColor, cell.cell(), cell.typelessCell());
+            registrar.register(PortableCellItem::getColor, cell.portableCell());
+        }
+
         for (var cell : appeng.core.definitions.ResourceCells.CELLS) {
             registrar.register(BasicStorageCell::getColor, cell.cell());
         }
