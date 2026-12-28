@@ -117,6 +117,12 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("tag.item.ae2.glass_cable", "Glass Cables");
         add("tag.item.ae2.smart_cable", "Smart Cables");
         add("tag.item.ae2.smart_dense_cable", "Dense Smart Cables");
+        add("tag.item.ae2.super_dense_cable", "Super Dense Cables");
+        add("tag.item.ae2.hyper_dense_cable", "Hyper Dense Cables");
+        add("tag.item.ae2.ultra_dense_cable", "Ultra Dense Cables");
+        add("tag.item.ae2.super_smart_cable", "Super Smart Cables");
+        add("tag.item.ae2.hyper_smart_cable", "Hyper Smart Cables");
+        add("tag.item.ae2.ultra_smart_cable", "Ultra Smart Cables");
         add("tag.item.ae2.illuminated_panel", "Illuminated Panels");
         add("tag.item.ae2.inscriber_presses", "Inscriber Presses");
         add("tag.item.ae2.interface", "ME Interfaces");

@@ -54,6 +54,7 @@ import appeng.api.util.AECableType;
 import appeng.api.util.AEColor;
 import appeng.block.networking.CableBusBlock;
 import appeng.client.render.model.AEModelData;
+import appeng.parts.networking.CableTier;
 import appeng.platform.model.BakedModels;
 import appeng.platform.model.ChunkRenderTypeSet;
 import appeng.platform.model.IDynamicBakedModel;
@@ -96,15 +97,20 @@ public class CableBusBakedModel implements IDynamicBakedModel {
 
     private final CableBuilder cableBuilder;
 
+    // Builders using the textures of the upgraded cables
+    private final Map<CableTier, CableBuilder> tieredCableBuilders;
+
     private final FacadeBuilder facadeBuilder;
 
     private final Map<ResourceLocation, BakedModel> partModels;
 
     private final TextureAtlasSprite particleTexture;
 
-    CableBusBakedModel(CableBuilder cableBuilder, FacadeBuilder facadeBuilder,
+    CableBusBakedModel(CableBuilder cableBuilder, Map<CableTier, CableBuilder> tieredCableBuilders,
+            FacadeBuilder facadeBuilder,
             Map<ResourceLocation, BakedModel> partModels, TextureAtlasSprite particleTexture) {
         this.cableBuilder = cableBuilder;
+        this.tieredCableBuilders = tieredCableBuilders;
         this.facadeBuilder = facadeBuilder;
         this.partModels = partModels;
         this.particleTexture = particleTexture;
@@ -254,6 +260,7 @@ public class CableBusBakedModel implements IDynamicBakedModel {
     }
 
     private void addCableQuads(CableBusRenderState renderState, List<BakedQuad> quadsOut) {
+        CableBuilder builder = getCableBuilder(renderState);
         AECableType cableType = renderState.getCableType();
         if (cableType == AECableType.NONE) {
             return;
@@ -272,20 +279,20 @@ public class CableBusBakedModel implements IDynamicBakedModel {
 
             switch (cableType) {
                 case GLASS:
-                    this.cableBuilder.addStraightGlassConnection(facing, cableColor, quadsOut);
+                    builder.addStraightGlassConnection(facing, cableColor, quadsOut);
                     break;
                 case COVERED:
-                    this.cableBuilder.addStraightCoveredConnection(facing, cableColor, quadsOut);
+                    builder.addStraightCoveredConnection(facing, cableColor, quadsOut);
                     break;
                 case SMART:
-                    this.cableBuilder.addStraightSmartConnection(facing, cableColor,
+                    builder.addStraightSmartConnection(facing, cableColor,
                             renderState.getChannelsOnSide().get(facing), quadsOut);
                     break;
                 case DENSE_COVERED:
-                    this.cableBuilder.addStraightDenseCoveredConnection(facing, cableColor, quadsOut);
+                    builder.addStraightDenseCoveredConnection(facing, cableColor, quadsOut);
                     break;
                 case DENSE_SMART:
-                    this.cableBuilder.addStraightDenseSmartConnection(facing, cableColor,
+                    builder.addStraightDenseSmartConnection(facing, cableColor,
                             renderState.getChannelsOnSide().get(facing), quadsOut);
                     break;
                 default:
@@ -295,7 +302,7 @@ public class CableBusBakedModel implements IDynamicBakedModel {
             return; // Don't render the other form of connection
         }
 
-        this.cableBuilder.addCableCore(renderState.getCoreType(), cableColor, quadsOut);
+        builder.addCableCore(renderState.getCoreType(), cableColor, quadsOut);
 
         // Render all internal connections to attachments
         EnumMap<Direction, Integer> attachmentConnections = renderState.getAttachmentConnections();
@@ -305,13 +312,13 @@ public class CableBusBakedModel implements IDynamicBakedModel {
 
             switch (cableType) {
                 case GLASS:
-                    this.cableBuilder.addConstrainedGlassConnection(facing, cableColor, distance, quadsOut);
+                    builder.addConstrainedGlassConnection(facing, cableColor, distance, quadsOut);
                     break;
                 case COVERED:
-                    this.cableBuilder.addConstrainedCoveredConnection(facing, cableColor, distance, quadsOut);
+                    builder.addConstrainedCoveredConnection(facing, cableColor, distance, quadsOut);
                     break;
                 case SMART:
-                    this.cableBuilder.addConstrainedSmartConnection(facing, cableColor, distance, channels, quadsOut);
+                    builder.addConstrainedSmartConnection(facing, cableColor, distance, channels, quadsOut);
                     break;
                 case DENSE_COVERED:
                 case DENSE_SMART:
@@ -331,29 +338,33 @@ public class CableBusBakedModel implements IDynamicBakedModel {
 
             switch (cableType) {
                 case GLASS:
-                    this.cableBuilder.addGlassConnection(facing, cableColor, connectionType, cableBusAdjacent,
+                    builder.addGlassConnection(facing, cableColor, connectionType, cableBusAdjacent,
                             quadsOut);
                     break;
                 case COVERED:
-                    this.cableBuilder.addCoveredConnection(facing, cableColor, connectionType, cableBusAdjacent,
+                    builder.addCoveredConnection(facing, cableColor, connectionType, cableBusAdjacent,
                             quadsOut);
                     break;
                 case SMART:
-                    this.cableBuilder.addSmartConnection(facing, cableColor, connectionType, cableBusAdjacent, channels,
+                    builder.addSmartConnection(facing, cableColor, connectionType, cableBusAdjacent, channels,
                             quadsOut);
                     break;
                 case DENSE_COVERED:
-                    this.cableBuilder.addDenseCoveredConnection(facing, cableColor, connectionType, cableBusAdjacent,
+                    builder.addDenseCoveredConnection(facing, cableColor, connectionType, cableBusAdjacent,
                             quadsOut);
                     break;
                 case DENSE_SMART:
-                    this.cableBuilder.addDenseSmartConnection(facing, cableColor, connectionType, cableBusAdjacent,
+                    builder.addDenseSmartConnection(facing, cableColor, connectionType, cableBusAdjacent,
                             channels, quadsOut);
                     break;
                 default:
                     break;
             }
         }
+    }
+
+    private CableBuilder getCableBuilder(CableBusRenderState renderState) {
+        return this.tieredCableBuilders.getOrDefault(renderState.getCableTier(), this.cableBuilder);
     }
 
     /**
@@ -366,7 +377,7 @@ public class CableBusBakedModel implements IDynamicBakedModel {
         List<TextureAtlasSprite> result = new ArrayList<>();
 
         if (coreType != null) {
-            result.add(this.cableBuilder.getCoreTexture(coreType, cableColor));
+            result.add(getCableBuilder(renderState).getCoreTexture(coreType, cableColor));
         }
 
         // If no core is present, just use the first part that comes into play

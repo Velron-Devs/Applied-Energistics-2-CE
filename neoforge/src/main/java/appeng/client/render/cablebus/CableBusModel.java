@@ -20,6 +20,7 @@ package appeng.client.render.cablebus;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -38,6 +39,7 @@ import appeng.api.util.AEColor;
 import appeng.client.render.BasicUnbakedModel;
 import appeng.core.AELog;
 import appeng.core.AppEng;
+import appeng.parts.networking.CableTier;
 
 /**
  * The built-in model for the cable bus block.
@@ -64,6 +66,12 @@ public class CableBusModel implements BasicUnbakedModel {
         Map<ResourceLocation, BakedModel> partModels = this.loadPartModels(baker, spriteGetter, modelState);
 
         CableBuilder cableBuilder = new CableBuilder(spriteGetter);
+        var tieredCableBuilders = new EnumMap<CableTier, CableBuilder>(CableTier.class);
+        for (var tier : CableTier.values()) {
+            if (tier != CableTier.NONE) {
+                tieredCableBuilders.put(tier, new CableBuilder(spriteGetter, tier));
+            }
+        }
 
         BakedModel translucentFacadeModel = baker.bake(TRANSLUCENT_FACADE_MODEL, modelState,
                 spriteGetter);
@@ -75,7 +83,7 @@ public class CableBusModel implements BasicUnbakedModel {
         // crash
         TextureAtlasSprite particleTexture = cableBuilder.getCoreTexture(CableCoreType.GLASS, AEColor.TRANSPARENT);
 
-        return new CableBusBakedModel(cableBuilder, facadeBuilder, partModels, particleTexture);
+        return new CableBusBakedModel(cableBuilder, tieredCableBuilders, facadeBuilder, partModels, particleTexture);
     }
 
     private Map<ResourceLocation, BakedModel> loadPartModels(ModelBaker baker,

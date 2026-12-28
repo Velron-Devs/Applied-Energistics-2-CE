@@ -33,6 +33,7 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
 import appeng.api.parts.IPartModel;
 import appeng.api.util.AECableType;
 import appeng.api.util.AEColor;
+import appeng.parts.networking.CableTier;
 
 /**
  * This class captures the entire rendering state needed for a cable bus and transports it to the rendering thread for
@@ -50,6 +51,9 @@ public class CableBusRenderState {
     private CableCoreType coreType;
 
     private AEColor cableColor = AEColor.TRANSPARENT;
+
+    // Upgrade tier of the cable, selects its textures
+    private CableTier cableTier = CableTier.NONE;
 
     // Describes the outgoing connections of this cable bus to other blocks, and how
     // they should be rendered
@@ -110,6 +114,14 @@ public class CableBusRenderState {
 
     public void setCableType(AECableType cableType) {
         this.cableType = cableType;
+    }
+
+    public CableTier getCableTier() {
+        return this.cableTier;
+    }
+
+    public void setCableTier(CableTier cableTier) {
+        this.cableTier = cableTier;
     }
 
     public AEColor getCableColor() {
@@ -180,6 +192,7 @@ public class CableBusRenderState {
         result = prime * result + (this.cableBusAdjacent == null ? 0 : this.cableBusAdjacent.hashCode());
         result = prime * result + (this.cableColor == null ? 0 : this.cableColor.hashCode());
         result = prime * result + (this.cableType == null ? 0 : this.cableType.hashCode());
+        result = prime * result + (this.cableTier == null ? 0 : this.cableTier.hashCode());
         result = prime * result + (this.channelsOnSide == null ? 0 : this.channelsOnSide.hashCode());
         result = prime * result + (this.connectionTypes == null ? 0 : this.connectionTypes.hashCode());
         result = prime * result + (this.coreType == null ? 0 : this.coreType.hashCode());
@@ -202,6 +215,7 @@ public class CableBusRenderState {
         final CableBusRenderState other = (CableBusRenderState) obj;
 
         return this.cableColor == other.cableColor && this.cableType == other.cableType
+                && this.cableTier == other.cableTier
                 && this.coreType == other.coreType
                 && Objects.equals(this.attachmentConnections, other.attachmentConnections)
                 && Objects.equals(this.cableBusAdjacent, other.cableBusAdjacent)

@@ -30,6 +30,7 @@ import net.minecraft.client.resources.model.Material;
 import appeng.api.util.AECableType;
 import appeng.api.util.AEColor;
 import appeng.core.AppEng;
+import appeng.parts.networking.CableTier;
 
 /**
  * AE can render the core of a cable (the core that connections are made to, in case the cable is not a straight line)
@@ -70,9 +71,13 @@ public enum CableCoreType {
         return cableMapping.get(cableType);
     }
 
-    public Material getTexture(AEColor color) {
+    public Material getTexture(AEColor color, CableTier tier) {
+        var folder = this.textureFolder;
+        if (tier != CableTier.NONE && this != GLASS) {
+            folder = "part/cable/core/" + tier.id() + (this == DENSE ? "_dense" : "_smart");
+        }
         return new Material(TextureAtlas.LOCATION_BLOCKS,
-                AppEng.makeId(this.textureFolder + "/" + color.name().toLowerCase(Locale.ROOT)));
+                AppEng.makeId(folder + "/" + color.name().toLowerCase(Locale.ROOT)));
     }
 
 }

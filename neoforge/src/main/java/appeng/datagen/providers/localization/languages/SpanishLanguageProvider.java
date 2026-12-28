@@ -186,6 +186,114 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.white_smart_dense_cable", "Cable ME denso inteligente blanco");
         add("item.ae2.yellow_smart_dense_cable", "Cable ME denso inteligente amarillo");
 
+        add("item.ae2.fluix_super_dense_cable", "Cable ME superdenso de fluix");
+        add("item.ae2.black_super_dense_cable", "Cable ME superdenso negro");
+        add("item.ae2.blue_super_dense_cable", "Cable ME superdenso azul");
+        add("item.ae2.brown_super_dense_cable", "Cable ME superdenso marrón");
+        add("item.ae2.cyan_super_dense_cable", "Cable ME superdenso cian");
+        add("item.ae2.gray_super_dense_cable", "Cable ME superdenso gris");
+        add("item.ae2.green_super_dense_cable", "Cable ME superdenso verde");
+        add("item.ae2.light_blue_super_dense_cable", "Cable ME superdenso azul claro");
+        add("item.ae2.light_gray_super_dense_cable", "Cable ME superdenso gris claro");
+        add("item.ae2.lime_super_dense_cable", "Cable ME superdenso verde lima");
+        add("item.ae2.magenta_super_dense_cable", "Cable ME superdenso magenta");
+        add("item.ae2.orange_super_dense_cable", "Cable ME superdenso naranja");
+        add("item.ae2.pink_super_dense_cable", "Cable ME superdenso rosa");
+        add("item.ae2.purple_super_dense_cable", "Cable ME superdenso morado");
+        add("item.ae2.red_super_dense_cable", "Cable ME superdenso rojo");
+        add("item.ae2.white_super_dense_cable", "Cable ME superdenso blanco");
+        add("item.ae2.yellow_super_dense_cable", "Cable ME superdenso amarillo");
+
+        add("item.ae2.fluix_hyper_dense_cable", "Cable ME hiperdenso de fluix");
+        add("item.ae2.black_hyper_dense_cable", "Cable ME hiperdenso negro");
+        add("item.ae2.blue_hyper_dense_cable", "Cable ME hiperdenso azul");
+        add("item.ae2.brown_hyper_dense_cable", "Cable ME hiperdenso marrón");
+        add("item.ae2.cyan_hyper_dense_cable", "Cable ME hiperdenso cian");
+        add("item.ae2.gray_hyper_dense_cable", "Cable ME hiperdenso gris");
+        add("item.ae2.green_hyper_dense_cable", "Cable ME hiperdenso verde");
+        add("item.ae2.light_blue_hyper_dense_cable", "Cable ME hiperdenso azul claro");
+        add("item.ae2.light_gray_hyper_dense_cable", "Cable ME hiperdenso gris claro");
+        add("item.ae2.lime_hyper_dense_cable", "Cable ME hiperdenso verde lima");
+        add("item.ae2.magenta_hyper_dense_cable", "Cable ME hiperdenso magenta");
+        add("item.ae2.orange_hyper_dense_cable", "Cable ME hiperdenso naranja");
+        add("item.ae2.pink_hyper_dense_cable", "Cable ME hiperdenso rosa");
+        add("item.ae2.purple_hyper_dense_cable", "Cable ME hiperdenso morado");
+        add("item.ae2.red_hyper_dense_cable", "Cable ME hiperdenso rojo");
+        add("item.ae2.white_hyper_dense_cable", "Cable ME hiperdenso blanco");
+        add("item.ae2.yellow_hyper_dense_cable", "Cable ME hiperdenso amarillo");
+
+        add("item.ae2.fluix_ultra_dense_cable", "Cable ME ultradenso de fluix");
+        add("item.ae2.black_ultra_dense_cable", "Cable ME ultradenso negro");
+        add("item.ae2.blue_ultra_dense_cable", "Cable ME ultradenso azul");
+        add("item.ae2.brown_ultra_dense_cable", "Cable ME ultradenso marrón");
+        add("item.ae2.cyan_ultra_dense_cable", "Cable ME ultradenso cian");
+        add("item.ae2.gray_ultra_dense_cable", "Cable ME ultradenso gris");
+        add("item.ae2.green_ultra_dense_cable", "Cable ME ultradenso verde");
+        add("item.ae2.light_blue_ultra_dense_cable", "Cable ME ultradenso azul claro");
+        add("item.ae2.light_gray_ultra_dense_cable", "Cable ME ultradenso gris claro");
+        add("item.ae2.lime_ultra_dense_cable", "Cable ME ultradenso verde lima");
+        add("item.ae2.magenta_ultra_dense_cable", "Cable ME ultradenso magenta");
+        add("item.ae2.orange_ultra_dense_cable", "Cable ME ultradenso naranja");
+        add("item.ae2.pink_ultra_dense_cable", "Cable ME ultradenso rosa");
+        add("item.ae2.purple_ultra_dense_cable", "Cable ME ultradenso morado");
+        add("item.ae2.red_ultra_dense_cable", "Cable ME ultradenso rojo");
+        add("item.ae2.white_ultra_dense_cable", "Cable ME ultradenso blanco");
+        add("item.ae2.yellow_ultra_dense_cable", "Cable ME ultradenso amarillo");
+
+        add("item.ae2.fluix_super_smart_cable", "Cable ME superinteligente de fluix");
+        add("item.ae2.black_super_smart_cable", "Cable ME superinteligente negro");
+        add("item.ae2.blue_super_smart_cable", "Cable ME superinteligente azul");
+        add("item.ae2.brown_super_smart_cable", "Cable ME superinteligente marrón");
+        add("item.ae2.cyan_super_smart_cable", "Cable ME superinteligente cian");
+        add("item.ae2.gray_super_smart_cable", "Cable ME superinteligente gris");
+        add("item.ae2.green_super_smart_cable", "Cable ME superinteligente verde");
+        add("item.ae2.light_blue_super_smart_cable", "Cable ME superinteligente azul claro");
+        add("item.ae2.light_gray_super_smart_cable", "Cable ME superinteligente gris claro");
+        add("item.ae2.lime_super_smart_cable", "Cable ME superinteligente verde lima");
+        add("item.ae2.magenta_super_smart_cable", "Cable ME superinteligente magenta");
+        add("item.ae2.orange_super_smart_cable", "Cable ME superinteligente naranja");
+        add("item.ae2.pink_super_smart_cable", "Cable ME superinteligente rosa");
+        add("item.ae2.purple_super_smart_cable", "Cable ME superinteligente morado");
+        add("item.ae2.red_super_smart_cable", "Cable ME superinteligente rojo");
+        add("item.ae2.white_super_smart_cable", "Cable ME superinteligente blanco");
+        add("item.ae2.yellow_super_smart_cable", "Cable ME superinteligente amarillo");
+
+        add("item.ae2.fluix_hyper_smart_cable", "Cable ME hiperinteligente de fluix");
+        add("item.ae2.black_hyper_smart_cable", "Cable ME hiperinteligente negro");
+        add("item.ae2.blue_hyper_smart_cable", "Cable ME hiperinteligente azul");
+        add("item.ae2.brown_hyper_smart_cable", "Cable ME hiperinteligente marrón");
+        add("item.ae2.cyan_hyper_smart_cable", "Cable ME hiperinteligente cian");
+        add("item.ae2.gray_hyper_smart_cable", "Cable ME hiperinteligente gris");
+        add("item.ae2.green_hyper_smart_cable", "Cable ME hiperinteligente verde");
+        add("item.ae2.light_blue_hyper_smart_cable", "Cable ME hiperinteligente azul claro");
+        add("item.ae2.light_gray_hyper_smart_cable", "Cable ME hiperinteligente gris claro");
+        add("item.ae2.lime_hyper_smart_cable", "Cable ME hiperinteligente verde lima");
+        add("item.ae2.magenta_hyper_smart_cable", "Cable ME hiperinteligente magenta");
+        add("item.ae2.orange_hyper_smart_cable", "Cable ME hiperinteligente naranja");
+        add("item.ae2.pink_hyper_smart_cable", "Cable ME hiperinteligente rosa");
+        add("item.ae2.purple_hyper_smart_cable", "Cable ME hiperinteligente morado");
+        add("item.ae2.red_hyper_smart_cable", "Cable ME hiperinteligente rojo");
+        add("item.ae2.white_hyper_smart_cable", "Cable ME hiperinteligente blanco");
+        add("item.ae2.yellow_hyper_smart_cable", "Cable ME hiperinteligente amarillo");
+
+        add("item.ae2.fluix_ultra_smart_cable", "Cable ME ultrainteligente de fluix");
+        add("item.ae2.black_ultra_smart_cable", "Cable ME ultrainteligente negro");
+        add("item.ae2.blue_ultra_smart_cable", "Cable ME ultrainteligente azul");
+        add("item.ae2.brown_ultra_smart_cable", "Cable ME ultrainteligente marrón");
+        add("item.ae2.cyan_ultra_smart_cable", "Cable ME ultrainteligente cian");
+        add("item.ae2.gray_ultra_smart_cable", "Cable ME ultrainteligente gris");
+        add("item.ae2.green_ultra_smart_cable", "Cable ME ultrainteligente verde");
+        add("item.ae2.light_blue_ultra_smart_cable", "Cable ME ultrainteligente azul claro");
+        add("item.ae2.light_gray_ultra_smart_cable", "Cable ME ultrainteligente gris claro");
+        add("item.ae2.lime_ultra_smart_cable", "Cable ME ultrainteligente verde lima");
+        add("item.ae2.magenta_ultra_smart_cable", "Cable ME ultrainteligente magenta");
+        add("item.ae2.orange_ultra_smart_cable", "Cable ME ultrainteligente naranja");
+        add("item.ae2.pink_ultra_smart_cable", "Cable ME ultrainteligente rosa");
+        add("item.ae2.purple_ultra_smart_cable", "Cable ME ultrainteligente morado");
+        add("item.ae2.red_ultra_smart_cable", "Cable ME ultrainteligente rojo");
+        add("item.ae2.white_ultra_smart_cable", "Cable ME ultrainteligente blanco");
+        add("item.ae2.yellow_ultra_smart_cable", "Cable ME ultrainteligente amarillo");
+
         // Cable parts
         add("item.ae2.cable_energy_acceptor", "Aceptador de energía");
         add("item.ae2.cable_interface", "Interfaz ME");
@@ -1700,6 +1808,12 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("tag.item.ae2.smart_cable", "Cables inteligentes");
         add("tag.item.ae2.covered_dense_cable", "Cables densos cubiertos");
         add("tag.item.ae2.smart_dense_cable", "Cables densos inteligentes");
+        add("tag.item.ae2.super_dense_cable", "Cables superdensos");
+        add("tag.item.ae2.hyper_dense_cable", "Cables hiperdensos");
+        add("tag.item.ae2.ultra_dense_cable", "Cables ultradensos");
+        add("tag.item.ae2.super_smart_cable", "Cables superinteligentes");
+        add("tag.item.ae2.hyper_smart_cable", "Cables hiperinteligentes");
+        add("tag.item.ae2.ultra_smart_cable", "Cables ultrainteligentes");
         add("tag.item.ae2.illuminated_panel", "Paneles iluminados");
         add("tag.item.ae2.interface", "Interfaces ME");
         add("tag.item.ae2.pattern_provider", "Proveedores de patrones");
@@ -1784,6 +1898,12 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         replace("item.ae2.brown_covered_dense_cable", "Cable ME denso cubierto café");
 
         replace("item.ae2.brown_smart_dense_cable", "Cable ME denso inteligente café");
+        replace("item.ae2.brown_super_dense_cable", "Cable ME superdenso café");
+        replace("item.ae2.brown_hyper_dense_cable", "Cable ME hiperdenso café");
+        replace("item.ae2.brown_ultra_dense_cable", "Cable ME ultradenso café");
+        replace("item.ae2.brown_super_smart_cable", "Cable ME superinteligente café");
+        replace("item.ae2.brown_hyper_smart_cable", "Cable ME hiperinteligente café");
+        replace("item.ae2.brown_ultra_smart_cable", "Cable ME ultrainteligente café");
 
         // Paint balls
         replace("item.ae2.brown_paint_ball", "Bola de pintura café");

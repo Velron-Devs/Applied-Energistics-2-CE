@@ -27,6 +27,7 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.ColoredItemDefinition;
 import appeng.core.definitions.ItemDefinition;
 import appeng.core.definitions.ResourceCells;
 import appeng.datagen.providers.tags.ConventionTags;
@@ -1984,6 +1985,53 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .requires(ConventionTags.CAN_REMOVE_COLOR)
                 .unlockedBy("has_smart_cable", has(ConventionTags.SMART_CABLE))
                 .save(consumer, AppEng.makeId("network/cables/smart_fluix_clean"));
+
+        addTieredCable(consumer, AEParts.SUPER_DENSE_CABLE, ConventionTags.SUPER_DENSE_CABLE,
+                AEParts.SMART_DENSE_CABLE, 4);
+        addTieredCable(consumer, AEParts.HYPER_DENSE_CABLE, ConventionTags.HYPER_DENSE_CABLE,
+                AEParts.SUPER_DENSE_CABLE, 2);
+        addTieredCable(consumer, AEParts.ULTRA_DENSE_CABLE, ConventionTags.ULTRA_DENSE_CABLE,
+                AEParts.HYPER_DENSE_CABLE, 2);
+        addTieredCable(consumer, AEParts.SUPER_SMART_CABLE, ConventionTags.SUPER_SMART_CABLE,
+                AEParts.SMART_CABLE, 2);
+        addTieredCable(consumer, AEParts.HYPER_SMART_CABLE, ConventionTags.HYPER_SMART_CABLE,
+                AEParts.SUPER_SMART_CABLE, 2);
+        addTieredCable(consumer, AEParts.ULTRA_SMART_CABLE, ConventionTags.ULTRA_SMART_CABLE,
+                AEParts.HYPER_SMART_CABLE, 2);
+    }
+
+    /**
+     * Recipes of an upgraded cable: the fluix one is crafted from several cables of the previous tier, and it can be
+     * dyed and cleaned like any other cable.
+     */
+    private static void addTieredCable(RecipeOutput consumer, ColoredItemDefinition<?> cable, TagKey<Item> tag,
+            ColoredItemDefinition<?> ingredient, int ingredientCount) {
+        var fluix = cable.item(AEColor.TRANSPARENT);
+        var name = cable.id(AEColor.TRANSPARENT).getPath().substring(AEColor.TRANSPARENT.registryPrefix.length() + 1);
+
+        for (var color : AEColor.VALID_COLORS) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, cable.item(color), 8)
+                    .pattern("aaa")
+                    .pattern("aba")
+                    .pattern("aaa")
+                    .define('a', fluix)
+                    .define('b', ConventionTags.dye(color.dye))
+                    .unlockedBy("has_fluix_" + name, has(fluix))
+                    .save(consumer, AppEng.makeId("network/cables/" + name + "_" + color.registryPrefix));
+        }
+
+        var upgrade = ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, fluix);
+        for (int i = 0; i < ingredientCount; i++) {
+            upgrade.requires(ingredient.item(AEColor.TRANSPARENT));
+        }
+        upgrade.unlockedBy("has_ingredient", has(ingredient.item(AEColor.TRANSPARENT)))
+                .save(consumer, AppEng.makeId("network/cables/" + name + "_fluix"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, fluix)
+                .requires(tagExcept(tag, fluix))
+                .requires(ConventionTags.CAN_REMOVE_COLOR)
+                .unlockedBy("has_" + name, has(tag))
+                .save(consumer, AppEng.makeId("network/cables/" + name + "_fluix_clean"));
     }
 
     private void addPaintBalls(RecipeOutput consumer) {

@@ -131,6 +131,12 @@ public final class ConventionTags {
     public static final TagKey<Item> COVERED_CABLE = tag("ae2:covered_cable");
     public static final TagKey<Item> COVERED_DENSE_CABLE = tag("ae2:covered_dense_cable");
     public static final TagKey<Item> SMART_DENSE_CABLE = tag("ae2:smart_dense_cable");
+    public static final TagKey<Item> SUPER_DENSE_CABLE = tag("ae2:super_dense_cable");
+    public static final TagKey<Item> HYPER_DENSE_CABLE = tag("ae2:hyper_dense_cable");
+    public static final TagKey<Item> ULTRA_DENSE_CABLE = tag("ae2:ultra_dense_cable");
+    public static final TagKey<Item> SUPER_SMART_CABLE = tag("ae2:super_smart_cable");
+    public static final TagKey<Item> HYPER_SMART_CABLE = tag("ae2:hyper_smart_cable");
+    public static final TagKey<Item> ULTRA_SMART_CABLE = tag("ae2:ultra_smart_cable");
     /**
      * Tags for blocks and parts that are used as ingredients and have a sky stone variant, so both can be used.
      */

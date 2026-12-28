@@ -7,6 +7,8 @@
   it, and costs more: from Sky Stone for M to Nether Stars for Q. The recipe for a whole cell around a component is only left for
   1k to 256k. Existing cells keep working.
 - To upgrade a cell to the next unit, such as from 256k to 1M, add the new housing. The old one is given back.
+- Super, Hyper and Ultra versions of the dense cable (100, 180 and 400 channels) and of the smart cable (16, 32 and 64), in all
+  colors. ME P2P tunnels and quantum bridges still carry 32.
 - The settings screen of terminals is wider, so that longer texts fit.
 
 ### NeoForge

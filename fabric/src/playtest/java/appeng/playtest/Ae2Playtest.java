@@ -128,6 +128,7 @@ public class Ae2Playtest implements ClientModInitializer {
             "fe_controller",
             "subnet",
             "channel_assignment_test",
+            "tiered_cables",
             "p2p_items",
             "simple_qnb_link",
             "crafting_terminal_fill_grid_moves_misplaced_items",
@@ -754,6 +755,13 @@ public class Ae2Playtest implements ClientModInitializer {
         var startPos = onServer(srv -> buildPlot(srv, plot));
         waitTicks(100);
         screenshot("plot_" + plot);
+
+        if (plot.equals("tiered_cables")) {
+            onServer(srv -> player(srv).teleportTo(srv.overworld(), startPos.getX() + 8.5, startPos.getY() + 3.5,
+                    startPos.getZ() + 3.2, Set.of(), 0, 80));
+            waitTicks(40);
+            screenshot("plot_tiered_cables_closeup");
+        }
 
         if (plot.startsWith("crafting_terminal")) {
             openGuiAt(startPos, be -> be instanceof CableBusBlockEntity cb && hasCraftingTerminal(cb),

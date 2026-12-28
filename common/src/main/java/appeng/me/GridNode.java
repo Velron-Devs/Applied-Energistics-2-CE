@@ -658,6 +658,10 @@ public class GridNode implements IGridNode, IPathItem, IDebugExportable {
             return Integer.MAX_VALUE;
         }
 
+        if (getOwner() instanceof IChannelCapacityOwner capacityOwner) {
+            return capacityOwner.getBaseChannelCapacity() * channelMode.getCableCapacityFactor();
+        }
+
         if (!flags.contains(GridFlags.DENSE_CAPACITY)) {
             return 8 * channelMode.getCableCapacityFactor();
         } else {

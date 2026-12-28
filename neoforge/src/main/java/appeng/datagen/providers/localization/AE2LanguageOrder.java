@@ -16,6 +16,10 @@ public final class AE2LanguageOrder {
             "1b", "4b", "16b", "64b", "256b",
             "1t", "4t", "16t", "64t", "256t",
             "1q", "4q", "16q", "64q", "256q");
+    private static final List<String> CABLE_COLORS = List.of(
+            "fluix", "black", "blue", "brown", "cyan", "gray", "green", "light_blue",
+            "light_gray", "lime", "magenta", "orange", "pink", "purple", "red", "white", "yellow");
+
     public static final List<String> ALL_TIERS = Stream.concat(SMALL_TIERS.stream(), LARGE_TIERS.stream()).toList();
 
     // spotless:off
@@ -177,6 +181,12 @@ public final class AE2LanguageOrder {
                 "item.ae2.red_smart_dense_cable",
                 "item.ae2.white_smart_dense_cable",
                 "item.ae2.yellow_smart_dense_cable");
+        ORDER.group(tiers("item.ae2.%s_super_dense_cable", CABLE_COLORS));
+        ORDER.group(tiers("item.ae2.%s_hyper_dense_cable", CABLE_COLORS));
+        ORDER.group(tiers("item.ae2.%s_ultra_dense_cable", CABLE_COLORS));
+        ORDER.group(tiers("item.ae2.%s_super_smart_cable", CABLE_COLORS));
+        ORDER.group(tiers("item.ae2.%s_hyper_smart_cable", CABLE_COLORS));
+        ORDER.group(tiers("item.ae2.%s_ultra_smart_cable", CABLE_COLORS));
 
         ORDER.section("parts", "Cable parts");
         ORDER.group(
@@ -1647,6 +1657,12 @@ public final class AE2LanguageOrder {
                 "tag.item.ae2.smart_cable",
                 "tag.item.ae2.covered_dense_cable",
                 "tag.item.ae2.smart_dense_cable",
+                "tag.item.ae2.super_dense_cable",
+                "tag.item.ae2.hyper_dense_cable",
+                "tag.item.ae2.ultra_dense_cable",
+                "tag.item.ae2.super_smart_cable",
+                "tag.item.ae2.hyper_smart_cable",
+                "tag.item.ae2.ultra_smart_cable",
                 "tag.item.ae2.illuminated_panel",
                 "tag.item.ae2.interface",
                 "tag.item.ae2.pattern_provider");

@@ -929,6 +929,7 @@ public class CableBusContainer implements AEMultiBlockEntity, ICableBusContainer
         if (cable != null) {
             renderState.setCableColor(cable.getCableColor());
             renderState.setCableType(cable.getCableConnectionType());
+            renderState.setCableTier(cable.getCableTier());
             renderState.setCoreType(CableCoreType.fromCableType(cable.getCableConnectionType()));
 
             // Check each outgoing connection for the desired characteristics

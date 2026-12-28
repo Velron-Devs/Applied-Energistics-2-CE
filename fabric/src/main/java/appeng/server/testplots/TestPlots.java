@@ -198,6 +198,7 @@ public final class TestPlots {
                 SpawnExtraGridTestTools.class,
                 SubnetPlots.class,
                 TestPlots.class,
+                TieredCableTestPlots.class,
                 VanillaInteractionTestPlots.class);
     }
 

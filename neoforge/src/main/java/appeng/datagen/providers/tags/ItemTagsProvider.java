@@ -113,6 +113,12 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
             tag(ConventionTags.GLASS_CABLE).add(AEParts.GLASS_CABLE.item(color));
             tag(ConventionTags.COVERED_CABLE).add(AEParts.COVERED_CABLE.item(color));
             tag(ConventionTags.COVERED_DENSE_CABLE).add(AEParts.COVERED_DENSE_CABLE.item(color));
+            tag(ConventionTags.SUPER_DENSE_CABLE).add(AEParts.SUPER_DENSE_CABLE.item(color));
+            tag(ConventionTags.HYPER_DENSE_CABLE).add(AEParts.HYPER_DENSE_CABLE.item(color));
+            tag(ConventionTags.ULTRA_DENSE_CABLE).add(AEParts.ULTRA_DENSE_CABLE.item(color));
+            tag(ConventionTags.SUPER_SMART_CABLE).add(AEParts.SUPER_SMART_CABLE.item(color));
+            tag(ConventionTags.HYPER_SMART_CABLE).add(AEParts.HYPER_SMART_CABLE.item(color));
+            tag(ConventionTags.ULTRA_SMART_CABLE).add(AEParts.ULTRA_SMART_CABLE.item(color));
         }
 
         tag(ConventionTags.INSCRIBER_PRESSES)
@@ -329,6 +335,12 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
                 .addTag(ConventionTags.COVERED_DENSE_CABLE)
                 .addTag(ConventionTags.GLASS_CABLE)
                 .addTag(ConventionTags.SMART_CABLE)
-                .addTag(ConventionTags.SMART_DENSE_CABLE);
+                .addTag(ConventionTags.SMART_DENSE_CABLE)
+                .addTag(ConventionTags.SUPER_DENSE_CABLE)
+                .addTag(ConventionTags.HYPER_DENSE_CABLE)
+                .addTag(ConventionTags.ULTRA_DENSE_CABLE)
+                .addTag(ConventionTags.SUPER_SMART_CABLE)
+                .addTag(ConventionTags.HYPER_SMART_CABLE)
+                .addTag(ConventionTags.ULTRA_SMART_CABLE);
     }
 }

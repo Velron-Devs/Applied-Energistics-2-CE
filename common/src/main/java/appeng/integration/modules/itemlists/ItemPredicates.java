@@ -9,6 +9,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.items.parts.FacadeItem;
+import appeng.parts.networking.CableTier;
 
 public final class ItemPredicates {
     private ItemPredicates() {
@@ -62,6 +63,17 @@ public final class ItemPredicates {
                 AEItems.DEBUG_REPLICATOR_CARD.is(stack);
     }
 
+    private static boolean isTieredCable(ItemStack stack, AEColor color) {
+        for (var tier : CableTier.values()) {
+            if (tier != CableTier.NONE
+                    && (stack.getItem() == AEParts.getTieredDenseCable(tier).item(color)
+                            || stack.getItem() == AEParts.getTieredSmartCable(tier).item(color))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static boolean isColoredCable(ItemStack stack) {
         for (var color : AEColor.values()) {
             if (color == AEColor.TRANSPARENT) {
@@ -71,7 +83,8 @@ public final class ItemPredicates {
                     stack.getItem() == AEParts.COVERED_DENSE_CABLE.item(color) ||
                     stack.getItem() == AEParts.GLASS_CABLE.item(color) ||
                     stack.getItem() == AEParts.SMART_CABLE.item(color) ||
-                    stack.getItem() == AEParts.SMART_DENSE_CABLE.item(color)) {
+                    stack.getItem() == AEParts.SMART_DENSE_CABLE.item(color) ||
+                    isTieredCable(stack, color)) {
                 return true;
             }
         }

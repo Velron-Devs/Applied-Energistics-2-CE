@@ -10,6 +10,7 @@ import net.minecraft.world.phys.AABB;
 import appeng.api.parts.IPartModel;
 import appeng.api.util.AECableType;
 import appeng.api.util.AEColor;
+import appeng.parts.networking.CableTier;
 import appeng.platform.model.ModelData;
 
 public class CableBusRenderState {
@@ -26,6 +27,9 @@ public class CableBusRenderState {
     }
 
     public void setCableType(AECableType cableType) {
+    }
+
+    public void setCableTier(CableTier cableTier) {
     }
 
     public void setCableColor(AEColor cableColor) {
