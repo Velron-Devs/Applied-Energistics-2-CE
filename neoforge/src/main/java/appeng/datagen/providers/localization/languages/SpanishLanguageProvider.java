@@ -355,6 +355,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.interstellar_pattern_provider", "Proveedor de patrones ME interestelar");
         add("block.ae2.io_port", "Puerto de E/S ME");
         add("block.ae2.wireless_access_point", "Punto de acceso inalámbrico ME");
+        add("block.ae2.wireless_transceiver", "Transceptor inalámbrico ME");
 
         add("block.ae2.quantum_ring", "Anillo cuántico ME");
         add("block.ae2.quantum_link", "Cámara de enlace cuántico ME");
@@ -1229,6 +1230,18 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.StorageWarningTypes", "- %s: %s%% de tipos libres");
         add("gui.ae2.StorageWarningIgnore", "Ignorar");
 
+        add("gui.ae2.TransceiverApply", "Fijar");
+        add("gui.ae2.TransceiverSender", "Modo: emisor");
+        add("gui.ae2.TransceiverReceiver", "Modo: receptor");
+        add("gui.ae2.TransceiverNoFrequency", "Escribe un nombre de frecuencia");
+        add("gui.ae2.TransceiverNoSender", "Emisor no cargado");
+        add("gui.ae2.TransceiverDuplicateSender", "Otro emisor usa este nombre");
+        add("gui.ae2.TransceiverOtherDimension", "El emisor está en otra dimensión");
+        add("gui.ae2.TransceiverNoReceivers", "Sin receptores enlazados");
+        add("gui.ae2.TransceiverLinked", "Enlazado con el emisor");
+        add("gui.ae2.TransceiverReceivers", "Receptores enlazados: %s");
+        add("gui.ae2.TransceiverChannels", "Canales en uso: %s");
+
         add("gui.ae2.SearchTooltipHistory", "Flecha abajo: búsquedas recientes; Tab: completar");
         add("gui.ae2.PatternAccessAddFavorite", "Añadir a favoritos");
         add("gui.ae2.PatternAccessRemoveFavorite", "Quitar de favoritos");
@@ -1536,6 +1549,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("exported_setting.ae2.exported_priority", "Prioridad");
         add("exported_setting.ae2.exported_push_direction", "Dirección de empuje");
         add("exported_setting.ae2.exported_settings", "Configuración");
+        add("exported_setting.ae2.exported_transceiver_link", "Frecuencia del transceptor");
         add("exported_setting.ae2.exported_upgrades", "Mejoras");
 
         add("chat.ae2.MaxUpgradesInstalled", "La capacidad de mejora de esta máquina ha sido alcanzada.");
@@ -1555,6 +1569,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.DeviceNotLinked", "El dispositivo no está vinculado.");
         add("chat.ae2.LinkedNetworkNotFound", "No se pudo encontrar la red vinculada");
         add("chat.ae2.OutOfRange", "Fuera de alcance inalámbrico.");
+        add("chat.ae2.TransceiverNotOwner", "Solo el dueño de este transceptor inalámbrico puede usarlo.");
         add("chat.ae2.DeviceNotPowered", "El dispositivo tiene poca energía.");
         add("chat.ae2.MachineNotPowered", "La máquina no está alimentada.");
         add("chat.ae2.CommunicationError", "Error de comunicación con la red.");

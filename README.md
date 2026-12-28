@@ -34,6 +34,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Sophisticated Storage and Backpacks Remote upgrades | No | On NeoForge |
 | MEGA interface, pattern provider, molecular assembler and co-processing unit | With an add-on | Yes, and an upgrade that turns placed machines into them |
 | Advanced Inscriber and Crystal Growth Chamber | With an add-on | Yes, also in MEGA size |
+| Wireless transceiver (network without cables) | No | Yes |
 | Infinity cells for common materials | With an add-on | Yes |
 | Warning when the storage is almost full | With an add-on | Yes |
 | Bulk cells, ME Cell Dock and Portable Cell Workbench | With an add-on | Yes |

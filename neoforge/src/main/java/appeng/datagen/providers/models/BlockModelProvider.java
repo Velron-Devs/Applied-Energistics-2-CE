@@ -28,6 +28,7 @@ import appeng.block.misc.GrowthAcceleratorBlock;
 import appeng.block.misc.VibrationChamberBlock;
 import appeng.block.networking.EnergyCellBlock;
 import appeng.block.networking.WirelessAccessPointBlock;
+import appeng.block.networking.WirelessTransceiverBlock;
 import appeng.block.spatial.SpatialAnchorBlock;
 import appeng.block.spatial.SpatialIOPortBlock;
 import appeng.block.storage.IOPortBlock;
@@ -75,6 +76,7 @@ public class BlockModelProvider extends AE2BlockStateProvider {
 
         crystalResonanceGenerator();
         wirelessAccessPoint();
+        wirelessTransceiver();
         craftingMonitor();
         quartzGrowthAccelerator();
         meChest();
@@ -278,6 +280,28 @@ public class BlockModelProvider extends AE2BlockStateProvider {
             addModel.apply(statusOn)
                     .condition(WirelessAccessPointBlock.STATE, WirelessAccessPointBlock.State.HAS_CHANNEL).end();
         }
+    }
+
+    private void wirelessTransceiver() {
+        // Made of existing textures, until it has its own
+        var off = wirelessTransceiverModel("off", "block/quantum_ring");
+        var on = wirelessTransceiverModel("on", "block/energy_acceptor");
+        var linked = wirelessTransceiverModel("linked", "block/quantum_link");
+
+        multiVariantGenerator(AEBlocks.WIRELESS_TRANSCEIVER)
+                .with(PropertyDispatch.property(WirelessTransceiverBlock.STATE)
+                        .select(WirelessTransceiverBlock.State.OFF,
+                                Variant.variant().with(VariantProperties.MODEL, off))
+                        .select(WirelessTransceiverBlock.State.ON,
+                                Variant.variant().with(VariantProperties.MODEL, on))
+                        .select(WirelessTransceiverBlock.State.LINKED,
+                                Variant.variant().with(VariantProperties.MODEL, linked)));
+
+        itemModels().withExistingParent(modelPath(AEBlocks.WIRELESS_TRANSCEIVER), off);
+    }
+
+    private ResourceLocation wirelessTransceiverModel(String state, String texture) {
+        return models().cubeAll("block/wireless_transceiver_" + state, AppEng.makeId(texture)).getLocation();
     }
 
     private void vibrationChamber() {

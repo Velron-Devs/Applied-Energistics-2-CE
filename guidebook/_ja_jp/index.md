@@ -32,7 +32,7 @@ Energisticsは、Modpack内の他のModと連携して自動化できるよう�
   [段階別のマターコンデンサー](items-blocks-machines/tiered_condensers.md)
 * ターミナル:
   [ストレージの警告](items-blocks-machines/storage_warnings.md)、[ドライブターミナルとフィルターターミナル](items-blocks-machines/management_terminals.md)、[ターミナルとクラフトの追加機能](items-blocks-machines/terminal_extras.md)、[お気に入りとクラフトタグ](items-blocks-machines/favorites_and_craft_tags.md)
-* 無線: [範囲カード](items-blocks-machines/range_cards.md)、[Import CardとExport
+* 無線: [トランシーバー](items-blocks-machines/wireless_transceiver.md)、[範囲カード](items-blocks-machines/range_cards.md)、[Import CardとExport
   Card](items-blocks-machines/transfer_cards.md)、[リモートアップグレード](items-blocks-machines/remote_upgrades.md)
 * ワールド:
   [ケルタスクォーツの鉱石](items-blocks-machines/certus_quartz_ore.md)、[スカイストーン版](items-blocks-machines/sky_stone_variants.md)、[ワールドのオプション](items-blocks-machines/world_options.md)

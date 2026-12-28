@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "state=linked": {
+      "model": "ae2:block/wireless_transceiver_linked"
+    },
+    "state=off": {
+      "model": "ae2:block/wireless_transceiver_off"
+    },
+    "state=on": {
+      "model": "ae2:block/wireless_transceiver_on"
+    }
+  }
+}

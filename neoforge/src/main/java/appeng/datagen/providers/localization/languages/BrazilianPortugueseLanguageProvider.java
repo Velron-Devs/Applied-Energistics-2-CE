@@ -194,6 +194,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("block.ae2.pattern_provider", "Provedor de Padrões");
         add("block.ae2.io_port", "Porto de Entrada/Saída para Itens e Fluidos");
         add("block.ae2.wireless_access_point", "Ponto de Acesso Sem Fio");
+        add("block.ae2.wireless_transceiver", "Transceptor Sem Fio ME");
 
         add("block.ae2.quantum_ring", "Anel Quântico ME");
         add("block.ae2.quantum_link", "Câmara de Ligação Quântica ME");
@@ -798,6 +799,18 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.StorageWarningTypes", "- %s: %s%% de tipos livres");
         add("gui.ae2.StorageWarningIgnore", "Ignorar");
 
+        add("gui.ae2.TransceiverApply", "Definir");
+        add("gui.ae2.TransceiverSender", "Modo: emissor");
+        add("gui.ae2.TransceiverReceiver", "Modo: receptor");
+        add("gui.ae2.TransceiverNoFrequency", "Digite um nome de frequência");
+        add("gui.ae2.TransceiverNoSender", "Emissor não carregado");
+        add("gui.ae2.TransceiverDuplicateSender", "Outro emissor usa este nome");
+        add("gui.ae2.TransceiverOtherDimension", "O emissor está em outra dimensão");
+        add("gui.ae2.TransceiverNoReceivers", "Nenhum receptor vinculado");
+        add("gui.ae2.TransceiverLinked", "Vinculado ao emissor");
+        add("gui.ae2.TransceiverReceivers", "Receptores vinculados: %s");
+        add("gui.ae2.TransceiverChannels", "Canais em uso: %s");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "Fabricação Automática");
         add("gui.ae2.CraftingPlan", "Plano de Fabricação: %s");
@@ -1005,6 +1018,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("exported_setting.ae2.exported_priority", "Prioridade");
         add("exported_setting.ae2.exported_push_direction", "Direção para ejetar");
         add("exported_setting.ae2.exported_settings", "Confirgurações");
+        add("exported_setting.ae2.exported_transceiver_link", "Frequência do transceptor");
         add("exported_setting.ae2.exported_upgrades", "Melhorias");
 
         add("chat.ae2.MaxUpgradesInstalled", "A capacidade máxima de Cartões de Melhoria desta máquina foi atingida.");
@@ -1024,6 +1038,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("chat.ae2.DeviceNotLinked", "Dispositivo não conectado.");
         add("chat.ae2.LinkedNetworkNotFound", "Rede vinculada não foi encontrada");
         add("chat.ae2.OutOfRange", "Fora de alcance do sinal sem fio.");
+        add("chat.ae2.TransceiverNotOwner", "Só o dono deste transceptor sem fio pode usá-lo.");
         add("chat.ae2.DeviceNotPowered", "Dispositivo está com baixa energia.");
         add("chat.ae2.MachineNotPowered", "Máquina não está sendo alimentada.");
         add("chat.ae2.CommunicationError", "Erro ao comunicar com a rede.");

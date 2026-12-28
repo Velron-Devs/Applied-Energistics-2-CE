@@ -26,6 +26,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemContainerContents;
 
 import appeng.api.components.ExportedUpgrades;
+import appeng.api.components.TransceiverLink;
 import appeng.api.config.FuzzyMode;
 import appeng.api.implementations.items.MemoryCardColors;
 import appeng.api.stacks.AEKey;
@@ -116,6 +117,13 @@ public final class AEComponents {
      */
     public static final DataComponentType<Short> EXPORTED_P2P_FREQUENCY = register("exported_p2p_frequency",
             builder -> builder.persistent(Codec.SHORT).networkSynchronized(ByteBufCodecs.SHORT));
+
+    /**
+     * Owner and frequency name copied from a wireless transceiver with the memory card.
+     */
+    public static final DataComponentType<TransceiverLink> EXPORTED_TRANSCEIVER_LINK = register(
+            "exported_transceiver_link",
+            builder -> builder.persistent(TransceiverLink.CODEC).networkSynchronized(TransceiverLink.STREAM_CODEC));
 
     /**
      * Specifies a color code consisting of 8 colors to display on the memory card item.

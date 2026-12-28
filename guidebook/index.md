@@ -36,7 +36,7 @@ quantities of items in stock, crafting more as needed, or simply transfer items 
 * Terminals: [storage warnings](items-blocks-machines/storage_warnings.md), [drive and filter terminals](items-blocks-machines/management_terminals.md),
   [terminal and crafting extras](items-blocks-machines/terminal_extras.md) and
   [favorites and craft tags](items-blocks-machines/favorites_and_craft_tags.md)
-* Wireless: [range cards](items-blocks-machines/range_cards.md), [import and export cards](items-blocks-machines/transfer_cards.md) and
+* Wireless: [transceivers](items-blocks-machines/wireless_transceiver.md), [range cards](items-blocks-machines/range_cards.md), [import and export cards](items-blocks-machines/transfer_cards.md) and
   [remote upgrades](items-blocks-machines/remote_upgrades.md)
 * World: [certus quartz ore](items-blocks-machines/certus_quartz_ore.md), [sky stone variants](items-blocks-machines/sky_stone_variants.md) and
   [world options](items-blocks-machines/world_options.md)

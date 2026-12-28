@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "f": {
+      "item": "ae2:fluix_pearl"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "p": {
+      "item": "ae2:engineering_processor"
+    },
+    "r": {
+      "item": "ae2:wireless_receiver"
+    }
+  },
+  "pattern": [
+    "iri",
+    "pfp",
+    "ici"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:wireless_transceiver"
+  }
+}

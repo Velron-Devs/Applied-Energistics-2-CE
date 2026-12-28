@@ -10,6 +10,7 @@
     "ae2:exported_push_direction",
     "ae2:exported_tag_filter",
     "ae2:exported_settings",
+    "ae2:exported_transceiver_link",
     "ae2:exported_upgrades",
     "ae2:exported_settings_source"
   ]

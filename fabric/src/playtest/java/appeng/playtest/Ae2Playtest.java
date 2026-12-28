@@ -85,6 +85,7 @@ import appeng.api.parts.PartHelper;
 import appeng.api.util.AEColor;
 import appeng.api.util.DimensionalBlockPos;
 import appeng.blockentity.networking.CableBusBlockEntity;
+import appeng.blockentity.networking.WirelessTransceiverBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.blockentity.storage.MEChestBlockEntity;
 import appeng.blockentity.tiers.TieredAssemblerBlockEntity;
@@ -140,6 +141,7 @@ public class Ae2Playtest implements ClientModInitializer {
             "tiered_condensers",
             "infinity_cell_drives",
             "storage_warning_network",
+            "wireless_transceiver",
             "p2p_items",
             "simple_qnb_link",
             "crafting_terminal_fill_grid_moves_misplaced_items",
@@ -787,6 +789,10 @@ public class Ae2Playtest implements ClientModInitializer {
             openGuiAt(startPos, be -> be instanceof TieredAssemblerBlockEntity, "gui_tiered_assembler");
         }
 
+        if (plot.equals("wireless_transceiver")) {
+            transceiver(startPos);
+        }
+
         if (plot.equals("storage_warning_network")) {
             storageWarning(startPos);
         }
@@ -958,6 +964,41 @@ public class Ae2Playtest implements ClientModInitializer {
         if (facade != null && level.getBlockEntity(pos) instanceof IPartHost host) {
             host.getFacadeContainer().addFacade(facade);
             host.markForUpdate();
+        }
+    }
+
+    /**
+     * A transceiver without power, one with it and a linked pair, and the screens of a sender and of a receiver.
+     */
+    private static void transceiver(BlockPos origin) {
+        var found = onServer(srv -> {
+            var level = srv.overworld();
+            var player = player(srv);
+            var transceivers = new ArrayList<BlockPos>();
+            for (var pos : BlockPos.betweenClosed(origin.offset(-2, -2, -2), origin.offset(40, 8, 40))) {
+                if (level.getBlockEntity(pos) instanceof WirelessTransceiverBlockEntity transceiver) {
+                    transceiver.setOwner(player);
+                    transceiver.configure(transceivers.isEmpty(), transceivers.size() == 2 ? "" : "Main base");
+                    transceivers.add(pos.immutable());
+                }
+            }
+            var middle = transceivers.get(1);
+            player.teleportTo(level, middle.getX() + 0.5, middle.getY() + 1.5, middle.getZ() - 5, Set.of(), 0, 25);
+            return transceivers;
+        });
+        waitTicks(60);
+        screenshot("transceivers");
+        for (var i = 0; i < 2; i++) {
+            var pos = found.get(i);
+            onServer(srv -> {
+                player(srv).teleportTo(srv.overworld(), pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() - 1.6, Set.of(),
+                        0, 0);
+                return null;
+            });
+            waitTicks(20);
+            rightClick(pos);
+            screenshot(i == 0 ? "gui_transceiver_sender" : "gui_transceiver_receiver");
+            closeScreen();
         }
     }
 

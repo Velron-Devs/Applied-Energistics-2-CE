@@ -240,6 +240,17 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .define('c', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .unlockedBy("has_wireless_receiver", has(AEItems.WIRELESS_RECEIVER))
                 .save(consumer, AppEng.makeId("network/wireless_access_point"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.WIRELESS_TRANSCEIVER)
+                .pattern("iri")
+                .pattern("pfp")
+                .pattern("ici")
+                .define('i', ConventionTags.IRON_INGOT)
+                .define('r', AEItems.WIRELESS_RECEIVER)
+                .define('p', AEItems.ENGINEERING_PROCESSOR)
+                .define('f', AEItems.FLUIX_PEARL)
+                .define('c', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
+                .unlockedBy("has_wireless_receiver", has(AEItems.WIRELESS_RECEIVER))
+                .save(consumer, AppEng.makeId("network/wireless_transceiver"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEItems.WIRELESS_BOOSTER, 2)
                 .pattern("abc")
                 .pattern("ddd")

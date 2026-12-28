@@ -322,6 +322,7 @@
   "block.ae2.interstellar_pattern_provider": "ME Interstellar Pattern Provider",
   "block.ae2.io_port": "ME IO Port",
   "block.ae2.wireless_access_point": "ME Wireless Access Point",
+  "block.ae2.wireless_transceiver": "ME Wireless Transceiver",
 
   "block.ae2.quantum_ring": "ME Quantum Ring",
   "block.ae2.quantum_link": "ME Quantum Link Chamber",
@@ -1567,6 +1568,18 @@
   "gui.ae2.StorageWarningTypes": "- %s: %s%% of types free",
   "gui.ae2.StorageWarningIgnore": "Ignore",
 
+  "gui.ae2.TransceiverApply": "Set",
+  "gui.ae2.TransceiverSender": "Mode: sender",
+  "gui.ae2.TransceiverReceiver": "Mode: receiver",
+  "gui.ae2.TransceiverNoFrequency": "Type a frequency name",
+  "gui.ae2.TransceiverNoSender": "Sender not loaded",
+  "gui.ae2.TransceiverDuplicateSender": "Another sender uses this name",
+  "gui.ae2.TransceiverOtherDimension": "Sender is in another dimension",
+  "gui.ae2.TransceiverNoReceivers": "No receivers linked",
+  "gui.ae2.TransceiverLinked": "Linked to the sender",
+  "gui.ae2.TransceiverReceivers": "Linked receivers: %s",
+  "gui.ae2.TransceiverChannels": "Channels in use: %s",
+
   "gui.ae2.FilterTerminalFavorite": "Toggle favorite",
   "gui.ae2.DriveTerminalBytes": "Bytes: %s / %s",
   "gui.ae2.DriveTerminalTypes": "Types: %s / %s",
@@ -1861,6 +1874,7 @@
   "exported_setting.ae2.exported_priority": "Priority",
   "exported_setting.ae2.exported_push_direction": "Push Direction",
   "exported_setting.ae2.exported_settings": "Settings",
+  "exported_setting.ae2.exported_transceiver_link": "Transceiver Frequency",
   "exported_setting.ae2.exported_upgrades": "Upgrades",
 
   "chat.ae2.MaxUpgradesInstalled": "The upgrade capacity of this machine has been reached.",
@@ -1924,6 +1938,7 @@
   "chat.ae2.PickBlockNoSpace": "No room to make space for the picked block.",
   "chat.ae2.StorageCellFull": "%s (slot %s) in %s at %s (%s) is full: no bytes left.",
   "chat.ae2.StorageCellTypesFull": "%s (slot %s) in %s at %s (%s) is full: no types left.",
+  "chat.ae2.TransceiverNotOwner": "Only the owner of this wireless transceiver can use it.",
 
   "chat.ae2.WirelessCurrentTerminal": "Current terminal: %s",
   "chat.ae2.WirelessNoSingularity": "Missing quantum entangled singularity.",

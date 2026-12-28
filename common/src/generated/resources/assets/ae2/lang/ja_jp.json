@@ -180,6 +180,7 @@
   "block.ae2.pattern_provider": "MEパターンプロバイダー",
   "block.ae2.io_port": "ME入出力ポート",
   "block.ae2.wireless_access_point": "ME無線アクセスポイント",
+  "block.ae2.wireless_transceiver": "ME無線トランシーバー",
 
   "block.ae2.quantum_ring": "ME量子リング",
   "block.ae2.quantum_link": "ME量子リンク室",
@@ -774,6 +775,18 @@
   "gui.ae2.StorageWarningTypes": "- %s: タイプの空き %s%%",
   "gui.ae2.StorageWarningIgnore": "無視",
 
+  "gui.ae2.TransceiverApply": "設定",
+  "gui.ae2.TransceiverSender": "モード: 送信機",
+  "gui.ae2.TransceiverReceiver": "モード: 受信機",
+  "gui.ae2.TransceiverNoFrequency": "周波数の名前を入力してください",
+  "gui.ae2.TransceiverNoSender": "送信機が読み込まれていません",
+  "gui.ae2.TransceiverDuplicateSender": "別の送信機がこの名前を使用中です",
+  "gui.ae2.TransceiverOtherDimension": "送信機は別のディメンションにあります",
+  "gui.ae2.TransceiverNoReceivers": "リンクした受信機はありません",
+  "gui.ae2.TransceiverLinked": "送信機とリンク中",
+  "gui.ae2.TransceiverReceivers": "リンクした受信機: %s",
+  "gui.ae2.TransceiverChannels": "使用中のチャンネル: %s",
+
   "_comment.gui.crafting": "GUI: autocrafting",
   "gui.ae2.AutoCrafting": "自動クラフト",
   "gui.ae2.CraftingPlan": "クラフト計画 - %s",
@@ -972,6 +985,7 @@
   "exported_setting.ae2.exported_priority": "優先度",
   "exported_setting.ae2.exported_push_direction": "送信方向",
   "exported_setting.ae2.exported_settings": "設定",
+  "exported_setting.ae2.exported_transceiver_link": "トランシーバーの周波数",
   "exported_setting.ae2.exported_upgrades": "アップグレード",
 
   "chat.ae2.MaxUpgradesInstalled": "このマシンのアップグレード容量に達しました。",
@@ -1029,6 +1043,8 @@
   "chat.ae2.TestWorldSetupComplete": "テストワールドのセットアップが %sで完了しました",
   "chat.ae2.TestWorldSetupFailed": "テストワールドのセットアップに失敗しました: %s",
   "chat.ae2.SpecialThanks": "スペシャルサンクス: %s",
+
+  "chat.ae2.TransceiverNotOwner": "この無線トランシーバーは所有者だけが使用できます。",
 
   "_comment.commands": "Commands",
   "commands.ae2.usage": "Applied Energistics 2によるコマンド - /ae2 list でリストを表示、/ae2 help _____ でヘルプを表示。",

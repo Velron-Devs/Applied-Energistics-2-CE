@@ -252,7 +252,8 @@ public final class AE2LanguageOrder {
                 "block.ae2.quantum_pattern_provider",
                 "block.ae2.interstellar_pattern_provider",
                 "block.ae2.io_port",
-                "block.ae2.wireless_access_point");
+                "block.ae2.wireless_access_point",
+                "block.ae2.wireless_transceiver");
         ORDER.group(
                 "block.ae2.quantum_ring",
                 "block.ae2.quantum_link");
@@ -1099,6 +1100,18 @@ public final class AE2LanguageOrder {
                 "gui.ae2.StorageWarningTypes",
                 "gui.ae2.StorageWarningIgnore");
         ORDER.group(
+                "gui.ae2.TransceiverApply",
+                "gui.ae2.TransceiverSender",
+                "gui.ae2.TransceiverReceiver",
+                "gui.ae2.TransceiverNoFrequency",
+                "gui.ae2.TransceiverNoSender",
+                "gui.ae2.TransceiverDuplicateSender",
+                "gui.ae2.TransceiverOtherDimension",
+                "gui.ae2.TransceiverNoReceivers",
+                "gui.ae2.TransceiverLinked",
+                "gui.ae2.TransceiverReceivers",
+                "gui.ae2.TransceiverChannels");
+        ORDER.group(
                 "gui.ae2.FilterTerminalFavorite",
                 "gui.ae2.DriveTerminalBytes",
                 "gui.ae2.DriveTerminalTypes",
@@ -1399,6 +1412,7 @@ public final class AE2LanguageOrder {
                 "exported_setting.ae2.exported_priority",
                 "exported_setting.ae2.exported_push_direction",
                 "exported_setting.ae2.exported_settings",
+                "exported_setting.ae2.exported_transceiver_link",
                 "exported_setting.ae2.exported_upgrades");
         ORDER.group(
                 "chat.ae2.MaxUpgradesInstalled",
@@ -1461,7 +1475,8 @@ public final class AE2LanguageOrder {
                 "chat.ae2.CraftingMissingIngredients",
                 "chat.ae2.PickBlockNoSpace",
                 "chat.ae2.StorageCellFull",
-                "chat.ae2.StorageCellTypesFull");
+                "chat.ae2.StorageCellTypesFull",
+                "chat.ae2.TransceiverNotOwner");
         ORDER.group(
                 "chat.ae2.WirelessCurrentTerminal",
                 "chat.ae2.WirelessNoSingularity",

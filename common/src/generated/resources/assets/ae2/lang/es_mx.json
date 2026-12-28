@@ -322,6 +322,7 @@
   "block.ae2.interstellar_pattern_provider": "Proveedor de patrones ME interestelar",
   "block.ae2.io_port": "Puerto de E/S ME",
   "block.ae2.wireless_access_point": "Punto de acceso inalámbrico ME",
+  "block.ae2.wireless_transceiver": "Transceptor inalámbrico ME",
 
   "block.ae2.quantum_ring": "Anillo cuántico ME",
   "block.ae2.quantum_link": "Cámara de enlace cuántico ME",
@@ -1527,6 +1528,18 @@
   "gui.ae2.StorageWarningTypes": "- %s: %s%% de tipos libres",
   "gui.ae2.StorageWarningIgnore": "Ignorar",
 
+  "gui.ae2.TransceiverApply": "Fijar",
+  "gui.ae2.TransceiverSender": "Modo: emisor",
+  "gui.ae2.TransceiverReceiver": "Modo: receptor",
+  "gui.ae2.TransceiverNoFrequency": "Escribe un nombre de frecuencia",
+  "gui.ae2.TransceiverNoSender": "Emisor no cargado",
+  "gui.ae2.TransceiverDuplicateSender": "Otro emisor usa este nombre",
+  "gui.ae2.TransceiverOtherDimension": "El emisor está en otra dimensión",
+  "gui.ae2.TransceiverNoReceivers": "Sin receptores enlazados",
+  "gui.ae2.TransceiverLinked": "Enlazado con el emisor",
+  "gui.ae2.TransceiverReceivers": "Receptores enlazados: %s",
+  "gui.ae2.TransceiverChannels": "Canales en uso: %s",
+
   "gui.ae2.FilterTerminalFavorite": "Marcar o quitar favorito",
   "gui.ae2.DriveTerminalBytes": "Bytes: %s / %s",
   "gui.ae2.DriveTerminalTypes": "Tipos: %s / %s",
@@ -1821,6 +1834,7 @@
   "exported_setting.ae2.exported_priority": "Prioridad",
   "exported_setting.ae2.exported_push_direction": "Dirección de empuje",
   "exported_setting.ae2.exported_settings": "Configuración",
+  "exported_setting.ae2.exported_transceiver_link": "Frecuencia del transceptor",
   "exported_setting.ae2.exported_upgrades": "Mejoras",
 
   "chat.ae2.MaxUpgradesInstalled": "La capacidad de mejora de esta máquina ha sido alcanzada.",
@@ -1884,6 +1898,7 @@
   "chat.ae2.PickBlockNoSpace": "No hay espacio para el bloque elegido.",
   "chat.ae2.StorageCellFull": "%s (ranura %s) de %s en %s (%s): celda llena, no quedan bytes.",
   "chat.ae2.StorageCellTypesFull": "%s (ranura %s) de %s en %s (%s): celda llena, no quedan tipos.",
+  "chat.ae2.TransceiverNotOwner": "Solo el dueño de este transceptor inalámbrico puede usarlo.",
 
   "chat.ae2.WirelessCurrentTerminal": "Terminal actual: %s",
   "chat.ae2.WirelessNoSingularity": "Falta la singularidad cuántica entrelazada.",

@@ -180,6 +180,7 @@
   "block.ae2.pattern_provider": "Provedor de Padrões",
   "block.ae2.io_port": "Porto de Entrada/Saída para Itens e Fluidos",
   "block.ae2.wireless_access_point": "Ponto de Acesso Sem Fio",
+  "block.ae2.wireless_transceiver": "Transceptor Sem Fio ME",
 
   "block.ae2.quantum_ring": "Anel Quântico ME",
   "block.ae2.quantum_link": "Câmara de Ligação Quântica ME",
@@ -776,6 +777,18 @@
   "gui.ae2.StorageWarningTypes": "- %s: %s%% de tipos livres",
   "gui.ae2.StorageWarningIgnore": "Ignorar",
 
+  "gui.ae2.TransceiverApply": "Definir",
+  "gui.ae2.TransceiverSender": "Modo: emissor",
+  "gui.ae2.TransceiverReceiver": "Modo: receptor",
+  "gui.ae2.TransceiverNoFrequency": "Digite um nome de frequência",
+  "gui.ae2.TransceiverNoSender": "Emissor não carregado",
+  "gui.ae2.TransceiverDuplicateSender": "Outro emissor usa este nome",
+  "gui.ae2.TransceiverOtherDimension": "O emissor está em outra dimensão",
+  "gui.ae2.TransceiverNoReceivers": "Nenhum receptor vinculado",
+  "gui.ae2.TransceiverLinked": "Vinculado ao emissor",
+  "gui.ae2.TransceiverReceivers": "Receptores vinculados: %s",
+  "gui.ae2.TransceiverChannels": "Canais em uso: %s",
+
   "_comment.gui.crafting": "GUI: autocrafting",
   "gui.ae2.AutoCrafting": "Fabricação Automática",
   "gui.ae2.CraftingPlan": "Plano de Fabricação: %s",
@@ -974,6 +987,7 @@
   "exported_setting.ae2.exported_priority": "Prioridade",
   "exported_setting.ae2.exported_push_direction": "Direção para ejetar",
   "exported_setting.ae2.exported_settings": "Confirgurações",
+  "exported_setting.ae2.exported_transceiver_link": "Frequência do transceptor",
   "exported_setting.ae2.exported_upgrades": "Melhorias",
 
   "chat.ae2.MaxUpgradesInstalled": "A capacidade máxima de Cartões de Melhoria desta máquina foi atingida.",
@@ -1031,6 +1045,8 @@
   "chat.ae2.TestWorldSetupComplete": "Configuração do mundo de teste concluída em %s",
   "chat.ae2.TestWorldSetupFailed": "Falha ao configurar o mundo de teste: %s",
   "chat.ae2.SpecialThanks": "Agradecimentos especiais a %s",
+
+  "chat.ae2.TransceiverNotOwner": "Só o dono deste transceptor sem fio pode usá-lo.",
 
   "_comment.commands": "Commands",
   "commands.ae2.usage": "Comandos providenciados pelo Applied Energistics 2 - use /ae2 list para uma lista, e /ae2 help _____ para ajuda com certo comando.",

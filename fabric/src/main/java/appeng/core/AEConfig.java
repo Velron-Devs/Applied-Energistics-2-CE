@@ -265,6 +265,18 @@ public final class AEConfig {
         return common.formationPlaneEntityLimit.get();
     }
 
+    public double getWirelessTransceiverPowerDrain() {
+        return common.wirelessTransceiverPowerDrain.get();
+    }
+
+    public double getWirelessTransceiverCrossDimensionDrain() {
+        return common.wirelessTransceiverCrossDimensionDrain.get();
+    }
+
+    public boolean isWirelessTransceiverCrossDimension() {
+        return common.wirelessTransceiverCrossDimension.get();
+    }
+
     public double getInfinityCellPowerDrain() {
         return common.infinityCellPowerDrain.get();
     }
@@ -738,6 +750,9 @@ public final class AEConfig {
         public final DoubleValue wirelessMagnetCardRange;
         public final IntValue wirelessTransferInterval;
         public final BooleanValue cardExportEnergy;
+        public final DoubleValue wirelessTransceiverPowerDrain;
+        public final DoubleValue wirelessTransceiverCrossDimensionDrain;
+        public final BooleanValue wirelessTransceiverCrossDimension;
         public final BooleanValue wirelessChunkLoading;
         public final IntValue wirelessChunkLoadingMaxChunks;
         public final ModConfigSpec.ConfigValue<List<? extends String>> cardExportBlockedItems;
@@ -855,6 +870,13 @@ public final class AEConfig {
             this.wirelessTransferInterval = builder
                     .comment("Ticks between two runs of the import and export cards")
                     .defineInRange("cardTransferIntervalTicks", 1, 1, 1200);
+            this.wirelessTransceiverPowerDrain = define(builder, "wirelessTransceiverPowerDrain", 10.0, 0.0, 100_000.0,
+                    "AE/t used by each wireless transceiver");
+            this.wirelessTransceiverCrossDimensionDrain = define(builder, "wirelessTransceiverCrossDimensionDrain",
+                    40.0,
+                    0.0, 100_000.0, "Extra AE/t used by a receiver whose sender is in another dimension");
+            this.wirelessTransceiverCrossDimension = define(builder, "wirelessTransceiverCrossDimension", true,
+                    "Allow wireless transceivers to link across dimensions");
             this.wirelessChunkLoading = define(builder, "wirelessChunkLoading", true,
                     "Keep the network of a wireless access point with an infinite range or dimensional card loaded");
             this.wirelessChunkLoadingMaxChunks = builder

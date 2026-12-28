@@ -62,6 +62,7 @@ public enum PlayerMessages implements LocalizationEnum {
     Size("Size"),
     Source("Source"),
     SourceLink("%s - %s to %s"),
+    TransceiverNotOwner("Only the owner of this wireless transceiver can use it."),
     TypelessCellHoldOne("Hold a typeless cell that contains something."),
     TypelessCellId("Cell ID: %s"),
     TypelessCellIdUnknown("There is no content stored under the ID %s"),

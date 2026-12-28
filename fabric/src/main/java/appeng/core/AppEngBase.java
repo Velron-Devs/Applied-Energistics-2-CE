@@ -80,6 +80,7 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitOres;
 import appeng.init.worldgen.InitStructures;
+import appeng.me.transceiver.TransceiverRegistry;
 import appeng.platform.network.PacketDistributor;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
@@ -248,6 +249,7 @@ public abstract class AppEngBase implements AppEng {
 
     private void serverStopped(MinecraftServer server) {
         TickHandler.instance().shutdown();
+        TransceiverRegistry.onServerStopped();
         if (this.currentServer == server) {
             this.currentServer = null;
         }

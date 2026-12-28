@@ -88,6 +88,7 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitStructures;
 import appeng.integration.Integrations;
+import appeng.me.transceiver.TransceiverRegistry;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.transform.TransformLogic;
@@ -293,6 +294,7 @@ public abstract class AppEngBase implements AppEng {
 
     private void serverStopped(final ServerStoppedEvent event) {
         TickHandler.instance().shutdown();
+        TransceiverRegistry.onServerStopped();
     }
 
     public void registerCreativeTabs(Registry<CreativeModeTab> registry) {

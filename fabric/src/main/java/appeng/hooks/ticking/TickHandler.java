@@ -56,6 +56,7 @@ import appeng.crafting.CraftingCalculation;
 import appeng.helpers.tiers.ProviderPatternLogic;
 import appeng.me.Grid;
 import appeng.me.GridNode;
+import appeng.me.transceiver.TransceiverRegistry;
 import appeng.util.ILevelRunnable;
 import appeng.util.Platform;
 
@@ -202,6 +203,8 @@ public class TickHandler {
         if (level.isClientSide()) {
             return; // for no there is no reason to care about this on the client...
         }
+
+        TransceiverRegistry.onLevelUnload(level);
 
         var toDestroy = new ArrayList<GridNode>();
 

@@ -66,6 +66,7 @@ import appeng.blockentity.networking.CrystalResonanceGeneratorBlockEntity;
 import appeng.blockentity.networking.EnergyAcceptorBlockEntity;
 import appeng.blockentity.networking.EnergyCellBlockEntity;
 import appeng.blockentity.networking.WirelessAccessPointBlockEntity;
+import appeng.blockentity.networking.WirelessTransceiverBlockEntity;
 import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
 import appeng.blockentity.spatial.SpatialAnchorBlockEntity;
 import appeng.blockentity.spatial.SpatialIOPortBlockEntity;
@@ -109,6 +110,9 @@ public final class AEBlockEntities {
     public static final DeferredBlockEntityType<WirelessAccessPointBlockEntity> WIRELESS_ACCESS_POINT = create(
             "wireless_access_point",
             WirelessAccessPointBlockEntity.class, WirelessAccessPointBlockEntity::new, AEBlocks.WIRELESS_ACCESS_POINT);
+    public static final DeferredBlockEntityType<WirelessTransceiverBlockEntity> WIRELESS_TRANSCEIVER = create(
+            "wireless_transceiver", WirelessTransceiverBlockEntity.class, WirelessTransceiverBlockEntity::new,
+            AEBlocks.WIRELESS_TRANSCEIVER);
     public static final DeferredBlockEntityType<ChargerBlockEntity> CHARGER = create("charger",
             ChargerBlockEntity.class,
             ChargerBlockEntity::new, AEBlocks.CHARGER);

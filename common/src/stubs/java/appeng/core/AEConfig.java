@@ -94,6 +94,18 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public double getWirelessTransceiverPowerDrain() {
+        throw new AssertionError();
+    }
+
+    public double getWirelessTransceiverCrossDimensionDrain() {
+        throw new AssertionError();
+    }
+
+    public boolean isWirelessTransceiverCrossDimension() {
+        throw new AssertionError();
+    }
+
     public double getInfinityCellPowerDrain() {
         throw new AssertionError();
     }

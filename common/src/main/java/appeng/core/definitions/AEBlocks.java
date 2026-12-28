@@ -86,6 +86,7 @@ import appeng.block.networking.EnergyAcceptorBlock;
 import appeng.block.networking.EnergyCellBlock;
 import appeng.block.networking.EnergyCellBlockItem;
 import appeng.block.networking.WirelessAccessPointBlock;
+import appeng.block.networking.WirelessTransceiverBlock;
 import appeng.block.paint.PaintSplotchesBlock;
 import appeng.block.qnb.QuantumLinkChamberBlock;
 import appeng.block.qnb.QuantumRingBlock;
@@ -183,6 +184,7 @@ public final class AEBlocks {
     public static final BlockDefinition<CrystalGrowthChamberBlock> CRYSTAL_GROWTH_CHAMBER = block("Crystal Growth Chamber", AppEng.makeId("crystal_growth_chamber"), CrystalGrowthChamberBlock::new);
     public static final BlockDefinition<CrystalGrowthChamberBlock> MEGA_CRYSTAL_GROWTH_CHAMBER = block("MEGA Crystal Growth Chamber", AppEng.makeId("mega_crystal_growth_chamber"), CrystalGrowthChamberBlock::new);
     public static final BlockDefinition<WirelessAccessPointBlock> WIRELESS_ACCESS_POINT = block("ME Wireless Access Point", AEBlockIds.WIRELESS_ACCESS_POINT, WirelessAccessPointBlock::new);
+    public static final BlockDefinition<WirelessTransceiverBlock> WIRELESS_TRANSCEIVER = block("ME Wireless Transceiver", AEBlockIds.WIRELESS_TRANSCEIVER, WirelessTransceiverBlock::new);
     public static final BlockDefinition<ChargerBlock> CHARGER = block("Charger", AEBlockIds.CHARGER, ChargerBlock::new);
 
     public static final BlockDefinition<TinyTNTBlock> TINY_TNT = block("Tiny TNT", AEBlockIds.TINY_TNT, () -> new TinyTNTBlock(defaultProps(MapColor.FIRE, SoundType.GRAVEL).strength(0).noOcclusion()));

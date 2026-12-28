@@ -56,6 +56,7 @@ import appeng.menu.implementations.StorageBusMenu;
 import appeng.menu.implementations.StorageLevelEmitterMenu;
 import appeng.menu.implementations.VibrationChamberMenu;
 import appeng.menu.implementations.WirelessAccessPointMenu;
+import appeng.menu.implementations.WirelessTransceiverMenu;
 import appeng.menu.me.common.MEStorageMenu;
 import appeng.menu.me.crafting.CraftAmountMenu;
 import appeng.menu.me.crafting.CraftConfirmMenu;
@@ -145,7 +146,8 @@ public final class InitMenuTypes {
                 TransferCardMenu.IMPORT_TYPE,
                 TransferCardMenu.EXPORT_TYPE,
                 WirelessTrashMenu.TYPE,
-                WirelessAccessPointMenu.TYPE);
+                WirelessAccessPointMenu.TYPE,
+                WirelessTransceiverMenu.TYPE);
     }
 
     private static void registerAll(Registry<MenuType<?>> registry, MenuType<?>... types) {

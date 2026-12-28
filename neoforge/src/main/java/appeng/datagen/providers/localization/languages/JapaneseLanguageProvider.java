@@ -194,6 +194,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.pattern_provider", "MEパターンプロバイダー");
         add("block.ae2.io_port", "ME入出力ポート");
         add("block.ae2.wireless_access_point", "ME無線アクセスポイント");
+        add("block.ae2.wireless_transceiver", "ME無線トランシーバー");
 
         add("block.ae2.quantum_ring", "ME量子リング");
         add("block.ae2.quantum_link", "ME量子リンク室");
@@ -788,6 +789,18 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.StorageWarningTypes", "- %s: タイプの空き %s%%");
         add("gui.ae2.StorageWarningIgnore", "無視");
 
+        add("gui.ae2.TransceiverApply", "設定");
+        add("gui.ae2.TransceiverSender", "モード: 送信機");
+        add("gui.ae2.TransceiverReceiver", "モード: 受信機");
+        add("gui.ae2.TransceiverNoFrequency", "周波数の名前を入力してください");
+        add("gui.ae2.TransceiverNoSender", "送信機が読み込まれていません");
+        add("gui.ae2.TransceiverDuplicateSender", "別の送信機がこの名前を使用中です");
+        add("gui.ae2.TransceiverOtherDimension", "送信機は別のディメンションにあります");
+        add("gui.ae2.TransceiverNoReceivers", "リンクした受信機はありません");
+        add("gui.ae2.TransceiverLinked", "送信機とリンク中");
+        add("gui.ae2.TransceiverReceivers", "リンクした受信機: %s");
+        add("gui.ae2.TransceiverChannels", "使用中のチャンネル: %s");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "自動クラフト");
         add("gui.ae2.CraftingPlan", "クラフト計画 - %s");
@@ -989,6 +1002,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("exported_setting.ae2.exported_priority", "優先度");
         add("exported_setting.ae2.exported_push_direction", "送信方向");
         add("exported_setting.ae2.exported_settings", "設定");
+        add("exported_setting.ae2.exported_transceiver_link", "トランシーバーの周波数");
         add("exported_setting.ae2.exported_upgrades", "アップグレード");
 
         add("chat.ae2.MaxUpgradesInstalled", "このマシンのアップグレード容量に達しました。");
@@ -1006,6 +1020,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.DeviceNotLinked", "デバイスはリンクされていません。");
         add("chat.ae2.LinkedNetworkNotFound", "リンクされたネットワークが見つかりません");
         add("chat.ae2.OutOfRange", "無線が範囲外です。");
+        add("chat.ae2.TransceiverNotOwner", "この無線トランシーバーは所有者だけが使用できます。");
         add("chat.ae2.DeviceNotPowered", "デバイスの電力が低下しています。");
         add("chat.ae2.MachineNotPowered", "マシンの電源が入っていません。");
         add("chat.ae2.CommunicationError", "ネットワークとの通信中にエラーが発生しました。");

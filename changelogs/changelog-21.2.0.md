@@ -18,6 +18,8 @@
   put in of it. Their power use is `infinityCellPowerDrain` in the config.
 - Terminals warn when they are opened and at most 10% of the storage of the network is free. Each player
   chooses which resources to be warned about, or none. The percentage is `storageWarningThreshold` in the config.
+- ME Wireless Transceiver: joins parts of a network without cables, also between dimensions. One sender and any number of receivers
+  with the same frequency name act like a dense cable. Names are private to each player, and the memory card copies them.
 - The memory card copies the patterns and settings of pattern providers and interfaces on cables, also between a block and a cable.
 - The guide is complete in Japanese and Brazilian Portuguese. Part of it was machine translated and then reviewed.
 - The settings screen of terminals is wider, so that longer texts fit.
