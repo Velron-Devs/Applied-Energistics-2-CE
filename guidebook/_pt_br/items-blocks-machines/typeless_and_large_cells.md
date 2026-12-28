@@ -197,7 +197,7 @@ da anterior. O custo cresce com o tamanho das células:
 | 1Q a 256Q | Estrela do Nether | Singularidade | Quintillion Processor |
 
 As cápsulas de itens também gastam um bloco de ferro a cada vez; as de fluidos, um bloco de cobre; as de energia, um
-bloco de redstone; e as de experiência, um bloco de esmeralda. Para melhorar uma célula para a próxima unidade na grade
+bloco de redstone; e as de experiência, um <ItemLink id="minecraft:experience_bottle" />. Para melhorar uma célula para a próxima unidade na grade
 de fabricação, adicione a nova cápsula ao componente. Você recebe a cápsula antiga de volta.
 
 <RecipeFor id="item_cell_housing_m" />

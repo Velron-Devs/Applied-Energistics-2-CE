@@ -241,6 +241,10 @@ public final class AEConfig {
         return common.formationPlaneEntityLimit.get();
     }
 
+    public double getInfinityCellPowerDrain() {
+        return common.infinityCellPowerDrain.get();
+    }
+
     public boolean isEnableEffects() {
         return client.enableEffects.getAsBoolean();
     }
@@ -618,6 +622,7 @@ public final class AEConfig {
 
         // Misc
         public final IntValue formationPlaneEntityLimit;
+        public final DoubleValue infinityCellPowerDrain;
         public final IntValue craftingCalculationTimePerTick;
         public final BooleanValue notifyMissingCraftingIngredients;
         public final BooleanValue debugTools;
@@ -716,6 +721,8 @@ public final class AEConfig {
 
             builder.push("automation");
             formationPlaneEntityLimit = define(builder, "formationPlaneEntityLimit", 128);
+            infinityCellPowerDrain = define(builder, "infinityCellPowerDrain", 8.0, 0.0, 1_000_000.0,
+                    "Idle power drain of each infinity cell, in AE/t.");
             builder.pop();
 
             builder.push("craftingCPU");

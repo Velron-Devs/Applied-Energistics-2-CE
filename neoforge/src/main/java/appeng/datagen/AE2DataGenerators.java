@@ -122,6 +122,8 @@ public class AE2DataGenerators {
         pack.addProvider(packOutput -> new CableModelProvider(packOutput, existingFileHelper));
         pack.addProvider(packOutput -> new PartModelProvider(packOutput, existingFileHelper));
         pack.addProvider(packOutput -> new appeng.datagen.providers.models.TierModels(packOutput, existingFileHelper));
+        pack.addProvider(
+                packOutput -> new appeng.datagen.providers.models.InfinityModels(packOutput, existingFileHelper));
 
         // Misc
         pack.addProvider(packOutput -> new AdvancementProvider(packOutput, registries, existingFileHelper, List.of(
@@ -142,6 +144,7 @@ public class AE2DataGenerators {
         pack.addProvider(bindRegistries(UpgradeRecipes::new, registries));
         pack.addProvider(bindRegistries(MegaRecipes::new, registries));
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.TierRecipes::new, registries));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.InfinityRecipes::new, registries));
 
         // DataMaps
         pack.addProvider(bindRegistries(RaidHeroGiftsProvider::new, registries));

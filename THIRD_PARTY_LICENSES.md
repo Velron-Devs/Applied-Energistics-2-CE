@@ -90,6 +90,10 @@ The tiers of molecular assemblers, pattern providers and matter condensers come 
 (`textures/block/tiers`) are recolors of the ones of Applied Energistics 2, under
 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
 
+The infinity cells (code in the `infinity` packages) come from it too. Their textures (`textures/item/infinity_*_cell.png` and
+`textures/block/drive/infinity`) use the casing of the 256k DISK drive of [AE2 Things](https://github.com/ProjectET/AE2Things) by
+ProjectET (MIT, see above), recolored for each material.
+
 MIT License: [AE2AdditionalSolutions.txt](common/src/main/resources/META-INF/licenses/AE2AdditionalSolutions.txt)
 
 ## GuideME Community Edition

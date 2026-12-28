@@ -53,7 +53,7 @@ public final class CellHousingTestPlots {
             checkCrafting(helper, List.copyOf(AEItems.ITEM_CELL_HOUSINGS.values()), Items.IRON_BLOCK);
             checkCrafting(helper, List.copyOf(AEItems.FLUID_CELL_HOUSINGS.values()), Items.COPPER_BLOCK);
             checkCrafting(helper, List.copyOf(ResourceCells.housings(ResourceType.ENERGY)), Items.REDSTONE_BLOCK);
-            checkCrafting(helper, List.copyOf(ResourceCells.housings(ResourceType.XP)), Items.EMERALD_BLOCK);
+            checkCrafting(helper, List.copyOf(ResourceCells.housings(ResourceType.XP)), Items.EXPERIENCE_BOTTLE);
             helper.succeed();
         });
     }

@@ -197,7 +197,7 @@ la anterior. El coste crece con el tamaño de los discos:
 | 1Q a 256Q | Estrella del Nether | Singularidad | Procesador Quintillion |
 
 Las carcasas de objetos piden además un bloque de hierro cada vez, las de fluidos uno de cobre, las de energía uno de redstone y las de
-experiencia uno de esmeralda. Para subir un disco a la unidad siguiente en la mesa de trabajo, añada la carcasa nueva al componente.
+experiencia un <ItemLink id="minecraft:experience_bottle" />. Para subir un disco a la unidad siguiente en la mesa de trabajo, añada la carcasa nueva al componente.
 Recuperará la carcasa vieja.
 
 <RecipeFor id="item_cell_housing_m" />

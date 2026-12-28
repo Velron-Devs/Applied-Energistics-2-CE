@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 final class CreativeTabOrder {
     private static final List<String> KINDS = List.of("item", "fluid", "energy", "xp", "source", "mana", "blood",
             "soul",
-            "bulk", "spatial");
+            "bulk", "infinity", "spatial");
 
     private static final int HOUSING = 0;
     private static final int COMPONENT = 1;
@@ -86,6 +86,10 @@ final class CreativeTabOrder {
             case "bulk_item_cell" -> {
                 return getPosition("bulk", CELL, 0);
             }
+        }
+        if (id.startsWith("infinity_") && id.endsWith("_cell")) {
+            // They stay in the order in which they are registered
+            return getPosition("infinity", CELL, 0);
         }
         var housing = CELL_HOUSING.matcher(id);
         if (housing.matches()) {

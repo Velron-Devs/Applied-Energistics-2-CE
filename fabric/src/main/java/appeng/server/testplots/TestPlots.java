@@ -184,6 +184,7 @@ public final class TestPlots {
                 GuidebookPlot.class,
                 ImportBusTestPlots.class,
                 InscriberTestPlots.class,
+                InfinityCellTestPlots.class,
                 MegaTestPlots.class,
                 InterfaceTestPlots.class,
                 InvalidPatternTestPlot.class,

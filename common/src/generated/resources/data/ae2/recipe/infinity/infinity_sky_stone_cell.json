@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:cell_component_256k"
+    },
+    "h": {
+      "item": "ae2:item_cell_housing"
+    },
+    "m": {
+      "item": "ae2:sky_stone_block"
+    }
+  },
+  "pattern": [
+    "mmm",
+    "mcm",
+    "mhm"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:infinity_sky_stone_cell"
+  }
+}

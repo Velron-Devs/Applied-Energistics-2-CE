@@ -19,7 +19,7 @@ public enum ResourceType {
     ENERGY("energy", null, "Energy", "FE", 8000, 4000, 10000, 1_000_000L,
             () -> Items.GLOWSTONE_DUST, () -> Items.REDSTONE_BLOCK, SimpleKey.Energy::new, SimpleKey.Energy.class),
     XP("xp", null, "Experience", "XP", 80, 5, 7, 10_000L,
-            () -> Items.EXPERIENCE_BOTTLE, () -> Items.EMERALD, SimpleKey.Xp::new, SimpleKey.Xp.class),
+            () -> Items.EXPERIENCE_BOTTLE, () -> Items.EXPERIENCE_BOTTLE, SimpleKey.Xp::new, SimpleKey.Xp.class),
     SOURCE("source", "ars_nouveau", "Source", "Source", 1000, 250, 1000, 10_000L,
             () -> Items.AMETHYST_SHARD, () -> Items.AMETHYST_SHARD, SimpleKey.Source::new, SimpleKey.Source.class),
     MANA("mana", "botania", "Mana", "Mana", 8000, 2000, 10000, 1_000_000L,

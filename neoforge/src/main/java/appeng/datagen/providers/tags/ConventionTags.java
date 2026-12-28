@@ -79,6 +79,10 @@ public final class ConventionTags {
     public static final TagKey<Item> NETHER_QUARTZ = Tags.Items.GEMS_QUARTZ;
 
     // Includes synthetic/purified
+    /**
+     * What the blood cells are made of. Has nothing in it without Neo Vitae.
+     */
+    public static final TagKey<Item> BLOOD_CELL_MATERIALS = tag("ae2:blood_cell_materials");
     public static final TagKey<Item> ALL_FLUIX = tag("ae2:all_fluix");
     public static final TagKey<Item> FLUIX_DUST = tag("c:dusts/fluix");
     public static final TagKey<Item> FLUIX_CRYSTAL = tag("c:gems/fluix");

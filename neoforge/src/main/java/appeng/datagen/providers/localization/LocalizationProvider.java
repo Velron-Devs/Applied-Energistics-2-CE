@@ -44,6 +44,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
 
         addEnum(GuiText.class);
         addEnum(appeng.core.localization.TierText.class);
+        addEnum(appeng.core.localization.InfinityText.class);
         addEnum(appeng.resourcecells.ResourceText.class);
         addEnum(appeng.resourcecells.compat.soul.SoulText.class);
         addEnum(ButtonToolTips.class);
@@ -106,6 +107,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("tag.item.ae2.all_nether_quartz", "All Nether Quartz");
         add("tag.item.ae2.all_quartz", "All Quartz");
         add("tag.item.ae2.all_quartz_dust", "All Quartz Dusts");
+        add("tag.item.ae2.blood_cell_materials", "Blood Cell Materials");
         add("tag.item.ae2.blacklisted.annihilation_plane", "Ignored by Annihilation Planes");
         add("tag.block.ae2.blacklisted.annihilation_plane", "Ignored by Annihilation Planes");
         add("tag.fluid.ae2.blacklisted.annihilation_plane", "Ignored by Annihilation Planes");

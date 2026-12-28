@@ -31,7 +31,7 @@ pela sua base.
 # O Que a Community Edition Adiciona
 
 * Armazenamento: [células sem tipo e grandes](items-blocks-machines/typeless_and_large_cells.md), [níveis
-  grandes](items-blocks-machines/large_tiers.md), [células de recursos](items-blocks-machines/resource_cells.md) e o [ME
+  grandes](items-blocks-machines/large_tiers.md), [células de recursos](items-blocks-machines/resource_cells.md), [células infinitas](items-blocks-machines/infinity_cells.md) e o [ME
   Replenisher](items-blocks-machines/replenisher.md)
 * Fabricação automática: [provedores de padrões](items-blocks-machines/tiered_pattern_providers.md), [montadores moleculares](items-blocks-machines/tiered_molecular_assemblers.md) e
   [condensadores de matéria](items-blocks-machines/tiered_condensers.md) por níveis

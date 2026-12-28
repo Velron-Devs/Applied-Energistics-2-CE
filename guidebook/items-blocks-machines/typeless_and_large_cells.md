@@ -195,8 +195,8 @@ Each unit has its own <ItemLink id="item_cell_housing" /> and <ItemLink id="flui
 | 1Q to 256Q | Nether Star | Singularity | Quintillion Processor |
 
 Housings for items also take an iron block each time, those for fluids a copper block, those for energy a redstone block, and those
-for experience an emerald block. To upgrade a cell to the next unit in the crafting grid, add the new housing to the component. You
-get the old housing back.
+for experience a <ItemLink id="minecraft:experience_bottle" />. To upgrade a cell to the next unit in the crafting grid, add the new
+housing to the component. You get the old housing back.
 
 <RecipeFor id="item_cell_housing_m" />
 

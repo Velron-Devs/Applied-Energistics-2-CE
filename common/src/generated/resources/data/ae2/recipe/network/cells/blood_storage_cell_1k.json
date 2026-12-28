@@ -15,7 +15,7 @@
       "tag": "c:dusts/redstone"
     },
     "c": {
-      "item": "minecraft:nether_wart"
+      "tag": "ae2:blood_cell_materials"
     },
     "d": {
       "item": "ae2:cell_component_1k"

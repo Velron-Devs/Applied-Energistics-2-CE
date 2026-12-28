@@ -1353,6 +1353,9 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.PatternTooltipTag", "Acepta la etiqueta");
 
         // GUI: storage cells and upgrades
+        add("gui.ae2.infinity_cell.CellName", "Celda ME infinita de %s");
+        add("gui.ae2.infinity_cell.Content", "Contenido: %s");
+        add("gui.ae2.infinity_cell.Hint", "Suministro infinito. Lo que se inserte se destruye.");
         add("gui.ae2.MENetworkStorage", "Almacenamiento de red ME");
         add("gui.ae2.ExternalStorage", "Almacenamiento externo (%s)");
         add("gui.ae2.CantStoreItems", "¡No se pueden almacenar contenidos!");
@@ -1840,6 +1843,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("tag.item.ae2.all_nether_quartz", "Todo el cuarzo del Nether");
         add("tag.item.ae2.all_quartz", "Todo el cuarzo");
         add("tag.item.ae2.all_quartz_dust", "Todos los polvos de cuarzo");
+        add("tag.item.ae2.blood_cell_materials", "Materiales de las celdas de sangre");
         add("tag.item.ae2.metal_ingots", "Lingotes de metal");
         add("tag.item.ae2.inscriber_presses", "Prensas de inscripción");
 

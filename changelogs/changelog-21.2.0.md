@@ -6,6 +6,7 @@
 - Item, fluid, energy and experience cells have a housing for each unit: k, M, B, T and Q. Each is crafted from the one before
   it, and costs more: from Sky Stone for M to Nether Stars for Q. The recipe for a whole cell around a component is only left for
   1k to 256k. Existing cells keep working.
+- Experience cells and their housings are made with Bottles o' Enchanting instead of emeralds.
 - To upgrade a cell to the next unit, such as from 256k to 1M, add the new housing. The old one is given back.
 - Super, Hyper and Ultra versions of the dense cable (100, 180 and 400 channels) and of the smart cable (16, 32 and 64), in all
   colors. ME P2P tunnels and quantum bridges still carry 32.
@@ -13,6 +14,8 @@
 - Dense, Hyperdense, Quantum and Interstellar Pattern Providers, as blocks and on cables, for 1000, 2000, 3000 and 4000 patterns.
   They can be searched, and are an interface at the same time. When broken, many patterns come out in packages.
 - Matter Condensers from Mk1 to Mk8, where each item counts as 2 up to 256.
+- Infinity cells for 39 materials, such as water, lava, cobblestone, sand and dyes: they supply it without limit, and destroy what is
+  put in of it. Their power use is `infinityCellPowerDrain` in the config.
 - The memory card copies the patterns and settings of pattern providers and interfaces on cables, also between a block and a cable.
 - The guide is complete in Japanese and Brazilian Portuguese. Part of it was machine translated and then reviewed.
 - The settings screen of terminals is wider, so that longer texts fit.
@@ -21,11 +24,12 @@
 
 ### NeoForge
 
+- Infinity cells for Kivi, with XyCraft World, and Ancient Stone, with Allthemodium.
 - Source, mana, blood and soul cells have a housing for each unit: k, M, B, T and Q. Each is made from the one before it, in
   the machines of its mod: the Enchanting Apparatus, the Terrestrial Agglomeration Plate, the altar of Neo Vitae and the
   Dissolution Chamber. Existing cells keep working.
-- Mana cells and their first housing are made with manasteel instead of lapis lazuli, and those of source with source gems
-  instead of amethyst.
+- Mana cells and their first housing are made with manasteel instead of lapis lazuli, those of source with source gems instead of
+  amethyst, and those of blood with Tabula Rasa instead of nether wart.
 - Fixed mana mirrors giving the mana of their pool twice in terminals.
 - Fixed a storage bus on a Fluix Mana Pool or ME Source Jar of its own network showing twice the mana or source.
 - Comparators next to a Fluix Mana Pool follow the mana in the network.

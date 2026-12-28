@@ -3,6 +3,8 @@ package appeng.datagen.providers.localization;
 import java.util.List;
 import java.util.stream.Stream;
 
+import appeng.items.storage.infinity.InfinityCellType;
+
 /**
  * The order of AE2's language files. Give the keys of new texts a place here, next to the ones they belong with.
  */
@@ -373,6 +375,7 @@ public final class AE2LanguageOrder {
                 "item.ae2.creative_storage_cell",
                 "item.ae2.creative_mana_storage_cell",
                 "item.ae2.view_cell");
+        ORDER.group(InfinityCellType.ALL.stream().map(type -> "item.ae2." + type.id()).toArray(String[]::new));
         ORDER.group(tiers("item.ae2.cell_component_%s", LARGE_TIERS));
         ORDER.group(tiers("item.ae2.item_storage_cell_%s", LARGE_TIERS));
         ORDER.group(tiers("item.ae2.fluid_storage_cell_%s", LARGE_TIERS));
@@ -1215,6 +1218,10 @@ public final class AE2LanguageOrder {
 
         ORDER.section("gui.cells", "GUI: storage cells and upgrades");
         ORDER.group(
+                "gui.ae2.infinity_cell.CellName",
+                "gui.ae2.infinity_cell.Content",
+                "gui.ae2.infinity_cell.Hint");
+        ORDER.group(
                 "gui.ae2.MENetworkStorage",
                 "gui.ae2.ExternalStorage",
                 "gui.ae2.CantStoreItems",
@@ -1690,6 +1697,7 @@ public final class AE2LanguageOrder {
                 "tag.item.ae2.all_nether_quartz",
                 "tag.item.ae2.all_quartz",
                 "tag.item.ae2.all_quartz_dust",
+                "tag.item.ae2.blood_cell_materials",
                 "tag.item.ae2.metal_ingots",
                 "tag.item.ae2.inscriber_presses");
         ORDER.group(

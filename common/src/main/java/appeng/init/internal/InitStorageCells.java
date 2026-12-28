@@ -28,6 +28,7 @@ import appeng.api.client.StorageCellModels;
 import appeng.api.storage.StorageCells;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
+import appeng.core.definitions.infinity.InfinityCells;
 import appeng.items.storage.BulkCellItem;
 import appeng.me.cells.BasicCellHandler;
 import appeng.me.cells.CreativeCellHandler;
@@ -78,6 +79,7 @@ public final class InitStorageCells {
         StorageCells.addCellHandler(BasicCellHandler.INSTANCE);
         StorageCells.addCellHandler(CreativeCellHandler.INSTANCE);
         StorageCells.addCellHandler(BulkCellItem.HANDLER);
+        InfinityCells.initStorage();
 
         StorageCellModels.registerModel(AEItems.ITEM_CELL_1K, MODEL_CELL_ITEMS_1K);
         StorageCellModels.registerModel(AEItems.ITEM_CELL_4K, MODEL_CELL_ITEMS_4K);

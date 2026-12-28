@@ -98,6 +98,8 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         tag(ConventionTags.ALL_CERTUS_QUARTZ)
                 .addTag(ConventionTags.CERTUS_QUARTZ)
                 .add(AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED.asItem());
+        tag(ConventionTags.BLOOD_CELL_MATERIALS)
+                .addOptional(ResourceLocation.parse("neovitae:tabula_rasa"));
         tag(ConventionTags.ALL_FLUIX)
                 .add(AEItems.FLUIX_CRYSTAL.asItem());
         tag(ConventionTags.ALL_NETHER_QUARTZ)

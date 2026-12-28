@@ -237,6 +237,11 @@ public final class HousingTestPlots {
         plot.test(helper -> {
             var level = helper.getLevel();
             var housings = List.copyOf(ResourceCells.housings(ResourceType.BLOOD));
+            var first = level.getRecipeManager().byKey(AppEng.makeId("network/cells/blood_cell_housing")).orElseThrow()
+                    .value();
+            var tabula = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("neovitae:tabula_rasa")));
+            helper.check(first.getIngredients().stream().filter(i -> i.test(tabula)).count() == 3,
+                    "the first housing does not take three Tabula Rasa");
             for (int i = 1; i < housings.size(); i++) {
                 var id = AppEng.makeId("resources/" + housings.get(i).id().getPath());
                 var recipe = (AraVitaeRecipe) level.getRecipeManager().byKey(id).orElseThrow().value();

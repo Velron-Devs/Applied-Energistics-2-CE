@@ -26,7 +26,7 @@ Energisticsは、Modpack内の他のModと連携して自動化できるよう�
 # Community Editionで追加される要素
 
 * ストレージ:
-  [タイプレスセルと大型セル](items-blocks-machines/typeless_and_large_cells.md)、[大型段階の部品](items-blocks-machines/large_tiers.md)、[リソースセル](items-blocks-machines/resource_cells.md)、[ME
+  [タイプレスセルと大型セル](items-blocks-machines/typeless_and_large_cells.md)、[大型段階の部品](items-blocks-machines/large_tiers.md)、[リソースセル](items-blocks-machines/resource_cells.md)、[無限セル](items-blocks-machines/infinity_cells.md)、[ME
   Replenisher](items-blocks-machines/replenisher.md)
 * 自動クラフト: [段階別のパターンプロバイダー](items-blocks-machines/tiered_pattern_providers.md)、[段階別の分子組立機](items-blocks-machines/tiered_molecular_assemblers.md)、
   [段階別のマターコンデンサー](items-blocks-machines/tiered_condensers.md)

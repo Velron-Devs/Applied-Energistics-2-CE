@@ -1643,6 +1643,10 @@
   "gui.ae2.PatternTooltipTag": "Acepta la etiqueta",
 
   "_comment.gui.cells": "GUI: storage cells and upgrades",
+  "gui.ae2.infinity_cell.CellName": "Celda ME infinita de %s",
+  "gui.ae2.infinity_cell.Content": "Contenido: %s",
+  "gui.ae2.infinity_cell.Hint": "Suministro infinito. Lo que se inserte se destruye.",
+
   "gui.ae2.MENetworkStorage": "Almacenamiento de red ME",
   "gui.ae2.ExternalStorage": "Almacenamiento externo (%s)",
   "gui.ae2.CantStoreItems": "¡No se pueden almacenar contenidos!",
@@ -2107,6 +2111,7 @@
   "tag.item.ae2.all_nether_quartz": "Todo el cuarzo del Nether",
   "tag.item.ae2.all_quartz": "Todo el cuarzo",
   "tag.item.ae2.all_quartz_dust": "Todos los polvos de cuarzo",
+  "tag.item.ae2.blood_cell_materials": "Materiales de las celdas de sangre",
   "tag.item.ae2.metal_ingots": "Lingotes de metal",
   "tag.item.ae2.inscriber_presses": "Prensas de inscripción",
 

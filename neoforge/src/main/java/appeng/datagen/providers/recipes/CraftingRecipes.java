@@ -570,7 +570,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
         addHousingUpgrades(consumer, AEItems.ITEM_CELL_HOUSINGS.values(), Items.IRON_BLOCK);
         addHousingUpgrades(consumer, AEItems.FLUID_CELL_HOUSINGS.values(), Items.COPPER_BLOCK);
         addHousingUpgrades(consumer, ResourceCells.housings(ResourceType.ENERGY), Items.REDSTONE_BLOCK);
-        addHousingUpgrades(consumer, ResourceCells.housings(ResourceType.XP), Items.EMERALD_BLOCK);
+        addHousingUpgrades(consumer, ResourceCells.housings(ResourceType.XP), Items.EXPERIENCE_BOTTLE);
         addItemCells(consumer);
         addSpatialCells(consumer);
 

@@ -64,6 +64,7 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
+import appeng.core.definitions.infinity.InfinityCells;
 import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.InitNetwork;
@@ -141,6 +142,7 @@ public abstract class AppEngBase implements AppEng {
 
         AEParts.init();
         ExtraTiers.init();
+        InfinityCells.init();
         AEBlocks.DR.register(modEventBus);
         AEItems.DR.register(modEventBus);
         AEBlockEntities.DR.register(modEventBus);

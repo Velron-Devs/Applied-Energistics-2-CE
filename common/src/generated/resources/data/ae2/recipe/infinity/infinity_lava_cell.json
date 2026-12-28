@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:cell_component_256k"
+    },
+    "h": {
+      "item": "ae2:fluid_cell_housing"
+    },
+    "m": {
+      "item": "minecraft:lava_bucket"
+    }
+  },
+  "pattern": [
+    "mmm",
+    "mcm",
+    "mhm"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:infinity_lava_cell"
+  }
+}

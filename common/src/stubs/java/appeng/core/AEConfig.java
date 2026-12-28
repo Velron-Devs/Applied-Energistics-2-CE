@@ -92,6 +92,10 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public double getInfinityCellPowerDrain() {
+        throw new AssertionError();
+    }
+
     public boolean isEnableEffects() {
         throw new AssertionError();
     }

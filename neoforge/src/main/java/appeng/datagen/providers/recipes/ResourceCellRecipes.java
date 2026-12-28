@@ -138,6 +138,7 @@ abstract class ResourceCellRecipes extends AE2RecipeProvider {
             switch (resource) {
                 case MANA -> recipe.define('c', MANASTEEL);
                 case SOURCE -> recipe.define('c', SOURCE_GEM);
+                case BLOOD -> recipe.define('c', ConventionTags.BLOOD_CELL_MATERIALS);
                 default -> recipe.define('c', resource.housingMaterial());
             }
         }
