@@ -1,15 +1,19 @@
 package appeng.compattest;
 
+import java.util.HashSet;
 import java.util.List;
 
 import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
 import velrondevs.botania.api.BotaniaCapabilities;
@@ -22,17 +26,23 @@ import velrondevs.botania.registry.BotaniaItems;
 
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
+import appeng.api.integrations.igtooltip.CommonRegistration;
+import appeng.api.integrations.igtooltip.providers.ServerDataProvider;
 import appeng.api.networking.energy.IEnergyService;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import appeng.core.definitions.AEParts;
+import appeng.core.definitions.BlockDefinition;
 import appeng.core.definitions.ItemDefinition;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
+import appeng.integration.modules.igtooltip.TooltipProviders;
 import appeng.items.parts.PartItem;
 import appeng.me.helpers.BaseActionSource;
 import appeng.resourcecells.ResourceType;
+import appeng.resourcecells.compat.FluixManaPoolBlockEntity;
 import appeng.resourcecells.compat.MESourceJarBlockEntity;
 import appeng.resourcecells.compat.SourceAcceptorPart;
 import appeng.server.testplots.TestPlotClass;
@@ -57,6 +67,12 @@ public final class ResourceBlockTestPlots {
     public static void resourceBlocks(TestPlotCollection plots) {
         plots.add("compat_fluix_mana_pool", ResourceBlockTestPlots::fluixManaPool);
         plots.add("compat_fluix_mana_pool_infusion", ResourceBlockTestPlots::infusion);
+        plots.add("compat_fluix_mana_pool_on_storage_bus",
+                plot -> onOwnStorageBus(plot, ResourceContent.FLUIX_MANA_POOL, ResourceType.MANA));
+        plots.add("compat_me_source_jar_on_storage_bus",
+                plot -> onOwnStorageBus(plot, ResourceContent.ME_SOURCE_JAR, ResourceType.SOURCE));
+        plots.add("compat_fluix_mana_pool_comparator", ResourceBlockTestPlots::poolComparator);
+        plots.add("compat_fluix_mana_pool_tooltip", ResourceBlockTestPlots::poolTooltip);
         plots.add("compat_creative_mana_cell", ResourceBlockTestPlots::creativeManaCell);
         plots.add("compat_corporea", ResourceBlockTestPlots::corporea);
         plots.add("compat_me_source_jar", ResourceBlockTestPlots::sourceJar);
@@ -144,6 +160,76 @@ public final class ResourceBlockTestPlots {
                             helper.getBlockEntity(TARGET) instanceof ManaPoolBlockEntity, "not a pool"))
                     .thenExecute(helper::killAllEntities)
                     .thenSucceed();
+        });
+    }
+
+    /**
+     * What a block shows of its own network must not count as more of it.
+     */
+    private static void onOwnStorageBus(PlotBuilder plot, BlockDefinition<?> block, ResourceType resource) {
+        network(plot);
+        plot.part(CABLE, Direction.SOUTH, AEParts.STORAGE_BUS);
+        // The bus takes the side of the cable, so the block is connected from below
+        plot.cable("0 -1 0");
+        plot.cable("0 -1 1");
+        plot.block(TARGET, block);
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> helper.assertGridOnline(CABLE))
+                .thenWaitUntil(() -> helper.check(
+                        helper.getGrid(TARGET.below()) == helper.getGrid(CABLE), "not connected", TARGET))
+                .thenIdle(20)
+                .thenExecute(() -> insert(helper, resource.key(), 5000))
+                .thenExecuteFor(60, () -> helper.assertEquals(CABLE, 5000L, stored(helper, resource.key())))
+                .thenExecute(() -> helper.assertEquals(CABLE, 5000L,
+                        helper.getGrid(CABLE).getStorageService().getInventory().extract(resource.key(), 20000,
+                                Actionable.MODULATE, new BaseActionSource())))
+                .thenExecuteFor(20, () -> helper.assertEquals(CABLE, 0L, stored(helper, resource.key())))
+                .thenSucceed());
+    }
+
+    /**
+     * Comparators follow what others put into the network.
+     */
+    private static void poolComparator(PlotBuilder plot) {
+        network(plot);
+        plot.block(TARGET, ResourceContent.FLUIX_MANA_POOL);
+        var comparator = TARGET.south();
+        plot.block("0 -1 2", Blocks.STONE);
+        plot.blockState(comparator, Blocks.COMPARATOR.defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> helper.assertGridOnline(CABLE))
+                .thenWaitUntil(() -> helper.check(!pool(helper).isFull(), "takes no mana", TARGET))
+                .thenIdle(30)
+                .thenExecute(() -> {
+                    helper.assertBlockProperty(comparator, BlockStateProperties.POWERED, false);
+                    insert(helper, ResourceType.MANA.key(), 5000);
+                })
+                .thenWaitUntil(() -> helper.assertBlockProperty(comparator, BlockStateProperties.POWERED, true))
+                .thenExecute(() -> helper.getGrid(CABLE).getStorageService().getInventory()
+                        .extract(ResourceType.MANA.key(), 5000, Actionable.MODULATE, new BaseActionSource()))
+                .thenWaitUntil(() -> helper.assertBlockProperty(comparator, BlockStateProperties.POWERED, false))
+                .thenSucceed());
+    }
+
+    /**
+     * Jade and the like show the state of its network. They keep only one provider for each id.
+     */
+    private static void poolTooltip(PlotBuilder plot) {
+        plot.block(CABLE, AEBlocks.FLUIX_BLOCK);
+        plot.test(helper -> {
+            var ids = new HashSet<ResourceLocation>();
+            var shown = new HashSet<Class<?>>();
+            TooltipProviders.loadCommon(new CommonRegistration() {
+                @Override
+                public <T extends BlockEntity> void addBlockEntityData(ResourceLocation id, Class<T> blockEntityClass,
+                        ServerDataProvider<? super T> provider) {
+                    helper.check(ids.add(id), "registered twice: " + id);
+                    shown.add(blockEntityClass);
+                }
+            });
+            helper.check(shown.contains(FluixManaPoolBlockEntity.class), "shows nothing");
+            helper.succeed();
         });
     }
 

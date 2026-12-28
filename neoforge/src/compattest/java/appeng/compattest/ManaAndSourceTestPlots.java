@@ -20,10 +20,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 import velrondevs.botania.api.BotaniaCapabilities;
+import velrondevs.botania.api.mana.ManaPool;
 import velrondevs.botania.api.mana.ManaReceiver;
 import velrondevs.botania.api.mana.spark.SparkUpgradeType;
 import velrondevs.botania.common.block.block_entity.RunicAltarBlockEntity;
 import velrondevs.botania.common.entity.ManaSparkEntity;
+import velrondevs.botania.common.item.ManaMirrorItem;
 import velrondevs.botania.registry.BotaniaBlocks;
 import velrondevs.botania.registry.BotaniaItems;
 
@@ -74,6 +76,7 @@ public final class ManaAndSourceTestPlots {
         });
         plots.add("compat_empty_containers_in_filters", ManaAndSourceTestPlots::emptyContainersInFilters);
         plots.add("compat_mana_stays_in_terra_shatterer", ManaAndSourceTestPlots::terraShatterer);
+        plots.add("compat_mana_mirror_gives_nothing", ManaAndSourceTestPlots::manaMirror);
     }
 
     /**
@@ -274,6 +277,34 @@ public final class ManaAndSourceTestPlots {
             helper.assertEquals(CABLE, fits - 100, context.extract(key, Long.MAX_VALUE, Actionable.MODULATE));
             helper.assertEquals(CABLE, 0L, context.extract(key, 1, Actionable.MODULATE));
             helper.assertEquals(CABLE, 1, menu.getCarried().getCount());
+            menu.setCarried(ItemStack.EMPTY);
+            helper.succeed();
+        });
+    }
+
+    /**
+     * It only shows a copy of the mana in its pool, so taking that with two of them would double it.
+     */
+    private static void manaMirror(PlotBuilder plot) {
+        plot.block(CABLE, BotaniaBlocks.manaPool);
+        plot.test(helper -> {
+            var pool = (ManaPool) receiver(helper, CABLE);
+            pool.receiveMana(AMOUNT);
+            var player = FakePlayerFactory.getMinecraft(helper.getLevel());
+            var menu = player.inventoryMenu;
+            var mirror = new ItemStack(BotaniaItems.manaMirror);
+            var item = (ManaMirrorItem) mirror.getItem();
+            item.bindPool(mirror, pool);
+            item.inventoryTick(mirror, helper.getLevel(), player, 0, false);
+            helper.assertEquals(CABLE, AMOUNT, mirror.getCapability(BotaniaCapabilities.MANA_ITEM).getMana());
+
+            menu.setCarried(mirror);
+            var context = ContainerItemStrategies.findCarriedContext(ResourceType.MANA.keyType(), player, menu);
+            helper.check(context == null || context.extract(ResourceType.MANA.key(), 100, Actionable.MODULATE) == 0,
+                    "the mirror gave mana");
+            helper.check(ContainerItemStrategies.getContainedStack(mirror, ResourceType.MANA.keyType()) == null,
+                    "the mirror counts as filled");
+            assertFilter(helper, null, mirror);
             menu.setCarried(ItemStack.EMPTY);
             helper.succeed();
         });

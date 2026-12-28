@@ -14,11 +14,13 @@ import velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 
 import appeng.api.networking.GridFlags;
 import appeng.api.networking.GridHelper;
+import appeng.api.networking.IGrid;
 import appeng.api.networking.IManagedGridNode;
 import appeng.api.util.AECableType;
 import appeng.core.definitions.ResourceContent;
 import appeng.me.helpers.BlockEntityNodeListener;
 import appeng.me.helpers.IGridConnectedBlockEntity;
+import appeng.resourcecells.NetworkMirror;
 import appeng.resourcecells.ResourceType;
 
 /**
@@ -31,7 +33,7 @@ import appeng.resourcecells.ResourceType;
  * Taken from AE2 Legacy Addons (LGPL-3.0, ArrivedBog593), adapted from Applied Botanics (LGPL-3.0, ramidzkh).
  */
 public class FluixManaPoolBlockEntity extends ManaPoolBlockEntity
-        implements IGridConnectedBlockEntity, ExactManaReceiver {
+        implements IGridConnectedBlockEntity, ExactManaReceiver, NetworkMirror {
     private static final String TAG_MANA = "ae2:network_mana";
     private static final String TAG_CAPACITY = "ae2:network_capacity";
 
@@ -70,6 +72,8 @@ public class FluixManaPoolBlockEntity extends ManaPoolBlockEntity
             cachedMana = mana;
             cachedCapacity = capacity;
             markDispatchable();
+            // Nothing else tells comparators about changes in the network
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
         }
     }
 
@@ -145,6 +149,11 @@ public class FluixManaPoolBlockEntity extends ManaPoolBlockEntity
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         mainNode.loadFromNBT(tag);
+    }
+
+    @Override
+    public IGrid getMirroredGrid() {
+        return mainNode.getGrid();
     }
 
     @Override

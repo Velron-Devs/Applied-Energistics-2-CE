@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import velrondevs.botania.api.BotaniaCapabilities;
@@ -30,6 +31,7 @@ import appeng.api.storage.StorageCells;
 import appeng.core.AppEng;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
+import appeng.integration.modules.igtooltip.ExtraBaseClasses;
 import appeng.integration.modules.itemlists.ExtraPatternInputs;
 import appeng.parts.p2p.ManaP2PTunnelPart;
 import appeng.resourcecells.ResourceType;
@@ -41,6 +43,11 @@ import appeng.resourcecells.SingleResourceStrategy;
  * Only load this class if Botania Revived is installed.
  */
 public final class BotaniaCompat {
+    /**
+     * Applied Botanics connects Botania to interfaces and corporea on its own.
+     */
+    private static final boolean HAS_APPLIED_BOTANICS = ModList.get().isLoaded("appbot");
+
     private BotaniaCompat() {
     }
 
@@ -49,6 +56,8 @@ public final class BotaniaCompat {
         ContainerItemStrategy.register(ResourceType.MANA.keyType(), SimpleKey.Mana.class,
                 new ManaContainerStrategy());
         ExtraPatternInputs.register(BotaniaCompat::addPatternInputs);
+        ExtraBaseClasses.add(registration -> registration.addBaseBlockEntity(FluixManaPoolBlockEntity.class,
+                FluixManaPoolBlock.class));
         StorageCells.addCellHandler(CreativeManaCellItem.HANDLER);
         StorageCellModels.registerModel(ResourceContent.CREATIVE_MANA_CELL,
                 AppEng.makeId("block/drive/cells/creative_cell"));
@@ -59,7 +68,9 @@ public final class BotaniaCompat {
      * treat an interface as an empty inventory.
      */
     public static void registerCorporea() {
-        CorporeaNodeDetectors.register(NetworkCorporeaNode::find);
+        if (!HAS_APPLIED_BOTANICS) {
+            CorporeaNodeDetectors.register(NetworkCorporeaNode::find);
+        }
     }
 
     /**
@@ -110,6 +121,9 @@ public final class BotaniaCompat {
      * Makes a block with an interface or pattern provider pass as a mana pool.
      */
     public static void registerGenericInvAdapter(RegisterCapabilitiesEvent event, Block block) {
+        if (HAS_APPLIED_BOTANICS) {
+            return;
+        }
         event.registerBlock(BotaniaCapabilities.MANA_RECEIVER,
                 (level, pos, state, blockEntity, side) -> adapt(level, pos, state, blockEntity, side), block);
         // Sparks sit on top

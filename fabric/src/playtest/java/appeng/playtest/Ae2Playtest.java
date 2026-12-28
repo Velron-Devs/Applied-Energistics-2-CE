@@ -23,6 +23,7 @@ import io.wispforest.accessories.api.AccessoriesCapability;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.itemgroup.v1.FabricCreativeInventoryScreen;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -34,6 +35,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -74,6 +76,7 @@ import appeng.api.config.Actionable;
 import appeng.api.events.AEEvents;
 import appeng.api.features.HotkeyAction;
 import appeng.api.ids.AEComponents;
+import appeng.api.ids.AECreativeTabIds;
 import appeng.api.parts.IPartHost;
 import appeng.api.parts.IPartItem;
 import appeng.api.parts.PartHelper;
@@ -83,6 +86,8 @@ import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.blockentity.storage.MEChestBlockEntity;
 import appeng.client.config.ConfigScreen;
+import appeng.client.gui.me.common.MEStorageScreen;
+import appeng.client.gui.me.common.TerminalSettingsScreen;
 import appeng.client.render.overlay.IOverlayDataSource;
 import appeng.client.render.overlay.OverlayManager;
 import appeng.core.AEConfig;
@@ -193,6 +198,12 @@ public class Ae2Playtest implements ClientModInitializer {
         if (step("drive")) {
             drive();
         }
+        if (step("creative_tab")) {
+            creativeTab();
+        }
+        if (step("settings")) {
+            settings();
+        }
         if (step("sky_stone")) {
             skyStone();
         }
@@ -285,6 +296,56 @@ public class Ae2Playtest implements ClientModInitializer {
         rightClick(drivePos);
         screenshot("gui_drive");
         closeScreen();
+    }
+
+    /**
+     * The tab of the mod, page by page.
+     */
+    private static void creativeTab() {
+        onClient(mc -> {
+            var screen = new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), false);
+            mc.setScreen(screen);
+            ((FabricCreativeInventoryScreen) screen)
+                    .setSelectedItemGroup(BuiltInRegistries.CREATIVE_MODE_TAB.getOrThrow(AECreativeTabIds.MAIN));
+            return null;
+        });
+        waitTicks(10);
+        for (var page = 0; page < 24; page++) {
+            screenshot("creative_tab_" + page);
+            onClient(mc -> {
+                for (var row = 0; row < 5; row++) {
+                    mc.screen.mouseScrolled(mc.screen.width / 2.0, mc.screen.height / 2.0, 0, -1);
+                }
+                return null;
+            });
+            waitTicks(2);
+        }
+        closeScreen();
+    }
+
+    /**
+     * The settings of a terminal, in Spanish too, as its texts are longer.
+     */
+    private static void settings() {
+        for (var language : List.of("es_es", "en_us")) {
+            onClient(mc -> {
+                mc.options.languageCode = language;
+                mc.getLanguageManager().setSelected(language);
+                return mc.reloadResourcePacks();
+            });
+            waitFor(() -> onClient(mc -> mc.getOverlay() == null));
+            var terminalPos = onServer(srv -> new BlockPos(0, srv.overworld().getMinBuildHeight() + 4, 0));
+            onServer(srv -> lookFrom(srv, 0.5, 0.1, -1.6, 0, 0));
+            waitTicks(20);
+            rightClick(terminalPos);
+            onClient(mc -> {
+                mc.setScreen(new TerminalSettingsScreen<>((MEStorageScreen<?>) mc.screen));
+                return null;
+            });
+            waitTicks(10);
+            screenshot("gui_terminal_settings_" + language);
+            closeScreen();
+        }
     }
 
     /**

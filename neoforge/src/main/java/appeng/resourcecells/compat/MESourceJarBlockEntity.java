@@ -12,10 +12,12 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import appeng.api.networking.GridFlags;
+import appeng.api.networking.IGrid;
 import appeng.api.orientation.BlockOrientation;
 import appeng.api.orientation.RelativeSide;
 import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.grid.AENetworkedBlockEntity;
+import appeng.resourcecells.NetworkMirror;
 import appeng.resourcecells.ResourceType;
 
 /**
@@ -23,7 +25,7 @@ import appeng.resourcecells.ResourceType;
  * <p>
  * Taken from Ars Énergistique (LGPL-3.0, 62832).
  */
-public class MESourceJarBlockEntity extends AENetworkedBlockEntity implements ServerTickingBlockEntity {
+public class MESourceJarBlockEntity extends AENetworkedBlockEntity implements ServerTickingBlockEntity, NetworkMirror {
     /** As much as a source jar holds. With this much in the network, it looks full. */
     static final int FULL = 10000;
 
@@ -34,6 +36,11 @@ public class MESourceJarBlockEntity extends AENetworkedBlockEntity implements Se
     public MESourceJarBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         getMainNode().setFlags(GridFlags.REQUIRE_CHANNEL);
+    }
+
+    @Override
+    public IGrid getMirroredGrid() {
+        return getMainNode().getGrid();
     }
 
     public ISourceCap getSourceCap() {

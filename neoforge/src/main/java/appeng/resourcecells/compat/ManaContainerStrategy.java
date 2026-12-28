@@ -5,6 +5,8 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.item.ItemStack;
 
 import velrondevs.botania.api.BotaniaCapabilities;
+import velrondevs.botania.api.mana.ManaItem;
+import velrondevs.botania.common.item.ManaMirrorItem;
 
 import appeng.api.config.Actionable;
 import appeng.api.stacks.GenericStack;
@@ -22,22 +24,32 @@ final class ManaContainerStrategy extends ResourceContainerStrategy<SimpleKey.Ma
         super(ResourceType.MANA);
     }
 
+    @Nullable
+    private static ManaItem getManaItem(ItemStack stack) {
+        // A mana mirror only shows a copy of what is in its pool, and settles with it later. Two of them would give the
+        // same mana twice.
+        if (stack.isEmpty() || stack.getItem() instanceof ManaMirrorItem) {
+            return null;
+        }
+        return stack.getCapability(BotaniaCapabilities.MANA_ITEM);
+    }
+
     @Override
     protected boolean isContainer(ItemStack stack) {
-        return !stack.isEmpty() && stack.getCapability(BotaniaCapabilities.MANA_ITEM) != null;
+        return getManaItem(stack) != null;
     }
 
     @Nullable
     @Override
     public GenericStack getFilterForEmpty(ItemStack stack) {
-        var item = stack.isEmpty() ? null : stack.getCapability(BotaniaCapabilities.MANA_ITEM);
+        var item = getManaItem(stack);
         return item != null && !item.isNoExport() ? super.getFilterForEmpty(stack) : null;
     }
 
     @Nullable
     @Override
     public GenericStack getContainedStack(ItemStack stack) {
-        var item = stack.isEmpty() ? null : stack.getCapability(BotaniaCapabilities.MANA_ITEM);
+        var item = getManaItem(stack);
         // Some tools keep the mana they are given, such as the Terra Shatterer, which levels up with it
         if (item != null && !item.isNoExport() && item.getMana() > 0) {
             return new GenericStack(ResourceType.MANA.key(), item.getMana());
@@ -48,7 +60,7 @@ final class ManaContainerStrategy extends ResourceContainerStrategy<SimpleKey.Ma
     @Override
     public long extract(Context context, SimpleKey.Mana what, long amount, Actionable mode) {
         var copy = context.getStack().copyWithCount(1);
-        var item = copy.getCapability(BotaniaCapabilities.MANA_ITEM);
+        var item = getManaItem(copy);
         if (item == null || item.isNoExport()) {
             return 0;
         }
@@ -63,7 +75,7 @@ final class ManaContainerStrategy extends ResourceContainerStrategy<SimpleKey.Ma
     @Override
     public long insert(Context context, SimpleKey.Mana what, long amount, Actionable mode) {
         var copy = context.getStack().copyWithCount(1);
-        var item = copy.getCapability(BotaniaCapabilities.MANA_ITEM);
+        var item = getManaItem(copy);
         if (item == null) {
             return 0;
         }

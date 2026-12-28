@@ -87,6 +87,7 @@ import appeng.parts.PartAdjacentApi;
 import appeng.parts.PartModel;
 import appeng.parts.automation.StackWorldBehaviors;
 import appeng.parts.automation.UpgradeablePart;
+import appeng.resourcecells.NetworkMirror;
 import appeng.util.ConfigInventory;
 import appeng.util.Platform;
 import appeng.util.SettingsFrom;
@@ -435,11 +436,15 @@ public class StorageBusPart extends UpgradeablePart
 
     private void findExternalStorages(Map<AEKeyType, MEStorage> storages) {
         var extractableOnly = isExtractableOnly();
+        var target = getLevel().getBlockEntity(getBlockEntity().getBlockPos().relative(getSide()));
         for (var entry : getExternalStorageStrategies().entrySet()) {
             var wrapper = entry.getValue().createWrapper(
                     extractableOnly,
                     this::invalidateOnExternalStorageChange);
             if (wrapper != null) {
+                if (target instanceof NetworkMirror mirror) {
+                    wrapper = NetworkMirror.hideFromOwnNetwork(wrapper, mirror, () -> getMainNode().getGrid());
+                }
                 storages.put(entry.getKey(), wrapper);
             }
         }

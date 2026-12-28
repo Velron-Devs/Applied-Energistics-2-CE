@@ -68,6 +68,11 @@ public final class MainCreativeTab {
 
     private static void buildDisplayItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters,
             CreativeModeTab.Output output) {
+        CreativeTabOrder.accept(unsorted -> collectItems(itemDisplayParameters, unsorted), output);
+    }
+
+    private static void collectItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters,
+            CreativeModeTab.Output output) {
         for (var itemDef : itemDefs) {
             var item = itemDef.asItem();
 

@@ -2,7 +2,7 @@
   "$schema": "../schema.json",
   "includes": ["../common/common.json"],
   "generatedBackground": {
-    "width": 200,
+    "width": 248,
     "height": 232
   },
   "text": {
@@ -27,7 +27,7 @@
   },
   "widgets": {
     "back": {
-      "left": 176,
+      "left": 224,
       "top": -5,
       "width": 20,
       "height": 20
@@ -35,57 +35,57 @@
     "darkModeCheckbox": {
       "left": 10,
       "top": 25,
-      "width": 180
+      "width": 228
     },
     "pinAutoCraftedItemsCheckbox": {
       "left": 10,
       "top": 41,
-      "width": 180
+      "width": 228
     },
     "notifyForFinishedCraftingJobsCheckbox": {
       "left": 10,
       "top": 66,
-      "width": 180
+      "width": 228
     },
     "clearGridOnCloseCheckbox": {
       "left": 10,
       "top": 98,
-      "width": 180
+      "width": 228
     },
     "useInternalSearchRadio": {
       "left": 10,
       "top": 140,
-      "width": 75
+      "width": 100
     },
     "useExternalSearchRadio": {
-      "left": 95,
+      "left": 120,
       "top": 140,
-      "width": 75
+      "width": 100
     },
     "searchTooltipsCheckbox": {
       "left": 10,
       "top": 160,
-      "width": 150
+      "width": 228
     },
     "rememberCheckbox": {
       "left": 10,
       "top": 176,
-      "width": 150
+      "width": 228
     },
     "autoFocusCheckbox": {
       "left": 10,
       "top": 192,
-      "width": 150
+      "width": 228
     },
     "syncWithExternalCheckbox": {
       "left": 10,
       "top": 208,
-      "width": 150
+      "width": 228
     },
     "clearExternalCheckbox": {
       "left": 10,
       "top": 176,
-      "width": 150
+      "width": 228
     }
   }
 }
