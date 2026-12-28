@@ -1561,7 +1561,7 @@
   "gui.ae2.CraftExportTreeSaved": "Árbol de fabricación guardado en %s",
   "gui.ae2.CraftExportTreeFailed": "No se pudo exportar el árbol de fabricación: %s",
   "gui.ae2.UsedPercentage": "Usa %s de lo almacenado",
-  "gui.tooltips.ae2.CpuStatusSuspended": "Suspendido",
+  "gui.tooltips.ae2.CpuStatusSuspended": "Suspendida",
 
   "_comment.gui.patterns": "GUI: patterns",
   "gui.ae2.Patterns": "Patrones",

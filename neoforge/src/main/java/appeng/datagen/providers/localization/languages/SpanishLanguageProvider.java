@@ -1268,7 +1268,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.CraftExportTreeSaved", "Árbol de fabricación guardado en %s");
         add("gui.ae2.CraftExportTreeFailed", "No se pudo exportar el árbol de fabricación: %s");
         add("gui.ae2.UsedPercentage", "Usa %s de lo almacenado");
-        add("gui.tooltips.ae2.CpuStatusSuspended", "Suspendido");
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Suspendida");
 
         // GUI: patterns
         add("gui.ae2.Patterns", "Patrones");

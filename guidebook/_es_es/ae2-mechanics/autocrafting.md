@@ -210,7 +210,7 @@ Los proveedores de patrones se pueden cambiar entre normal y plano en una cuadr�
 
 Los proveedores de patrones tienen varios modos:
 
-*   **Modo de bloqueo** impide que el proveedor empuje un nuevo lote de ingredientes si ya hay ingredientes en la
+*   El **modo de bloqueo** impide que el proveedor empuje un nuevo lote de ingredientes si ya hay ingredientes en la
     máquina.
 *   **Bloquear fabricación** puede bloquear el proveedor según varias condiciones de redstone, o hasta que se inserte el
     resultado de la fabricación anterior en ese mismo proveedor de patrones.
