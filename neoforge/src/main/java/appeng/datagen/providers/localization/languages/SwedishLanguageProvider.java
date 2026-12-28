@@ -515,6 +515,8 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Nästa");
         add("gui.ae2.Start", "Starta");
         add("gui.ae2.Cancel", "Avbryt");
+        add("gui.ae2.Suspend", "Avbryta");
+        add("gui.ae2.Resume", "Fortsätt");
         add("gui.ae2.Set", "Ange");
         add("gui.ae2.Clean", "Rensa");
         add("gui.ae2.Config", "Konfiguration");
@@ -838,6 +840,8 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Auto-tillverkning slutförd");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
 
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Avstängd");
+
         // GUI: patterns
         add("gui.ae2.Patterns", "Mönster");
         add("gui.ae2.CraftingPattern", "Tillverkning av mönster");
@@ -1062,7 +1066,7 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
         add("waila.ae2.DeviceOffline", "Enheten är frånkopplad");
         add("waila.ae2.DeviceMissingChannel", "Enheten saknar kanal");
         add("waila.ae2.NetworkBooting", "Nätverkets uppstart");
-        add("waila.ae2.Channels", "%1$d av %2$d kanaler");
+        add("waila.ae2.Channels", "%1$d kanaler");
         add("waila.ae2.ChannelsOf", "%1$d av %2$d kanaler");
         add("waila.ae2.ErrorControllerConflict", "Fel: Styrenhetskonflikt");
         add("waila.ae2.ErrorNestedP2PTunnel", "Fel: kapslad P2P-tunnel");
@@ -1105,7 +1109,7 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
         add("theoneprobe.ae2.device_online", "Enheten är uppkopplad");
         add("theoneprobe.ae2.device_offline", "Enheten är frånkopplad");
         add("theoneprobe.ae2.device_missing_channel", "Enheten saknar kanal");
-        add("theoneprobe.ae2.channels", "%1$d av %2$d kanaler");
+        add("theoneprobe.ae2.channels", "%1$d kanaler");
         add("theoneprobe.ae2.channels_of", "%1$d av %2$d kanaler");
         add("theoneprobe.ae2.nested_p2p_tunnel", "Fel: kapslad P2P-tunnel");
 
@@ -1251,6 +1255,7 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
         add("entity.minecraft.villager.ae2.fluix_researcher", "Fluixforskare");
 
         add("biome.ae2.spatial_storage", "Spatial Lagring");
+        add("dimension.ae2.spatial_storage", "Spatial Lagring");
 
         add("death.attack.matter_cannon", "%1$s sköts av %2$s");
         add("death.attack.matter_cannon.item", "%1$s sköts av %2$s med %3$s");

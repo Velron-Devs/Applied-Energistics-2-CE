@@ -499,6 +499,8 @@
   "gui.ae2.Next": "Următoarea",
   "gui.ae2.Start": "Pornire",
   "gui.ae2.Cancel": "Anulează",
+  "gui.ae2.Suspend": "Suspendă",
+  "gui.ae2.Resume": "Reluare",
   "gui.ae2.Set": "Setează",
   "gui.ae2.Clean": "Curăță",
   "gui.ae2.Config": "Configuraţie",
@@ -808,6 +810,8 @@
   "gui.ae2.ToastCraftingJobFinishedTitle": "Auto-Fabricare finalizată",
   "gui.ae2.ToastCraftingJobFinishedText": "%d %s",
 
+  "gui.tooltips.ae2.CpuStatusSuspended": "Suspendat",
+
   "_comment.gui.patterns": "GUI: patterns",
   "gui.ae2.Patterns": "Modele",
   "gui.ae2.CraftingPattern": "Modelele de meșteșugărit",
@@ -928,6 +932,8 @@
   "chat.ae2.SavedSettings": "Setări salvate cu succes.",
   "chat.ae2.ResetSettings": "Configurația dispozitivului nou a fost creată și copiată în cardul de memorie.",
   "chat.ae2.SettingCleared": "Cartelă de memorie ștearsă.",
+  "chat.ae2.InvalidMachine": "Nu a fost posibilă încărcarea configurațiilor de la un dispozitiv incompatibil.",
+  "chat.ae2.InvalidMachinePartiallyRestored": "Configurare parțial încărcată: %s.",
   "chat.ae2.MissingUpgrades": "Nu este suficient %s pentru a restaura upgrade-urile (lipsesc %s).",
   "chat.ae2.MissingBlankPatterns": "Nu este suficient model gol pentru a restaura modele (lipsesc %s).",
   "gui.ae2.RestoredGenericSettingConfigInv": "configurare inventar",
@@ -935,9 +941,16 @@
   "gui.ae2.RestoredGenericSettingSettings": "setări",
   "gui.ae2.RestoredGenericSettingUpgrades": "upgrade-uri",
 
+  "exported_setting.ae2.exported_config_inv": "Filtru",
+  "exported_setting.ae2.exported_custom_name": "Nume Personalizat",
+  "exported_setting.ae2.exported_level_emitter_value": "Valoarea Emițătorului de Nivel",
+  "exported_setting.ae2.exported_p2p_frequency": "Frecvență P2P",
+  "exported_setting.ae2.exported_p2p_type": "Tip P2P",
   "exported_setting.ae2.exported_patterns": "Modele",
   "exported_setting.ae2.exported_priority": "Prioritate",
   "exported_setting.ae2.exported_push_direction": "Direcție de apăsare",
+  "exported_setting.ae2.exported_settings": "Setări",
+  "exported_setting.ae2.exported_upgrades": "Îmbunătățiri",
 
   "chat.ae2.MaxUpgradesInstalled": "Capacitatea de actualizare a acestui aparat a fost atinsă.",
   "chat.ae2.MaxUpgradesOfTypeInstalled": "Nu se mai pot instala alte carduri de acest tip.",
@@ -1183,8 +1196,10 @@
 
   "_comment.misc": "Entities, dimension, deaths and statistics",
   "entity.ae2.tiny_tnt_primed": "Mică TNT Primită",
+  "entity.minecraft.villager.ae2.fluix_researcher": "Cercetător de Fluix",
 
   "biome.ae2.spatial_storage": "Stocare Spațială",
+  "dimension.ae2.spatial_storage": "Stocare Spațială",
 
   "death.attack.matter_cannon": "%1$s a fost împuşcat de %2$s",
   "death.attack.matter_cannon.item": "%1$s a fost împuşcat de %2$s folosind %3$s",

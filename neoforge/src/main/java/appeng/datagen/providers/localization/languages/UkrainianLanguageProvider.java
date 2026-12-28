@@ -515,6 +515,8 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Далі");
         add("gui.ae2.Start", "Старт");
         add("gui.ae2.Cancel", "Скасувати");
+        add("gui.ae2.Suspend", "Призупинення");
+        add("gui.ae2.Resume", "Поновити");
         add("gui.ae2.Set", "Сет");
         add("gui.ae2.Clean", "Очистити");
         add("gui.ae2.Config", "Налаштування");
@@ -670,7 +672,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("gui.tooltips.ae2.LockCraftingModeNone", "Ніколи");
         add("gui.tooltips.ae2.LockCraftingWhileRedstoneHigh", "З сигналом редстоуну");
         add("gui.tooltips.ae2.LockCraftingWhileRedstoneLow", "Без сигналу редстоуну");
-        add("gui.tooltips.ae2.LockCraftingUntilRedstonePulse", "До отримання імпульсу червоного каменю");
+        add("gui.tooltips.ae2.LockCraftingUntilRedstonePulse", "До отримання імпульсу редстоуну");
         add("gui.tooltips.ae2.LockCraftingUntilResultReturned", "До отримання результату головного майстрування");
         add("gui.ae2.CraftingLockIsLocked", "Створення заблоковане");
         add("gui.ae2.CraftingLockIsUnlocked", "Створення розблоковано");
@@ -834,6 +836,8 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Автомайстрування завершено");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
 
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Призупинено");
+
         // GUI: patterns
         add("gui.ae2.Patterns", "Шаблони");
         add("gui.ae2.CraftingPattern", "Шаблони майстрування");
@@ -928,8 +932,8 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.SpatialAnchorAllLoaded", "Завантаження: %d чанків у %d світі");
 
         // Item tooltips and recipe hints
-        add("gui.ae2.MysteriousQuote", "\"Через інших ми стаємо собою\"");
-        add("gui.ae2.NotSoMysteriousQuote", "\"Дуже далеко, не важливо наскільки\"");
+        add("gui.ae2.MysteriousQuote", "«Через інших ми стаємо собою»");
+        add("gui.ae2.NotSoMysteriousQuote", "«Дуже далеко, не важливо наскільки»");
         add("gui.tooltips.ae2.DoesntDespawn", "Цей елемент не зникне.");
 
         add("gui.ae2.CanBeEnchanted", "Можна зачарувати");
@@ -1158,7 +1162,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.silk_touch_prevents_decay_for_imperfect",
                 "Шовковий дотик запобігає занепаду недосконалого кварцу.");
         add("ae2.rei_jei_integration.spatial_io_never_causes_any_decay",
-                "Просторовий вхід\\вихід ніколи не викликає занепаду.");
+                "Просторовий вхід/вихід ніколи не викликає занепаду.");
         add("ae2.rei_jei_integration.budding_quartz_creation_and_worldgen",
                 "Бруньки кварцу можна знайти у метеоритах або відновити його, використовуючи заряджений кварц у воді.");
         add("ae2.rei_jei_integration.flawless_budding_quartz_description",
@@ -1251,6 +1255,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("entity.minecraft.villager.ae2.fluix_researcher", "Дослідник флюїксу");
 
         add("biome.ae2.spatial_storage", "Просторове зберігання");
+        add("dimension.ae2.spatial_storage", "Просторове зберігання");
 
         add("death.attack.matter_cannon", "%1$s вистрілює %2$s");
         add("death.attack.matter_cannon.item", "%1$s був застрілений %2$s за допомогою %3$s");

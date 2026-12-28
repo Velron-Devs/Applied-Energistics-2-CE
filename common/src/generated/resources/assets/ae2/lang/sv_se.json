@@ -501,6 +501,8 @@
   "gui.ae2.Next": "Nästa",
   "gui.ae2.Start": "Starta",
   "gui.ae2.Cancel": "Avbryt",
+  "gui.ae2.Suspend": "Avbryta",
+  "gui.ae2.Resume": "Fortsätt",
   "gui.ae2.Set": "Ange",
   "gui.ae2.Clean": "Rensa",
   "gui.ae2.Config": "Konfiguration",
@@ -815,6 +817,8 @@
   "gui.ae2.ToastCraftingJobFinishedTitle": "Auto-tillverkning slutförd",
   "gui.ae2.ToastCraftingJobFinishedText": "%d %s",
 
+  "gui.tooltips.ae2.CpuStatusSuspended": "Avstängd",
+
   "_comment.gui.patterns": "GUI: patterns",
   "gui.ae2.Patterns": "Mönster",
   "gui.ae2.CraftingPattern": "Tillverkning av mönster",
@@ -1029,7 +1033,7 @@
   "waila.ae2.DeviceOffline": "Enheten är frånkopplad",
   "waila.ae2.DeviceMissingChannel": "Enheten saknar kanal",
   "waila.ae2.NetworkBooting": "Nätverkets uppstart",
-  "waila.ae2.Channels": "%1$d av %2$d kanaler",
+  "waila.ae2.Channels": "%1$d kanaler",
   "waila.ae2.ChannelsOf": "%1$d av %2$d kanaler",
   "waila.ae2.ErrorControllerConflict": "Fel: Styrenhetskonflikt",
   "waila.ae2.ErrorNestedP2PTunnel": "Fel: kapslad P2P-tunnel",
@@ -1072,7 +1076,7 @@
   "theoneprobe.ae2.device_online": "Enheten är uppkopplad",
   "theoneprobe.ae2.device_offline": "Enheten är frånkopplad",
   "theoneprobe.ae2.device_missing_channel": "Enheten saknar kanal",
-  "theoneprobe.ae2.channels": "%1$d av %2$d kanaler",
+  "theoneprobe.ae2.channels": "%1$d kanaler",
   "theoneprobe.ae2.channels_of": "%1$d av %2$d kanaler",
   "theoneprobe.ae2.nested_p2p_tunnel": "Fel: kapslad P2P-tunnel",
 
@@ -1211,6 +1215,7 @@
   "entity.minecraft.villager.ae2.fluix_researcher": "Fluixforskare",
 
   "biome.ae2.spatial_storage": "Spatial Lagring",
+  "dimension.ae2.spatial_storage": "Spatial Lagring",
 
   "death.attack.matter_cannon": "%1$s sköts av %2$s",
   "death.attack.matter_cannon.item": "%1$s sköts av %2$s med %3$s",

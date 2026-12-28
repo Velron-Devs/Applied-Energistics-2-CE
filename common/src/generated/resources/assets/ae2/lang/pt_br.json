@@ -501,6 +501,8 @@
   "gui.ae2.Next": "Próximo",
   "gui.ae2.Start": "Começar",
   "gui.ae2.Cancel": "Cancelar",
+  "gui.ae2.Suspend": "Suspender",
+  "gui.ae2.Resume": "Retomar",
   "gui.ae2.Set": "Definir",
   "gui.ae2.Clean": "Limpar",
   "gui.ae2.Config": "Config.",
@@ -764,6 +766,8 @@
   "gui.ae2.Unattached": "Desconectado",
   "gui.ae2.AdjacentToDifferentMachines": "Adjacente a máquinas diferentes",
 
+  "gui.ae2.TerminalSettingsDarkMode": "Usar modo escuro",
+
   "_comment.gui.crafting": "GUI: autocrafting",
   "gui.ae2.AutoCrafting": "Fabricação Automática",
   "gui.ae2.CraftingPlan": "Plano de Fabricação: %s",
@@ -814,6 +818,8 @@
 
   "gui.ae2.ToastCraftingJobFinishedTitle": "Fabricação Automática Completa",
   "gui.ae2.ToastCraftingJobFinishedText": "%d %s",
+
+  "gui.tooltips.ae2.CpuStatusSuspended": "Suspenso",
 
   "_comment.gui.patterns": "GUI: patterns",
   "gui.ae2.Patterns": "Padrões",
@@ -1211,6 +1217,7 @@
   "entity.minecraft.villager.ae2.fluix_researcher": "Pesquisador de Fluix",
 
   "biome.ae2.spatial_storage": "Armazenamento Espacial",
+  "dimension.ae2.spatial_storage": "Armazenamento Espacial",
 
   "death.attack.matter_cannon": "%1$s foi atingido por %2$s",
   "death.attack.matter_cannon.item": "%1$s foi atingido por %2$s usando %3$s",

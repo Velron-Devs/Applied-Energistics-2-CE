@@ -235,27 +235,27 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.cell_component_4k", "4k ME存储组件");
         add("item.ae2.cell_component_16k", "16k ME存储组件");
         add("item.ae2.cell_component_64k", "64k ME存储组件");
-        add("item.ae2.cell_component_256k", "256k-ME存储组件");
+        add("item.ae2.cell_component_256k", "256k ME存储组件");
 
         add("item.ae2.item_cell_housing", "ME物品元件外壳");
         add("item.ae2.item_storage_cell_1k", "1k ME物品存储元件");
         add("item.ae2.item_storage_cell_4k", "4k ME物品存储元件");
         add("item.ae2.item_storage_cell_16k", "16k ME物品存储元件");
         add("item.ae2.item_storage_cell_64k", "64k ME物品存储元件");
-        add("item.ae2.item_storage_cell_256k", "256k-ME存储元件");
+        add("item.ae2.item_storage_cell_256k", "256k ME物品存储元件");
 
         add("item.ae2.fluid_cell_housing", "ME流体元件外壳");
         add("item.ae2.fluid_storage_cell_1k", "1k ME流体存储元件");
         add("item.ae2.fluid_storage_cell_4k", "4k ME流体存储元件");
         add("item.ae2.fluid_storage_cell_16k", "16k ME流体存储元件");
         add("item.ae2.fluid_storage_cell_64k", "64k ME流体存储元件");
-        add("item.ae2.fluid_storage_cell_256k", "256k-ME流体储存元件");
+        add("item.ae2.fluid_storage_cell_256k", "256k ME流体存储元件");
 
         add("item.ae2.portable_item_cell_1k", "1k便携物品元件");
         add("item.ae2.portable_item_cell_4k", "4k便携物品元件");
         add("item.ae2.portable_item_cell_16k", "16k便携物品元件");
         add("item.ae2.portable_item_cell_64k", "64k便携物品元件");
-        add("item.ae2.portable_item_cell_256k", "256k便携元件");
+        add("item.ae2.portable_item_cell_256k", "256k便携物品元件");
 
         add("item.ae2.portable_fluid_cell_1k", "1k便携流体元件");
         add("item.ae2.portable_fluid_cell_4k", "4k便携流体元件");
@@ -457,7 +457,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.debug_meteorite_placer", "调试·陨石放置器");
 
         add("block.ae2.debug_cube_gen", "调试·方块生成器");
-        add("block.ae2.debug_energy_gen", "调试·FE能源");
+        add("block.ae2.debug_energy_gen", "调试·能源生成器");
         add("block.ae2.debug_item_gen", "调试·物品生成器");
         add("block.ae2.debug_phantom_node", "调试·幽灵网络节点");
 
@@ -515,6 +515,8 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "下一页");
         add("gui.ae2.Start", "开始");
         add("gui.ae2.Cancel", "取消");
+        add("gui.ae2.Suspend", "暂停");
+        add("gui.ae2.Resume", "恢复");
         add("gui.ae2.Set", "设置");
         add("gui.ae2.Clean", "清空");
         add("gui.ae2.Config", "配置");
@@ -544,7 +546,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.SelectAmount", "选择数量");
         add("gui.ae2.InvalidNumber", "请输入数字或形如 3*4 的数学表达式");
-        add("gui.ae2.NumberNonInteger", "必须为一个整数。");
+        add("gui.ae2.NumberNonInteger", "必须为一个整数");
         add("gui.ae2.NumberLessThanMinValue", "请输入不小于 %s 的数字");
         add("gui.ae2.NumberGreaterThanMaxValue", "请输入不大于 %s 的数字");
 
@@ -738,9 +740,10 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.SearchPlaceholder", "请输入内容...");
         add("gui.ae2.SearchTooltip", "按物品名搜索");
-        add("gui.ae2.SearchTooltipModId", "用 @ 按模组搜索 (@ae2)");
-        add("gui.ae2.SearchTooltipItemId", "用 * 按物品id搜索 (*cell)");
-        add("gui.ae2.SearchTooltipTag", "使用 # 进行标签 (#ingot)");
+        add("gui.ae2.SearchTooltipModId", "用 @ 按模组搜索（@ae2）");
+        add("gui.ae2.SearchTooltipItemId", "用 * 按物品id搜索（*元件）");
+        add("gui.ae2.SearchTooltipTag", "用 # 按标签搜索 (#ingot)");
+        add("gui.ae2.SearchTooltipToolTips", "用 $ 在工具提示中搜索（$抢夺）");
 
         add("gui.ae2.SearchSettingsTitle", "搜索框设置");
         add("gui.tooltips.ae2.SearchSettingsTooltip", "显示搜索设置");
@@ -772,7 +775,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("gui.tooltips.ae2.ShowAllProviders", "显示所有样板供应器");
         add("gui.tooltips.ae2.ShowVisibleProviders", "显示可见的样板供应器");
         add("gui.tooltips.ae2.ShowNonFullProviders", "显示可见且未满的样板供应器");
-        add("gui.ae2.PatternAccessTerminalHint", "在样板管理终端隐藏或显示");
+        add("gui.ae2.PatternAccessTerminalHint", "在样板管理终端中显示或隐藏。");
         add("gui.ae2.AttachedTo", "已连接到：%s");
         add("gui.ae2.Unattached", "未绑定");
         add("gui.ae2.AdjacentToDifferentMachines", "靠近不同的机器");
@@ -828,6 +831,8 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.ToastCraftingJobFinishedTitle", "自动合成完毕！");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
 
+        add("gui.tooltips.ae2.CpuStatusSuspended", "暂停");
+
         // GUI: patterns
         add("gui.ae2.Patterns", "样板");
         add("gui.ae2.CraftingPattern", "合成样板");
@@ -864,7 +869,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 
         // GUI: storage cells and upgrades
         add("gui.ae2.MENetworkStorage", "ME网络存储");
-        add("gui.ae2.ExternalStorage", "外部存储 （%s）");
+        add("gui.ae2.ExternalStorage", "外部存储（%s）");
         add("gui.ae2.CantStoreItems", "无法存储物品！");
         add("gui.ae2.CantFitInsideStorageCell", "此项目不适合其他存储单元格");
         add("gui.ae2.IncompatibleWithCell", "与单元格不兼容");
@@ -882,12 +887,12 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.StorageCellTooltipUpgrades", "升级卡：");
         add("gui.ae2.CompatibleUpgrades", "可用升级：");
-        add("gui.ae2.CompatibleUpgrade", "%s (%s)");
+        add("gui.ae2.CompatibleUpgrade", "%s（%s）");
         add("gui.tooltips.ae2.SupportedBy", "可用于：");
 
         // GUI: network, energy, wireless and spatial IO
         add("gui.ae2.NetworkDetails", "网络信息（%d 频道）");
-        add("gui.ae2.ChannelEnergyDrain", "频道耗能：%s");
+        add("gui.ae2.ChannelEnergyDrain", "频道被动耗能：%s");
         add("gui.ae2.EnergyDrain", "被动耗能：%s");
         add("gui.ae2.EnergyGenerationCapacity", "生成容量: %s");
         add("gui.ae2.PowerInputRate", "产能：%s");
@@ -923,13 +928,13 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("gui.tooltips.ae2.DoesntDespawn", "该物品不会消失。");
 
         add("gui.ae2.CanBeEnchanted", "可被附魔");
-        add("gui.ae2.IncreasedEnergyUseFromEnchants", "附魔会增加能耗。");
+        add("gui.ae2.IncreasedEnergyUseFromEnchants", "附魔会增加能耗");
         add("gui.ae2.IntrinsicEnchant", "自带 %s");
         add("gui.ae2.TankBucketCapacity", "最多存 %d 桶");
         add("gui.ae2.TankAmount", "储量：%d");
         add("gui.ae2.TankCapacity", "容量：%d");
 
-        add("gui.ae2.Facade", "伪装板 (%s)");
+        add("gui.ae2.Facade", "伪装板（%s）");
         add("gui.ae2.FacadeCrafting", "伪装板合成");
         add("gui.ae2.PutAFluixBlock", "在此处放置一个福鲁伊克斯块");
         add("gui.ae2.PutAQuartzTool", "在此处放置一件石英武器或工具");
@@ -1005,14 +1010,14 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.PlotNotFound", "未找到区域：%s");
         add("chat.ae2.PlotNotFoundForCurrentPosition", "无法为当前位置找到对应的区域。");
         add("chat.ae2.ClickToShowDetails", "点击查看详细信息");
-        add("chat.ae2.ClickToTeleport", "点击传送到该区域");
+        add("chat.ae2.ClickToTeleport", "点击传送至该区域");
         add("chat.ae2.Origin", "起始坐标");
         add("chat.ae2.Size", "规模");
         add("chat.ae2.Owner", "所有者");
         add("chat.ae2.PlayerConnected", "%s [已连接]");
         add("chat.ae2.PlayerDisconnected", "%s [断开连接]");
-        add("chat.ae2.MinecraftProfile", "Minecraft 配置文件 (%s)");
-        add("chat.ae2.UnknownAE2Player", "未知 AE2 玩家 (%s)");
+        add("chat.ae2.MinecraftProfile", "Minecraft 配置文件（%s）");
+        add("chat.ae2.UnknownAE2Player", "未知 AE2 玩家（%s）");
         add("chat.ae2.Unknown", "未知");
         add("chat.ae2.RegionFile", "区域文件");
         add("chat.ae2.LastTransition", "最近一次移位：");
@@ -1025,8 +1030,8 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.ChannelModeCurrent", "当前频道模式：%s");
         add("chat.ae2.ChannelModeSet", "频道模式已设置为 %s。更新了 %s 格。");
         add("chat.ae2.CompassTestSection", "选区 [y=%d-%d] %d: %b");
-        add("chat.ae2.TestWorldNotInCreativeMode", "指令仅能在创造模式下使用");
-        add("chat.ae2.TestWorldNotInSuperflat", "测试世界仅在超平坦世界下启用");
+        add("chat.ae2.TestWorldNotInCreativeMode", "此指令仅能在创造模式下使用。");
+        add("chat.ae2.TestWorldNotInSuperflat", "测试世界仅能在超平坦世界下启用！");
         add("chat.ae2.TestWorldSetupComplete", "测试世界创建完成，用时：%s");
         add("chat.ae2.TestWorldSetupFailed", "创建测试世界失败：%s");
         add("chat.ae2.SpecialThanks", "特别鸣谢：%s");
@@ -1111,12 +1116,12 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.transform_category", "世界交互");
         add("ae2.rei_jei_integration.submerge_in", "浸入");
         add("ae2.rei_jei_integration.explosion", "爆炸");
-        add("ae2.rei_jei_integration.consumed", "被消耗");
+        add("ae2.rei_jei_integration.consumed", "消耗");
         add("ae2.rei_jei_integration.flowing_fluid_name", "%s（流动的）");
         add("ae2.rei_jei_integration.right_click", "右键点击");
         add("ae2.rei_jei_integration.shift_right_click", "Shift+右键点击");
 
-        add("ae2.rei_jei_integration.charger_required_power", "转 %d 圈曲柄，或者使用 %d AE电能");
+        add("ae2.rei_jei_integration.charger_required_power", "转 %d 圈曲柄，或者使用 %d AE");
         add("ae2.rei_jei_integration.crank_description", "将曲柄连接到充能器上以手动充能。");
         add("ae2.rei_jei_integration.entropy_manipulator_heat", "加热（需要 %d AE）");
         add("ae2.rei_jei_integration.entropy_manipulator_cool", "冷却（需要 %d AE）");
@@ -1134,14 +1139,14 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.decay_chance", "%d%% 几率");
         add("ae2.rei_jei_integration.budding_quartz_decays_when_broken", "石英母岩会在被破坏时受损。");
         add("ae2.rei_jei_integration.silk_touch_prevents_decay_for_imperfect", "精准采集可以避免损伤已有瑕疵的石英母岩");
-        add("ae2.rei_jei_integration.spatial_io_never_causes_any_decay", "空间塔存取不会造成任何损伤");
+        add("ae2.rei_jei_integration.spatial_io_never_causes_any_decay", "空间塔存取不会造成任何损伤。");
         add("ae2.rei_jei_integration.budding_quartz_creation_and_worldgen", "石英母岩可从陨石中找到，也可将充能石英丢入水中以获取。");
         add("ae2.rei_jei_integration.flawless_budding_quartz_description", "无暇的石英母岩只能在陨石中找到，它不会在培育水晶时出现瑕疵。");
         add("ae2.rei_jei_integration.crystal_growth_accelerators_effect", "已供能的催生器会加快相邻石英母岩培育石英芽的速度。");
 
         add("ae2.rei_jei_integration.encode_pattern", "编写样板");
         add("ae2.rei_jei_integration.move_items", "填充物品");
-        add("ae2.rei_jei_integration.has_encoded_ingredients", "高亮的物品 可以自动制作。");
+        add("ae2.rei_jei_integration.has_encoded_ingredients", "高亮的物品可被自动制作");
         add("ae2.rei_jei_integration.missing_items", "缺失的物品将被忽略");
         add("ae2.rei_jei_integration.will_craft", "将自动合成缺失物品");
         add("ae2.rei_jei_integration.ctrl_click_to_craft", "CTRL+左键让ME网络自动合成缺失物品");
@@ -1223,7 +1228,8 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
         add("entity.ae2.tiny_tnt_primed", "被激活的迷你TNT");
         add("entity.minecraft.villager.ae2.fluix_researcher", "福鲁伊克斯研究员");
 
-        add("biome.ae2.spatial_storage", "封闭空间");
+        add("biome.ae2.spatial_storage", "硬盘空间");
+        add("dimension.ae2.spatial_storage", "封闭空间");
 
         add("death.attack.matter_cannon", "%1$s被%2$s射杀");
         add("death.attack.matter_cannon.item", "%1$s 被 %2$s 使用 %3$s 射杀了");

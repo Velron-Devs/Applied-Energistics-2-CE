@@ -10,6 +10,8 @@
 - Super, Hyper and Ultra versions of the dense cable (100, 180 and 400 channels) and of the smart cable (16, 32 and 64), in all
   colors. ME P2P tunnels and quantum bridges still carry 32.
 - The settings screen of terminals is wider, so that longer texts fit.
+- Updated the translations with those of Applied Energistics 2, mostly Hungarian, Traditional Chinese and Korean, and fixed texts that
+  did not show their numbers.
 
 ### NeoForge
 

@@ -1442,8 +1442,8 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.PutAFluixBlock", "Pon un bloque de fluix aquí");
         add("gui.ae2.PutAQuartzTool", "Pon un arma o herramienta de cuarzo aquí");
 
-        add("gui.ae2.P2PAttunementEnergy", "Almacenamiento de energía portátil (es decir, baterías)");
-        add("gui.ae2.P2PAttunementFluid", "Almacenamiento de fluidos portátil (es decir, tanques, cubos)");
+        add("gui.ae2.P2PAttunementEnergy", "Almacenamiento de energía portátil (por ejemplo, baterías)");
+        add("gui.ae2.P2PAttunementFluid", "Almacenamiento de fluidos portátil (por ejemplo, tanques, cubos)");
         add("gui.ae2.OCTunnel", "OpenComputers");
         add("gui.ae2.PressureTunnel", "Presión");
 
@@ -1942,7 +1942,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         // Item tooltips and recipe hints
         replace("gui.ae2.TankBucketCapacity", "Puede almacenar hasta %d cubetas");
 
-        replace("gui.ae2.P2PAttunementFluid", "Almacenamiento de fluidos portátil (es decir, tanques, cubetas)");
+        replace("gui.ae2.P2PAttunementFluid", "Almacenamiento de fluidos portátil (por ejemplo, tanques, cubetas)");
 
         // Other words Minecraft uses in Mexico
         replace("block.ae2.chiseled_quartz_block", "Bloque de cuarzo certus grabado");

@@ -501,6 +501,8 @@
   "gui.ae2.Next": "Pros",
   "gui.ae2.Start": "Inizia",
   "gui.ae2.Cancel": "Cancella",
+  "gui.ae2.Suspend": "Sospendi",
+  "gui.ae2.Resume": "Riprendi",
   "gui.ae2.Set": "Imposta",
   "gui.ae2.Clean": "Pulisci",
   "gui.ae2.Config": "Configurazioni",
@@ -814,6 +816,8 @@
 
   "gui.ae2.ToastCraftingJobFinishedTitle": "Auto-Creazione Completata",
   "gui.ae2.ToastCraftingJobFinishedText": "%d %s",
+
+  "gui.tooltips.ae2.CpuStatusSuspended": "Sospeso",
 
   "_comment.gui.patterns": "GUI: patterns",
   "gui.ae2.Patterns": "Modelli",
@@ -1211,6 +1215,7 @@
   "entity.minecraft.villager.ae2.fluix_researcher": "Ricercatore Fluix",
 
   "biome.ae2.spatial_storage": "Stoccaggio tridimensionale",
+  "dimension.ae2.spatial_storage": "Stoccaggio tridimensionale",
 
   "death.attack.matter_cannon": "%1$s è stato colpito da %2$s",
   "death.attack.matter_cannon.item": "%1$s è stato colpito da %2$s usando %3$s",

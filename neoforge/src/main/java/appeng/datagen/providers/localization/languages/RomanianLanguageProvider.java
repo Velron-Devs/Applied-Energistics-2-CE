@@ -513,6 +513,8 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Următoarea");
         add("gui.ae2.Start", "Pornire");
         add("gui.ae2.Cancel", "Anulează");
+        add("gui.ae2.Suspend", "Suspendă");
+        add("gui.ae2.Resume", "Reluare");
         add("gui.ae2.Set", "Setează");
         add("gui.ae2.Clean", "Curăță");
         add("gui.ae2.Config", "Configuraţie");
@@ -837,6 +839,8 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Auto-Fabricare finalizată");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
 
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Suspendat");
+
         // GUI: patterns
         add("gui.ae2.Patterns", "Modele");
         add("gui.ae2.CraftingPattern", "Modelele de meșteșugărit");
@@ -965,6 +969,9 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SavedSettings", "Setări salvate cu succes.");
         add("chat.ae2.ResetSettings", "Configurația dispozitivului nou a fost creată și copiată în cardul de memorie.");
         add("chat.ae2.SettingCleared", "Cartelă de memorie ștearsă.");
+        add("chat.ae2.InvalidMachine",
+                "Nu a fost posibilă încărcarea configurațiilor de la un dispozitiv incompatibil.");
+        add("chat.ae2.InvalidMachinePartiallyRestored", "Configurare parțial încărcată: %s.");
         add("chat.ae2.MissingUpgrades", "Nu este suficient %s pentru a restaura upgrade-urile (lipsesc %s).");
         add("chat.ae2.MissingBlankPatterns", "Nu este suficient model gol pentru a restaura modele (lipsesc %s).");
         add("gui.ae2.RestoredGenericSettingConfigInv", "configurare inventar");
@@ -972,9 +979,16 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.RestoredGenericSettingSettings", "setări");
         add("gui.ae2.RestoredGenericSettingUpgrades", "upgrade-uri");
 
+        add("exported_setting.ae2.exported_config_inv", "Filtru");
+        add("exported_setting.ae2.exported_custom_name", "Nume Personalizat");
+        add("exported_setting.ae2.exported_level_emitter_value", "Valoarea Emițătorului de Nivel");
+        add("exported_setting.ae2.exported_p2p_frequency", "Frecvență P2P");
+        add("exported_setting.ae2.exported_p2p_type", "Tip P2P");
         add("exported_setting.ae2.exported_patterns", "Modele");
         add("exported_setting.ae2.exported_priority", "Prioritate");
         add("exported_setting.ae2.exported_push_direction", "Direcție de apăsare");
+        add("exported_setting.ae2.exported_settings", "Setări");
+        add("exported_setting.ae2.exported_upgrades", "Îmbunătățiri");
 
         add("chat.ae2.MaxUpgradesInstalled", "Capacitatea de actualizare a acestui aparat a fost atinsă.");
         add("chat.ae2.MaxUpgradesOfTypeInstalled", "Nu se mai pot instala alte carduri de acest tip.");
@@ -1233,8 +1247,10 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
 
         // Entities, dimension, deaths and statistics
         add("entity.ae2.tiny_tnt_primed", "Mică TNT Primită");
+        add("entity.minecraft.villager.ae2.fluix_researcher", "Cercetător de Fluix");
 
         add("biome.ae2.spatial_storage", "Stocare Spațială");
+        add("dimension.ae2.spatial_storage", "Stocare Spațială");
 
         add("death.attack.matter_cannon", "%1$s a fost împuşcat de %2$s");
         add("death.attack.matter_cannon.item", "%1$s a fost împuşcat de %2$s folosind %3$s");

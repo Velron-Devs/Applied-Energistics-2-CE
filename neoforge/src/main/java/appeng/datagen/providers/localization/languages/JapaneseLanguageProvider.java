@@ -207,7 +207,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.dense_energy_cell", "濃縮エネルギーセル");
         add("block.ae2.creative_energy_cell", "クリエイティブエネルギーセル");
         add("block.ae2.vibration_chamber", "火力発電機");
-        add("block.ae2.crystal_resonance_generator", "水晶共振発生器");
+        add("block.ae2.crystal_resonance_generator", "水晶共振発電機");
 
         // Crafting CPU blocks
         add("block.ae2.crafting_unit", "クラフトユニット");
@@ -378,7 +378,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.quartz_cluster", "ケルタスクォーツの塊");
 
         add("block.ae2.mysterious_cube", "神秘的なキューブ");
-        add("block.ae2.not_so_mysterious_cube", "それほど神秘的ではないキューブ");
+        add("block.ae2.not_so_mysterious_cube", "そんなに不思議じゃないキューブ");
         add("block.ae2.sky_stone_chest", "スカイストーンチェスト");
         add("block.ae2.smooth_sky_stone_chest", "スカイストーンブロックチェスト");
         add("block.ae2.sky_stone_tank", "スカイストーンのタンク");
@@ -451,15 +451,15 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.missing_content", "コンテンツがありません");
         add("item.ae2.wrapped_generic_stack", "ラップされた汎用スタック");
 
-        add("item.ae2.debug_card", "開発用デバッグカード");
-        add("item.ae2.debug_replicator_card", "開発用レプリケーターカード");
-        add("item.ae2.debug_eraser", "開発用イレーサー");
-        add("item.ae2.debug_meteorite_placer", "開発用隕石プレーサー");
+        add("item.ae2.debug_card", "[開発用] デバッグカード");
+        add("item.ae2.debug_replicator_card", "[開発用] レプリケーターカード");
+        add("item.ae2.debug_eraser", "[開発用] イレーサー");
+        add("item.ae2.debug_meteorite_placer", "[開発用] 隕石プレーサー");
 
-        add("block.ae2.debug_cube_gen", "開発用キューブジェネレーター");
+        add("block.ae2.debug_cube_gen", "[開発用] キューブジェネレーター");
         add("block.ae2.debug_energy_gen", "開発用エネルギージェネレーター");
-        add("block.ae2.debug_item_gen", "開発用アイテムジェネレーター");
-        add("block.ae2.debug_phantom_node", "開発用ファントムノード");
+        add("block.ae2.debug_item_gen", "[開発用] アイテムジェネレーター");
+        add("block.ae2.debug_phantom_node", "[開発用] ファントムノード");
 
         // GUI: screen titles
         add("gui.ae2.MEChest", "MEチェスト");
@@ -515,6 +515,8 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "次");
         add("gui.ae2.Start", "スタート");
         add("gui.ae2.Cancel", "キャンセル");
+        add("gui.ae2.Suspend", "中断");
+        add("gui.ae2.Resume", "再開");
         add("gui.ae2.Set", "設定");
         add("gui.ae2.Clean", "消去");
         add("gui.ae2.Config", "コンフィグ");
@@ -767,13 +769,13 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.tooltips.ae2.Stash", "保管済みアイテム");
         add("gui.tooltips.ae2.StashDesc", "クラフトグリッド上のアイテムをネットワークストレージに戻します。");
         add("gui.tooltips.ae2.StashToPlayer", "アイテムを取得");
-        add("gui.tooltips.ae2.StashToPlayerDesc", "クラフトグリッド上のアイテムをプレイヤーのインベントリに戻します。");
+        add("gui.tooltips.ae2.StashToPlayerDesc", "クラフトグリッドのアイテムをプレイヤーのインベントリに戻す。");
 
         add("gui.tooltips.ae2.InterfaceTerminalDisplayMode", "表示モード");
         add("gui.tooltips.ae2.ShowAllProviders", "すべてのパターンプロバイダーを表示");
         add("gui.tooltips.ae2.ShowVisibleProviders", "見えるパターンプロバイダーを表示");
         add("gui.tooltips.ae2.ShowNonFullProviders", "空のスロットを持つ見えるパターンプロバイダーを表示");
-        add("gui.ae2.PatternAccessTerminalHint", "パターンアクセスターミナルで表示/非表示を切り替えます。");
+        add("gui.ae2.PatternAccessTerminalHint", "パターンアクセスターミナルでの表示/非表示");
         add("gui.ae2.AttachedTo", "アタッチ: %s");
         add("gui.ae2.Unattached", "添付なし");
         add("gui.ae2.AdjacentToDifferentMachines", "異なるマシンに隣接しています");
@@ -781,7 +783,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "自動クラフト");
         add("gui.ae2.CraftingPlan", "クラフト計画 - %s");
-        add("gui.ae2.PartialPlan", "不完全な計画(材料不足)");
+        add("gui.ae2.PartialPlan", "不完全な計画(材料が不足しています)");
         add("gui.ae2.CraftingStatus", "クラフト状況");
         add("gui.ae2.CraftingCPUs", "クラフトCPU");
         add("gui.ae2.CPUs", "CPU");
@@ -829,6 +831,8 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.ToastCraftingJobFinishedTitle", "自動クラフトが完了しました");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
 
+        add("gui.tooltips.ae2.CpuStatusSuspended", "保留中");
+
         // GUI: patterns
         add("gui.ae2.Patterns", "パターン");
         add("gui.ae2.CraftingPattern", "クラフトパターン");
@@ -857,7 +861,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.tooltips.ae2.SubstitutionsOn", "置換有効");
         add("gui.tooltips.ae2.SubstitutionsDescEnabled", "クリックでレシピの代替アイテムの使用を許可しない");
         add("gui.tooltips.ae2.SubstitutionsOff", "置換無効");
-        add("gui.tooltips.ae2.SubstitutionsDescDisabled", "クリックでレシピの代替アイテムの使用を許可");
+        add("gui.tooltips.ae2.SubstitutionsDescDisabled", "クリックでレシピの代替アイテムの使用を許可する");
         add("gui.tooltips.ae2.FluidSubstitutions", "流体置換");
         add("gui.tooltips.ae2.FluidSubstitutionsDescEnabled", "アイテムの代わりに流体を使用してみてください。\n代用可能な材料は緑色でマークされています。");
         add("gui.tooltips.ae2.FluidSubstitutionsDescDisabled", "流体を使用しません。");
@@ -1013,8 +1017,8 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.Origin", "原点");
         add("chat.ae2.Size", "サイズ");
         add("chat.ae2.Owner", "所有者");
-        add("chat.ae2.PlayerConnected", "%s [接続しました]");
-        add("chat.ae2.PlayerDisconnected", "%s [切断しました]");
+        add("chat.ae2.PlayerConnected", "%s [接続されています]");
+        add("chat.ae2.PlayerDisconnected", "%s [切断中]");
         add("chat.ae2.MinecraftProfile", "マインクラフトプロファイル (%s)");
         add("chat.ae2.UnknownAE2Player", "不明なAE2プレイヤー (%s)");
         add("chat.ae2.Unknown", "不明");
@@ -1125,7 +1129,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.entropy_manipulator_heat", "加熱 (%d AE)");
         add("ae2.rei_jei_integration.entropy_manipulator_cool", "冷却 (%d AE)");
 
-        add("ae2.rei_jei_integration.p2p_tunnel_attunement", "P2Pトンネルの適合");
+        add("ae2.rei_jei_integration.p2p_tunnel_attunement", "P2Pトンネルの同調");
         add("ae2.rei_jei_integration.p2p_api_attunement", "あらゆるものに適合します:");
         add("ae2.rei_jei_integration.p2p_tag_attunement", "表示された任意のアイテムに適合します");
 
@@ -1140,9 +1144,9 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.silk_touch_prevents_decay_for_imperfect", "シルクタッチは不完全な芽生えたクォーツの劣化を防ぎます。");
         add("ae2.rei_jei_integration.spatial_io_never_causes_any_decay", "空間入出力によって劣化が発生することはありません。");
         add("ae2.rei_jei_integration.budding_quartz_creation_and_worldgen",
-                "芽生えたクォーツは隕石で見つけられるか、水中でチャージ済みクォーツを使用して再生成できます。");
+                "芽生えたクォーツは隕石で見つけられるほか、水中でチャージ済みクォーツを使用して再生成できます。");
         add("ae2.rei_jei_integration.flawless_budding_quartz_description",
-                "芽が成長しても、完璧な芽生えたクオーツは決して劣化しません。これは隕石の中でのみ見つけることができます。");
+                "芽が成長しても、完璧な芽生えたクォーツは決して劣化しません。これは隕石の中でのみ見つけることができます。");
         add("ae2.rei_jei_integration.crystal_growth_accelerators_effect", "電力を供給した水晶成長加速器は、隣接する芽生えたクォーツの成長を加速させます。");
 
         add("ae2.rei_jei_integration.encode_pattern", "エンコードパターン");
@@ -1230,6 +1234,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("entity.minecraft.villager.ae2.fluix_researcher", "フルーシュ研究員");
 
         add("biome.ae2.spatial_storage", "空間ストレージ");
+        add("dimension.ae2.spatial_storage", "空間ストレージ");
 
         add("death.attack.matter_cannon", "%1$sは%2$sに撃たれた");
         add("death.attack.matter_cannon.item", "%1$sは%3$sで%2$sに撃たれた");

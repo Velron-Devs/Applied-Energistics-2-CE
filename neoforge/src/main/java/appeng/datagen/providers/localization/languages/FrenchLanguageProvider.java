@@ -328,7 +328,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.fluix_sword", "Épée en Fluix");
         add("item.ae2.fluix_shovel", "Pelle en Fluix");
         add("item.ae2.fluix_pickaxe", "Pioche en Fluix");
-        add("item.ae2.fluix_axe", "Ache en Fluix");
+        add("item.ae2.fluix_axe", "Hache en Fluix");
         add("item.ae2.fluix_hoe", "Houe en Fluix");
 
         // Paint balls
@@ -369,7 +369,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         // World blocks
         add("block.ae2.flawless_budding_quartz", "Quartz Certus à bourgeons impeccable");
         add("block.ae2.flawed_budding_quartz", "Quartz Certus à bourgeons défectueux");
-        add("block.ae2.chipped_budding_quartz", "Quartz Certus à bourgeons ébréché");
+        add("block.ae2.chipped_budding_quartz", "Druse de quartz Certus ébréchée");
         add("block.ae2.damaged_budding_quartz", "Quartz Certus à bourgeons endommagé");
 
         add("block.ae2.small_quartz_bud", "Petit bourgeon de Certus Quartz");
@@ -496,7 +496,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.CraftingTerminal", "Terminal de fabrication");
         add("gui.ae2.PatternEncoding", "Encodage des patrons");
         add("gui.ae2.PatternAccessTerminal", "Terminal d'accès aux patrons");
-        add("gui.ae2.PatternAccessTerminalShort", "Terminal d'accès aux patrons A");
+        add("gui.ae2.PatternAccessTerminalShort", "Terminal d'acc. patrons");
         add("gui.ae2.WirelessTerminal", "Terminal sans-fil");
         add("gui.ae2.WirelessTerminals", "Terminaux sans fil");
         add("gui.ae2.PortableCell", "Cellule portable");
@@ -515,6 +515,8 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Suivant");
         add("gui.ae2.Start", "Départ");
         add("gui.ae2.Cancel", "Annuler");
+        add("gui.ae2.Suspend", "Suspendre");
+        add("gui.ae2.Resume", "Reprendre");
         add("gui.ae2.Set", "Appliquer");
         add("gui.ae2.Clean", "Effacer");
         add("gui.ae2.Config", "Configuration");
@@ -789,7 +791,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("gui.tooltips.ae2.ShowVisibleProviders", "Afficher tous les fournisseurs de patrons");
         add("gui.tooltips.ae2.ShowNonFullProviders",
                 "Afficher les fournisseurs de patrons visibles avec des emplacements vides");
-        add("gui.ae2.PatternAccessTerminalHint", "Afficher/Masquer sûr le terminal d'accès aux patrons.");
+        add("gui.ae2.PatternAccessTerminalHint", "Afficher/Masquer sur le terminal d'accès aux patrons.");
         add("gui.ae2.AttachedTo", "Attaché à: %s");
         add("gui.ae2.Unattached", "Non attaché");
         add("gui.ae2.AdjacentToDifferentMachines", "Adjacent à d'autres machines");
@@ -797,9 +799,9 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "Fabrication automatique");
         add("gui.ae2.CraftingPlan", "Plan de fabrication - %s");
-        add("gui.ae2.PartialPlan", "Plan Partiel (Ingrédients manquant)");
+        add("gui.ae2.PartialPlan", "Plan Partiel (Ingrédients manquants)");
         add("gui.ae2.CraftingStatus", "Etat de fabrication");
-        add("gui.ae2.CraftingCPUs", "Unité de fabrication : %s");
+        add("gui.ae2.CraftingCPUs", "Unités de fabrication");
         add("gui.ae2.CPUs", "Unités");
         add("gui.ae2.SelectedCraftingCPU", "Unité de fabrication: %s");
         add("gui.ae2.NoCraftingCPUs", "Aucune unité de fabrication n'est disponible");
@@ -836,7 +838,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.CraftErrorNoCpuFound", "Il n'y a pas de processeurs de fabrication sur le réseau.");
         add("gui.ae2.CraftErrorNoSuitableCpu", "Aucun des processeurs de fabrication ne convient à cette tâche.");
         add("gui.ae2.CraftErrorNoSuitableCpuBusy", "%d occupé");
-        add("gui.ae2.CraftErrorNoSuitableCpuOffline", "% hors ligne");
+        add("gui.ae2.CraftErrorNoSuitableCpuOffline", "%d hors ligne");
         add("gui.ae2.CraftErrorNoSuitableCpuTooSmall", "%d trop petit");
         add("gui.ae2.CraftErrorNoSuitableCpuExcluded", "%d exclus");
         add("gui.ae2.CraftErrorReplan", "Replanifier");
@@ -844,6 +846,8 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Fabrication automatique terminée");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
+
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Suspendu");
 
         // GUI: patterns
         add("gui.ae2.Patterns", "Modèles");
@@ -1147,7 +1151,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.right_click", "Clic-droit");
         add("ae2.rei_jei_integration.shift_right_click", "Maj + clic-droit");
 
-        add("ae2.rei_jei_integration.charger_required_power", "%d tourne ou %d AE");
+        add("ae2.rei_jei_integration.charger_required_power", "%d tours ou %d AE");
         add("ae2.rei_jei_integration.crank_description",
                 "Attachez la manivelle à un chargeur pour l'alimenter manuellement.");
         add("ae2.rei_jei_integration.entropy_manipulator_heat", "Chaleur (%d AE)");
@@ -1157,7 +1161,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.p2p_api_attunement", "Synchroniser avec n'importe quel :");
         add("ae2.rei_jei_integration.p2p_tag_attunement", "Synchroniser avec n'importe quel objet affiché");
 
-        add("ae2.rei_jei_integration.certus_quartz_growth", "Poussée de Certus Quartz");
+        add("ae2.rei_jei_integration.certus_quartz_growth", "Croissance du quartz Certus");
         add("ae2.rei_jei_integration.quartz_buds_grow_on_budding_quartz",
                 "Les bourgeons de quartz poussent sur le quartz bourgeonnant.");
         add("ae2.rei_jei_integration.buds_drop_dust_when_not_fully_grown",
@@ -1166,16 +1170,16 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
                 "Un bourgeon de quartz complètement mature donne des cristaux.");
         add("ae2.rei_jei_integration.fortune_applies", "L'enchantement fortune s'applique");
         add("ae2.rei_jei_integration.imperfect_budding_quartz_decays",
-                "Le quartz bourgeonnent imparfait a une chance de se détériorer lorsque les bourgeons mûrissent.");
+                "Les druses de quartz imparfaites ont une chance de se détériorer lorsque les cristaux croissent.");
         add("ae2.rei_jei_integration.decay_chance", "%d%% de chances");
         add("ae2.rei_jei_integration.budding_quartz_decays_when_broken",
-                "Le quartz bourgeonnant se désagrège lorsqu'il est cassé.");
+                "Les druses de quartz se détériorent lorsqu'elles sont cassés.");
         add("ae2.rei_jei_integration.silk_touch_prevents_decay_for_imperfect",
                 "L'enchantement toucher de soie empêche la décomposition pour le quartz bourgeonnant imparfait.");
         add("ae2.rei_jei_integration.spatial_io_never_causes_any_decay",
                 "Les I/O spatiales ne provoquent jamais de désintégration.");
         add("ae2.rei_jei_integration.budding_quartz_creation_and_worldgen",
-                "Le quartz bourgeonnant peut être trouvé dans les météorites, ou régénéré à l’aide de quartz chargés dans l’eau.");
+                "Les druses de quartz peuvent être trouvées dans les météorites, ou régénérées à l’aide de quartz chargé dans l’eau.");
         add("ae2.rei_jei_integration.flawless_budding_quartz_description",
                 "Le quartz bourgeonnant ne se dégrade jamais quand il pousse des bourgeons. Il ne se trouve que dans les météorites.");
         add("ae2.rei_jei_integration.crystal_growth_accelerators_effect",
@@ -1183,7 +1187,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
 
         add("ae2.rei_jei_integration.encode_pattern", "Encoder un modèle");
         add("ae2.rei_jei_integration.move_items", "Déplacer les objets");
-        add("ae2.rei_jei_integration.has_encoded_ingredients", "Les éléments en surbrillance sont déjà craftables");
+        add("ae2.rei_jei_integration.has_encoded_ingredients", "Les éléments en surbrillance sont déjà fabriquables");
         add("ae2.rei_jei_integration.missing_items", "Les objets manquants seront ignorés");
         add("ae2.rei_jei_integration.will_craft", "Fabriquera les objets indisponibles");
         add("ae2.rei_jei_integration.ctrl_click_to_craft", "CTRL + clic pour fabriquer les objets indisponibles");
@@ -1197,7 +1201,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         // Advancements
         add("achievement.ae2.Root", "Applied Energistics");
         add("achievement.ae2.Root.desc",
-                "Quand un coffre est tout simplement insuffisant. Récupérez du cuivre pour commencer votre aventure AE2.");
+                "Quand un coffre ne suffit plus. Récupérez du cuivre pour commencer votre aventure avec AE2.");
         add("achievement.ae2.Compass", "Chasseur de météorites");
         add("achievement.ae2.Compass.desc", "Fabriquer une boussole à météorite.");
         add("achievement.ae2.Presses", "Technologie inconnue");
@@ -1207,7 +1211,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("achievement.ae2.ChargedQuartz", "Electrifiant");
         add("achievement.ae2.ChargedQuartz.desc", "Trouver du Quartz chargé.");
         add("achievement.ae2.Fluix", "Artificiel");
-        add("achievement.ae2.Fluix.desc", "Créer des cristaux de Fluix");
+        add("achievement.ae2.Fluix.desc", "Créez des cristaux de Fluix");
         add("achievement.ae2.CrystalGrowthAccelerator", "Accélérateur est un euphémisme");
         add("achievement.ae2.CrystalGrowthAccelerator.desc", "Fabriquer un accélérateur de croissance de cristal.");
 
@@ -1267,6 +1271,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
         add("entity.minecraft.villager.ae2.fluix_researcher", "Chercheur de Fluix");
 
         add("biome.ae2.spatial_storage", "Stockage spatial");
+        add("dimension.ae2.spatial_storage", "Stockage spatial");
 
         add("death.attack.matter_cannon", "%1$s a été tiré sur %2$s");
         add("death.attack.matter_cannon.item", "%1$s a été tiré sur %2$s en utilisant %3$s");

@@ -515,6 +515,8 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.Next", "Próximo");
         add("gui.ae2.Start", "Começar");
         add("gui.ae2.Cancel", "Cancelar");
+        add("gui.ae2.Suspend", "Suspender");
+        add("gui.ae2.Resume", "Retomar");
         add("gui.ae2.Set", "Definir");
         add("gui.ae2.Clean", "Limpar");
         add("gui.ae2.Config", "Config.");
@@ -786,6 +788,8 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.Unattached", "Desconectado");
         add("gui.ae2.AdjacentToDifferentMachines", "Adjacente a máquinas diferentes");
 
+        add("gui.ae2.TerminalSettingsDarkMode", "Usar modo escuro");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "Fabricação Automática");
         add("gui.ae2.CraftingPlan", "Plano de Fabricação: %s");
@@ -836,6 +840,8 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
 
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Fabricação Automática Completa");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
+
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Suspenso");
 
         // GUI: patterns
         add("gui.ae2.Patterns", "Padrões");
@@ -1257,6 +1263,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("entity.minecraft.villager.ae2.fluix_researcher", "Pesquisador de Fluix");
 
         add("biome.ae2.spatial_storage", "Armazenamento Espacial");
+        add("dimension.ae2.spatial_storage", "Armazenamento Espacial");
 
         add("death.attack.matter_cannon", "%1$s foi atingido por %2$s");
         add("death.attack.matter_cannon.item", "%1$s foi atingido por %2$s usando %3$s");

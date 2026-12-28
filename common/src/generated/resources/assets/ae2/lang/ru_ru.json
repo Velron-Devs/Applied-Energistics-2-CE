@@ -501,6 +501,8 @@
   "gui.ae2.Next": "Далее",
   "gui.ae2.Start": "Начать",
   "gui.ae2.Cancel": "Отмена",
+  "gui.ae2.Suspend": "Приостановить",
+  "gui.ae2.Resume": "Возобновить",
   "gui.ae2.Set": "Задать",
   "gui.ae2.Clean": "Очистить",
   "gui.ae2.Config": "Конфиг",
@@ -815,6 +817,8 @@
   "gui.ae2.ToastCraftingJobFinishedTitle": "Автоматическое создание завершено",
   "gui.ae2.ToastCraftingJobFinishedText": "%d %s",
 
+  "gui.tooltips.ae2.CpuStatusSuspended": "Приостановлен",
+
   "_comment.gui.patterns": "GUI: patterns",
   "gui.ae2.Patterns": "Шаблоны",
   "gui.ae2.CraftingPattern": "Шаблоны крафта",
@@ -1009,7 +1013,7 @@
   "chat.ae2.SourceLink": "%s - %s в %s",
   "chat.ae2.When": "Когда",
 
-  "chat.ae2.ChannelModeCurrent": "Текущий режим канала: %с",
+  "chat.ae2.ChannelModeCurrent": "Текущий режим канала: %s",
   "chat.ae2.ChannelModeSet": "Режим канала установлен на %s. Обновлено %s сетей.",
   "chat.ae2.CompassTestSection": "Выделение [y=%d-%d] %d: %b",
   "chat.ae2.TestWorldNotInCreativeMode": "Команду можно использовать только в творческом режиме.",
@@ -1072,7 +1076,7 @@
   "theoneprobe.ae2.device_online": "Устройство онлайн",
   "theoneprobe.ae2.device_offline": "Устройство оффлайн",
   "theoneprobe.ae2.device_missing_channel": "Для устройства отсутствует канал",
-  "theoneprobe.ae2.channels": "Каналов %1$d / %2$d",
+  "theoneprobe.ae2.channels": "Каналов: %1$d",
   "theoneprobe.ae2.channels_of": "%1$d / %2$d каналов",
   "theoneprobe.ae2.nested_p2p_tunnel": "Ошибка: вложенный тоннель из точки в точку",
 
@@ -1099,7 +1103,7 @@
   "ae2.rei_jei_integration.submerge_in": "Опустить в",
   "ae2.rei_jei_integration.explosion": "Взрыв",
   "ae2.rei_jei_integration.consumed": "Израсходовано",
-  "ae2.rei_jei_integration.flowing_fluid_name": "%с (течёт)",
+  "ae2.rei_jei_integration.flowing_fluid_name": "%s (течёт)",
   "ae2.rei_jei_integration.right_click": "ПКМ",
   "ae2.rei_jei_integration.shift_right_click": "Shift+ПКМ",
 
@@ -1211,6 +1215,7 @@
   "entity.minecraft.villager.ae2.fluix_researcher": "Исследователь флюкса",
 
   "biome.ae2.spatial_storage": "Пространственное хранилище",
+  "dimension.ae2.spatial_storage": "Пространственное хранилище",
 
   "death.attack.matter_cannon": "%1$s был застрелен %2$s",
   "death.attack.matter_cannon.item": "%1$s был застрелен %2$s с помощью %3$s",

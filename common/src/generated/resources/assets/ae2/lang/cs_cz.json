@@ -498,6 +498,8 @@
   "gui.ae2.Next": "Další",
   "gui.ae2.Start": "Začít",
   "gui.ae2.Cancel": "Zrušit",
+  "gui.ae2.Suspend": "Pozastavení",
+  "gui.ae2.Resume": "Pokračovat",
   "gui.ae2.Set": "Nastavit",
   "gui.ae2.Clean": "Vyčistit",
   "gui.ae2.Config": "Nastavení",
@@ -804,6 +806,8 @@
 
   "gui.ae2.ToastCraftingJobFinishedTitle": "Automatická výroba dokončena",
   "gui.ae2.ToastCraftingJobFinishedText": "%d %s",
+
+  "gui.tooltips.ae2.CpuStatusSuspended": "Pozastaveno",
 
   "_comment.gui.patterns": "GUI: patterns",
   "gui.ae2.Patterns": "Schémata",
@@ -1181,6 +1185,7 @@
   "entity.ae2.tiny_tnt_primed": "Malý TNT primer",
 
   "biome.ae2.spatial_storage": "Prostorové úložiště",
+  "dimension.ae2.spatial_storage": "Prostorové úložiště",
 
   "death.attack.matter_cannon": "%1$s byl sestřelen %2$s",
   "death.attack.matter_cannon.item": "%1$s byl sestřelen %2$s pomocí %3$s",

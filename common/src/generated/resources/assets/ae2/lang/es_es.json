@@ -1729,8 +1729,8 @@
   "gui.ae2.PutAFluixBlock": "Pon un bloque de fluix aquí",
   "gui.ae2.PutAQuartzTool": "Pon un arma o herramienta de cuarzo aquí",
 
-  "gui.ae2.P2PAttunementEnergy": "Almacenamiento de energía portátil (es decir, baterías)",
-  "gui.ae2.P2PAttunementFluid": "Almacenamiento de fluidos portátil (es decir, tanques, cubos)",
+  "gui.ae2.P2PAttunementEnergy": "Almacenamiento de energía portátil (por ejemplo, baterías)",
+  "gui.ae2.P2PAttunementFluid": "Almacenamiento de fluidos portátil (por ejemplo, tanques, cubos)",
   "gui.ae2.OCTunnel": "OpenComputers",
   "gui.ae2.PressureTunnel": "Presión",
 

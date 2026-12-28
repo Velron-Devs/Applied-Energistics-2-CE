@@ -515,6 +515,8 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Sonraki");
         add("gui.ae2.Start", "Başlat");
         add("gui.ae2.Cancel", "İptal Et");
+        add("gui.ae2.Suspend", "Askıya al");
+        add("gui.ae2.Resume", "Devam et");
         add("gui.ae2.Set", "Ayarla");
         add("gui.ae2.Clean", "Temiz");
         add("gui.ae2.Config", "Yapılandırma");
@@ -748,6 +750,8 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.SearchTooltip", "Ad'a Göre Ara");
         add("gui.ae2.SearchTooltipModId", "Mod ile arama yapmak için @ kullan (@ae2)");
         add("gui.ae2.SearchTooltipItemId", "ID ile arama yapmak için * kullan (*cell)");
+        add("gui.ae2.SearchTooltipTag", "Etiketlere göre arama yapmak için # kullanın (#ingot)");
+        add("gui.ae2.SearchTooltipToolTips", "Araç ipuçlarında arama yapmak için $ kullanın ($looting)");
 
         add("gui.ae2.SearchSettingsTitle", "Arama Ayarları");
         add("gui.tooltips.ae2.SearchSettingsTooltip", "Arama Ayarlarını Göster");
@@ -957,6 +961,8 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
                 "Crafting Presses, Gizemli Küp kırılarak elde edilir. Gizemli Küpler, dünya genelinde meteorların merkezinde bulunabilir. Bir meteor pusulası kullanarak yerleri tespit edilebilir.");
         add("gui.ae2.inWorldSingularity",
                 "1 Adet Tekillik ve 1 Adet Ender Tozunu bırak ve öğelerin menzili içinde bir patlamaya neden ol.");
+        add("gui.ae2.TransformTypeExplode", "Patlamak");
+        add("gui.ae2.TransformTypeThrowInFluid", "%s içine atın");
 
         add("gui.ae2.OfSecondOutput", "%1$d%% İkincil Çıktı Şansı.");
         add("gui.ae2.NoSecondOutput", "İkincil Çıktı Yok");
@@ -992,9 +998,13 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.UnsupportedUpgrade", "Bu yükseltme bu makine tarafından desteklenmiyor.");
         add("chat.ae2.OnlyEmptyCellsCanBeDisassembled", "Sadece boş depolama hücreleri sökülebilir.");
         add("chat.ae2.ChestCannotReadStorageCell", "ME Sandığı depolama hücresini okuyamıyor.");
+        add("chat.ae2.CraftingCpuBusy", "Bu zanaat CPU'su çok meşgul!");
         add("chat.ae2.AmmoDepleted", "Cephane Tükendi.");
         add("chat.ae2.isNowLocked", "Ekran şimdi Kilitli.");
         add("chat.ae2.isNowUnlocked", "Ekran şimdi Kilidi Açık.");
+        add("chat.ae2.FacadePropertySelected", "Şimdi '%s' özelliği üzerinden dönüyor.");
+        add("chat.ae2.FacadePropertyWrapped",
+                "'%s'nin ilk değerine sarılır. Cepheye vurarak özellikleri değiştirebilirsiniz.");
 
         add("chat.ae2.DeviceNotLinked", "Cihaz bağlı değil.");
         add("chat.ae2.LinkedNetworkNotFound", "Bağlantılı ağ bulunamadı");
@@ -1068,9 +1078,9 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("waila.ae2.CraftingLockedByRedstoneSignal", "Redstone sinyali tarafından kilitli");
         add("waila.ae2.CraftingLockedByLackOfRedstoneSignal", "Redstone sinyali eksikliği nedeniyle kilitli");
         add("waila.ae2.CraftingLockedUntilPulse", "Kilit açmak için redstone darbesi bekleniyor");
-        add("waila.ae2.CraftingLockedUntilResult", "%s'nin kilidini açmak için %s (%d) bekleniyor");
+        add("waila.ae2.CraftingLockedUntilResult", "Kilidin açılması için %s (%d) bekleniyor");
 
-        add("waila.ae2.Charged", "%%d% şarjlı");
+        add("waila.ae2.Charged", "%%%d şarjlı");
         add("waila.ae2.Stored", "Depolanan: %s / %s");
         add("waila.ae2.Contains", "İçerik: %s");
         add("waila.ae2.Crafting", "Üretiliyor: %s");
@@ -1235,6 +1245,7 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("key.ae2.wireless_terminal", "Kablosuz Terminali Aç");
         add("key.ae2.portable_item_cell", "Taşınabilir Öğe Hücresini Aç");
         add("key.ae2.portable_fluid_cell", "Taşınabilir Sıvı Hücresini Aç");
+        add("key.ae2.part_placement_opposite", "Parçaları Karşı Tarafa Yerleştirin");
         add("key.ae2.mouse_wheel_item_modifier", "Fare Tekerleği Eşyaları için Değiştirici");
         add("key.toggle_focus.desc", "Arama kutusu odağını değiştir");
 
@@ -1243,6 +1254,7 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
         add("entity.minecraft.villager.ae2.fluix_researcher", "Fluix Araştırmacısı");
 
         add("biome.ae2.spatial_storage", "Mekansal Depolama");
+        add("dimension.ae2.spatial_storage", "Mekansal Depolama");
 
         add("death.attack.matter_cannon", "%1$s, %2$s tarafından vuruldu");
         add("death.attack.matter_cannon.item", "%1$s, %2$s tarafından %3$s kullanılarak vuruldu");

@@ -515,6 +515,8 @@ public class ItalianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Pros");
         add("gui.ae2.Start", "Inizia");
         add("gui.ae2.Cancel", "Cancella");
+        add("gui.ae2.Suspend", "Sospendi");
+        add("gui.ae2.Resume", "Riprendi");
         add("gui.ae2.Set", "Imposta");
         add("gui.ae2.Clean", "Pulisci");
         add("gui.ae2.Config", "Configurazioni");
@@ -841,6 +843,8 @@ public class ItalianLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Auto-Creazione Completata");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
+
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Sospeso");
 
         // GUI: patterns
         add("gui.ae2.Patterns", "Modelli");
@@ -1263,6 +1267,7 @@ public class ItalianLanguageProvider extends OrderedLanguageProvider {
         add("entity.minecraft.villager.ae2.fluix_researcher", "Ricercatore Fluix");
 
         add("biome.ae2.spatial_storage", "Stoccaggio tridimensionale");
+        add("dimension.ae2.spatial_storage", "Stoccaggio tridimensionale");
 
         add("death.attack.matter_cannon", "%1$s è stato colpito da %2$s");
         add("death.attack.matter_cannon.item", "%1$s è stato colpito da %2$s usando %3$s");

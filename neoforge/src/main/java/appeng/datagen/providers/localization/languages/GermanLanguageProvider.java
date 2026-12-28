@@ -515,6 +515,8 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Weiter");
         add("gui.ae2.Start", "Start");
         add("gui.ae2.Cancel", "Abbrechen");
+        add("gui.ae2.Suspend", "Aussetzen");
+        add("gui.ae2.Resume", "Fortsetzen");
         add("gui.ae2.Set", "Speichern");
         add("gui.ae2.Clean", "Löschen");
         add("gui.ae2.Config", "Einstellungen");
@@ -838,6 +840,8 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Automatische Herstellung abgeschlossen");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
+
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Gesperrt");
 
         // GUI: patterns
         add("gui.ae2.Patterns", "Schablonen");
@@ -1259,6 +1263,7 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
         add("entity.minecraft.villager.ae2.fluix_researcher", "Fluix Forscher");
 
         add("biome.ae2.spatial_storage", "Raumspeicher");
+        add("dimension.ae2.spatial_storage", "Raumspeicher");
 
         add("death.attack.matter_cannon", "%1$s wurde von %2$s erschossen");
         add("death.attack.matter_cannon.item", "%1$s wurde von %2$s mit %3$s geschossen");

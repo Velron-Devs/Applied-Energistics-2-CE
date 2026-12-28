@@ -501,6 +501,8 @@
   "gui.ae2.Next": "Weiter",
   "gui.ae2.Start": "Start",
   "gui.ae2.Cancel": "Abbrechen",
+  "gui.ae2.Suspend": "Aussetzen",
+  "gui.ae2.Resume": "Fortsetzen",
   "gui.ae2.Set": "Speichern",
   "gui.ae2.Clean": "Löschen",
   "gui.ae2.Config": "Einstellungen",
@@ -814,6 +816,8 @@
 
   "gui.ae2.ToastCraftingJobFinishedTitle": "Automatische Herstellung abgeschlossen",
   "gui.ae2.ToastCraftingJobFinishedText": "%d %s",
+
+  "gui.tooltips.ae2.CpuStatusSuspended": "Gesperrt",
 
   "_comment.gui.patterns": "GUI: patterns",
   "gui.ae2.Patterns": "Schablonen",
@@ -1211,6 +1215,7 @@
   "entity.minecraft.villager.ae2.fluix_researcher": "Fluix Forscher",
 
   "biome.ae2.spatial_storage": "Raumspeicher",
+  "dimension.ae2.spatial_storage": "Raumspeicher",
 
   "death.attack.matter_cannon": "%1$s wurde von %2$s erschossen",
   "death.attack.matter_cannon.item": "%1$s wurde von %2$s mit %3$s geschossen",

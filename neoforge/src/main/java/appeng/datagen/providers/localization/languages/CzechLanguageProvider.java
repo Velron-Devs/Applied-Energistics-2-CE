@@ -512,6 +512,8 @@ public class CzechLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Další");
         add("gui.ae2.Start", "Začít");
         add("gui.ae2.Cancel", "Zrušit");
+        add("gui.ae2.Suspend", "Pozastavení");
+        add("gui.ae2.Resume", "Pokračovat");
         add("gui.ae2.Set", "Nastavit");
         add("gui.ae2.Clean", "Vyčistit");
         add("gui.ae2.Config", "Nastavení");
@@ -827,6 +829,8 @@ public class CzechLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Automatická výroba dokončena");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
+
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Pozastaveno");
 
         // GUI: patterns
         add("gui.ae2.Patterns", "Schémata");
@@ -1222,6 +1226,7 @@ public class CzechLanguageProvider extends OrderedLanguageProvider {
         add("entity.ae2.tiny_tnt_primed", "Malý TNT primer");
 
         add("biome.ae2.spatial_storage", "Prostorové úložiště");
+        add("dimension.ae2.spatial_storage", "Prostorové úložiště");
 
         add("death.attack.matter_cannon", "%1$s byl sestřelen %2$s");
         add("death.attack.matter_cannon.item", "%1$s byl sestřelen %2$s pomocí %3$s");

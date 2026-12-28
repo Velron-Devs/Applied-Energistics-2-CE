@@ -501,6 +501,8 @@
   "gui.ae2.Next": "Sonraki",
   "gui.ae2.Start": "Başlat",
   "gui.ae2.Cancel": "İptal Et",
+  "gui.ae2.Suspend": "Askıya al",
+  "gui.ae2.Resume": "Devam et",
   "gui.ae2.Set": "Ayarla",
   "gui.ae2.Clean": "Temiz",
   "gui.ae2.Config": "Yapılandırma",
@@ -726,6 +728,8 @@
   "gui.ae2.SearchTooltip": "Ad'a Göre Ara",
   "gui.ae2.SearchTooltipModId": "Mod ile arama yapmak için @ kullan (@ae2)",
   "gui.ae2.SearchTooltipItemId": "ID ile arama yapmak için * kullan (*cell)",
+  "gui.ae2.SearchTooltipTag": "Etiketlere göre arama yapmak için # kullanın (#ingot)",
+  "gui.ae2.SearchTooltipToolTips": "Araç ipuçlarında arama yapmak için $ kullanın ($looting)",
 
   "gui.ae2.SearchSettingsTitle": "Arama Ayarları",
   "gui.tooltips.ae2.SearchSettingsTooltip": "Arama Ayarlarını Göster",
@@ -928,6 +932,8 @@
   "gui.ae2.CertusQuartzObtain": "Sertus Kuvars, meteorlarda bulunabilen veya normal Sertus Kuvars bloklarından üretilen çeşitli Tomurcuklanan Sertus Kuvars blokları tarafından yetiştirilir.",
   "gui.ae2.inWorldCraftingPresses": "Crafting Presses, Gizemli Küp kırılarak elde edilir. Gizemli Küpler, dünya genelinde meteorların merkezinde bulunabilir. Bir meteor pusulası kullanarak yerleri tespit edilebilir.",
   "gui.ae2.inWorldSingularity": "1 Adet Tekillik ve 1 Adet Ender Tozunu bırak ve öğelerin menzili içinde bir patlamaya neden ol.",
+  "gui.ae2.TransformTypeExplode": "Patlamak",
+  "gui.ae2.TransformTypeThrowInFluid": "%s içine atın",
 
   "gui.ae2.OfSecondOutput": "%1$d%% İkincil Çıktı Şansı.",
   "gui.ae2.NoSecondOutput": "İkincil Çıktı Yok",
@@ -963,9 +969,12 @@
   "chat.ae2.UnsupportedUpgrade": "Bu yükseltme bu makine tarafından desteklenmiyor.",
   "chat.ae2.OnlyEmptyCellsCanBeDisassembled": "Sadece boş depolama hücreleri sökülebilir.",
   "chat.ae2.ChestCannotReadStorageCell": "ME Sandığı depolama hücresini okuyamıyor.",
+  "chat.ae2.CraftingCpuBusy": "Bu zanaat CPU'su çok meşgul!",
   "chat.ae2.AmmoDepleted": "Cephane Tükendi.",
   "chat.ae2.isNowLocked": "Ekran şimdi Kilitli.",
   "chat.ae2.isNowUnlocked": "Ekran şimdi Kilidi Açık.",
+  "chat.ae2.FacadePropertySelected": "Şimdi '%s' özelliği üzerinden dönüyor.",
+  "chat.ae2.FacadePropertyWrapped": "'%s'nin ilk değerine sarılır. Cepheye vurarak özellikleri değiştirebilirsiniz.",
 
   "chat.ae2.DeviceNotLinked": "Cihaz bağlı değil.",
   "chat.ae2.LinkedNetworkNotFound": "Bağlantılı ağ bulunamadı",
@@ -1038,9 +1047,9 @@
   "waila.ae2.CraftingLockedByRedstoneSignal": "Redstone sinyali tarafından kilitli",
   "waila.ae2.CraftingLockedByLackOfRedstoneSignal": "Redstone sinyali eksikliği nedeniyle kilitli",
   "waila.ae2.CraftingLockedUntilPulse": "Kilit açmak için redstone darbesi bekleniyor",
-  "waila.ae2.CraftingLockedUntilResult": "%s'nin kilidini açmak için %s (%d) bekleniyor",
+  "waila.ae2.CraftingLockedUntilResult": "Kilidin açılması için %s (%d) bekleniyor",
 
-  "waila.ae2.Charged": "%%d% şarjlı",
+  "waila.ae2.Charged": "%%%d şarjlı",
   "waila.ae2.Stored": "Depolanan: %s / %s",
   "waila.ae2.Contains": "İçerik: %s",
   "waila.ae2.Crafting": "Üretiliyor: %s",
@@ -1195,6 +1204,7 @@
   "key.ae2.wireless_terminal": "Kablosuz Terminali Aç",
   "key.ae2.portable_item_cell": "Taşınabilir Öğe Hücresini Aç",
   "key.ae2.portable_fluid_cell": "Taşınabilir Sıvı Hücresini Aç",
+  "key.ae2.part_placement_opposite": "Parçaları Karşı Tarafa Yerleştirin",
   "key.ae2.mouse_wheel_item_modifier": "Fare Tekerleği Eşyaları için Değiştirici",
   "key.toggle_focus.desc": "Arama kutusu odağını değiştir",
 
@@ -1203,6 +1213,7 @@
   "entity.minecraft.villager.ae2.fluix_researcher": "Fluix Araştırmacısı",
 
   "biome.ae2.spatial_storage": "Mekansal Depolama",
+  "dimension.ae2.spatial_storage": "Mekansal Depolama",
 
   "death.attack.matter_cannon": "%1$s, %2$s tarafından vuruldu",
   "death.attack.matter_cannon.item": "%1$s, %2$s tarafından %3$s kullanılarak vuruldu",

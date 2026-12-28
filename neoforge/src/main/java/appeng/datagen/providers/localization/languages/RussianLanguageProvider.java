@@ -515,6 +515,8 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Next", "Далее");
         add("gui.ae2.Start", "Начать");
         add("gui.ae2.Cancel", "Отмена");
+        add("gui.ae2.Suspend", "Приостановить");
+        add("gui.ae2.Resume", "Возобновить");
         add("gui.ae2.Set", "Задать");
         add("gui.ae2.Clean", "Очистить");
         add("gui.ae2.Config", "Конфиг");
@@ -841,6 +843,8 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.ToastCraftingJobFinishedTitle", "Автоматическое создание завершено");
         add("gui.ae2.ToastCraftingJobFinishedText", "%d %s");
 
+        add("gui.tooltips.ae2.CpuStatusSuspended", "Приостановлен");
+
         // GUI: patterns
         add("gui.ae2.Patterns", "Шаблоны");
         add("gui.ae2.CraftingPattern", "Шаблоны крафта");
@@ -1043,7 +1047,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("chat.ae2.SourceLink", "%s - %s в %s");
         add("chat.ae2.When", "Когда");
 
-        add("chat.ae2.ChannelModeCurrent", "Текущий режим канала: %с");
+        add("chat.ae2.ChannelModeCurrent", "Текущий режим канала: %s");
         add("chat.ae2.ChannelModeSet", "Режим канала установлен на %s. Обновлено %s сетей.");
         add("chat.ae2.CompassTestSection", "Выделение [y=%d-%d] %d: %b");
         add("chat.ae2.TestWorldNotInCreativeMode", "Команду можно использовать только в творческом режиме.");
@@ -1107,7 +1111,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("theoneprobe.ae2.device_online", "Устройство онлайн");
         add("theoneprobe.ae2.device_offline", "Устройство оффлайн");
         add("theoneprobe.ae2.device_missing_channel", "Для устройства отсутствует канал");
-        add("theoneprobe.ae2.channels", "Каналов %1$d / %2$d");
+        add("theoneprobe.ae2.channels", "Каналов: %1$d");
         add("theoneprobe.ae2.channels_of", "%1$d / %2$d каналов");
         add("theoneprobe.ae2.nested_p2p_tunnel", "Ошибка: вложенный тоннель из точки в точку");
 
@@ -1134,7 +1138,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("ae2.rei_jei_integration.submerge_in", "Опустить в");
         add("ae2.rei_jei_integration.explosion", "Взрыв");
         add("ae2.rei_jei_integration.consumed", "Израсходовано");
-        add("ae2.rei_jei_integration.flowing_fluid_name", "%с (течёт)");
+        add("ae2.rei_jei_integration.flowing_fluid_name", "%s (течёт)");
         add("ae2.rei_jei_integration.right_click", "ПКМ");
         add("ae2.rei_jei_integration.shift_right_click", "Shift+ПКМ");
 
@@ -1258,6 +1262,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
         add("entity.minecraft.villager.ae2.fluix_researcher", "Исследователь флюкса");
 
         add("biome.ae2.spatial_storage", "Пространственное хранилище");
+        add("dimension.ae2.spatial_storage", "Пространственное хранилище");
 
         add("death.attack.matter_cannon", "%1$s был застрелен %2$s");
         add("death.attack.matter_cannon.item", "%1$s был застрелен %2$s с помощью %3$s");
