@@ -85,6 +85,8 @@ import appeng.api.util.DimensionalBlockPos;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.blockentity.storage.MEChestBlockEntity;
+import appeng.blockentity.tiers.TieredAssemblerBlockEntity;
+import appeng.blockentity.tiers.TieredProviderBlockEntity;
 import appeng.client.config.ConfigScreen;
 import appeng.client.gui.me.common.MEStorageScreen;
 import appeng.client.gui.me.common.TerminalSettingsScreen;
@@ -129,6 +131,9 @@ public class Ae2Playtest implements ClientModInitializer {
             "subnet",
             "channel_assignment_test",
             "tiered_cables",
+            "tiered_pattern_providers",
+            "tiered_molecular_assemblers",
+            "tiered_condensers",
             "p2p_items",
             "simple_qnb_link",
             "crafting_terminal_fill_grid_moves_misplaced_items",
@@ -761,6 +766,12 @@ public class Ae2Playtest implements ClientModInitializer {
                     startPos.getZ() + 3.2, Set.of(), 0, 80));
             waitTicks(40);
             screenshot("plot_tiered_cables_closeup");
+        }
+
+        if (plot.equals("tiered_pattern_providers")) {
+            openGuiAt(startPos, be -> be instanceof TieredProviderBlockEntity, "gui_tiered_pattern_provider");
+        } else if (plot.equals("tiered_molecular_assemblers")) {
+            openGuiAt(startPos, be -> be instanceof TieredAssemblerBlockEntity, "gui_tiered_assembler");
         }
 
         if (plot.startsWith("crafting_terminal")) {

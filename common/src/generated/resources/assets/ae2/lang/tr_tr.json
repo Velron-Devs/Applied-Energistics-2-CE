@@ -1013,7 +1013,7 @@
 
   "chat.ae2.ChannelModeCurrent": "Mevcut kanal modu: %s",
   "chat.ae2.ChannelModeSet": "Kanal modu %s olarak ayarlandı. Güncellenen ağlar: %s.",
-  "chat.ae2.CompassTestSection": "Bölüm [y=%d-%d] %d: %b",
+  "chat.ae2.CompassTestSection": "[y=%s-%s] Bölümü %s: %s",
   "chat.ae2.TestWorldNotInCreativeMode": "Komut yalnızca yaratıcı modda kullanılabilir.",
   "chat.ae2.TestWorldNotInSuperflat": "Bir test dünyası sadece Süperdüz dünyasında kurulabilir!",
   "chat.ae2.TestWorldSetupComplete": "Test dünya kurulumu %s tamamlandı",

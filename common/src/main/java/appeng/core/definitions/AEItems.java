@@ -419,12 +419,12 @@ public final class AEItems {
         return Collections.unmodifiableMap(housings);
     }
 
-    static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,
+    public static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,
             Function<Item.Properties, T> factory) {
         return item(name, id, factory, AECreativeTabIds.MAIN);
     }
 
-    static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,
+    public static <T extends Item> ItemDefinition<T> item(String name, ResourceLocation id,
             Function<Item.Properties, T> factory,
             @Nullable ResourceKey<CreativeModeTab> group) {
 

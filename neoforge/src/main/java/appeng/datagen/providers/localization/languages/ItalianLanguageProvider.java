@@ -1053,7 +1053,7 @@ public class ItalianLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Modalità canale corrente: %s");
         add("chat.ae2.ChannelModeSet", "Modalità canale impostata su %s. Aggiornate %s griglie.");
-        add("chat.ae2.CompassTestSection", "Sezione [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Sezione [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "Comando usabile solo in modalità creativa.");
         add("chat.ae2.TestWorldNotInSuperflat", "Un mondo di prova può essere impostato solo in un mondo superpiatto!");
         add("chat.ae2.TestWorldSetupComplete", "Configurazione del mondo di prova completata in %s");

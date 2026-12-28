@@ -30,6 +30,7 @@ import net.minecraft.world.item.Item;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.BlockDefinition;
 import appeng.core.definitions.SkyStoneVariants;
+import appeng.core.definitions.tiers.ExtraTiers;
 
 /**
  * Initializes which layers specific blocks render in.
@@ -88,6 +89,11 @@ public final class InitRenderTypes {
             if (cutout.contains(variant.base().asItem()) && variant.skyStone().asItem() instanceof BlockItem item) {
                 BlockRenderLayerMap.INSTANCE.putBlock(item.getBlock(), RenderType.cutout());
             }
+        }
+
+        // The lights of these are translucent
+        for (var definition : ExtraTiers.ASSEMBLERS.values()) {
+            BlockRenderLayerMap.INSTANCE.putBlock(definition.block(), RenderType.translucent());
         }
 
         // Only the default: its model emits each quad for its own layer (see IDynamicBakedModel)

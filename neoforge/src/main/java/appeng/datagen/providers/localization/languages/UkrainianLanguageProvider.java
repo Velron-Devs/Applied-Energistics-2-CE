@@ -949,7 +949,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.PutAQuartzTool", "Покладіть кварцові інструменти чи зброю тут");
 
         add("gui.ae2.P2PAttunementEnergy", "Портативне енергетичне сховище (тобто батарейки)");
-        add("gui.ae2.P2PAttunementFluid", "Портативне сховище рідин (тобто цистерни, відра)");
+        add("gui.ae2.P2PAttunementFluid", "Портативне сховище рідин (баки, відра)");
         add("gui.ae2.OCTunnel", "OpenComputers");
         add("gui.ae2.PressureTunnel", "Тиск");
 
@@ -1043,7 +1043,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Поточний режим каналу: %s");
         add("chat.ae2.ChannelModeSet", "Режим каналу встановлений в: %s. Оновлено %s сіток.");
-        add("chat.ae2.CompassTestSection", "Секція [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Секція [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "Команда може використовуватися тільки у творчому режимі.");
         add("chat.ae2.TestWorldNotInSuperflat", "Тестовий світ може бути встановлений лише як надплаский!");
         add("chat.ae2.TestWorldSetupComplete", "Налаштування тестового світу завершиться через %s");

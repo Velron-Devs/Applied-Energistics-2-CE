@@ -944,7 +944,7 @@ public class KoreanLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "현재 채널 모드: %s");
         add("chat.ae2.ChannelModeSet", "채널 모드가 %s로 변경되었습니다. %s 그리드가 업데이트 되었습니다");
-        add("chat.ae2.CompassTestSection", "구역 [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "구역 [y=%s-%s] %s: %s");
 
         // Commands
         add("commands.ae2.usage",
@@ -1145,5 +1145,6 @@ public class KoreanLanguageProvider extends OrderedLanguageProvider {
 
         add("stat.ae2.items_inserted", "아이템이 ME 저장고에 추가되었습니다.");
         add("stat.ae2.items_extracted", "아이템이 ME 저장고로부터 추출되었습니다.");
+        add("gui.ae2.P2PAttunementEnergy", "휴대용 에너지 저장 장치(배터리)");
     }
 }

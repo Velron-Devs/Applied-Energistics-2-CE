@@ -860,6 +860,7 @@
   "gui.ae2.PutAFluixBlock": "여기에 액정 블록을 놓으세요",
   "gui.ae2.PutAQuartzTool": "석영 무기나 도구를 여기 설치하세요",
 
+  "gui.ae2.P2PAttunementEnergy": "휴대용 에너지 저장 장치(배터리)",
   "gui.ae2.P2PAttunementFluid": "휴대용 액체 저장장치 (ex. 탱크, 양동이)",
   "gui.ae2.OCTunnel": "오픈컴퓨터즈",
   "gui.ae2.PressureTunnel": "압력",
@@ -927,7 +928,7 @@
 
   "chat.ae2.ChannelModeCurrent": "현재 채널 모드: %s",
   "chat.ae2.ChannelModeSet": "채널 모드가 %s로 변경되었습니다. %s 그리드가 업데이트 되었습니다",
-  "chat.ae2.CompassTestSection": "구역 [y=%d-%d] %d: %b",
+  "chat.ae2.CompassTestSection": "구역 [y=%s-%s] %s: %s",
 
   "_comment.commands": "Commands",
   "commands.ae2.usage": "응용 에너지학 모드에서 제공되는 명령어는 다음과 같습니다. - 목록은 /ae2 list를 사용하고, 명령어 도움말은 /ae2 help _____를 사용하세요.",

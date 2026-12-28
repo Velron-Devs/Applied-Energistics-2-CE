@@ -256,7 +256,7 @@ public final class AEBlockEntities {
 
     @SuppressWarnings("unchecked")
     @SafeVarargs
-    static <T extends AEBaseBlockEntity> DeferredBlockEntityType<T> create(String shortId,
+    public static <T extends AEBaseBlockEntity> DeferredBlockEntityType<T> create(String shortId,
             Class<T> entityClass,
             BlockEntityFactory<T> factory,
             BlockDefinition<? extends AEBaseEntityBlock<?>>... blockDefinitions) {
@@ -308,7 +308,7 @@ public final class AEBlockEntities {
     }
 
     @FunctionalInterface
-    interface BlockEntityFactory<T extends AEBaseBlockEntity> {
+    public interface BlockEntityFactory<T extends AEBaseBlockEntity> {
         T create(BlockEntityType<T> type, BlockPos pos, BlockState state);
     }
 }

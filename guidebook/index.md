@@ -31,6 +31,8 @@ quantities of items in stock, crafting more as needed, or simply transfer items 
 
 * Storage: [typeless and large cells](items-blocks-machines/typeless_and_large_cells.md), [large tiers](items-blocks-machines/large_tiers.md),
   [resource cells](items-blocks-machines/resource_cells.md) and the [ME Replenisher](items-blocks-machines/replenisher.md)
+* Autocrafting: [tiered pattern providers](items-blocks-machines/tiered_pattern_providers.md), [tiered molecular assemblers](items-blocks-machines/tiered_molecular_assemblers.md) and
+  [tiered matter condensers](items-blocks-machines/tiered_condensers.md)
 * Terminals: [drive and filter terminals](items-blocks-machines/management_terminals.md),
   [terminal and crafting extras](items-blocks-machines/terminal_extras.md) and
   [favorites and craft tags](items-blocks-machines/favorites_and_craft_tags.md)

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ae2:block/tiers/provider/quantum_pattern_provider"
+  }
+}

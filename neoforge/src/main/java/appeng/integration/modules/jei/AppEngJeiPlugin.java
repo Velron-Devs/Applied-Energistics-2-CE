@@ -146,6 +146,9 @@ public class AppEngJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER.stack(), CrystalGrowthCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.CRANK.stack(), ChargerCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.CONDENSER.stack(), CondenserCategory.TYPE);
+        for (var condenser : appeng.core.definitions.tiers.ExtraTiers.CONDENSERS.values()) {
+            registration.addRecipeCatalyst(condenser.stack(), CondenserCategory.TYPE);
+        }
         registration.addRecipeCatalyst(AEItems.ENTROPY_MANIPULATOR.stack(), EntropyCategory.TYPE);
     }
 

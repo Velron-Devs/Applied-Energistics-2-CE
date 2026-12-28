@@ -1020,7 +1020,7 @@ public class CzechLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Aktuální režim kanálu: %s");
         add("chat.ae2.ChannelModeSet", "Režim kanálu byl nastaven na %s. Aktualizováno %s mřížek.");
-        add("chat.ae2.CompassTestSection", "Sekce [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Sekce [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "Příkaz lze použít pouze v kreativním režimu.");
         add("chat.ae2.TestWorldNotInSuperflat", "Testovací svět lze vytvořit pouze v Superflat světě!");
         add("chat.ae2.TestWorldSetupComplete", "Nastavení testovacího světa dokončeno v %s");

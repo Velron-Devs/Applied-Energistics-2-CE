@@ -83,6 +83,15 @@ These come by way of AE2 Legacy Addons by ArrivedBog593, and go back to:
 
 The idea of the Universal Inscriber Press comes from AE2 Universal Press by Aidenboss434_OFFICIAL, without any of its code.
 
+## AE2 Additional Solutions
+
+The tiers of molecular assemblers, pattern providers and matter condensers come from AE2 Additional Solutions, Copyright (c)
+2026 Velron-Devs, by way of the NeoForge branch of this project. Their assembler and pattern provider textures
+(`textures/block/tiers`) are recolors of the ones of Applied Energistics 2, under
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+MIT License: [AE2AdditionalSolutions.txt](common/src/main/resources/META-INF/licenses/AE2AdditionalSolutions.txt)
+
 ## GuideME Community Edition
 
 Both jars contain [GuideME Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition), a fork of

@@ -1,0 +1,12 @@
+{
+  "$schema": "schema.json",
+  "includes": ["interface.json"],
+  "widgets": {
+    "openPatterns": {
+      "left": 130,
+      "top": -5,
+      "width": 22,
+      "height": 22
+    }
+  }
+}

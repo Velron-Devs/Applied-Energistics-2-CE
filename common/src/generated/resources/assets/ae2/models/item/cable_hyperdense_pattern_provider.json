@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/cable_pattern_provider",
+  "textures": {
+    "back": "ae2:block/tiers/provider/hyperdense_part_pattern_provider_back",
+    "front": "ae2:block/tiers/provider/hyperdense_part_pattern_provider"
+  }
+}

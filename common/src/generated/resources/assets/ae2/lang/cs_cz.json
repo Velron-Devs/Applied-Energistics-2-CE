@@ -989,7 +989,7 @@
 
   "chat.ae2.ChannelModeCurrent": "Aktuální režim kanálu: %s",
   "chat.ae2.ChannelModeSet": "Režim kanálu byl nastaven na %s. Aktualizováno %s mřížek.",
-  "chat.ae2.CompassTestSection": "Sekce [y=%d-%d] %d: %b",
+  "chat.ae2.CompassTestSection": "Sekce [y=%s-%s] %s: %s",
   "chat.ae2.TestWorldNotInCreativeMode": "Příkaz lze použít pouze v kreativním režimu.",
   "chat.ae2.TestWorldNotInSuperflat": "Testovací svět lze vytvořit pouze v Superflat světě!",
   "chat.ae2.TestWorldSetupComplete": "Nastavení testovacího světa dokončeno v %s",

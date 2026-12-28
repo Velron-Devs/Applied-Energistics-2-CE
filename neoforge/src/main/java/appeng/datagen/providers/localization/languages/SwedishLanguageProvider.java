@@ -1047,7 +1047,7 @@ public class SwedishLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Nuvarande kanalläge: %s");
         add("chat.ae2.ChannelModeSet", "Kanalläge satt till %s. Uppdaterad %s rutnät.");
-        add("chat.ae2.CompassTestSection", "Avsnitt [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Avsnitt [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "Kommandot kan endast användas i kreativt läge.");
         add("chat.ae2.TestWorldNotInSuperflat", "En testvärld kan bara sättas upp i en superplatt värld!");
         add("chat.ae2.TestWorldSetupComplete", "Testvärldskonfigurationen slutförd i %s");

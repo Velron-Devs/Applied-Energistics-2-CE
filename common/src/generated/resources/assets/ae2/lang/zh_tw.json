@@ -531,6 +531,7 @@
   "gui.tooltips.ae2.Amount": "數量： %d",
 
   "gui.ae2.SelectAmount": "選擇數量",
+  "gui.ae2.InvalidNumber": "請輸入數字或數學表達式，例如： 3*4",
   "gui.ae2.NumberNonInteger": "必須是整數",
   "gui.ae2.NumberLessThanMinValue": "請輸入大於（含） %s 的數值",
   "gui.ae2.NumberGreaterThanMaxValue": "請輸入小於（含） %s 的數值",
@@ -674,6 +675,7 @@
   "gui.tooltips.ae2.InscriberSidenessCombined": "合併自動化模式可從任意面訪問至任意槽位。無法從輸入槽輸出物品。",
   "gui.tooltips.ae2.AutoExport": "自動輸出",
   "gui.tooltips.ae2.AutoExportOn": "產出的物品將透過任何抽出面自動輸出。",
+  "gui.tooltips.ae2.AutoExportOff": "產出的物品將不會自動輸出。",
   "gui.tooltips.ae2.InscriberBufferSize": "輸入槽堆疊數量限制",
   "gui.tooltips.ae2.InscriberBufferHigh": "堆疊至 64",
   "gui.tooltips.ae2.InscriberBufferLow": "堆疊至 4",
@@ -913,10 +915,14 @@
   "gui.ae2.PutAFluixBlock": "在此處放置福魯伊克斯方塊",
   "gui.ae2.PutAQuartzTool": "在此處放置石英武器或工具",
 
+  "gui.ae2.P2PAttunementEnergy": "攜帶式能量儲存 (例如：電池)",
+  "gui.ae2.P2PAttunementFluid": "攜帶式流體儲存 (例如：儲罐、水桶)",
   "gui.ae2.OCTunnel": "開放式電腦",
   "gui.ae2.PressureTunnel": "氣壓",
 
   "gui.ae2.InWorldCrafting": "AE2在世界中的合成",
+  "gui.ae2.CertusQuartzObtain": "賽特斯石英水晶由各種賽特斯石英芽床生成，這些方塊可自隕石中發現，或使用一般的賽特斯石英塊製作而成。",
+  "gui.ae2.inWorldCraftingPresses": "各種壓印模板是透過破壞神祕方塊獲得的。神祕方塊位於世界各地隕石的中心，可以使用隕石羅盤來定位它們。",
   "gui.ae2.inWorldSingularity": "製造這個物品需要丟入一個奇點與一個終界之粉，然後在這兩個物品都在的範圍內產生爆炸。",
   "gui.ae2.TransformTypeExplode": "爆炸",
   "gui.ae2.TransformTypeThrowInFluid": "丟入 %s 中",
@@ -933,6 +939,7 @@
   "chat.ae2.InvalidMachine": "無法從不相容的裝置載入配置。",
   "chat.ae2.InvalidMachinePartiallyRestored": "已部分載入配置： %s 。",
   "chat.ae2.MissingUpgrades": "%s 不足以還原升級 (缺少 %s)。",
+  "chat.ae2.MissingBlankPatterns": "空白樣板不足以還原樣板 (缺少 %s)。",
   "gui.ae2.RestoredGenericSettingConfigInv": "物品欄設定",
   "gui.ae2.RestoredGenericSettingPriority": "優先度",
   "gui.ae2.RestoredGenericSettingSettings": "設定",
@@ -998,7 +1005,7 @@
 
   "chat.ae2.ChannelModeCurrent": "目前頻道模式： %s",
   "chat.ae2.ChannelModeSet": "頻道模式已設置為 %s。已更新 %s 個網路。",
-  "chat.ae2.CompassTestSection": "區域 [y=%d-%d] %d ： %b",
+  "chat.ae2.CompassTestSection": "區域 [y=%s-%s] %s ： %s",
   "chat.ae2.TestWorldNotInCreativeMode": "此命令只可於創造模式下使用。",
   "chat.ae2.TestWorldNotInSuperflat": "測試世界只能在超平坦世界中建立！",
   "chat.ae2.TestWorldSetupComplete": "測試世界建立完成，耗時 %s",

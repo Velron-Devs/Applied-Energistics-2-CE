@@ -9,6 +9,12 @@
 - To upgrade a cell to the next unit, such as from 256k to 1M, add the new housing. The old one is given back.
 - Super, Hyper and Ultra versions of the dense cable (100, 180 and 400 channels) and of the smart cable (16, 32 and 64), in all
   colors. ME P2P tunnels and quantum bridges still carry 32.
+- Dense, Hyperdense, Quantum and Interstellar Molecular Assemblers, which run 10, 40, 70 and 200 jobs at once.
+- Dense, Hyperdense, Quantum and Interstellar Pattern Providers, as blocks and on cables, for 1000, 2000, 3000 and 4000 patterns.
+  They can be searched, and are an interface at the same time. When broken, many patterns come out in packages.
+- Matter Condensers from Mk1 to Mk8, where each item counts as 2 up to 256.
+- The memory card copies the patterns and settings of pattern providers and interfaces on cables, also between a block and a cable.
+- The guide is complete in Japanese and Brazilian Portuguese. Part of it was machine translated and then reviewed.
 - The settings screen of terminals is wider, so that longer texts fit.
 - Updated the translations with those of Applied Energistics 2, mostly Hungarian, Traditional Chinese and Korean, and fixed texts that
   did not show their numbers.

@@ -1043,7 +1043,7 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Mevcut kanal modu: %s");
         add("chat.ae2.ChannelModeSet", "Kanal modu %s olarak ayarlandı. Güncellenen ağlar: %s.");
-        add("chat.ae2.CompassTestSection", "Bölüm [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "[y=%s-%s] Bölümü %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "Komut yalnızca yaratıcı modda kullanılabilir.");
         add("chat.ae2.TestWorldNotInSuperflat", "Bir test dünyası sadece Süperdüz dünyasında kurulabilir!");
         add("chat.ae2.TestWorldSetupComplete", "Test dünya kurulumu %s tamamlandı");

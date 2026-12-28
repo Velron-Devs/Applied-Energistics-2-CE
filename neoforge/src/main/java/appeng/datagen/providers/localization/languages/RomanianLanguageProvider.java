@@ -1040,7 +1040,7 @@ public class RomanianLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Mod canal curent: %s");
         add("chat.ae2.ChannelModeSet", "Mod canal setat la %s. Actualizat %s grids.");
-        add("chat.ae2.CompassTestSection", "Secțiunea [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Secțiunea [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "Comanda poate fi folosită doar în modul creativ.");
         add("chat.ae2.TestWorldNotInSuperflat", "O lume de testare poate fi configurată doar într-o lume Superplană!");
         add("chat.ae2.TestWorldSetupComplete", "Testul lumii a fost finalizat în %s");

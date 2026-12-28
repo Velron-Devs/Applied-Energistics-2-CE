@@ -258,6 +258,9 @@ public class ReiPlugin implements REIClientPlugin {
     private void registerWorkingStations(CategoryRegistry registry) {
         var condenser = AEBlocks.CONDENSER.stack();
         registry.addWorkstations(CondenserCategory.ID, EntryStacks.of(condenser));
+        for (var tier : appeng.core.definitions.tiers.ExtraTiers.CONDENSERS.values()) {
+            registry.addWorkstations(CondenserCategory.ID, EntryStacks.of(tier.stack()));
+        }
 
         var inscriber = AEBlocks.INSCRIBER.stack();
         registry.addWorkstations(InscriberRecipeCategory.ID, EntryStacks.of(inscriber),

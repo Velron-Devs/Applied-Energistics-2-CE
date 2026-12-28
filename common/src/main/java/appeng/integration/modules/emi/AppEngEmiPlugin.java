@@ -121,6 +121,9 @@ public class AppEngEmiPlugin implements EmiPlugin {
         // Condenser
         registry.addCategory(EmiCondenserRecipe.CATEGORY);
         registry.addWorkstation(EmiCondenserRecipe.CATEGORY, EmiStack.of(AEBlocks.CONDENSER));
+        for (var condenser : appeng.core.definitions.tiers.ExtraTiers.CONDENSERS.values()) {
+            registry.addWorkstation(EmiCondenserRecipe.CATEGORY, EmiStack.of(condenser));
+        }
         registry.addRecipe(new EmiCondenserRecipe(CondenserOutput.MATTER_BALLS));
         registry.addRecipe(new EmiCondenserRecipe(CondenserOutput.SINGULARITY));
 

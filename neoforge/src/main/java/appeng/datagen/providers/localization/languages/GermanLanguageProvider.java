@@ -1050,7 +1050,7 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Aktueller Kanalmodus: %s");
         add("chat.ae2.ChannelModeSet", "Kanalmodus auf %s gesetzt. Aktualisiert %s Raster.");
-        add("chat.ae2.CompassTestSection", "Sektion [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Abschnitt [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "Befehl kann nur im Kreativmodus verwendet werden.");
         add("chat.ae2.TestWorldNotInSuperflat", "Eine Testwelt kann nur in einer Flachlandwelt aufgebaut werden!");
         add("chat.ae2.TestWorldSetupComplete", "Test-Welt-Setup abgeschlossen in %s");

@@ -70,6 +70,8 @@ import appeng.api.util.AECableType;
 import appeng.api.util.AEColor;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.tiers.ExtraTiers;
+import appeng.items.tiers.TieredProviderPartItem;
 import appeng.items.tools.MemoryCardItem;
 import appeng.util.IDebugExportable;
 import appeng.util.InteractionUtil;
@@ -330,7 +332,7 @@ public abstract class AEBasePart
 
         if (mode == SettingsFrom.MEMORY_CARD) {
             MemoryCardItem.exportGenericSettings(this, builder);
-            builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE, MemoryCardItem.getSettingsSourceName(getPartItem()));
+            builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE, getMemoryCardSourceName());
         }
     }
 
@@ -344,11 +346,7 @@ public abstract class AEBasePart
         return true;
     }
 
-    private boolean useMemoryCard(ItemStack memCardIS, Player player) {
-        if (!this.useStandardMemoryCard() || !(memCardIS.getItem() instanceof IMemoryCard memoryCard)) {
-            return false;
-        }
-
+    private Component getMemoryCardSourceName() {
         // Sky stone variants share the settings of their base variant
         Item partItem = appeng.core.definitions.SkyStoneVariants.getBase(getPartItem());
 
@@ -361,9 +359,19 @@ public abstract class AEBasePart
             partItem = AEBlocks.INTERFACE.asItem();
         } else if (AEParts.PATTERN_PROVIDER.asItem() == partItem) {
             partItem = AEBlocks.PATTERN_PROVIDER.asItem();
+        } else if (partItem instanceof TieredProviderPartItem tiered) {
+            partItem = ExtraTiers.PROVIDERS.get(tiered.tier()).asItem();
         }
 
-        var name = MemoryCardItem.getSettingsSourceName(partItem);
+        return MemoryCardItem.getSettingsSourceName(partItem);
+    }
+
+    private boolean useMemoryCard(ItemStack memCardIS, Player player) {
+        if (!this.useStandardMemoryCard() || !(memCardIS.getItem() instanceof IMemoryCard memoryCard)) {
+            return false;
+        }
+
+        var name = getMemoryCardSourceName();
 
         if (InteractionUtil.isInAlternateUseMode(player)) {
             var settings = exportSettings(SettingsFrom.MEMORY_CARD);

@@ -194,6 +194,10 @@ public final class AE2LanguageOrder {
                 "item.ae2.cable_interface",
                 "item.ae2.cable_mega_interface",
                 "item.ae2.cable_mega_pattern_provider",
+                "item.ae2.cable_dense_pattern_provider",
+                "item.ae2.cable_hyperdense_pattern_provider",
+                "item.ae2.cable_quantum_pattern_provider",
+                "item.ae2.cable_interstellar_pattern_provider",
                 "item.ae2.cable_pattern_provider");
         ORDER.group(
                 "item.ae2.import_bus",
@@ -241,6 +245,10 @@ public final class AE2LanguageOrder {
                 "block.ae2.pattern_provider",
                 "block.ae2.mega_interface",
                 "block.ae2.mega_pattern_provider",
+                "block.ae2.dense_pattern_provider",
+                "block.ae2.hyperdense_pattern_provider",
+                "block.ae2.quantum_pattern_provider",
+                "block.ae2.interstellar_pattern_provider",
                 "block.ae2.io_port",
                 "block.ae2.wireless_access_point");
         ORDER.group(
@@ -292,6 +300,10 @@ public final class AE2LanguageOrder {
                 "block.ae2.advanced_inscriber",
                 "block.ae2.mega_advanced_inscriber",
                 "block.ae2.mega_molecular_assembler",
+                "block.ae2.dense_molecular_assembler",
+                "block.ae2.hyperdense_molecular_assembler",
+                "block.ae2.quantum_molecular_assembler",
+                "block.ae2.interstellar_molecular_assembler",
                 "block.ae2.crystal_growth_chamber",
                 "block.ae2.mega_crystal_growth_chamber",
                 "block.ae2.charger",
@@ -299,6 +311,14 @@ public final class AE2LanguageOrder {
                 "block.ae2.molecular_assembler",
                 "block.ae2.growth_accelerator",
                 "block.ae2.condenser",
+                "block.ae2.condenser_mk1",
+                "block.ae2.condenser_mk2",
+                "block.ae2.condenser_mk3",
+                "block.ae2.condenser_mk4",
+                "block.ae2.condenser_mk5",
+                "block.ae2.condenser_mk6",
+                "block.ae2.condenser_mk7",
+                "block.ae2.condenser_mk8",
                 "block.ae2.cell_workbench");
 
         ORDER.section("storage", "Storage components and cells");
@@ -433,6 +453,7 @@ public final class AE2LanguageOrder {
         ORDER.section("patterns", "Patterns");
         ORDER.group(
                 "item.ae2.blank_pattern",
+                "item.ae2.pattern_package",
                 "item.ae2.crafting_pattern",
                 "item.ae2.processing_pattern",
                 "item.ae2.smithing_table_pattern",
@@ -1167,6 +1188,26 @@ public final class AE2LanguageOrder {
                 "gui.tooltips.ae2.FluidSubstitutionsDescDisabled");
         ORDER.group(
                 "gui.ae2.ReturnInventory");
+        ORDER.group(
+                "gui.ae2.tiers.DenseAssembler",
+                "gui.ae2.tiers.HyperdenseAssembler",
+                "gui.ae2.tiers.QuantumAssembler",
+                "gui.ae2.tiers.InterstellarAssembler",
+                "gui.ae2.tiers.Job",
+                "gui.ae2.tiers.Busy",
+                "gui.ae2.tiers.PreviousJob",
+                "gui.ae2.tiers.NextJob",
+                "gui.ae2.tiers.NextBusyJob",
+                "gui.ae2.tiers.Patterns",
+                "gui.ae2.tiers.OpenInterface",
+                "gui.ae2.tiers.OpenPatterns",
+                "gui.ae2.tiers.LockedWhileLow",
+                "gui.ae2.tiers.LockedWhileHigh",
+                "gui.ae2.tiers.LockedUntilPulse",
+                "gui.ae2.tiers.LockedUntilResult",
+                "gui.ae2.tiers.PackageCount",
+                "gui.ae2.tiers.PackageHint",
+                "gui.ae2.tiers.CondenserMultiplier");
         ORDER.group(
                 "gui.ae2.InputTagHint",
                 "gui.ae2.InputTagExact",

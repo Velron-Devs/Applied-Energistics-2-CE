@@ -1049,7 +1049,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Текущий режим канала: %s");
         add("chat.ae2.ChannelModeSet", "Режим канала установлен на %s. Обновлено %s сетей.");
-        add("chat.ae2.CompassTestSection", "Выделение [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Раздел [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "Команду можно использовать только в творческом режиме.");
         add("chat.ae2.TestWorldNotInSuperflat", "Тестовый мир может быть создан только в суперплоском мире!");
         add("chat.ae2.TestWorldSetupComplete", "Настройка тестового мира завершена в %s");

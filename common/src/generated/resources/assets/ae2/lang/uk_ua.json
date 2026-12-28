@@ -926,7 +926,7 @@
   "gui.ae2.PutAQuartzTool": "Покладіть кварцові інструменти чи зброю тут",
 
   "gui.ae2.P2PAttunementEnergy": "Портативне енергетичне сховище (тобто батарейки)",
-  "gui.ae2.P2PAttunementFluid": "Портативне сховище рідин (тобто цистерни, відра)",
+  "gui.ae2.P2PAttunementFluid": "Портативне сховище рідин (баки, відра)",
   "gui.ae2.OCTunnel": "OpenComputers",
   "gui.ae2.PressureTunnel": "Тиск",
 
@@ -1015,7 +1015,7 @@
 
   "chat.ae2.ChannelModeCurrent": "Поточний режим каналу: %s",
   "chat.ae2.ChannelModeSet": "Режим каналу встановлений в: %s. Оновлено %s сіток.",
-  "chat.ae2.CompassTestSection": "Секція [y=%d-%d] %d: %b",
+  "chat.ae2.CompassTestSection": "Секція [y=%s-%s] %s: %s",
   "chat.ae2.TestWorldNotInCreativeMode": "Команда може використовуватися тільки у творчому режимі.",
   "chat.ae2.TestWorldNotInSuperflat": "Тестовий світ може бути встановлений лише як надплаский!",
   "chat.ae2.TestWorldSetupComplete": "Налаштування тестового світу завершиться через %s",

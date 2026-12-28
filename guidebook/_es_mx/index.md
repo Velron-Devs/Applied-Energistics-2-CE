@@ -33,6 +33,8 @@ transportar objetos por tu base.
 * Almacenamiento: [discos sin tipos y discos grandes](items-blocks-machines/typeless_and_large_cells.md),
   [piezas de niveles grandes](items-blocks-machines/large_tiers.md), [discos de recursos](items-blocks-machines/resource_cells.md) y el
   [reponedor ME](items-blocks-machines/replenisher.md)
+* Fabricación automática: [proveedores de patrones](items-blocks-machines/tiered_pattern_providers.md), [ensambladores moleculares](items-blocks-machines/tiered_molecular_assemblers.md) y
+  [condensadores de materia](items-blocks-machines/tiered_condensers.md) por niveles
 * Terminales: [terminales de discos y filtros](items-blocks-machines/management_terminals.md),
   [extras de terminales y crafteo](items-blocks-machines/terminal_extras.md) y
   [favoritos y etiquetas de crafteo](items-blocks-machines/favorites_and_craft_tags.md)

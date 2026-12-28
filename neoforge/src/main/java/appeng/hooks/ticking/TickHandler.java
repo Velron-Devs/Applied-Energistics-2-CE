@@ -55,6 +55,7 @@ import appeng.blockentity.AEBaseBlockEntity;
 import appeng.core.AEConfig;
 import appeng.core.AELog;
 import appeng.crafting.CraftingCalculation;
+import appeng.helpers.tiers.ProviderPatternLogic;
 import appeng.me.Grid;
 import appeng.me.GridNode;
 import appeng.util.ILevelRunnable;
@@ -184,6 +185,7 @@ public class TickHandler {
         Platform.assertServerThread();
         this.blockEntities.clear();
         this.grids.clear();
+        ProviderPatternLogic.discardPending();
     }
 
     /**
@@ -294,6 +296,8 @@ public class TickHandler {
     }
 
     private void onServerTickEnd(ServerTickEvent.Post event) {
+        ProviderPatternLogic.flush();
+
         // tick networks
         for (var g : this.grids.getNetworks()) {
             try {

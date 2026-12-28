@@ -1015,7 +1015,7 @@
 
   "chat.ae2.ChannelModeCurrent": "Mode de canal actuel : %s",
   "chat.ae2.ChannelModeSet": "Mode de canal réglé sur %s. %s Grilles mises à jour.",
-  "chat.ae2.CompassTestSection": "Section [y=%d-%d] %d : %b",
+  "chat.ae2.CompassTestSection": "Section [y=%s-%s] %s : %s",
   "chat.ae2.TestWorldNotInCreativeMode": "La commande ne peut être utilisée qu'en mode créatif.",
   "chat.ae2.TestWorldNotInSuperflat": "Un monde de test ne peut être mis en place que dans un monde plat !",
   "chat.ae2.TestWorldSetupComplete": "Configuration du monde de test terminée en %s",

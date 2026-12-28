@@ -199,6 +199,7 @@ public final class TestPlots {
                 SubnetPlots.class,
                 TestPlots.class,
                 TieredCableTestPlots.class,
+                TierTestPlots.class,
                 VanillaInteractionTestPlots.class);
     }
 

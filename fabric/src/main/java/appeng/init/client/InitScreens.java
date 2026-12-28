@@ -79,6 +79,9 @@ import appeng.client.gui.me.wireless.WirelessFilterScreen;
 import appeng.client.gui.me.wireless.WirelessTrashScreen;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.StyleManager;
+import appeng.client.gui.tiers.ProviderInterfaceScreen;
+import appeng.client.gui.tiers.ProviderScreen;
+import appeng.client.gui.tiers.TieredAssemblerScreen;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.implementations.CellDockMenu;
 import appeng.menu.implementations.CellWorkbenchMenu;
@@ -129,6 +132,9 @@ import appeng.menu.me.wireless.WirelessFilterTermMenu;
 import appeng.menu.me.wireless.WirelessPatternAccessTermMenu;
 import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
 import appeng.menu.me.wireless.WirelessTrashMenu;
+import appeng.menu.tiers.ProviderInterfaceMenu;
+import appeng.menu.tiers.ProviderMenu;
+import appeng.menu.tiers.TieredAssemblerMenu;
 
 /**
  * The server sends the client a menu identifier, which the client then maps onto a screen using {@link MenuScreens}.
@@ -196,6 +202,9 @@ public final class InitScreens {
         register(event, PatternProviderMenu.MEGA_TYPE, PatternProviderScreen<PatternProviderMenu>::new, "/screens/mega_pattern_provider.json");
         register(event, MolecularAssemblerMenu.TYPE, MolecularAssemblerScreen::new, "/screens/molecular_assembler.json");
         register(event, MegaMolecularAssemblerMenu.TYPE, MegaMolecularAssemblerScreen::new, "/screens/mega_molecular_assembler.json");
+        register(event, TieredAssemblerMenu.TYPE, TieredAssemblerScreen::new, "/screens/tiered_molecular_assembler.json");
+        register(event, ProviderMenu.TYPE, ProviderScreen::new, "/screens/tiered_pattern_provider.json");
+        register(event, ProviderInterfaceMenu.TYPE, ProviderInterfaceScreen::new, "/screens/tiered_provider_interface.json");
         register(event, CraftAmountMenu.TYPE, CraftAmountScreen::new, "/screens/craft_amount.json");
         register(event, CraftConfirmMenu.TYPE, CraftConfirmScreen::new, "/screens/craft_confirm.json");
         register(event, CraftingStatusMenu.TYPE, CraftingStatusScreen::new, "/screens/crafting_status.json");

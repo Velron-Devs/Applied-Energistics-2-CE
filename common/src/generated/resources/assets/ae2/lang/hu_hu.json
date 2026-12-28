@@ -522,6 +522,7 @@
   "gui.tooltips.ae2.Amount": "Mennyiség: %d",
 
   "gui.ae2.SelectAmount": "Válassz mennyiséget",
+  "gui.ae2.InvalidNumber": "Kérlek adj meg egy számot vagy matematikai kifejezést, pl.: 3*4",
   "gui.ae2.NumberNonInteger": "Egész számnak kell lennie",
   "gui.ae2.NumberLessThanMinValue": "Kérlek adj meg egy számot ami nagyobb vagy egyenlő mint %s",
   "gui.ae2.NumberGreaterThanMaxValue": "Kérlek adj meg egy számot ami kisebb vagy egyenlő mint %s",
@@ -625,7 +626,7 @@
   "gui.ae2.CopyModeDesc": "Befolyásolja hogy a beállítás ablakon lévő tárgyak megjelennek-e a terminálban.",
 
   "gui.tooltips.ae2.BlockPlacement": "Blokk lehelyezés",
-  "gui.tooltips.ae2.BlockPlacementYes": "A blokkok blokk ként lesznek lehelyezve.",
+  "gui.tooltips.ae2.BlockPlacementYes": "A blokkok blokk-ként lesznek lehelyezve.",
   "gui.tooltips.ae2.BlockPlacementNo": "A blokkok tárgyként lesznek eldobva.",
 
   "gui.tooltips.ae2.SchedulingMode": "Ütemező mód",
@@ -667,6 +668,7 @@
   "gui.tooltips.ae2.InscriberSidenessCombined": "Automatizálás bármelyik oldalról hozzáférhet. Bemeneti rekeszekből nem lehet kivonni.",
   "gui.tooltips.ae2.AutoExport": "Autó-exportálás",
   "gui.tooltips.ae2.AutoExportOn": "Készített tárgyak autó-exportálva lesznek bármely kimeneti oldalon keresztül.",
+  "gui.tooltips.ae2.AutoExportOff": "Készített tárgyak nem lesznek autó-exportálva.",
   "gui.tooltips.ae2.InscriberBufferSize": "Bemeneti rekesz tárolási mennyiség",
   "gui.tooltips.ae2.InscriberBufferHigh": "64-ig halmoz",
   "gui.tooltips.ae2.InscriberBufferLow": "4-ig halmoz",
@@ -764,8 +766,8 @@
 
   "gui.ae2.CalculatingWait": "Számítás folyamatban...",
   "gui.ae2.BytesUsed": "%s használt bájtok",
-  "gui.ae2.ConfirmCraftCpuStatus": "Bájt: %s : Segéd CPU: %s",
-  "gui.ae2.ConfirmCraftNoCpu": "Bájt: N/A : Segéd CPU: N/A",
+  "gui.ae2.ConfirmCraftCpuStatus": "Tárhely: %s : Segéd CPU: %s",
+  "gui.ae2.ConfirmCraftNoCpu": "Tárhely: N/A : Segéd CPU: N/A",
 
   "gui.ae2.FromStorage": "Elérhető: %s",
   "gui.ae2.Missing": "Hiányzik: %s",
@@ -814,7 +816,7 @@
   "gui.ae2.PatternTooltipFluidSubstitutions": "Közvetlenül használ folyadékokat",
 
   "gui.tooltips.ae2.Encode": "Minta kódolása",
-  "gui.tooltips.ae2.EncodeDescription": "A betáplált minta jelenlegi Kódolt Mintára, vagy elérhető Üres Mintára írása.",
+  "gui.tooltips.ae2.EncodeDescription": "A betáplált minta jelenlegi Kódolt mintára, vagy Üres mintára írása.",
   "gui.tooltips.ae2.CycleProcessingOutput": "Kimenetek felváltása",
   "gui.tooltips.ae2.CycleProcessingOutputTooltip": "Az elsődleges kimenet megváltoztatása ebben a mintában",
 
@@ -904,10 +906,14 @@
   "gui.ae2.PutAFluixBlock": "Helyezz egy Fluix blokkot ide",
   "gui.ae2.PutAQuartzTool": "Helyezz egy Kvarc fegyvert vagy eszközt ide",
 
+  "gui.ae2.P2PAttunementEnergy": "Hordozható energia tároló (pl. akkumulátorok)",
+  "gui.ae2.P2PAttunementFluid": "Hordozható folyadék tároló (pl. tartályok, vödrök)",
   "gui.ae2.PressureTunnel": "Nyomás",
 
-  "gui.ae2.InWorldCrafting": "AE2 Világbeli Barkácsolás",
-  "gui.ae2.inWorldSingularity": "A készítéséhez dobj egy Szingularitást és egy Bevégzőgyöngy Port a földre és robbantsd fel őket.",
+  "gui.ae2.InWorldCrafting": "AE2 világbeli barkácsolás",
+  "gui.ae2.CertusQuartzObtain": "Certus kvarc a különböző Kristályosodó kvarc rügyekből nő, amelyeket meteoritokban találhatsz, vagy készíthetsz sima Certus kvarc blokkokból.",
+  "gui.ae2.inWorldCraftingPresses": "Nyomtatólemezek a rejtélyes kocka eltörésével szerezhetők be. A rejtélyes kockák a világ különböző pontjain található meteoritok közepén találhatók. A meteoritokat meteorit iránytűvel lehet megtalálni.",
+  "gui.ae2.inWorldSingularity": "A készítéséhez dobj egy Szingularitást és egy Enderport a földre és robbantsd fel őket.",
   "gui.ae2.TransformTypeExplode": "Robbantás",
   "gui.ae2.TransformTypeThrowInFluid": "%s-ba dobás",
 
@@ -923,6 +929,7 @@
   "chat.ae2.InvalidMachine": "Nem sikerült visszaállítani a konfigurációt egy nem kompatibilis eszközre.",
   "chat.ae2.InvalidMachinePartiallyRestored": "Részlegesen betöltött konfiguráció: %s.",
   "chat.ae2.MissingUpgrades": "Nincs elég %s a fejlesztések visszaállításához (hiányzik %s).",
+  "chat.ae2.MissingBlankPatterns": "Nincs elég üres minta a minták visszaállításához (hiányzik %s).",
   "gui.ae2.RestoredGenericSettingConfigInv": "tároló beállítások",
   "gui.ae2.RestoredGenericSettingPriority": "prioritás",
   "gui.ae2.RestoredGenericSettingSettings": "beállítások",
@@ -943,7 +950,7 @@
   "chat.ae2.MaxUpgradesOfTypeInstalled": "Nem lehet további fejlesztési kártyákat telepíteni ebből a típusból.",
   "chat.ae2.UnsupportedUpgrade": "Ez a fejlesztés nem támogatott ebben a gépen.",
   "chat.ae2.OnlyEmptyCellsCanBeDisassembled": "Csak üres tárolócellákat lehet szétszerelni.",
-  "chat.ae2.ChestCannotReadStorageCell": "Az ME Láda nem tudja olvasni a tároló cellát.",
+  "chat.ae2.ChestCannotReadStorageCell": "Az ME láda nem tudja olvasni a tárolócellát.",
   "chat.ae2.CraftingCpuBusy": "Ez a barkácsoló CPU elfoglalt!",
   "chat.ae2.AmmoDepleted": "A lőszer kiürült.",
   "chat.ae2.isNowLocked": "Monitor zárolva.",
@@ -1118,6 +1125,7 @@
   "achievement.ae2.Compass.desc": "Készíts egy Meteor iránytűt",
   "achievement.ae2.Presses": "Ismeretlen Technológia",
   "achievement.ae2.Presses.desc": "Találj egy Processzor lenyomatot",
+  "achievement.ae2.Charger": "Itt az ideje tölteni!",
   "achievement.ae2.Charger.desc": "Készíts egy Töltőt",
   "achievement.ae2.ChargedQuartz": "Megrázó",
   "achievement.ae2.ChargedQuartz.desc": "Találj Töltött kvarcot",

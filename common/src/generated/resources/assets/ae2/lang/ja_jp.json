@@ -925,13 +925,13 @@
   "gui.ae2.PutAFluixBlock": "ここにフルーシュブロックを設置する",
   "gui.ae2.PutAQuartzTool": "ここにクォーツの武器または道具を設置する",
 
-  "gui.ae2.P2PAttunementEnergy": "ポータブルエネルギーストレージ(＝バッテリー)",
-  "gui.ae2.P2PAttunementFluid": "ポータブル流体ストレージ(＝タンク、バケツ)",
+  "gui.ae2.P2PAttunementEnergy": "ポータブルエネルギーストレージ(バッテリーなど)",
+  "gui.ae2.P2PAttunementFluid": "ポータブル流体ストレージ(タンク、バケツなど)",
   "gui.ae2.OCTunnel": "OpenComputers",
   "gui.ae2.PressureTunnel": "圧力",
 
   "gui.ae2.InWorldCrafting": "AE2のワールド内のクラフト",
-  "gui.ae2.CertusQuartzObtain": "ケルタスクォーツは、隕石から見つかる様々なケルタスクォーツブロック、または通常のケルタスクォーツブロックからクラフトされる芽生えたケルタスクォーツブロックによって成長します。",
+  "gui.ae2.CertusQuartzObtain": "ケルタスクォーツは、隕石から採取する、またはクラフトすることで入手できる芽生えたケルタスクォーツブロックに生えます。",
   "gui.ae2.inWorldCraftingPresses": "クラフトの金型は神秘的なキューブを破壊することで入手できます。ワールドの至る所にある隕石の中心に神秘的なキューブがあります。それらは隕石コンパスを使用して見つけることができます。",
   "gui.ae2.inWorldSingularity": "作成するにはシンギュラリティ1つとエンダーダスト1つを置いて、爆発に巻き込ませてください。",
   "gui.ae2.TransformTypeExplode": "爆発",
@@ -1015,7 +1015,7 @@
 
   "chat.ae2.ChannelModeCurrent": "現在のチャンネルモード: %s",
   "chat.ae2.ChannelModeSet": "チャンネルモードが%sに設定されました。%s個のグリッドが更新されました。",
-  "chat.ae2.CompassTestSection": "セクション [y=%d-%d] %d: %b",
+  "chat.ae2.CompassTestSection": "セクション [y=%s-%s] %s: %s",
   "chat.ae2.TestWorldNotInCreativeMode": "コマンドはクリエイティブモードでのみ使用できます。",
   "chat.ae2.TestWorldNotInSuperflat": "テストワールドはスーパーフラットワールドでのみ設定できます。",
   "chat.ae2.TestWorldSetupComplete": "テストワールドのセットアップが %sで完了しました",

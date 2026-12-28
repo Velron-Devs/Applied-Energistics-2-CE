@@ -1058,7 +1058,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Mode de canal actuel : %s");
         add("chat.ae2.ChannelModeSet", "Mode de canal réglé sur %s. %s Grilles mises à jour.");
-        add("chat.ae2.CompassTestSection", "Section [y=%d-%d] %d : %b");
+        add("chat.ae2.CompassTestSection", "Section [y=%s-%s] %s : %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "La commande ne peut être utilisée qu'en mode créatif.");
         add("chat.ae2.TestWorldNotInSuperflat", "Un monde de test ne peut être mis en place que dans un monde plat !");
         add("chat.ae2.TestWorldSetupComplete", "Configuration du monde de test terminée en %s");

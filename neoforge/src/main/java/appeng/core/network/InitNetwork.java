@@ -47,6 +47,7 @@ import appeng.core.network.serverbound.SwapSlotsPacket;
 import appeng.core.network.serverbound.SwitchGuisPacket;
 import appeng.core.network.serverbound.UpdateHoldingCtrlPacket;
 import appeng.core.network.serverbound.WirelessTerminalActionPacket;
+import appeng.core.network.tiers.PatternMirrorPayload;
 
 public class InitNetwork {
     public static void init(RegisterPayloadHandlersEvent event) {
@@ -61,6 +62,7 @@ public class InitNetwork {
         clientbound(registrar, CraftingJobStatusPacket.TYPE, CraftingJobStatusPacket.STREAM_CODEC);
         clientbound(registrar, CraftingStatusPacket.TYPE, CraftingStatusPacket.STREAM_CODEC);
         clientbound(registrar, DriveTerminalPacket.TYPE, DriveTerminalPacket.STREAM_CODEC);
+        clientbound(registrar, PatternMirrorPayload.TYPE, PatternMirrorPayload.STREAM_CODEC);
         clientbound(registrar, FilterTerminalPacket.TYPE, FilterTerminalPacket.STREAM_CODEC);
         clientbound(registrar, GuiDataSyncPacket.TYPE, GuiDataSyncPacket.STREAM_CODEC);
         clientbound(registrar, ItemTransitionEffectPacket.TYPE, ItemTransitionEffectPacket.STREAM_CODEC);

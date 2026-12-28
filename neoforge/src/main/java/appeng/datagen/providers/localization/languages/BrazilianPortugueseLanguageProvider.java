@@ -1050,7 +1050,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
 
         add("chat.ae2.ChannelModeCurrent", "Modo de canais atual: %s");
         add("chat.ae2.ChannelModeSet", "Modo de canais definido para %s. %s ligações foram atualizadas.");
-        add("chat.ae2.CompassTestSection", "Seção [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Seção [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "O comando só pode ser usado no modo criativo.");
         add("chat.ae2.TestWorldNotInSuperflat", "Um mundo de testes só pode ser montado num mundo Superplano!");
         add("chat.ae2.TestWorldSetupComplete", "Configuração do mundo de teste concluída em %s");

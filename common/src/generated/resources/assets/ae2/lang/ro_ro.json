@@ -1001,7 +1001,7 @@
 
   "chat.ae2.ChannelModeCurrent": "Mod canal curent: %s",
   "chat.ae2.ChannelModeSet": "Mod canal setat la %s. Actualizat %s grids.",
-  "chat.ae2.CompassTestSection": "Secțiunea [y=%d-%d] %d: %b",
+  "chat.ae2.CompassTestSection": "Secțiunea [y=%s-%s] %s: %s",
   "chat.ae2.TestWorldNotInCreativeMode": "Comanda poate fi folosită doar în modul creativ.",
   "chat.ae2.TestWorldNotInSuperflat": "O lume de testare poate fi configurată doar într-o lume Superplană!",
   "chat.ae2.TestWorldSetupComplete": "Testul lumii a fost finalizat în %s",

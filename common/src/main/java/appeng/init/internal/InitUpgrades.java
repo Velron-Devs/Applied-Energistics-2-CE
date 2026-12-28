@@ -208,6 +208,7 @@ public final class InitUpgrades {
         // Molecular Assembler
         Upgrades.add(AEItems.SPEED_CARD, AEBlocks.MOLECULAR_ASSEMBLER, 5);
         Upgrades.add(AEItems.SPEED_CARD, AEBlocks.MEGA_MOLECULAR_ASSEMBLER, 5);
+        appeng.core.definitions.tiers.ExtraTiers.initUpgrades();
         Upgrades.add(AEItems.COMPRESSION_CARD, AEItems.BULK_ITEM_CELL, 1);
 
         // Inscriber

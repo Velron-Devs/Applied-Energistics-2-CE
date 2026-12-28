@@ -639,7 +639,7 @@ public class HungarianLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.CopyModeDesc", "Befolyásolja hogy a beállítás ablakon lévő tárgyak megjelennek-e a terminálban.");
 
         add("gui.tooltips.ae2.BlockPlacement", "Blokk lehelyezés");
-        add("gui.tooltips.ae2.BlockPlacementYes", "A blokkok blokk ként lesznek lehelyezve.");
+        add("gui.tooltips.ae2.BlockPlacementYes", "A blokkok blokk-ként lesznek lehelyezve.");
         add("gui.tooltips.ae2.BlockPlacementNo", "A blokkok tárgyként lesznek eldobva.");
 
         add("gui.tooltips.ae2.SchedulingMode", "Ütemező mód");
@@ -784,8 +784,8 @@ public class HungarianLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.CalculatingWait", "Számítás folyamatban...");
         add("gui.ae2.BytesUsed", "%s használt bájtok");
-        add("gui.ae2.ConfirmCraftCpuStatus", "Bájt: %s : Segéd CPU: %s");
-        add("gui.ae2.ConfirmCraftNoCpu", "Bájt: N/A : Segéd CPU: N/A");
+        add("gui.ae2.ConfirmCraftCpuStatus", "Tárhely: %s : Segéd CPU: %s");
+        add("gui.ae2.ConfirmCraftNoCpu", "Tárhely: N/A : Segéd CPU: N/A");
 
         add("gui.ae2.FromStorage", "Elérhető: %s");
         add("gui.ae2.Missing", "Hiányzik: %s");
@@ -835,7 +835,7 @@ public class HungarianLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.tooltips.ae2.Encode", "Minta kódolása");
         add("gui.tooltips.ae2.EncodeDescription",
-                "A betáplált minta jelenlegi Kódolt Mintára, vagy elérhető Üres Mintára írása.");
+                "A betáplált minta jelenlegi Kódolt mintára, vagy Üres mintára írása.");
         add("gui.tooltips.ae2.CycleProcessingOutput", "Kimenetek felváltása");
         add("gui.tooltips.ae2.CycleProcessingOutputTooltip", "Az elsődleges kimenet megváltoztatása ebben a mintában");
 
@@ -930,9 +930,9 @@ public class HungarianLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.PressureTunnel", "Nyomás");
 
-        add("gui.ae2.InWorldCrafting", "AE2 Világbeli Barkácsolás");
+        add("gui.ae2.InWorldCrafting", "AE2 világbeli barkácsolás");
         add("gui.ae2.inWorldSingularity",
-                "A készítéséhez dobj egy Szingularitást és egy Bevégzőgyöngy Port a földre és robbantsd fel őket.");
+                "A készítéséhez dobj egy Szingularitást és egy Enderport a földre és robbantsd fel őket.");
         add("gui.ae2.TransformTypeExplode", "Robbantás");
         add("gui.ae2.TransformTypeThrowInFluid", "%s-ba dobás");
 
@@ -969,7 +969,7 @@ public class HungarianLanguageProvider extends OrderedLanguageProvider {
                 "Nem lehet további fejlesztési kártyákat telepíteni ebből a típusból.");
         add("chat.ae2.UnsupportedUpgrade", "Ez a fejlesztés nem támogatott ebben a gépen.");
         add("chat.ae2.OnlyEmptyCellsCanBeDisassembled", "Csak üres tárolócellákat lehet szétszerelni.");
-        add("chat.ae2.ChestCannotReadStorageCell", "Az ME Láda nem tudja olvasni a tároló cellát.");
+        add("chat.ae2.ChestCannotReadStorageCell", "Az ME láda nem tudja olvasni a tárolócellát.");
         add("chat.ae2.CraftingCpuBusy", "Ez a barkácsoló CPU elfoglalt!");
         add("chat.ae2.AmmoDepleted", "A lőszer kiürült.");
         add("chat.ae2.isNowLocked", "Monitor zárolva.");
@@ -1224,5 +1224,15 @@ public class HungarianLanguageProvider extends OrderedLanguageProvider {
 
         add("stat.ae2.items_inserted", "Tárgyak hozzáadva ME tárolókhoz");
         add("stat.ae2.items_extracted", "Tárgyak eltávolítva ME tárolókból");
+        add("achievement.ae2.Charger", "Itt az ideje tölteni!");
+        add("chat.ae2.MissingBlankPatterns", "Nincs elég üres minta a minták visszaállításához (hiányzik %s).");
+        add("gui.ae2.CertusQuartzObtain",
+                "Certus kvarc a különböző Kristályosodó kvarc rügyekből nő, amelyeket meteoritokban találhatsz, vagy készíthetsz sima Certus kvarc blokkokból.");
+        add("gui.ae2.InvalidNumber", "Kérlek adj meg egy számot vagy matematikai kifejezést, pl.: 3*4");
+        add("gui.ae2.P2PAttunementEnergy", "Hordozható energia tároló (pl. akkumulátorok)");
+        add("gui.ae2.P2PAttunementFluid", "Hordozható folyadék tároló (pl. tartályok, vödrök)");
+        add("gui.ae2.inWorldCraftingPresses",
+                "Nyomtatólemezek a rejtélyes kocka eltörésével szerezhetők be. A rejtélyes kockák a világ különböző pontjain található meteoritok közepén találhatók. A meteoritokat meteorit iránytűvel lehet megtalálni.");
+        add("gui.tooltips.ae2.AutoExportOff", "Készített tárgyak nem lesznek autó-exportálva.");
     }
 }

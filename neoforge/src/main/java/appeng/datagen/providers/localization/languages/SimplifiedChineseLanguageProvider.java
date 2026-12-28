@@ -946,7 +946,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.InWorldCrafting", "AE2实体合成");
         add("gui.ae2.CertusQuartzObtain", "赛特斯石英由各种石英母岩培育而来，石英母岩可从陨石中找来，或由普通赛特斯石英块合成而来。");
-        add("gui.ae2.inWorldCraftingPresses", "每颗陨石的中心都有着一个神秘方块，破坏之可以得到压印模板。陨石散落在世界各地，可以通过罗盘寻找。");
+        add("gui.ae2.inWorldCraftingPresses", "破坏神秘方块可以获得压印模板。神秘方块藏匿在陨石的中心位置，陨石则散落在世界各地。你可以通过陨石罗盘来寻找它们。");
         add("gui.ae2.inWorldSingularity", "将1个奇点和1个末影珍珠粉扔在地上并引爆");
         add("gui.ae2.TransformTypeExplode", "爆炸");
         add("gui.ae2.TransformTypeThrowInFluid", "扔进 %s");
@@ -1029,7 +1029,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "当前频道模式：%s");
         add("chat.ae2.ChannelModeSet", "频道模式已设置为 %s。更新了 %s 格。");
-        add("chat.ae2.CompassTestSection", "选区 [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "部分 [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "此指令仅能在创造模式下使用。");
         add("chat.ae2.TestWorldNotInSuperflat", "测试世界仅能在超平坦世界下启用！");
         add("chat.ae2.TestWorldSetupComplete", "测试世界创建完成，用时：%s");

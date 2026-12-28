@@ -23,10 +23,12 @@ import appeng.blockentity.misc.GrowthAcceleratorBlockEntity;
 import appeng.blockentity.misc.InscriberBlockEntity;
 import appeng.blockentity.powersink.AEBasePoweredBlockEntity;
 import appeng.blockentity.storage.MEChestBlockEntity;
+import appeng.blockentity.tiers.TieredProviderBlockEntity;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
 import appeng.core.definitions.ResourceCells;
+import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.helpers.externalstorage.GenericStackFluidStorage;
 import appeng.helpers.externalstorage.GenericStackItemStorage;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
@@ -39,6 +41,7 @@ import appeng.parts.networking.EnergyAcceptorPart;
 import appeng.parts.p2p.FEP2PTunnelPart;
 import appeng.parts.p2p.FluidP2PTunnelPart;
 import appeng.parts.p2p.ItemP2PTunnelPart;
+import appeng.parts.tiers.TieredProviderPart;
 import appeng.resourcecells.ResourceType;
 import appeng.resourcecells.compat.ArsNouveauCompat;
 import appeng.resourcecells.compat.BotaniaCompat;
@@ -79,6 +82,7 @@ public final class InitCapabilityProviders {
         initCondenser(event);
         initMEChest(event);
         initMisc(event);
+        initTiers(event);
         initPoweredItem(event);
         initCrankable(event);
 
@@ -210,6 +214,24 @@ public final class InitCapabilityProviders {
                 MEChestBlockEntity::getMEStorage);
     }
 
+    private static void initTiers(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(AECapabilities.CRAFTING_MACHINE, ExtraTiers.ASSEMBLER_ENTITY.get(),
+                (be, context) -> be);
+
+        // These are a pattern provider and an interface at once
+        event.registerBlockEntity(AECapabilities.GENERIC_INTERNAL_INV, ExtraTiers.PROVIDER_ENTITY.get(),
+                (be, context) -> ((TieredProviderBlockEntity) be).genericInventory());
+        event.registerBlockEntity(AECapabilities.ME_STORAGE, ExtraTiers.PROVIDER_ENTITY.get(),
+                (be, context) -> ((TieredProviderBlockEntity) be).getInterfaceLogic().getInventory());
+
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ExtraTiers.CONDENSER_ENTITY.get(),
+                (be, context) -> be.getExternalInv().toItemHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ExtraTiers.CONDENSER_ENTITY.get(),
+                (be, context) -> be.getFluidHandler());
+        event.registerBlockEntity(AECapabilities.ME_STORAGE, ExtraTiers.CONDENSER_ENTITY.get(),
+                (be, context) -> be.getMEStorage());
+    }
+
     private static void initMisc(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
                 AECapabilities.CRAFTING_MACHINE,
@@ -315,6 +337,10 @@ public final class InitCapabilityProviders {
                 MegaInterfacePart.class);
         event.register(AECapabilities.ME_STORAGE,
                 (part, context) -> part.getInterfaceLogic().getInventory(), MegaInterfacePart.class);
+        event.register(AECapabilities.GENERIC_INTERNAL_INV, (part, context) -> part.genericInventory(),
+                TieredProviderPart.class);
+        event.register(AECapabilities.ME_STORAGE,
+                (part, context) -> part.getInterfaceLogic().getInventory(), TieredProviderPart.class);
 
         event.register(Capabilities.ItemHandler.BLOCK, (part, context) -> part.getExposedApi(),
                 ItemP2PTunnelPart.class);

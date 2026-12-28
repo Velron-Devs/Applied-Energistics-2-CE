@@ -1015,7 +1015,7 @@
 
   "chat.ae2.ChannelModeCurrent": "Nuvarande kanalläge: %s",
   "chat.ae2.ChannelModeSet": "Kanalläge satt till %s. Uppdaterad %s rutnät.",
-  "chat.ae2.CompassTestSection": "Avsnitt [y=%d-%d] %d: %b",
+  "chat.ae2.CompassTestSection": "Avsnitt [y=%s-%s] %s: %s",
   "chat.ae2.TestWorldNotInCreativeMode": "Kommandot kan endast användas i kreativt läge.",
   "chat.ae2.TestWorldNotInSuperflat": "En testvärld kan bara sättas upp i en superplatt värld!",
   "chat.ae2.TestWorldSetupComplete": "Testvärldskonfigurationen slutförd i %s",

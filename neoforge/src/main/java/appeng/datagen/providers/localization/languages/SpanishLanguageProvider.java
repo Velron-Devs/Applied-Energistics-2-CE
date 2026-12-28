@@ -299,6 +299,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.cable_interface", "Interfaz ME");
         add("item.ae2.cable_mega_interface", "Interfaz MEGA");
         add("item.ae2.cable_mega_pattern_provider", "Proveedor de patrones MEGA");
+        add("item.ae2.cable_dense_pattern_provider", "Panel proveedor de patrones ME denso");
+        add("item.ae2.cable_hyperdense_pattern_provider", "Panel proveedor de patrones ME hiperdenso");
+        add("item.ae2.cable_quantum_pattern_provider", "Panel proveedor de patrones ME cuántico");
+        add("item.ae2.cable_interstellar_pattern_provider", "Panel proveedor de patrones ME interestelar");
         add("item.ae2.cable_pattern_provider", "Proveedor de patrones ME");
 
         add("item.ae2.import_bus", "Bus de importación ME");
@@ -345,6 +349,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.pattern_provider", "Proveedor de patrones ME");
         add("block.ae2.mega_interface", "Interfaz MEGA");
         add("block.ae2.mega_pattern_provider", "Proveedor de patrones MEGA");
+        add("block.ae2.dense_pattern_provider", "Proveedor de patrones ME denso");
+        add("block.ae2.hyperdense_pattern_provider", "Proveedor de patrones ME hiperdenso");
+        add("block.ae2.quantum_pattern_provider", "Proveedor de patrones ME cuántico");
+        add("block.ae2.interstellar_pattern_provider", "Proveedor de patrones ME interestelar");
         add("block.ae2.io_port", "Puerto de E/S ME");
         add("block.ae2.wireless_access_point", "Punto de acceso inalámbrico ME");
 
@@ -395,6 +403,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.advanced_inscriber", "Prensador avanzado");
         add("block.ae2.mega_advanced_inscriber", "Prensador MEGA avanzado");
         add("block.ae2.mega_molecular_assembler", "Ensamblador molecular MEGA");
+        add("block.ae2.dense_molecular_assembler", "Ensamblador molecular denso");
+        add("block.ae2.hyperdense_molecular_assembler", "Ensamblador molecular hiperdenso");
+        add("block.ae2.quantum_molecular_assembler", "Ensamblador molecular cuántico");
+        add("block.ae2.interstellar_molecular_assembler", "Ensamblador molecular interestelar");
         add("block.ae2.crystal_growth_chamber", "Cámara de crecimiento de cristales");
         add("block.ae2.mega_crystal_growth_chamber", "Cámara de crecimiento de cristales MEGA");
         add("block.ae2.charger", "Cargador");
@@ -402,6 +414,14 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.molecular_assembler", "Ensamblador molecular");
         add("block.ae2.growth_accelerator", "Acelerador de crecimiento");
         add("block.ae2.condenser", "Condensador de materia");
+        add("block.ae2.condenser_mk1", "Condensador de materia Mk1");
+        add("block.ae2.condenser_mk2", "Condensador de materia Mk2");
+        add("block.ae2.condenser_mk3", "Condensador de materia Mk3");
+        add("block.ae2.condenser_mk4", "Condensador de materia Mk4");
+        add("block.ae2.condenser_mk5", "Condensador de materia Mk5");
+        add("block.ae2.condenser_mk6", "Condensador de materia Mk6");
+        add("block.ae2.condenser_mk7", "Condensador de materia Mk7");
+        add("block.ae2.condenser_mk8", "Condensador de materia Mk8");
         add("block.ae2.cell_workbench", "Banco de trabajo de celdas");
 
         // Storage components and cells
@@ -558,6 +578,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 
         // Patterns
         add("item.ae2.blank_pattern", "Patrón en blanco");
+        add("item.ae2.pattern_package", "Paquete de patrones");
         add("item.ae2.crafting_pattern", "Patrón de fabricación");
         add("item.ae2.processing_pattern", "Patrón de procesamiento");
         add("item.ae2.smithing_table_pattern", "Patrón de mesa de herrería");
@@ -1307,6 +1328,25 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.tooltips.ae2.FluidSubstitutionsDescDisabled", "No usar fluidos.");
 
         add("gui.ae2.ReturnInventory", "Inventario de retorno");
+        add("gui.ae2.tiers.DenseAssembler", "Ensamblador denso");
+        add("gui.ae2.tiers.HyperdenseAssembler", "Ensamblador hiperdenso");
+        add("gui.ae2.tiers.QuantumAssembler", "Ensamblador cuántico");
+        add("gui.ae2.tiers.InterstellarAssembler", "Ensamblador interestelar");
+        add("gui.ae2.tiers.Job", "Trabajo %s de %s");
+        add("gui.ae2.tiers.Busy", "En curso: %s de %s");
+        add("gui.ae2.tiers.PreviousJob", "Trabajo anterior (Shift: 10)");
+        add("gui.ae2.tiers.NextJob", "Trabajo siguiente (Shift: 10)");
+        add("gui.ae2.tiers.NextBusyJob", "Siguiente trabajo en curso");
+        add("gui.ae2.tiers.Patterns", "Patrones (%s/%s)");
+        add("gui.ae2.tiers.OpenInterface", "Interfaz");
+        add("gui.ae2.tiers.OpenPatterns", "Patrones");
+        add("gui.ae2.tiers.LockedWhileLow", "Bloqueado: sin señal");
+        add("gui.ae2.tiers.LockedWhileHigh", "Bloqueado: con señal");
+        add("gui.ae2.tiers.LockedUntilPulse", "Bloqueado: espera un pulso");
+        add("gui.ae2.tiers.LockedUntilResult", "Bloqueado: espera el resultado");
+        add("gui.ae2.tiers.PackageCount", "Patrones: %s");
+        add("gui.ae2.tiers.PackageHint", "Clic derecho para sacarlos, o Shift + clic dentro de un proveedor");
+        add("gui.ae2.tiers.CondenserMultiplier", "Cada objeto condensado cuenta como %s");
 
         add("gui.ae2.InputTagHint", "Ctrl + clic: elegir etiqueta");
         add("gui.ae2.InputTagExact", "Solo el objeto exacto");
@@ -1539,7 +1579,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "Modo de canal actual: %s");
         add("chat.ae2.ChannelModeSet", "Modo de canal establecido en %s. Se actualizaron %s redes.");
-        add("chat.ae2.CompassTestSection", "Sección [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "Sección [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "El comando solo se puede usar en modo creativo.");
         add("chat.ae2.TestWorldNotInSuperflat", "¡Un mundo de prueba solo se puede configurar en un mundo superplano!");
         add("chat.ae2.TestWorldSetupComplete", "Configuración del mundo de prueba completada en %s");

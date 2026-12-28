@@ -98,7 +98,7 @@ The files in `common/src/generated/resources/assets/ae2/lang/` are generated: ch
 - **English:** the texts are next to what they name (`AEBlocks`, `AEItems`, `GuiText`...); `LocalizationProvider` collects them.
 - **Order:** `AE2LanguageOrder` sets the sections and groups of every file. A key without a place there is written at the end, with a warning.
 
-The guide's pages are in `guidebook/`, with a folder per language (`_es_es/`).
+The guide's pages are in `guidebook/`, with a folder per language: `_es_es/`, `_es_mx/`, `_ja_jp/` and `_pt_br/`.
 
 When AE2 updates one of its own translations, merging it reports a conflict, since those JSON files no longer exist here: copy the new texts into the class.
 

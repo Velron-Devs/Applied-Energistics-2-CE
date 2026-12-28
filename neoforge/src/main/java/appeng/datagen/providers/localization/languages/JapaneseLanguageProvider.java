@@ -940,14 +940,14 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.PutAFluixBlock", "ここにフルーシュブロックを設置する");
         add("gui.ae2.PutAQuartzTool", "ここにクォーツの武器または道具を設置する");
 
-        add("gui.ae2.P2PAttunementEnergy", "ポータブルエネルギーストレージ(＝バッテリー)");
-        add("gui.ae2.P2PAttunementFluid", "ポータブル流体ストレージ(＝タンク、バケツ)");
+        add("gui.ae2.P2PAttunementEnergy", "ポータブルエネルギーストレージ(バッテリーなど)");
+        add("gui.ae2.P2PAttunementFluid", "ポータブル流体ストレージ(タンク、バケツなど)");
         add("gui.ae2.OCTunnel", "OpenComputers");
         add("gui.ae2.PressureTunnel", "圧力");
 
         add("gui.ae2.InWorldCrafting", "AE2のワールド内のクラフト");
         add("gui.ae2.CertusQuartzObtain",
-                "ケルタスクォーツは、隕石から見つかる様々なケルタスクォーツブロック、または通常のケルタスクォーツブロックからクラフトされる芽生えたケルタスクォーツブロックによって成長します。");
+                "ケルタスクォーツは、隕石から採取する、またはクラフトすることで入手できる芽生えたケルタスクォーツブロックに生えます。");
         add("gui.ae2.inWorldCraftingPresses",
                 "クラフトの金型は神秘的なキューブを破壊することで入手できます。ワールドの至る所にある隕石の中心に神秘的なキューブがあります。それらは隕石コンパスを使用して見つけることができます。");
         add("gui.ae2.inWorldSingularity", "作成するにはシンギュラリティ1つとエンダーダスト1つを置いて、爆発に巻き込ませてください。");
@@ -1032,7 +1032,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
 
         add("chat.ae2.ChannelModeCurrent", "現在のチャンネルモード: %s");
         add("chat.ae2.ChannelModeSet", "チャンネルモードが%sに設定されました。%s個のグリッドが更新されました。");
-        add("chat.ae2.CompassTestSection", "セクション [y=%d-%d] %d: %b");
+        add("chat.ae2.CompassTestSection", "セクション [y=%s-%s] %s: %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "コマンドはクリエイティブモードでのみ使用できます。");
         add("chat.ae2.TestWorldNotInSuperflat", "テストワールドはスーパーフラットワールドでのみ設定できます。");
         add("chat.ae2.TestWorldSetupComplete", "テストワールドのセットアップが %sで完了しました");

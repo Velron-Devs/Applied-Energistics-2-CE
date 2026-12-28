@@ -64,6 +64,7 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
+import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.InitNetwork;
 import appeng.hooks.SkyStoneBreakSpeed;
@@ -139,6 +140,7 @@ public abstract class AppEngBase implements AppEng {
         InitBlockEntityMoveStrategies.init();
 
         AEParts.init();
+        ExtraTiers.init();
         AEBlocks.DR.register(modEventBus);
         AEItems.DR.register(modEventBus);
         AEBlockEntities.DR.register(modEventBus);

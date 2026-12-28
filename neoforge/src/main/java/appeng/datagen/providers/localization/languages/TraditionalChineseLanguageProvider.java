@@ -1012,7 +1012,7 @@ public class TraditionalChineseLanguageProvider extends OrderedLanguageProvider 
 
         add("chat.ae2.ChannelModeCurrent", "目前頻道模式： %s");
         add("chat.ae2.ChannelModeSet", "頻道模式已設置為 %s。已更新 %s 個網路。");
-        add("chat.ae2.CompassTestSection", "區域 [y=%d-%d] %d ： %b");
+        add("chat.ae2.CompassTestSection", "區域 [y=%s-%s] %s ： %s");
         add("chat.ae2.TestWorldNotInCreativeMode", "此命令只可於創造模式下使用。");
         add("chat.ae2.TestWorldNotInSuperflat", "測試世界只能在超平坦世界中建立！");
         add("chat.ae2.TestWorldSetupComplete", "測試世界建立完成，耗時 %s");
@@ -1216,5 +1216,12 @@ public class TraditionalChineseLanguageProvider extends OrderedLanguageProvider 
 
         add("stat.ae2.items_inserted", "物品已被存入ME儲存");
         add("stat.ae2.items_extracted", "物品從ME儲存中取出");
+        add("chat.ae2.MissingBlankPatterns", "空白樣板不足以還原樣板 (缺少 %s)。");
+        add("gui.ae2.CertusQuartzObtain", "賽特斯石英水晶由各種賽特斯石英芽床生成，這些方塊可自隕石中發現，或使用一般的賽特斯石英塊製作而成。");
+        add("gui.ae2.InvalidNumber", "請輸入數字或數學表達式，例如： 3*4");
+        add("gui.ae2.P2PAttunementEnergy", "攜帶式能量儲存 (例如：電池)");
+        add("gui.ae2.P2PAttunementFluid", "攜帶式流體儲存 (例如：儲罐、水桶)");
+        add("gui.ae2.inWorldCraftingPresses", "各種壓印模板是透過破壞神祕方塊獲得的。神祕方塊位於世界各地隕石的中心，可以使用隕石羅盤來定位它們。");
+        add("gui.tooltips.ae2.AutoExportOff", "產出的物品將不會自動輸出。");
     }
 }
