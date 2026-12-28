@@ -1519,6 +1519,14 @@
   "gui.ae2.PatternAccessAddFavorite": "Añadir a favoritos",
   "gui.ae2.PatternAccessRemoveFavorite": "Quitar de favoritos",
 
+  "gui.ae2.StorageWarningTypesTitle": "Avisos de almacenamiento",
+  "gui.ae2.StorageWarningChoose": "Elegir avisos",
+  "gui.ae2.StorageWarningEnabled": "Avisar cuando el almacenamiento esté casi lleno",
+  "gui.ae2.StorageWarningTitle": "El almacenamiento está casi lleno",
+  "gui.ae2.StorageWarningBytes": "- %s: %s%% de espacio libre",
+  "gui.ae2.StorageWarningTypes": "- %s: %s%% de tipos libres",
+  "gui.ae2.StorageWarningIgnore": "Ignorar",
+
   "gui.ae2.FilterTerminalFavorite": "Marcar o quitar favorito",
   "gui.ae2.DriveTerminalBytes": "Bytes: %s / %s",
   "gui.ae2.DriveTerminalTypes": "Tipos: %s / %s",

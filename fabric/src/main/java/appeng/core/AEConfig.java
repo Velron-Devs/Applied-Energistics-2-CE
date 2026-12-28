@@ -19,6 +19,7 @@
 package appeng.core;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -387,6 +388,10 @@ public final class AEConfig {
         return common.notifyFullStorageCells.get();
     }
 
+    public int getStorageWarningThreshold() {
+        return common.storageWarningThreshold.get();
+    }
+
     public boolean isTinyTntBlockDamageEnabled() {
         return common.tinyTntBlockDamage.get();
     }
@@ -510,6 +515,34 @@ public final class AEConfig {
         }
     }
 
+    public boolean isStorageWarnings() {
+        return client.storageWarnings.get();
+    }
+
+    public void setStorageWarnings(boolean enabled) {
+        if (enabled != client.storageWarnings.getAsBoolean()) {
+            client.storageWarnings.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isStorageWarningFor(ResourceLocation keyType) {
+        return !client.storageWarningDisabledTypes.get().contains(keyType.toString());
+    }
+
+    public void setStorageWarningFor(ResourceLocation keyType, boolean enabled) {
+        if (enabled != isStorageWarningFor(keyType)) {
+            var disabled = new ArrayList<String>(client.storageWarningDisabledTypes.get());
+            if (enabled) {
+                disabled.remove(keyType.toString());
+            } else {
+                disabled.add(keyType.toString());
+            }
+            client.storageWarningDisabledTypes.set(disabled);
+            client.spec.save();
+        }
+    }
+
     public double getVibrationChamberBaseEnergyPerFuelTick() {
         return common.vibrationChamberBaseEnergyPerFuelTick.get();
     }
@@ -551,6 +584,8 @@ public final class AEConfig {
         public final BooleanValue clearGridOnClose;
         public final BooleanValue darkMode;
         public final IntValue terminalMargin;
+        public final BooleanValue storageWarnings;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> storageWarningDisabledTypes;
 
         // Search Settings
         public final BooleanValue searchModNameInTooltips;
@@ -607,6 +642,12 @@ public final class AEConfig {
                     "Use the dark theme for AE2 screens");
             this.terminalMargin = define(builder, "terminalMargin", 25,
                     "The vertical margin to apply when sizing terminals. Used to make room for centered item mod search bars");
+            this.storageWarnings = define(builder, "storageWarnings", true,
+                    "Warn when opening a terminal while the storage cells of its network are almost full");
+            this.storageWarningDisabledTypes = builder
+                    .comment("Resource types for which no storage warnings are shown, such as ae2:f for fluids")
+                    .defineListAllowEmpty("storageWarningDisabledTypes", List.of(), () -> "ae2:f",
+                            value -> value instanceof String id && ResourceLocation.tryParse(id) != null);
             builder.pop();
 
             // Search Settings
@@ -649,6 +690,7 @@ public final class AEConfig {
         public final BooleanValue notifyMissingCraftingIngredients;
         public final BooleanValue debugTools;
         public final BooleanValue notifyFullStorageCells;
+        public final IntValue storageWarningThreshold;
         public final IntValue typelessCellTypeLimit;
         public final BooleanValue matterCannonBlockDamage;
         public final BooleanValue tinyTntBlockDamage;
@@ -730,6 +772,8 @@ public final class AEConfig {
             typelessCellTypeLimit = define(builder, "typelessCellTypeLimit", 0);
             notifyFullStorageCells = define(builder, "notifyFullStorageCells", true,
                     "Tell the owner of a drive or ME chest when one of its storage cells becomes full.");
+            storageWarningThreshold = define(builder, "storageWarningThreshold", 10, 0, 100,
+                    "Terminals warn when at most this percentage of the bytes or types of the network's cells is free.");
             matterCannonBlockDamage = define(builder, "matterCannonBlockDamage", true,
                     "Enables the ability of the Matter Cannon to break blocks.");
             tinyTntBlockDamage = define(builder, "tinyTntBlockDamage", true,

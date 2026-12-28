@@ -768,6 +768,14 @@
 
   "gui.ae2.TerminalSettingsDarkMode": "Usar modo escuro",
 
+  "gui.ae2.StorageWarningTypesTitle": "Avisos de armazenamento",
+  "gui.ae2.StorageWarningChoose": "Escolher avisos",
+  "gui.ae2.StorageWarningEnabled": "Avisar quando o armazenamento estiver quase cheio",
+  "gui.ae2.StorageWarningTitle": "O armazenamento está quase cheio",
+  "gui.ae2.StorageWarningBytes": "- %s: %s%% de espaço livre",
+  "gui.ae2.StorageWarningTypes": "- %s: %s%% de tipos livres",
+  "gui.ae2.StorageWarningIgnore": "Ignorar",
+
   "_comment.gui.crafting": "GUI: autocrafting",
   "gui.ae2.AutoCrafting": "Fabricação Automática",
   "gui.ae2.CraftingPlan": "Plano de Fabricação: %s",

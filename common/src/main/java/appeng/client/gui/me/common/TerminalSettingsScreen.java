@@ -6,6 +6,7 @@ import appeng.client.gui.AESubScreen;
 import appeng.client.gui.Icon;
 import appeng.client.gui.widgets.AECheckbox;
 import appeng.client.gui.widgets.TabButton;
+import appeng.core.definitions.AEBlocks;
 import appeng.core.localization.GuiText;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.menu.SlotSemantics;
@@ -30,6 +31,11 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
         super(parent, "/screens/terminals/terminal_settings.json");
 
         addBackButton();
+        widgets.add("storageWarnings", new TabButton(AEBlocks.DRIVE.stack(), GuiText.StorageWarningTypesTitle.text(),
+                btn -> {
+                    returnToParent();
+                    StorageWarningTypesScreen.open(getParent());
+                }));
 
         Component externalSearchMod;
         boolean hasExternalSearch;

@@ -32,6 +32,8 @@ EU. Isso só muda o que é mostrado. Quanto vale um EU é a opção `energyUnit`
 | --- | --- | --- |
 | `typelessCellTypeLimit` | Comum | Dá às [células sem tipo](typeless_and_large_cells.md) um limite de tipos; 0 é sem limite |
 | `notifyFullStorageCells` | Comum | A mensagem quando uma célula está cheia |
+| `storageWarningThreshold` | Comum | A porcentagem livre de armazenamento em que os terminais [avisam](storage_warnings.md) |
+| `storageWarnings` | Cliente | Desativa esses avisos |
 | `notifyMissingCraftingIngredients` | Comum | A mensagem quando faltam ingredientes para um trabalho de uma máquina |
 | `spawnFlawlessOnly` | Comum | Torna infalíveis todas as drusas de certus dos meteoritos |
 | `chatMessageForFinishedCraftingJobs` | Cliente | A mensagem quando um trabalho que você solicitou termina |

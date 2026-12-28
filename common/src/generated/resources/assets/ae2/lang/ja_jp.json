@@ -766,6 +766,14 @@
   "gui.ae2.Unattached": "添付なし",
   "gui.ae2.AdjacentToDifferentMachines": "異なるマシンに隣接しています",
 
+  "gui.ae2.StorageWarningTypesTitle": "ストレージの警告",
+  "gui.ae2.StorageWarningChoose": "警告を選ぶ",
+  "gui.ae2.StorageWarningEnabled": "ストレージの空きが少ないときに警告する",
+  "gui.ae2.StorageWarningTitle": "ストレージの空きが少なくなっています",
+  "gui.ae2.StorageWarningBytes": "- %s: 容量の空き %s%%",
+  "gui.ae2.StorageWarningTypes": "- %s: タイプの空き %s%%",
+  "gui.ae2.StorageWarningIgnore": "無視",
+
   "_comment.gui.crafting": "GUI: autocrafting",
   "gui.ae2.AutoCrafting": "自動クラフト",
   "gui.ae2.CraftingPlan": "クラフト計画 - %s",

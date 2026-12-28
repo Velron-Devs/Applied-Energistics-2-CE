@@ -35,7 +35,7 @@ transportar objetos por tu base.
   [reponedor ME](items-blocks-machines/replenisher.md)
 * Fabricación automática: [proveedores de patrones](items-blocks-machines/tiered_pattern_providers.md), [ensambladores moleculares](items-blocks-machines/tiered_molecular_assemblers.md) y
   [condensadores de materia](items-blocks-machines/tiered_condensers.md) por niveles
-* Terminales: [terminales de discos y filtros](items-blocks-machines/management_terminals.md),
+* Terminales: [avisos de almacenamiento](items-blocks-machines/storage_warnings.md), [terminales de discos y filtros](items-blocks-machines/management_terminals.md),
   [extras de terminales y crafteo](items-blocks-machines/terminal_extras.md) y
   [favoritos y etiquetas de crafteo](items-blocks-machines/favorites_and_craft_tags.md)
 * Inalámbrico: [tarjetas de alcance](items-blocks-machines/range_cards.md),

@@ -37,12 +37,14 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -99,6 +101,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.SkyStoneVariants;
+import appeng.core.localization.GuiText;
 import appeng.crafting.CraftingEvent;
 import appeng.entity.TinyTNTPrimedEntity;
 import appeng.hotkeys.HotkeyActions;
@@ -109,6 +112,7 @@ import appeng.menu.MenuOpener;
 import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.QuartzKnifeMenu;
 import appeng.menu.locator.MenuLocators;
+import appeng.menu.me.common.MEStorageMenu;
 import appeng.parts.reporting.CraftingTerminalPart;
 import appeng.platform.LoaderClientHooks;
 import appeng.platform.LoaderInfo;
@@ -135,6 +139,7 @@ public class Ae2Playtest implements ClientModInitializer {
             "tiered_molecular_assemblers",
             "tiered_condensers",
             "infinity_cell_drives",
+            "storage_warning_network",
             "p2p_items",
             "simple_qnb_link",
             "crafting_terminal_fill_grid_moves_misplaced_items",
@@ -782,6 +787,10 @@ public class Ae2Playtest implements ClientModInitializer {
             openGuiAt(startPos, be -> be instanceof TieredAssemblerBlockEntity, "gui_tiered_assembler");
         }
 
+        if (plot.equals("storage_warning_network")) {
+            storageWarning(startPos);
+        }
+
         if (plot.startsWith("crafting_terminal")) {
             openGuiAt(startPos, be -> be instanceof CableBusBlockEntity cb && hasCraftingTerminal(cb),
                     "gui_crafting_terminal");
@@ -950,6 +959,68 @@ public class Ae2Playtest implements ClientModInitializer {
             host.getFacadeContainer().addFacade(facade);
             host.markForUpdate();
         }
+    }
+
+    /**
+     * The warning in front of the terminal, the terminal behind it and the choice of warnings.
+     */
+    private static void storageWarning(BlockPos origin) {
+        onClient(mc -> {
+            mc.options.languageCode = "es_es";
+            mc.getLanguageManager().setSelected("es_es");
+            return mc.reloadResourcePacks();
+        });
+        waitFor(() -> onClient(mc -> mc.getOverlay() == null));
+        var terminal = onServer(srv -> {
+            var level = srv.overworld();
+            for (var pos : BlockPos.betweenClosed(origin.offset(-2, -2, -2), origin.offset(40, 8, 40))) {
+                if (level.getBlockEntity(pos) instanceof CableBusBlockEntity) {
+                    player(srv).teleportTo(level, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() - 1.6, Set.of(), 0, 0);
+                    return pos.immutable();
+                }
+            }
+            throw new IllegalStateException("No terminal");
+        });
+        waitTicks(20);
+        rightClick(terminal);
+        screenshot("gui_storage_warning");
+        pressButton(GuiText.StorageWarningChoose.text());
+        screenshot("gui_storage_warning_types");
+        closeScreen();
+        rightClick(terminal);
+        pressButton(GuiText.StorageWarningIgnore.text());
+        screenshot("gui_storage_warning_terminal");
+        onClient(mc -> {
+            var screen = (MEStorageScreen<?>) mc.screen;
+            openSettings(screen);
+            // The tutorial would cover the tabs
+            mc.options.tutorialStep = TutorialSteps.NONE;
+            mc.getTutorial().setStep(TutorialSteps.NONE);
+            mc.getToasts().clear();
+            return null;
+        });
+        waitTicks(10);
+        screenshot("gui_storage_warning_settings");
+        pressButton(GuiText.StorageWarningTypesTitle.text());
+        screenshot("gui_storage_warning_types_from_settings");
+        closeScreen();
+    }
+
+    private static <C extends MEStorageMenu> void openSettings(MEStorageScreen<C> screen) {
+        screen.switchToScreen(new TerminalSettingsScreen<>(screen));
+    }
+
+    private static void pressButton(Component message) {
+        onClient(mc -> {
+            for (var child : mc.screen.children()) {
+                if (child instanceof Button button && button.getMessage().equals(message)) {
+                    button.onPress();
+                    return null;
+                }
+            }
+            throw new IllegalStateException("No button " + message.getString());
+        });
+        waitTicks(10);
     }
 
     private static boolean hasCraftingTerminal(CableBusBlockEntity cableBus) {

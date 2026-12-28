@@ -31,7 +31,7 @@ Energisticsは、Modpack内の他のModと連携して自動化できるよう�
 * 自動クラフト: [段階別のパターンプロバイダー](items-blocks-machines/tiered_pattern_providers.md)、[段階別の分子組立機](items-blocks-machines/tiered_molecular_assemblers.md)、
   [段階別のマターコンデンサー](items-blocks-machines/tiered_condensers.md)
 * ターミナル:
-  [ドライブターミナルとフィルターターミナル](items-blocks-machines/management_terminals.md)、[ターミナルとクラフトの追加機能](items-blocks-machines/terminal_extras.md)、[お気に入りとクラフトタグ](items-blocks-machines/favorites_and_craft_tags.md)
+  [ストレージの警告](items-blocks-machines/storage_warnings.md)、[ドライブターミナルとフィルターターミナル](items-blocks-machines/management_terminals.md)、[ターミナルとクラフトの追加機能](items-blocks-machines/terminal_extras.md)、[お気に入りとクラフトタグ](items-blocks-machines/favorites_and_craft_tags.md)
 * 無線: [範囲カード](items-blocks-machines/range_cards.md)、[Import CardとExport
   Card](items-blocks-machines/transfer_cards.md)、[リモートアップグレード](items-blocks-machines/remote_upgrades.md)
 * ワールド:

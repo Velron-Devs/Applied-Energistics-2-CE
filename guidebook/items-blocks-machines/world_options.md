@@ -32,6 +32,8 @@ AE, FE and EU. This only changes what is shown. How much an EU is worth is the `
 | --- | --- | --- |
 | `typelessCellTypeLimit` | Common | Gives [typeless cells](typeless_and_large_cells.md) a limit of types; 0 is no limit |
 | `notifyFullStorageCells` | Common | The message when a cell is full |
+| `storageWarningThreshold` | Common | The free percentage of storage at which terminals [warn](storage_warnings.md) |
+| `storageWarnings` | Client | Turns those warnings off |
 | `notifyMissingCraftingIngredients` | Common | The message when a machine lacks ingredients for a job |
 | `spawnFlawlessOnly` | Common | Makes all budding certus in meteorites flawless |
 | `chatMessageForFinishedCraftingJobs` | Client | The message when a job you requested finishes |

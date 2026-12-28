@@ -32,6 +32,12 @@
       "width": 20,
       "height": 20
     },
+    "storageWarnings": {
+      "left": 202,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
     "darkModeCheckbox": {
       "left": 10,
       "top": 25,

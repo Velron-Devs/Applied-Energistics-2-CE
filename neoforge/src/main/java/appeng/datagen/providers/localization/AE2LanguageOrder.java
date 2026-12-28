@@ -1091,6 +1091,14 @@ public final class AE2LanguageOrder {
                 "gui.ae2.PatternAccessAddFavorite",
                 "gui.ae2.PatternAccessRemoveFavorite");
         ORDER.group(
+                "gui.ae2.StorageWarningTypesTitle",
+                "gui.ae2.StorageWarningChoose",
+                "gui.ae2.StorageWarningEnabled",
+                "gui.ae2.StorageWarningTitle",
+                "gui.ae2.StorageWarningBytes",
+                "gui.ae2.StorageWarningTypes",
+                "gui.ae2.StorageWarningIgnore");
+        ORDER.group(
                 "gui.ae2.FilterTerminalFavorite",
                 "gui.ae2.DriveTerminalBytes",
                 "gui.ae2.DriveTerminalTypes",

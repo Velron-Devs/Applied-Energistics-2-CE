@@ -31,6 +31,8 @@ EUの価値は、共通設定の`energyUnit`オプションで決まります。
 | --- | --- | --- |
 | `typelessCellTypeLimit` | 共通 | [タイプレスセル](typeless_and_large_cells.md)にタイプの上限を設ける。0は無制限 |
 | `notifyFullStorageCells` | 共通 | セルがいっぱいになったときのメッセージ |
+| `storageWarningThreshold` | 共通 | ターミナルが[警告](storage_warnings.md)するストレージの空きの割合 |
+| `storageWarnings` | クライアント | その警告をオフにする |
 | `notifyMissingCraftingIngredients` | 共通 | マシンのジョブの材料が足りないときのメッセージ |
 | `spawnFlawlessOnly` | 共通 | 隕石の芽生えたケルタスをすべて完璧なものにする |
 | `chatMessageForFinishedCraftingJobs` | クライアント | リクエストしたジョブが完了したときのメッセージ |

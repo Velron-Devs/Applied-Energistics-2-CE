@@ -28,6 +28,7 @@ import appeng.core.network.clientbound.NetworkStatusPacket;
 import appeng.core.network.clientbound.PatternAccessTerminalPacket;
 import appeng.core.network.clientbound.RestockCountsPacket;
 import appeng.core.network.clientbound.SetLinkStatusPacket;
+import appeng.core.network.clientbound.StorageWarningPacket;
 import appeng.core.network.clientbound.WirelessTerminalModePacket;
 import appeng.core.network.serverbound.ColorApplicatorSelectColorPacket;
 import appeng.core.network.serverbound.ConfigButtonPacket;
@@ -74,6 +75,7 @@ public class InitNetwork {
         clientbound(registrar, PatternAccessTerminalPacket.TYPE, PatternAccessTerminalPacket.STREAM_CODEC);
         clientbound(registrar, RestockCountsPacket.TYPE, RestockCountsPacket.STREAM_CODEC);
         clientbound(registrar, SetLinkStatusPacket.TYPE, SetLinkStatusPacket.STREAM_CODEC);
+        clientbound(registrar, StorageWarningPacket.TYPE, StorageWarningPacket.STREAM_CODEC);
         clientbound(registrar, WirelessTerminalModePacket.TYPE, WirelessTerminalModePacket.STREAM_CODEC);
         clientbound(registrar, ExportedGridContent.TYPE, ExportedGridContent.STREAM_CODEC);
 

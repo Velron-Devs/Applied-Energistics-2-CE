@@ -1221,6 +1221,14 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.TerminalSettingsDarkMode", "Usar modo oscuro");
         add("gui.ae2.TerminalPinnedEntry", "Fijado: pulsa %s o Alt + clic para quitarlo");
         add("gui.ae2.TerminalFavoriteEntry", "Favorito: %s + clic izquierdo para quitarlo");
+        add("gui.ae2.StorageWarningTypesTitle", "Avisos de almacenamiento");
+        add("gui.ae2.StorageWarningChoose", "Elegir avisos");
+        add("gui.ae2.StorageWarningEnabled", "Avisar cuando el almacenamiento esté casi lleno");
+        add("gui.ae2.StorageWarningTitle", "El almacenamiento está casi lleno");
+        add("gui.ae2.StorageWarningBytes", "- %s: %s%% de espacio libre");
+        add("gui.ae2.StorageWarningTypes", "- %s: %s%% de tipos libres");
+        add("gui.ae2.StorageWarningIgnore", "Ignorar");
+
         add("gui.ae2.SearchTooltipHistory", "Flecha abajo: búsquedas recientes; Tab: completar");
         add("gui.ae2.PatternAccessAddFavorite", "Añadir a favoritos");
         add("gui.ae2.PatternAccessRemoveFavorite", "Quitar de favoritos");

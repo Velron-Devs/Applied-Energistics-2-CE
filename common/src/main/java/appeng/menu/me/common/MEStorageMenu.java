@@ -68,13 +68,16 @@ import appeng.api.util.IConfigurableObject;
 import appeng.api.util.KeyTypeSelection;
 import appeng.api.util.KeyTypeSelectionHost;
 import appeng.client.gui.me.common.MEStorageScreen;
+import appeng.core.AEConfig;
 import appeng.core.AELog;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.bidirectional.ConfigValuePacket;
 import appeng.core.network.clientbound.MEInventoryUpdatePacket;
 import appeng.core.network.clientbound.SetLinkStatusPacket;
+import appeng.core.network.clientbound.StorageWarningPacket;
 import appeng.core.network.serverbound.MEInteractionPacket;
 import appeng.helpers.InventoryAction;
+import appeng.helpers.StorageCapacityScanner;
 import appeng.helpers.WirelessTerminalMenuHost;
 import appeng.me.helpers.ActionHostEnergySource;
 import appeng.menu.AEBaseMenu;
@@ -154,6 +157,8 @@ public class MEStorageMenu extends AEBaseMenu
     private Set<AEKey> previousCraftables = Collections.emptySet();
     private KeyCounter previousAvailableStacks = new KeyCounter();
 
+    private boolean storageChecked;
+
     public MEStorageMenu(MenuType<?> menuType, int id, Inventory ip, ITerminalHost host) {
         this(menuType, id, ip, host, true);
     }
@@ -223,6 +228,28 @@ public class MEStorageMenu extends AEBaseMenu
         return null;
     }
 
+    /**
+     * Once after opening the terminal, warns the player if the storage is running out of space.
+     */
+    private void checkStorageCapacity() {
+        if (storageChecked) {
+            return;
+        }
+        storageChecked = true;
+
+        if (!getLinkStatus().connected()) {
+            return;
+        }
+
+        var node = getGridNode();
+        var warnings = StorageCapacityScanner.scan(node != null ? node.getGrid() : null,
+                itemMenuHost != null ? itemMenuHost.getItemStack() : ItemStack.EMPTY,
+                AEConfig.instance().getStorageWarningThreshold());
+        if (!warnings.isEmpty()) {
+            sendPacketToClient(new StorageWarningPacket(containerId, warnings));
+        }
+    }
+
     public boolean isKeyVisible(AEKey key) {
         // If the host is a basic item cell with a limited key space, account for this
         if (itemMenuHost != null && itemMenuHost.getItem() instanceof IBasicCellItem basicCellItem) {
@@ -240,6 +267,8 @@ public class MEStorageMenu extends AEBaseMenu
             this.updateLinkStatus();
 
             this.updateActiveCraftingJobs();
+
+            this.checkStorageCapacity();
 
             for (var set : this.serverCM.getSettings()) {
                 // The universal terminal also stores the settings of its other terminals

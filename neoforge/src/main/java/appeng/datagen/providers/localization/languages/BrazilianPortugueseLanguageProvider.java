@@ -790,6 +790,14 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
 
         add("gui.ae2.TerminalSettingsDarkMode", "Usar modo escuro");
 
+        add("gui.ae2.StorageWarningTypesTitle", "Avisos de armazenamento");
+        add("gui.ae2.StorageWarningChoose", "Escolher avisos");
+        add("gui.ae2.StorageWarningEnabled", "Avisar quando o armazenamento estiver quase cheio");
+        add("gui.ae2.StorageWarningTitle", "O armazenamento está quase cheio");
+        add("gui.ae2.StorageWarningBytes", "- %s: %s%% de espaço livre");
+        add("gui.ae2.StorageWarningTypes", "- %s: %s%% de tipos livres");
+        add("gui.ae2.StorageWarningIgnore", "Ignorar");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "Fabricação Automática");
         add("gui.ae2.CraftingPlan", "Plano de Fabricação: %s");

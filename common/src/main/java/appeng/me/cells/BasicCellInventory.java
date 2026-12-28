@@ -380,6 +380,10 @@ public class BasicCellInventory implements StorageCell {
         return this.getTotalBytes() - this.getUsedBytes();
     }
 
+    public AEKeyType getKeyType() {
+        return keyType;
+    }
+
     public boolean isTypeless() {
         return typeless;
     }
@@ -390,6 +394,15 @@ public class BasicCellInventory implements StorageCell {
      */
     public boolean hasTypeLimit() {
         return !typeless && !(keyType instanceof SimpleKeyType);
+    }
+
+    /**
+     * Like {@link #hasTypeLimit()}, but also true for typeless cells for which the config sets a limit.
+     */
+    public boolean canRunOutOfTypes() {
+        return hasTypeLimit()
+                || typeless && !(keyType instanceof SimpleKeyType)
+                        && AEConfig.instance().getTypelessCellTypeLimit() > 0;
     }
 
     public long getTotalItemTypes() {

@@ -96,6 +96,14 @@ ProjectET (MIT, see above), recolored for each material.
 
 MIT License: [AE2AdditionalSolutions.txt](common/src/main/resources/META-INF/licenses/AE2AdditionalSolutions.txt)
 
+## AE2 Storage Warnings
+
+The warning when a terminal is opened while the storage is almost full comes from
+[AE2 Storage Warnings](https://github.com/unfamily/AE2-Storage-Warnings), Copyright (c) 2026 Unfamily, by way of the NeoForge
+branch of this project.
+
+MIT License: [AE2StorageWarnings.txt](common/src/main/resources/META-INF/licenses/AE2StorageWarnings.txt)
+
 ## GuideME Community Edition
 
 Both jars contain [GuideME Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition), a fork of

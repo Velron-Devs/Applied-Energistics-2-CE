@@ -35,7 +35,7 @@ pela sua base.
   Replenisher](items-blocks-machines/replenisher.md)
 * Fabricação automática: [provedores de padrões](items-blocks-machines/tiered_pattern_providers.md), [montadores moleculares](items-blocks-machines/tiered_molecular_assemblers.md) e
   [condensadores de matéria](items-blocks-machines/tiered_condensers.md) por níveis
-* Terminais: [terminais de gabinetes e de filtros](items-blocks-machines/management_terminals.md), [extras de terminais
+* Terminais: [avisos de armazenamento](items-blocks-machines/storage_warnings.md), [terminais de gabinetes e de filtros](items-blocks-machines/management_terminals.md), [extras de terminais
   e fabricação](items-blocks-machines/terminal_extras.md) e [favoritos e tags de
   fabricação](items-blocks-machines/favorites_and_craft_tags.md)
 * Sem fio: [cartões de alcance](items-blocks-machines/range_cards.md), [cartões de importação e

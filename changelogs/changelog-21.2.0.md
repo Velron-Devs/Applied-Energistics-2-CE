@@ -16,6 +16,8 @@
 - Matter Condensers from Mk1 to Mk8, where each item counts as 2 up to 256.
 - Infinity cells for 39 materials, such as water, lava, cobblestone, sand and dyes: they supply it without limit, and destroy what is
   put in of it. Their power use is `infinityCellPowerDrain` in the config.
+- Terminals warn when they are opened and at most 10% of the storage of the network is free. Each player
+  chooses which resources to be warned about, or none. The percentage is `storageWarningThreshold` in the config.
 - The memory card copies the patterns and settings of pattern providers and interfaces on cables, also between a block and a cable.
 - The guide is complete in Japanese and Brazilian Portuguese. Part of it was machine translated and then reviewed.
 - The settings screen of terminals is wider, so that longer texts fit.

@@ -2,6 +2,8 @@ package appeng.core;
 
 import java.util.function.DoubleSupplier;
 
+import net.minecraft.resources.ResourceLocation;
+
 import appeng.api.config.PowerUnit;
 import appeng.api.config.TerminalStyle;
 import appeng.api.networking.pathing.ChannelMode;
@@ -269,6 +271,24 @@ public final class AEConfig {
     }
 
     public void setDarkMode(boolean enabled) {
+    }
+
+    public int getStorageWarningThreshold() {
+        throw new AssertionError();
+    }
+
+    public boolean isStorageWarnings() {
+        throw new AssertionError();
+    }
+
+    public void setStorageWarnings(boolean enabled) {
+    }
+
+    public boolean isStorageWarningFor(ResourceLocation keyType) {
+        throw new AssertionError();
+    }
+
+    public void setStorageWarningFor(ResourceLocation keyType, boolean enabled) {
     }
 
     public double getVibrationChamberBaseEnergyPerFuelTick() {

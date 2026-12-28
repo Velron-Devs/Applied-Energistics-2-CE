@@ -780,6 +780,14 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Unattached", "添付なし");
         add("gui.ae2.AdjacentToDifferentMachines", "異なるマシンに隣接しています");
 
+        add("gui.ae2.StorageWarningTypesTitle", "ストレージの警告");
+        add("gui.ae2.StorageWarningChoose", "警告を選ぶ");
+        add("gui.ae2.StorageWarningEnabled", "ストレージの空きが少ないときに警告する");
+        add("gui.ae2.StorageWarningTitle", "ストレージの空きが少なくなっています");
+        add("gui.ae2.StorageWarningBytes", "- %s: 容量の空き %s%%");
+        add("gui.ae2.StorageWarningTypes", "- %s: タイプの空き %s%%");
+        add("gui.ae2.StorageWarningIgnore", "無視");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "自動クラフト");
         add("gui.ae2.CraftingPlan", "クラフト計画 - %s");

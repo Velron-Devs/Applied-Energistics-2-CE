@@ -32,6 +32,8 @@ entre AE, FE y EU. Solo cambia lo que se muestra. Cuánto vale un EU es la opci�
 | --- | --- | --- |
 | `typelessCellTypeLimit` | Común | Pone un límite de tipos a las [celdas sin tipos](typeless_and_large_cells.md); 0 es sin límite |
 | `notifyFullStorageCells` | Común | El mensaje cuando se llena una celda |
+| `storageWarningThreshold` | Común | El porcentaje libre de almacenamiento con el que [avisan](storage_warnings.md) las terminales |
+| `storageWarnings` | Cliente | Desactiva esos avisos |
 | `notifyMissingCraftingIngredients` | Común | El mensaje cuando a una máquina le faltan ingredientes para un trabajo |
 | `spawnFlawlessOnly` | Común | Hace que todos los brotadores de certus de los meteoritos sean impecables |
 | `chatMessageForFinishedCraftingJobs` | Cliente | El mensaje cuando termina un trabajo que usted pidió |
