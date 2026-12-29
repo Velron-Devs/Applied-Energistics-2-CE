@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["occultism"] },
+    {
+      "condition": "fabric:not",
+      "value": { "condition": "fabric:all_mods_loaded", "values": ["occultae"] }
+    }
+  ],
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "occultae" }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": [
+      { "item": "occultism:celestial_chalice" },
+      { "item": "occultism:eldritch_chalice" }
+    ],
+    "c": { "item": "ae2:thaumaturgic_card_celerity" },
+    "e": { "item": "ae2:engineering_processor" },
+    "m": { "item": "occultism:marid_essence" },
+    "s": { "item": "ae2:singularity" }
+  },
+  "pattern": ["msm", "ebe", " c "],
+  "result": { "count": 1, "id": "ae2:thaumaturgic_card_epiphany" }
+}

@@ -73,7 +73,8 @@ public class TestCraftingJob {
             var result = grid.getCraftingService().submitJob(plan, null, null, true,
                     new BaseActionSource());
             helper.check(result.successful(),
-                    "failed to submit job: " + result.errorCode() + " " + result.errorDetail());
+                    "failed to submit job for " + what + ": " + result.errorCode() + " " + result.errorDetail()
+                            + ", missing " + plan.missingItems().keySet());
             submitted = true;
         }
     }

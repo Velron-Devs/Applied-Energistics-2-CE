@@ -231,6 +231,26 @@
     {
       "id": "ae2:soul_reliquary",
       "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber_foliot",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber_djinni",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber_afrit",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_chamber_marid",
+      "required": false
     }
   ]
 }

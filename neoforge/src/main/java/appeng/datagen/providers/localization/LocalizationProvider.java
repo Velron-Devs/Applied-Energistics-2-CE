@@ -191,6 +191,13 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("book.ae2.anima_djinni.page2.title", "Materials");
         add("book.ae2.anima_djinni.page2.text",
                 "- 1 Golden Ritual Bowl, in the center\n- 16 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 foundation glyphs that are not white\n- 4 purple glyphs\n- 16 lime glyphs\n- 4 candles\n- 4 skeleton skulls");
+        add("block.ae2.ritual_chamber", "Ritual Chamber");
+        add("block.ae2.ritual_chamber_foliot", "Ritual Chamber: Foliot");
+        add("block.ae2.ritual_chamber_djinni", "Ritual Chamber: Djinni");
+        add("block.ae2.ritual_chamber_afrit", "Ritual Chamber: Afrit");
+        add("block.ae2.ritual_chamber_marid", "Ritual Chamber: Marid");
+        add("item.ae2.thaumaturgic_card_celerity", "Thaumaturgic Card: Celerity");
+        add("item.ae2.thaumaturgic_card_epiphany", "Thaumaturgic Card: Epiphany");
         for (var type : java.util.List.of("Mana", "Source", "Spell")) {
             var tunnel = type.toLowerCase(java.util.Locale.ROOT) + "_p2p_tunnel";
             add("item.ae2." + tunnel, type + " P2P Tunnel");

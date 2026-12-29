@@ -516,6 +516,48 @@ public final class AE2LanguageOrder {
                 "gui.ae2.occultism.DesignatorTarget",
                 "gui.ae2.occultism.DesignatorHint");
 
+        ORDER.section("ritual_chamber", "Ritual Chamber, with Occultism");
+        ORDER.group(
+                "block.ae2.ritual_chamber",
+                "block.ae2.ritual_chamber_foliot",
+                "block.ae2.ritual_chamber_djinni",
+                "block.ae2.ritual_chamber_afrit",
+                "block.ae2.ritual_chamber_marid",
+                "item.ae2.thaumaturgic_card_celerity",
+                "item.ae2.thaumaturgic_card_epiphany",
+                "gui.ae2.occultism.SpiritNone",
+                "gui.ae2.occultism.SpiritFoliot",
+                "gui.ae2.occultism.SpiritDjinni",
+                "gui.ae2.occultism.SpiritUnboundAfrit",
+                "gui.ae2.occultism.SpiritAfrit",
+                "gui.ae2.occultism.SpiritMarid",
+                "gui.ae2.occultism.SpiritWild",
+                "gui.ae2.occultism.SpiritEldritch",
+                "gui.ae2.occultism.AnimaCircle",
+                "gui.ae2.occultism.LineCraft",
+                "gui.ae2.occultism.LinePossess",
+                "gui.ae2.occultism.LineContact",
+                "gui.ae2.occultism.LineAnima",
+                "gui.ae2.occultism.ChamberLine",
+                "gui.ae2.occultism.ChamberComplete",
+                "gui.ae2.occultism.ChamberAdvance",
+                "gui.ae2.occultism.ChamberSpirit",
+                "gui.ae2.occultism.ChamberRituals",
+                "gui.ae2.occultism.ChamberRitualsTime",
+                "gui.ae2.occultism.ChamberCoProcessors",
+                "gui.ae2.occultism.ChamberNoCoProcessors",
+                "gui.ae2.occultism.ChamberNoEnergy",
+                "gui.ae2.occultism.ChamberNeedsSpirit",
+                "gui.ae2.occultism.ChamberEvolving",
+                "gui.ae2.occultism.ChamberGlyphs",
+                "gui.ae2.occultism.ChamberGlyphsHint",
+                "gui.ae2.occultism.ChamberItems",
+                "gui.ae2.occultism.ChamberUnlocks",
+                "gui.ae2.occultism.ChamberUnlocksMore",
+                "gui.ae2.occultism.ChamberUnlocksNothing",
+                "gui.ae2.occultism.CelerityCardHint",
+                "gui.ae2.occultism.EpiphanyCardHint");
+
         ORDER.section("spawner", "ME Spawner");
         ORDER.group(
                 "block.ae2.me_spawner",

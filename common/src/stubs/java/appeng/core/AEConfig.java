@@ -118,6 +118,26 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public double getRitualChamberDurationFactor() {
+        throw new AssertionError();
+    }
+
+    public double getRitualChamberEnergyPerRitual() {
+        throw new AssertionError();
+    }
+
+    public int getRitualChamberParallelRituals() {
+        throw new AssertionError();
+    }
+
+    public boolean isRitualChamberUsingSpiritFire() {
+        throw new AssertionError();
+    }
+
+    public double getRitualChamberEnergyPerSpiritFire() {
+        throw new AssertionError();
+    }
+
     public int getSpawnerEnergyCost() {
         throw new AssertionError();
     }

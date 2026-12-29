@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ae2:block/ritual_chamber_foliot"
+    },
+    "facing=east": {
+      "model": "ae2:block/ritual_chamber_foliot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ae2:block/ritual_chamber_foliot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ae2:block/ritual_chamber_foliot",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "common/player_inventory.json",
+    "common/toolbox.json"
+  ],
+  "generatedBackground": {
+    "width": 316,
+    "height": 176
+  },
+  "slots": {
+    "STORAGE": {
+      "left": 8,
+      "top": 18,
+      "grid": "BREAK_AFTER_9COLS"
+    }
+  },
+  "widgets": {
+    "previousLine": {
+      "left": 182,
+      "top": 4,
+      "width": 13,
+      "height": 13
+    },
+    "nextLine": {
+      "left": 295,
+      "top": 4,
+      "width": 13,
+      "height": 13
+    },
+    "advance": {
+      "left": 182,
+      "top": 95,
+      "width": 126,
+      "height": 18
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2.ritual_chamber"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "line": {
+      "position": {
+        "left": 245,
+        "top": 7
+      },
+      "align": "CENTER"
+    },
+    "tier": {
+      "position": {
+        "left": 182,
+        "top": 117
+      }
+    },
+    "rituals": {
+      "position": {
+        "left": 182,
+        "top": 129
+      }
+    },
+    "status": {
+      "position": {
+        "left": 182,
+        "top": 141
+      }
+    }
+  }
+}

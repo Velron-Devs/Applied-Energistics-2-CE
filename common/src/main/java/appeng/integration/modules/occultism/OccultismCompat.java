@@ -5,17 +5,19 @@ import net.minecraft.core.Registry;
 import appeng.api.behaviors.ContainerItemStrategy;
 import appeng.api.behaviors.GenericSlotCapacities;
 import appeng.api.client.StorageCellModels;
+import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
+import appeng.integration.modules.occultism.chamber.RitualPattern;
 import appeng.platform.LoaderInfo;
 
 /**
- * Souls of mobs as a resource of the network, and the Soul Altar that harvests them. Comes from Occult AE (MIT,
- * dyvehn). What listens to events is in each loader's OccultismEvents. Only call this if {@link #isActive()}, as the
- * other classes here need Occultism.
+ * Souls of mobs as a resource of the network, the Soul Altar that harvests them, and the Ritual Chamber that uses them.
+ * Comes from Occult AE (MIT, dyvehn). What listens to events is in each loader's OccultismEvents. Only call this if
+ * {@link #isActive()}, as the other classes here need Occultism.
  */
 public final class OccultismCompat {
     private OccultismCompat() {
@@ -48,5 +50,10 @@ public final class OccultismCompat {
         });
         Upgrades.add(OccultismContent.RANGE_CARD, OccultismContent.SOUL_ALTAR, SoulAltarBlockEntity.UPGRADE_SLOTS);
         Upgrades.add(OccultismContent.AMPLIFIER_CARD, OccultismContent.SOUL_ALTAR, SoulAltarBlockEntity.UPGRADE_SLOTS);
+        for (var chamber : OccultismContent.RITUAL_CHAMBERS.values()) {
+            Upgrades.add(OccultismContent.CELERITY_CARD, chamber, 1, "block.ae2.ritual_chamber");
+            Upgrades.add(OccultismContent.EPIPHANY_CARD, chamber, 1, "block.ae2.ritual_chamber");
+        }
+        PatternDetailsHelper.registerDecoder(new RitualPattern.Decoder());
     }
 }

@@ -242,6 +242,26 @@ public final class AEConfig {
         return common.formationPlaneEntityLimit.get();
     }
 
+    public double getRitualChamberDurationFactor() {
+        return common.ritualChamberDurationFactor.get();
+    }
+
+    public double getRitualChamberEnergyPerRitual() {
+        return common.ritualChamberEnergyPerRitual.get();
+    }
+
+    public int getRitualChamberParallelRituals() {
+        return common.ritualChamberParallelRituals.get();
+    }
+
+    public boolean isRitualChamberUsingSpiritFire() {
+        return common.ritualChamberSpiritFire.get();
+    }
+
+    public double getRitualChamberEnergyPerSpiritFire() {
+        return common.ritualChamberEnergyPerSpiritFire.get();
+    }
+
     public int getSpawnerEnergyCost() {
         return common.spawnerEnergyCost.get();
     }
@@ -821,6 +841,11 @@ public final class AEConfig {
         public final DoubleValue soulAltarAmplifierEnergyFactor;
         public final BooleanValue soulAltarCleanStuckMobs;
         public final IntValue soulAltarStuckMobTicks;
+        public final DoubleValue ritualChamberDurationFactor;
+        public final DoubleValue ritualChamberEnergyPerRitual;
+        public final IntValue ritualChamberParallelRituals;
+        public final BooleanValue ritualChamberSpiritFire;
+        public final DoubleValue ritualChamberEnergyPerSpiritFire;
         public final DoubleValue wirelessTransceiverPowerDrain;
         public final DoubleValue wirelessTransceiverCrossDimensionDrain;
         public final BooleanValue wirelessTransceiverCrossDimension;
@@ -942,6 +967,18 @@ public final class AEConfig {
             this.wirelessTransferInterval = builder
                     .comment("Ticks between two runs of the import and export cards")
                     .defineInRange("cardTransferIntervalTicks", 1, 1, 1200);
+            this.ritualChamberDurationFactor = define(builder, "ritualChamberDurationFactor", 1.0, 0.01, 10.0,
+                    "How long the rituals of the Ritual Chamber take, compared to those of Occultism");
+            this.ritualChamberEnergyPerRitual = define(builder, "ritualChamberEnergyPerRitual", 1000.0, 0.0,
+                    1_000_000.0,
+                    "AE used by the Ritual Chamber per ritual of a foliot. It doubles with each stronger spirit");
+            this.ritualChamberParallelRituals = define(builder, "ritualChamberParallelRituals", 2, 0, 1024,
+                    "How many rituals a Ritual Chamber with a foliot does at once. It doubles with each stronger spirit. 0 leaves only the limit of the co-processors");
+            this.ritualChamberSpiritFire = define(builder, "ritualChamberSpiritFire", true,
+                    "Whether the Ritual Chamber offers the recipes of the spirit fire");
+            this.ritualChamberEnergyPerSpiritFire = define(builder, "ritualChamberEnergyPerSpiritFire", 50.0, 0.0,
+                    1_000_000.0,
+                    "AE used by the Ritual Chamber per recipe of the spirit fire");
             this.spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
                     "AE used by the ME Spawner per mob and work cycle");
             this.soulAltarRadius = define(builder, "soulAltarRadius", 4, 1, 32,

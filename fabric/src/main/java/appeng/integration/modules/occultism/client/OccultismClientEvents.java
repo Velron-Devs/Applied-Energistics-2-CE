@@ -5,10 +5,12 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 
 import appeng.init.client.InitScreens;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarMenu;
+import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
 
 /**
  * Only load this class if the integration is active.
@@ -20,8 +22,14 @@ public final class OccultismClientEvents {
     public static void init() {
         InitScreens.register(MenuScreens::register, SoulAltarMenu.TYPE, SoulAltarScreen::new,
                 "/screens/soul_reliquary.json");
+        InitScreens.register(MenuScreens::register, RitualChamberMenu.TYPE, RitualChamberScreen::new,
+                "/screens/ritual_chamber.json");
+        BlockEntityRenderers.register(OccultismContent.RITUAL_CHAMBER_ENTITY.get(), RitualChamberRenderer::new);
         // NeoForge reads this from the model
         BlockRenderLayerMap.INSTANCE.putBlock(OccultismContent.SOUL_ALTAR.block(), RenderType.cutout());
+        for (var chamber : OccultismContent.RITUAL_CHAMBERS.values()) {
+            BlockRenderLayerMap.INSTANCE.putBlock(chamber.block(), RenderType.cutout());
+        }
         BlockRenderLayerMap.INSTANCE.putBlock(OccultismContent.ANIMA_GLYPH.get(), RenderType.cutout());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tintIndex) -> OccultismContent.ANIMA_COLOR,
                 OccultismContent.ANIMA_GLYPH.get());

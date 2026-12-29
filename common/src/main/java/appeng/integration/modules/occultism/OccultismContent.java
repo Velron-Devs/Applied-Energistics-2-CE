@@ -1,5 +1,7 @@
 package appeng.integration.modules.occultism;
 
+import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -8,13 +10,18 @@ import java.util.function.Supplier;
 
 import com.klikli_dev.occultism.common.block.ChalkGlyphBlock;
 import com.klikli_dev.occultism.common.item.tool.ChalkItem;
+import com.mojang.serialization.Codec;
 
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
+import appeng.api.ids.AEComponents;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEBlocks;
@@ -22,6 +29,11 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.BlockDefinition;
 import appeng.core.definitions.DeferredBlockEntityType;
 import appeng.core.definitions.ItemDefinition;
+import appeng.integration.modules.occultism.chamber.ChamberTier;
+import appeng.integration.modules.occultism.chamber.RitualChamberBlock;
+import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
+import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
+import appeng.integration.modules.occultism.chamber.RitualPattern;
 import appeng.items.materials.MaterialItem;
 import appeng.items.storage.BasicStorageCell;
 import appeng.items.storage.StorageTier;
@@ -45,6 +57,29 @@ public final class OccultismContent {
             p -> new AltarCardItem(p, OccultismText.AmplifierCardHint::text));
     public static final ItemDefinition<SoulDesignatorItem> SOUL_DESIGNATOR = AEItems.item("Soul Designator",
             AppEng.makeId("soul_designator"), SoulDesignatorItem::new);
+
+    /** By tier. Each keeps the block entity of the last. */
+    public static final Map<ChamberTier, BlockDefinition<RitualChamberBlock>> RITUAL_CHAMBERS = ritualChambers();
+    @SuppressWarnings("unchecked")
+    public static final DeferredBlockEntityType<RitualChamberBlockEntity> RITUAL_CHAMBER_ENTITY = AEBlockEntities
+            .create("ritual_chamber", RitualChamberBlockEntity.class, RitualChamberBlockEntity::new,
+                    RITUAL_CHAMBERS.values().toArray(BlockDefinition[]::new));
+    public static final ItemDefinition<AltarCardItem> CELERITY_CARD = AEItems.item("Thaumaturgic Card: Celerity",
+            AppEng.makeId("thaumaturgic_card_celerity"),
+            p -> new AltarCardItem(p, OccultismText.CelerityCardHint::text));
+    public static final ItemDefinition<AltarCardItem> EPIPHANY_CARD = AEItems.item("Thaumaturgic Card: Epiphany",
+            AppEng.makeId("thaumaturgic_card_epiphany"),
+            p -> new AltarCardItem(p, OccultismText.EpiphanyCardHint::text));
+
+    /** What a Ritual Chamber was given, on the item of one that was broken. */
+    public static final DataComponentType<Map<ResourceLocation, Integer>> CHAMBER_MATERIALS = component(
+            "chamber_materials", DataComponentType.<Map<ResourceLocation, Integer>>builder()
+                    .persistent(Codec.unboundedMap(ResourceLocation.CODEC, Codec.INT))
+                    .networkSynchronized(ByteBufCodecs.map(HashMap::new, ResourceLocation.STREAM_CODEC,
+                            ByteBufCodecs.VAR_INT)));
+    public static final DataComponentType<RitualPattern.Encoded> ENCODED_RITUAL = component("encoded_ritual",
+            DataComponentType.<RitualPattern.Encoded>builder().persistent(RitualPattern.Encoded.CODEC)
+                    .networkSynchronized(RitualPattern.Encoded.STREAM_CODEC));
 
     /** By size. */
     public static final Map<String, ItemDefinition<BasicStorageCell>> CELLS = cells();
@@ -71,8 +106,9 @@ public final class OccultismContent {
     }
 
     public static void init() {
-        // Registers the menu
+        // Registers the menus
         Objects.requireNonNull(SoulAltarMenu.TYPE);
+        Objects.requireNonNull(RitualChamberMenu.TYPE);
     }
 
     private static Item chalk() {
@@ -81,6 +117,23 @@ public final class OccultismContent {
 
     private static ItemDefinition<MaterialItem> material(String name, String id) {
         return AEItems.item(name, AppEng.makeId(id), MaterialItem::new);
+    }
+
+    private static <T> DataComponentType<T> component(String id, DataComponentType.Builder<T> builder) {
+        var type = builder.build();
+        AEComponents.DR.register(id, () -> type);
+        return type;
+    }
+
+    private static Map<ChamberTier, BlockDefinition<RitualChamberBlock>> ritualChambers() {
+        var chambers = new EnumMap<ChamberTier, BlockDefinition<RitualChamberBlock>>(ChamberTier.class);
+        for (var tier : ChamberTier.values()) {
+            var name = tier == ChamberTier.EMPTY ? "Ritual Chamber"
+                    : "Ritual Chamber: " + tier.getDisplayName().getString();
+            chambers.put(tier, AEBlocks.block(name, AppEng.makeId(tier.getBlockId()),
+                    () -> new RitualChamberBlock(tier)));
+        }
+        return chambers;
     }
 
     private static Map<String, ItemDefinition<BasicStorageCell>> cells() {

@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["occultism"] },
+    {
+      "condition": "fabric:not",
+      "value": { "condition": "fabric:all_mods_loaded", "values": ["occultae"] }
+    }
+  ],
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "occultae" }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "e": { "item": "ae2:engineering_processor" },
+    "g": { "item": "occultism:spirit_attuned_gem" },
+    "o": { "item": "occultism:otherstone" },
+    "p": { "item": "ae2:pattern_provider" }
+  },
+  "pattern": ["ogo", "epe", "ogo"],
+  "result": { "count": 1, "id": "ae2:ritual_chamber" }
+}

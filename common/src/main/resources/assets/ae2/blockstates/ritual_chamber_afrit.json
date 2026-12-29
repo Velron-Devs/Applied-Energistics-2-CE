@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ae2:block/ritual_chamber_afrit"
+    },
+    "facing=east": {
+      "model": "ae2:block/ritual_chamber_afrit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ae2:block/ritual_chamber_afrit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ae2:block/ritual_chamber_afrit",
+      "y": 270
+    }
+  }
+}

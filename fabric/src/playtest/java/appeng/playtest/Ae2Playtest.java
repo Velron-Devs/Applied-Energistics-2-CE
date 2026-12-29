@@ -146,6 +146,9 @@ import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarBlockEntity;
+import appeng.integration.modules.occultism.chamber.ChamberLine;
+import appeng.integration.modules.occultism.chamber.ChamberTier;
+import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.client.AltarRangeView;
 import appeng.items.parts.FacadeItem;
 import appeng.items.tools.powered.UniversalTerminalItem;
@@ -1095,6 +1098,12 @@ public class Ae2Playtest implements ClientModInitializer {
             plot.cable("2 0 0");
             plot.part("2 0 0", Direction.NORTH, AEParts.TERMINAL);
             plot.block("3 0 0", AEBlocks.DRIVE);
+            plot.block("5 0 0", AEBlocks.CRAFTING_STORAGE_64K);
+            plot.block("5 1 0", AEBlocks.CRAFTING_ACCELERATOR);
+            plot.block("4 0 0", OccultismContent.RITUAL_CHAMBERS.get(ChamberTier.EMPTY));
+            for (var tier : ChamberTier.values()) {
+                plot.block(new BlockPos(tier.ordinal(), 1, 1), OccultismContent.RITUAL_CHAMBERS.get(tier));
+            }
             plot.build(level, player(srv), pos);
             for (int i = 0; i < 14; i++) {
                 level.setBlockAndUpdate(pos.offset(-1 - i % 5, 0, -i / 5), OccultismContent.ANIMA_GLYPH.get()
@@ -1116,7 +1125,8 @@ public class Ae2Playtest implements ClientModInitializer {
             for (var item : BuiltInRegistries.ITEM) {
                 var id = BuiltInRegistries.ITEM.getKey(item);
                 if (id.getNamespace().equals(AppEng.MOD_ID) && id.getPath()
-                        .matches(".*(anima|soul_reliquary|reliquary_card|soul_designator|mob_soul|spirit_quartz).*")) {
+                        .matches(
+                                ".*(anima|soul_reliquary|reliquary_card|soul_designator|ritual_chamber|thaumaturgic_card|mob_soul|spirit_quartz).*")) {
                     inventory.setItem(slot++, new ItemStack(item));
                 }
             }
@@ -1165,6 +1175,29 @@ public class Ae2Playtest implements ClientModInitializer {
         rightClick(origin.offset(2, 0, 0));
         screenshot("gui_mob_souls_terminal");
         closeScreen();
+
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 2.5, origin.getY() + 1, origin.getZ() - 3,
+                    Set.of(), 0, 10);
+            return null;
+        });
+        waitTicks(20);
+        screenshot("ritual_chambers");
+        var chamberPos = origin.offset(4, 0, 0);
+        openGuiAt(chamberPos, be -> {
+            if (!(be instanceof RitualChamberBlockEntity chamber)) {
+                return false;
+            }
+            for (var part : chamber.getProgress(ChamberLine.CRAFT)) {
+                var icon = part.material().icon().toStack();
+                chamber.getInternalInventory().addItems(part.material().chalk() ? icon : icon.copyWithCount(3));
+            }
+            return true;
+        }, "gui_ritual_chamber");
+        openGuiAt(chamberPos.offset(-2, 1, 1), be -> be instanceof RitualChamberBlockEntity chamber
+                && chamber.getTier() == ChamberTier.DJINNI
+                && chamber.getUpgrades().addItems(OccultismContent.CELERITY_CARD.stack()).isEmpty(),
+                "gui_ritual_chamber_djinni");
     }
 
     private static boolean step(String name) {

@@ -2,6 +2,7 @@ package appeng.integration.modules.occultism.client;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -9,6 +10,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import appeng.init.client.InitScreens;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarMenu;
+import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
 
 /**
  * Only load this class if the integration is active.
@@ -20,6 +22,10 @@ public final class OccultismClientEvents {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, SoulAltarMenu.TYPE,
                 SoulAltarScreen::new, "/screens/soul_reliquary.json"));
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, RitualChamberMenu.TYPE,
+                RitualChamberScreen::new, "/screens/ritual_chamber.json"));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
+                OccultismContent.RITUAL_CHAMBER_ENTITY.get(), RitualChamberRenderer::new));
         modEventBus.addListener((RegisterColorHandlersEvent.Block event) -> event.register(
                 (state, level, pos, tintIndex) -> OccultismContent.ANIMA_COLOR, OccultismContent.ANIMA_GLYPH.get()));
         modEventBus.addListener((RegisterColorHandlersEvent.Item event) -> {

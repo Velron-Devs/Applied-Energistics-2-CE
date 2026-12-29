@@ -902,6 +902,47 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.occultism.DesignatorHint", "モブを右クリックでフィルターに追加、または削除");
         add("exported_setting.ae2.exported_filter_blacklist", "フィルターモード");
 
+        // Ritual Chamber of Occultism
+        add("block.ae2.ritual_chamber", "儀式の間");
+        add("block.ae2.ritual_chamber_foliot", "儀式の間: フォリオット");
+        add("block.ae2.ritual_chamber_djinni", "儀式の間: ジン");
+        add("block.ae2.ritual_chamber_afrit", "儀式の間: アフリート");
+        add("block.ae2.ritual_chamber_marid", "儀式の間: マリッド");
+        add("item.ae2.thaumaturgic_card_celerity", "魔術カード: 迅速");
+        add("item.ae2.thaumaturgic_card_epiphany", "魔術カード: 顕現");
+        add("gui.ae2.occultism.SpiritNone", "なし");
+        add("gui.ae2.occultism.SpiritFoliot", "フォリオット");
+        add("gui.ae2.occultism.SpiritDjinni", "ジン");
+        add("gui.ae2.occultism.SpiritUnboundAfrit", "未束縛のアフリート");
+        add("gui.ae2.occultism.SpiritAfrit", "アフリート");
+        add("gui.ae2.occultism.SpiritMarid", "マリッド");
+        add("gui.ae2.occultism.SpiritWild", "野生の妖霊");
+        add("gui.ae2.occultism.SpiritEldritch", "異界の妖霊");
+        add("gui.ae2.occultism.AnimaCircle", "アニマの円");
+        add("gui.ae2.occultism.LineCraft", "作成");
+        add("gui.ae2.occultism.LinePossess", "憑依");
+        add("gui.ae2.occultism.LineContact", "交信");
+        add("gui.ae2.occultism.LineAnima", "アニマ");
+        add("gui.ae2.occultism.ChamberLine", "%s: %s/%s");
+        add("gui.ae2.occultism.ChamberComplete", "完了");
+        add("gui.ae2.occultism.ChamberAdvance", "習得: %s");
+        add("gui.ae2.occultism.ChamberSpirit", "妖霊: %s");
+        add("gui.ae2.occultism.ChamberRituals", "儀式: %s/%s");
+        add("gui.ae2.occultism.ChamberRitualsTime", "儀式: %s/%s、%s 秒");
+        add("gui.ae2.occultism.ChamberCoProcessors", "コプロセッサ: %s");
+        add("gui.ae2.occultism.ChamberNoCoProcessors", "コプロセッサなし");
+        add("gui.ae2.occultism.ChamberNoEnergy", "エネルギー不足");
+        add("gui.ae2.occultism.ChamberNeedsSpirit", "必要: %s");
+        add("gui.ae2.occultism.ChamberEvolving", "進化中…");
+        add("gui.ae2.occultism.ChamberGlyphs", "グリフ: %s/%s");
+        add("gui.ae2.occultism.ChamberGlyphsHint", "グリフ1つにつきチョークを1回分使う");
+        add("gui.ae2.occultism.ChamberItems", "アイテム: %s/%s");
+        add("gui.ae2.occultism.ChamberUnlocks", "次の儀式を解放:");
+        add("gui.ae2.occultism.ChamberUnlocksMore", "… ほか %s 件");
+        add("gui.ae2.occultism.ChamberUnlocksNothing", "この部屋で行える儀式は解放されない");
+        add("gui.ae2.occultism.CelerityCardHint", "儀式が4倍速くなる");
+        add("gui.ae2.occultism.EpiphanyCardHint", "儀式が一瞬で終わる");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");

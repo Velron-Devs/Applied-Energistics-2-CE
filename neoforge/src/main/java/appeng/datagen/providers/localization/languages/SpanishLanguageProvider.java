@@ -1355,6 +1355,47 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
                 "Clic derecho en una criatura para añadirla al filtro o quitarla");
         add("exported_setting.ae2.exported_filter_blacklist", "Modo del filtro");
 
+        // Ritual Chamber of Occultism
+        add("block.ae2.ritual_chamber", "Cámara de rituales");
+        add("block.ae2.ritual_chamber_foliot", "Cámara de rituales: Foliot");
+        add("block.ae2.ritual_chamber_djinni", "Cámara de rituales: Djinni");
+        add("block.ae2.ritual_chamber_afrit", "Cámara de rituales: Afrit");
+        add("block.ae2.ritual_chamber_marid", "Cámara de rituales: Marid");
+        add("item.ae2.thaumaturgic_card_celerity", "Tarjeta taumatúrgica: Celeridad");
+        add("item.ae2.thaumaturgic_card_epiphany", "Tarjeta taumatúrgica: Epifanía");
+        add("gui.ae2.occultism.SpiritNone", "Vacía");
+        add("gui.ae2.occultism.SpiritFoliot", "Foliot");
+        add("gui.ae2.occultism.SpiritDjinni", "Djinni");
+        add("gui.ae2.occultism.SpiritUnboundAfrit", "Afrit desatado");
+        add("gui.ae2.occultism.SpiritAfrit", "Afrit");
+        add("gui.ae2.occultism.SpiritMarid", "Marid");
+        add("gui.ae2.occultism.SpiritWild", "Espíritu salvaje");
+        add("gui.ae2.occultism.SpiritEldritch", "Espíritu ancestral");
+        add("gui.ae2.occultism.AnimaCircle", "Círculo de ánima");
+        add("gui.ae2.occultism.LineCraft", "Fabricación");
+        add("gui.ae2.occultism.LinePossess", "Posesión");
+        add("gui.ae2.occultism.LineContact", "Contacto");
+        add("gui.ae2.occultism.LineAnima", "Ánima");
+        add("gui.ae2.occultism.ChamberLine", "%s: %s/%s");
+        add("gui.ae2.occultism.ChamberComplete", "Completa");
+        add("gui.ae2.occultism.ChamberAdvance", "Aprender: %s");
+        add("gui.ae2.occultism.ChamberSpirit", "Espíritu: %s");
+        add("gui.ae2.occultism.ChamberRituals", "Rituales: %s/%s");
+        add("gui.ae2.occultism.ChamberRitualsTime", "Rituales: %s/%s, %s s");
+        add("gui.ae2.occultism.ChamberCoProcessors", "Coprocesadores: %s");
+        add("gui.ae2.occultism.ChamberNoCoProcessors", "Sin coprocesadores");
+        add("gui.ae2.occultism.ChamberNoEnergy", "Falta energía");
+        add("gui.ae2.occultism.ChamberNeedsSpirit", "Requiere: %s");
+        add("gui.ae2.occultism.ChamberEvolving", "Evolucionando…");
+        add("gui.ae2.occultism.ChamberGlyphs", "Glifos: %s/%s");
+        add("gui.ae2.occultism.ChamberGlyphsHint", "Cada glifo gasta un uso de la tiza");
+        add("gui.ae2.occultism.ChamberItems", "Objetos: %s/%s");
+        add("gui.ae2.occultism.ChamberUnlocks", "Desbloquea los rituales de:");
+        add("gui.ae2.occultism.ChamberUnlocksMore", "… y %s más");
+        add("gui.ae2.occultism.ChamberUnlocksNothing", "No desbloquea rituales que la cámara pueda hacer");
+        add("gui.ae2.occultism.CelerityCardHint", "Rituales 4 veces más rápidos");
+        add("gui.ae2.occultism.EpiphanyCardHint", "Rituales instantáneos");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Generador de criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de generadores");

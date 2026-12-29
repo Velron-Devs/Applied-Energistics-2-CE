@@ -49,6 +49,9 @@
   mobs that die around it, with a filter by mob or by tags, and cards for more range and more souls. The Soul Designator sets that
   filter by clicking mobs. Their energy use and range are the `soulAltar` options in the config. On Fabric it
   works with the unofficial port of Occultism.
+- With Occultism, the Ritual Chamber does its rituals through autocrafting, with the co-processors of the crafting CPUs and with mob souls
+  as sacrifices. It is raised with the materials of each pentacle, gives the loot of possessed mobs, turns items in spirit fire and repairs
+  miner lamps. Two cards make it faster or instant. Its options are the `ritualChamber` ones in the config.
 
 ### NeoForge
 
