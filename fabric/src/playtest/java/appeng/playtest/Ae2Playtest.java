@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -90,6 +91,7 @@ import appeng.api.parts.IPartItem;
 import appeng.api.parts.PartHelper;
 import appeng.api.util.AEColor;
 import appeng.api.util.DimensionalBlockPos;
+import appeng.blockentity.misc.CondenserBlockEntity;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.networking.WirelessTransceiverBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
@@ -153,6 +155,7 @@ public class Ae2Playtest implements ClientModInitializer {
             "pattern_upload",
             "tiered_molecular_assemblers",
             "tiered_condensers",
+            "condenser_recipes",
             "infinity_cell_drives",
             "storage_warning_network",
             "wireless_transceiver",
@@ -825,6 +828,10 @@ public class Ae2Playtest implements ClientModInitializer {
             openGuiAt(startPos, be -> be instanceof TieredAssemblerBlockEntity, "gui_tiered_assembler");
         }
 
+        if (plot.equals("condenser_recipes")) {
+            condenser(startPos);
+        }
+
         if (plot.equals("wireless_transceiver")) {
             transceiver(startPos);
         }
@@ -850,6 +857,36 @@ public class Ae2Playtest implements ClientModInitializer {
                 }
                 return false;
             }, "gui_me_chest_long_title");
+        }
+    }
+
+    /**
+     * Picks a recipe of a data pack from the list of the matter condenser.
+     */
+    private static void condenser(BlockPos startPos) {
+        var pos = new AtomicReference<BlockPos>();
+        openGuiAt(startPos, be -> {
+            if (be instanceof CondenserBlockEntity condenser) {
+                pos.set(condenser.getBlockPos());
+                condenser.getSelection().select(ResourceLocation.parse("ae2_playtest:condenser_nether_star"));
+                return true;
+            }
+            return false;
+        }, "gui_condenser");
+        rightClick(pos.get());
+        clickButton(">");
+        screenshot("gui_condenser_outputs");
+        closeScreen();
+
+        if (FabricLoader.getInstance().isModLoaded("jei")) {
+            onClient(mc -> {
+                mc.setScreen(new InventoryScreen(mc.player));
+                JeiPlaytestPlugin.openRecipesFor(new ItemStack(Items.NETHER_STAR));
+                return null;
+            });
+            waitTicks(20);
+            screenshot("recipes_condenser_data_pack");
+            closeScreen();
         }
     }
 

@@ -487,6 +487,10 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Inscriber", "刻印機");
         add("gui.ae2.MolecularAssembler", "分子組立機");
         add("gui.ae2.Condenser", "マターコンデンサー");
+        add("gui.ae2.CondenserSelectOutput", "出力を選択");
+        add("gui.ae2.CondenserRequiredPower", "必要な物質: %s");
+        add("gui.ae2.CondenserMissingRecipe",
+                "レシピ%sはもう存在しません。別の出力を選ぶまで何も受け付けません。");
         add("gui.ae2.VibrationChamber", "火力発電機");
         add("gui.ae2.CellWorkbench", "セル作業台");
         add("gui.ae2.SkyChest", "スカイストーンチェスト");
@@ -1034,6 +1038,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.RestoredGenericSettingSettings", "設定");
         add("gui.ae2.RestoredGenericSettingUpgrades", "アップグレード");
 
+        add("exported_setting.ae2.exported_condenser_recipe", "コンデンサーのレシピ");
         add("exported_setting.ae2.exported_config_inv", "フィルター");
         add("exported_setting.ae2.exported_custom_name", "カスタム名");
         add("exported_setting.ae2.exported_level_emitter_value", "レベルエミッター値");

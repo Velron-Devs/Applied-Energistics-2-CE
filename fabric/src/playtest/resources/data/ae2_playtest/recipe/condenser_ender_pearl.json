@@ -1,0 +1,5 @@
+{
+  "type": "ae2:condenser",
+  "result": { "id": "minecraft:ender_pearl", "count": 4 },
+  "required_power": 1024
+}

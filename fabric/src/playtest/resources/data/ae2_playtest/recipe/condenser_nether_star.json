@@ -1,0 +1,9 @@
+{
+  "type": "ae2:condenser",
+  "result": { "id": "minecraft:nether_star" },
+  "required_power": 131072,
+  "catalyst": [
+    { "item": "minecraft:diamond" },
+    { "tag": "c:storage_blocks/gold" }
+  ]
+}

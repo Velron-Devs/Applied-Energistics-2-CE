@@ -6,6 +6,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 import appeng.core.AppEng;
 import appeng.platform.registries.DeferredRegister;
+import appeng.recipes.condenser.CondenserRecipe;
 import appeng.recipes.entropy.EntropyRecipe;
 import appeng.recipes.game.CraftingUnitTransformRecipe;
 import appeng.recipes.game.StorageCellDisassemblyRecipe;
@@ -28,6 +29,7 @@ public final class AERecipeTypes {
     public static final RecipeType<InscriberRecipe> INSCRIBER = register("inscriber");
     public static final RecipeType<ChargerRecipe> CHARGER = register("charger");
     public static final RecipeType<CrystalGrowthRecipe> CRYSTAL_GROWTH = register("crystal_growth");
+    public static final RecipeType<CondenserRecipe> CONDENSER = register("condenser");
     public static final RecipeType<MatterCannonAmmo> MATTER_CANNON_AMMO = register("matter_cannon");
     public static final RecipeType<QuartzCuttingRecipe> QUARTZ_CUTTING = register("quartz_cutting");
     public static final RecipeType<CraftingUnitTransformRecipe> CRAFTING_UNIT_TRANSFORM = register(

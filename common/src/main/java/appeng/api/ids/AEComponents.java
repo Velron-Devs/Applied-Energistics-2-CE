@@ -21,6 +21,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -92,6 +93,16 @@ public final class AEComponents {
                             Maps::newHashMapWithExpectedSize,
                             ByteBufCodecs.STRING_UTF8,
                             ByteBufCodecs.STRING_UTF8)));
+
+    /**
+     * Exported recipe of a matter condenser, if it is neither trash, matter balls nor singularities.
+     *
+     * @see appeng.items.tools.MemoryCardItem
+     */
+    public static final DataComponentType<ResourceLocation> EXPORTED_CONDENSER_RECIPE = register(
+            "exported_condenser_recipe",
+            builder -> builder.persistent(ResourceLocation.CODEC)
+                    .networkSynchronized(ResourceLocation.STREAM_CODEC));
 
     /**
      * Exported machine priority.

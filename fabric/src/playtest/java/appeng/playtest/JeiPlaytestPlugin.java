@@ -5,8 +5,11 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 import mezz.jei.api.IModPlugin;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.runtime.IJeiRuntime;
 
@@ -51,5 +54,10 @@ public class JeiPlaytestPlugin implements IModPlugin {
 
     static void open(RecipeType<?> type) {
         runtime.getRecipesGui().showTypes(List.of(type));
+    }
+
+    static void openRecipesFor(ItemStack stack) {
+        runtime.getRecipesGui().show(runtime.getJeiHelpers().getFocusFactory().createFocus(RecipeIngredientRole.OUTPUT,
+                VanillaTypes.ITEM_STACK, stack));
     }
 }

@@ -18,18 +18,23 @@
 
 package appeng.menu.implementations;
 
+import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
-import appeng.api.config.CondenserOutput;
-import appeng.api.config.Settings;
 import appeng.blockentity.misc.CondenserBlockEntity;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.GuiSync;
 import appeng.menu.interfaces.IProgressProvider;
+import appeng.menu.slot.CondenserCatalystSlot;
 import appeng.menu.slot.OutputSlot;
 import appeng.menu.slot.RestrictedInputSlot;
+import appeng.recipes.condenser.CondenserRecipes;
 
 /**
  * @see appeng.client.gui.implementations.CondenserScreen
@@ -41,12 +46,18 @@ public class CondenserMenu extends AEBaseMenu implements IProgressProvider {
             .build("condenser");
 
     private final CondenserBlockEntity condenser;
+    private final Slot inputSlot;
+    private final Slot catalystSlot;
     @GuiSync(0)
     public long requiredEnergy = 0;
     @GuiSync(1)
     public long storedPower = 0;
     @GuiSync(2)
-    public CondenserOutput output = CondenserOutput.TRASH;
+    @Nullable
+    public ResourceLocation selectedRecipe;
+
+    private static final String ACTION_SELECT = "selectRecipe";
+    private static final String ACTION_CYCLE = "cycleRecipe";
 
     public CondenserMenu(int id, Inventory ip, CondenserBlockEntity condenser) {
         super(TYPE, id, ip, condenser);
@@ -54,13 +65,15 @@ public class CondenserMenu extends AEBaseMenu implements IProgressProvider {
 
         var inv = condenser.getInternalInventory();
 
-        this.addSlot(new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.TRASH, inv, 0),
+        this.inputSlot = this.addSlot(new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.TRASH, inv, 0),
                 SlotSemantics.MACHINE_INPUT);
         this.addSlot(new OutputSlot(inv, 1, null), SlotSemantics.MACHINE_OUTPUT);
-        this.addSlot(
-                new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.STORAGE_COMPONENT, inv, 2)
-                        .setStackLimit(1),
+        this.catalystSlot = this.addSlot(
+                new CondenserCatalystSlot(inv, 2, this::isCatalyst).setStackLimit(1),
                 SlotSemantics.STORAGE_CELL);
+
+        registerClientAction(ACTION_SELECT, String.class, this::selectOnServer);
+        registerClientAction(ACTION_CYCLE, Boolean.class, this.condenser.getSelection()::cycle);
 
         this.createPlayerInventorySlots(ip);
     }
@@ -73,7 +86,7 @@ public class CondenserMenu extends AEBaseMenu implements IProgressProvider {
 
             this.requiredEnergy = requiredEnergy == 0 ? (int) maxStorage : (int) Math.min(requiredEnergy, maxStorage);
             this.storedPower = (int) this.condenser.getStoredPower();
-            this.output = this.condenser.getConfigManager().getSetting(Settings.CONDENSER_OUTPUT);
+            this.selectedRecipe = this.condenser.getSelection().getId();
         }
 
         super.broadcastChanges();
@@ -89,8 +102,49 @@ public class CondenserMenu extends AEBaseMenu implements IProgressProvider {
         return (int) this.requiredEnergy;
     }
 
-    public CondenserOutput getOutput() {
-        return this.output;
+    /**
+     * @return Null for trash.
+     */
+    @Nullable
+    public ResourceLocation getSelectedRecipe() {
+        return this.selectedRecipe;
+    }
+
+    /**
+     * @param id Null for trash.
+     */
+    public void selectRecipe(@Nullable ResourceLocation id) {
+        sendClientAction(ACTION_SELECT, id == null ? "" : id.toString());
+    }
+
+    private void selectOnServer(String recipeId) {
+        var id = ResourceLocation.tryParse(recipeId);
+        if (recipeId.isEmpty()) {
+            this.condenser.getSelection().select(null);
+        } else if (CondenserRecipes.get(getPlayer().level(), id) != null) {
+            this.condenser.getSelection().select(id);
+        }
+    }
+
+    public void cycleRecipe(boolean backwards) {
+        sendClientAction(ACTION_CYCLE, backwards);
+    }
+
+    private boolean isCatalyst(ItemStack stack) {
+        var id = isServerSide() ? this.condenser.getSelection().getId() : this.selectedRecipe;
+        var recipe = CondenserRecipes.get(getPlayer().level(), id);
+        return recipe != null && recipe.isCatalyst(stack);
+    }
+
+    /**
+     * Shift-clicking a catalyst must not destroy it while its slot is empty.
+     */
+    @Override
+    protected boolean isValidQuickMoveDestination(Slot candidateSlot, ItemStack stackToMove, boolean fromPlayerSide) {
+        if (candidateSlot == this.inputSlot && !this.catalystSlot.hasItem() && isCatalyst(stackToMove)) {
+            return false;
+        }
+        return super.isValidQuickMoveDestination(candidateSlot, stackToMove, fromPlayerSide);
     }
 
 }

@@ -183,6 +183,7 @@ public final class TestPlots {
                 ExternalEnergyTestPlots.class,
                 FeedingCardTestPlots.class,
                 TerminalColorTestPlots.class,
+                CondenserRecipeTestPlots.class,
                 GuidebookPlot.class,
                 ImportBusTestPlots.class,
                 InscriberTestPlots.class,

@@ -1,16 +1,11 @@
 package appeng.integration.modules.emi;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 import com.google.common.base.Splitter;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
@@ -18,30 +13,30 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 
-import appeng.api.config.CondenserOutput;
-import appeng.api.implementations.items.IStorageComponent;
-import appeng.blockentity.misc.CondenserBlockEntity;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
-import appeng.core.definitions.AEItems;
 import appeng.core.localization.ButtonToolTips;
+import appeng.core.localization.GuiText;
+import appeng.recipes.condenser.CondenserRecipe;
+import appeng.recipes.condenser.CondenserRecipes;
 
 /**
- * Virtual recipe used to represent the types of {@link CondenserOutput} that actually produce can output.
+ * A condenser recipe: matter balls, singularities and whatever data packs add.
  */
 class EmiCondenserRecipe extends BasicEmiRecipe {
     public static final EmiRecipeCategory CATEGORY = new AppEngRecipeCategory("condenser",
             EmiStack.of(AEBlocks.CONDENSER), EmiText.CATEGORY_CONDENSER);
-    private final CondenserOutput type;
+    private final CondenserRecipe recipe;
     private final EmiIngredient viableStorageComponents;
     private final EmiStack output;
 
-    public EmiCondenserRecipe(CondenserOutput type) {
-        super(CATEGORY, getRecipeId(type), 96, 48);
-        this.type = type;
-        this.output = EmiStack.of(getOutput(type));
+    public EmiCondenserRecipe(RecipeHolder<CondenserRecipe> holder) {
+        super(CATEGORY, holder.id(), 96, 48);
+        this.recipe = holder.value();
+        this.output = EmiStack.of(recipe.result());
         this.outputs.add(this.output);
-        this.viableStorageComponents = getViableStorageComponents(type);
+        this.viableStorageComponents = EmiIngredient.of(
+                CondenserRecipes.viableCatalysts(recipe).stream().map(EmiStack::of).toList());
         this.catalysts.add(this.viableStorageComponents);
     }
 
@@ -58,68 +53,33 @@ class EmiCondenserRecipe extends BasicEmiRecipe {
         widgets.addAnimatedTexture(background, 72, 0, 6, 18, 176, 0,
                 2000, false, true, false);
 
-        if (type == CondenserOutput.MATTER_BALLS) {
+        if (CondenserRecipes.MATTER_BALL.equals(getId())) {
             widgets.addTexture(statesLocation, 80, 28, 14, 14, 16, 112);
-        } else if (type == CondenserOutput.SINGULARITY) {
+        } else if (CondenserRecipes.SINGULARITY.equals(getId())) {
             widgets.addTexture(statesLocation, 80, 28, 14, 14, 32, 112);
+        } else {
+            widgets.addDrawable(80, 28, 16, 16,
+                    (guiGraphics, mouseX, mouseY, delta) -> guiGraphics.renderFakeItem(recipe.result(), 0, 0));
         }
-        widgets.addTooltipText(getTooltip(type), 80, 28, 16, 16);
+        widgets.addTooltipText(getTooltip(), 80, 28, 16, 16);
 
         widgets.addSlot(output, 56, 26).drawBack(false);
         widgets.addSlot(viableStorageComponents, 52, 0).drawBack(false);
 
     }
 
-    private static ItemStack getOutput(CondenserOutput recipe) {
-        return switch (recipe) {
-            case MATTER_BALLS -> AEItems.MATTER_BALL.stack();
-            case SINGULARITY -> AEItems.SINGULARITY.stack();
-            default -> ItemStack.EMPTY;
-        };
-    }
-
-    private EmiIngredient getViableStorageComponents(CondenserOutput condenserOutput) {
-        List<EmiStack> viableComponents = new ArrayList<>();
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_1K);
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_4K);
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_16K);
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_64K);
-        this.addViableComponent(condenserOutput, viableComponents, AEItems.CELL_COMPONENT_256K);
-        for (var tier : AEItems.HIGH_TIERS) {
-            this.addViableComponent(condenserOutput, viableComponents, tier.component());
-        }
-        return EmiIngredient.of(viableComponents);
-    }
-
-    private void addViableComponent(CondenserOutput condenserOutput, List<EmiStack> viableComponents,
-            ItemLike item) {
-        IStorageComponent comp = (IStorageComponent) item.asItem();
-        double storage = comp.getBytesLong(item.asItem().getDefaultInstance())
-                * (double) CondenserBlockEntity.BYTE_MULTIPLIER;
-        if (storage >= condenserOutput.requiredPower) {
-            viableComponents.add(EmiStack.of(item));
-        }
-    }
-
-    private static ResourceLocation getRecipeId(CondenserOutput type) {
-        return AppEng.makeId("/" + type.name().toLowerCase(Locale.ROOT));
-    }
-
-    private List<Component> getTooltip(CondenserOutput type) {
+    private List<Component> getTooltip() {
         String key;
-        switch (type) {
-            case MATTER_BALLS:
-                key = ButtonToolTips.MatterBalls.getTranslationKey();
-                break;
-            case SINGULARITY:
-                key = ButtonToolTips.Singularity.getTranslationKey();
-                break;
-            default:
-                return Collections.emptyList();
+        if (CondenserRecipes.MATTER_BALL.equals(getId())) {
+            key = ButtonToolTips.MatterBalls.getTranslationKey();
+        } else if (CondenserRecipes.SINGULARITY.equals(getId())) {
+            key = ButtonToolTips.Singularity.getTranslationKey();
+        } else {
+            return List.of(GuiText.CondenserRequiredPower.text(recipe.requiredPower()));
         }
 
         return Splitter.on("\n")
-                .splitToList(Component.translatable(key, type.requiredPower).getString())
+                .splitToList(Component.translatable(key, recipe.requiredPower()).getString())
                 .stream()
                 .<Component>map(Component::literal)
                 .toList();

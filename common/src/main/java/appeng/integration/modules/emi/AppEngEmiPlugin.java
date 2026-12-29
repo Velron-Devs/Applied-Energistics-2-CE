@@ -26,7 +26,6 @@ import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 
-import appeng.api.config.CondenserOutput;
 import appeng.api.features.P2PTunnelAttunementInternal;
 import appeng.api.integrations.emi.EmiStackConverters;
 import appeng.api.upgrades.Upgrades;
@@ -47,6 +46,7 @@ import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
 import appeng.recipes.AERecipeTypes;
+import appeng.recipes.condenser.CondenserRecipes;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
 import appeng.resourcecells.ResourceIngredients;
 import appeng.resourcecells.SimpleKeyType;
@@ -124,8 +124,8 @@ public class AppEngEmiPlugin implements EmiPlugin {
         for (var condenser : appeng.core.definitions.tiers.ExtraTiers.CONDENSERS.values()) {
             registry.addWorkstation(EmiCondenserRecipe.CATEGORY, EmiStack.of(condenser));
         }
-        registry.addRecipe(new EmiCondenserRecipe(CondenserOutput.MATTER_BALLS));
-        registry.addRecipe(new EmiCondenserRecipe(CondenserOutput.SINGULARITY));
+        CondenserRecipes.list(registry.getRecipeManager())
+                .forEach(holder -> registry.addRecipe(new EmiCondenserRecipe(holder)));
 
         // Entropy Manipulator
         registry.addCategory(EmiEntropyRecipe.CATEGORY);

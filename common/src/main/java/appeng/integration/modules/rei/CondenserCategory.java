@@ -19,7 +19,6 @@
 package appeng.integration.modules.rei;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,6 +26,7 @@ import com.google.common.base.Splitter;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
@@ -39,9 +39,11 @@ import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 
-import appeng.api.config.CondenserOutput;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.localization.GuiText;
+import appeng.recipes.condenser.CondenserRecipe;
+import appeng.recipes.condenser.CondenserRecipes;
 
 class CondenserCategory implements DisplayCategory<CondenserOutputDisplay> {
 
@@ -86,16 +88,20 @@ class CondenserCategory implements DisplayCategory<CondenserOutputDisplay> {
         widgets.add(Widgets.wrapRenderer(bounds,
                 new ProgressBarRenderer(location, origin.x + 72, origin.y, 6, 18, 176, 0)));
 
-        if (recipeDisplay.getType() == CondenserOutput.MATTER_BALLS) {
+        var recipeId = recipeDisplay.getRecipe().id();
+        if (CondenserRecipes.MATTER_BALL.equals(recipeId)) {
             widgets.add(Widgets.createTexturedWidget(statesLocation, origin.x + 80, origin.y + 28, 16, 112, 14, 14));
-        } else if (recipeDisplay.getType() == CondenserOutput.SINGULARITY) {
+        } else if (CondenserRecipes.SINGULARITY.equals(recipeId)) {
             widgets.add(Widgets.createTexturedWidget(statesLocation, origin.x + 80, origin.y + 28, 32, 112, 14, 14));
+        } else {
+            widgets.add(Widgets.createDrawableWidget((guiGraphics, mouseX, mouseY, delta) -> guiGraphics
+                    .renderFakeItem(recipeDisplay.getRecipe().value().result(), origin.x + 80, origin.y + 28)));
         }
         widgets.add(Widgets.createDrawableWidget((guiGraphics, mouseX, mouseY, delta) -> {
             Rectangle rect = new Rectangle(origin.x + 80, origin.y + 28, 16, 16);
             if (rect.contains(mouseX, mouseY)) {
                 Tooltip.create(
-                        getTooltip(recipeDisplay.getType()).stream().map(Component::literal)
+                        getTooltip(recipeDisplay.getRecipe()).stream().map(Component::literal)
                                 .collect(Collectors.toList()))
                         .queue();
             }
@@ -123,20 +129,18 @@ class CondenserCategory implements DisplayCategory<CondenserOutputDisplay> {
         return HEIGHT + 2 * PADDING;
     }
 
-    private List<String> getTooltip(CondenserOutput type) {
+    private List<String> getTooltip(RecipeHolder<CondenserRecipe> holder) {
+        var requiredPower = holder.value().requiredPower();
         String key;
-        switch (type) {
-            case MATTER_BALLS:
-                key = "gui.tooltips.ae2.MatterBalls";
-                break;
-            case SINGULARITY:
-                key = "gui.tooltips.ae2.Singularity";
-                break;
-            default:
-                return Collections.emptyList();
+        if (CondenserRecipes.MATTER_BALL.equals(holder.id())) {
+            key = "gui.tooltips.ae2.MatterBalls";
+        } else if (CondenserRecipes.SINGULARITY.equals(holder.id())) {
+            key = "gui.tooltips.ae2.Singularity";
+        } else {
+            return List.of(GuiText.CondenserRequiredPower.text(requiredPower).getString());
         }
 
-        return Splitter.on("\n").splitToList(Component.translatable(key, type.requiredPower).getString());
+        return Splitter.on("\n").splitToList(Component.translatable(key, requiredPower).getString());
     }
 
 }

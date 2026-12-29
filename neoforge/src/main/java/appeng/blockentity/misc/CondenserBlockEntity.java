@@ -18,9 +18,13 @@
 
 package appeng.blockentity.misc;
 
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,8 +32,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.IFluidTank;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-import appeng.api.config.CondenserOutput;
-import appeng.api.config.Settings;
 import appeng.api.implementations.items.IStorageComponent;
 import appeng.api.inventories.BaseInternalInventory;
 import appeng.api.inventories.InternalInventory;
@@ -38,7 +40,7 @@ import appeng.api.storage.MEStorage;
 import appeng.api.util.IConfigManager;
 import appeng.api.util.IConfigurableObject;
 import appeng.blockentity.AEBaseInvBlockEntity;
-import appeng.core.definitions.AEItems;
+import appeng.util.SettingsFrom;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.CombinedInternalInventory;
 import appeng.util.inv.FilteredInternalInventory;
@@ -48,12 +50,10 @@ public class CondenserBlockEntity extends AEBaseInvBlockEntity implements IConfi
 
     public static final int BYTE_MULTIPLIER = 8;
 
-    private final IConfigManager cm = IConfigManager.builder(() -> {
+    private final CondenserSelection selection = new CondenserSelection(this::getLevel, () -> {
         saveChanges();
         addPower(0);
-    })
-            .registerSetting(Settings.CONDENSER_OUTPUT, CondenserOutput.TRASH)
-            .build();
+    });
 
     private final AppEngInternalInventory outputSlot = new AppEngInternalInventory(this, 1);
     private final AppEngInternalInventory storageSlot = new AppEngInternalInventory(this, 1);
@@ -81,18 +81,46 @@ public class CondenserBlockEntity extends AEBaseInvBlockEntity implements IConfi
     @Override
     public void saveAdditional(CompoundTag data, HolderLookup.Provider registries) {
         super.saveAdditional(data, registries);
-        this.cm.writeToNBT(data, registries);
+        this.selection.writeToNBT(data, registries);
         data.putDouble("storedPower", this.getStoredPower());
     }
 
     @Override
     public void loadTag(CompoundTag data, HolderLookup.Provider registries) {
         super.loadTag(data, registries);
-        this.cm.readFromNBT(data, registries);
+        this.selection.readFromNBT(data, registries);
         this.setStoredPower(data.getDouble("storedPower"));
     }
 
+    @Override
+    public void exportSettings(SettingsFrom mode, DataComponentMap.Builder builder, @Nullable Player player) {
+        super.exportSettings(mode, builder, player);
+        if (mode == SettingsFrom.MEMORY_CARD) {
+            this.selection.exportSettings(builder);
+        }
+    }
+
+    @Override
+    public void importSettings(SettingsFrom mode, DataComponentMap input, @Nullable Player player) {
+        super.importSettings(mode, input, player);
+        this.selection.importSettings(input);
+    }
+
+    public CondenserSelection getSelection() {
+        return this.selection;
+    }
+
     public double getStorage() {
+        var storage = getComponentStorage();
+        var recipe = this.selection.getRecipe();
+        if (recipe == null || recipe.catalysts().isEmpty()) {
+            return storage;
+        }
+        // A catalyst does not need to be a storage component, so it always holds enough for one result
+        return recipe.isCatalyst(this.storageSlot.getStackInSlot(0)) ? Math.max(storage, recipe.requiredPower()) : 0;
+    }
+
+    private double getComponentStorage() {
         final ItemStack is = this.storageSlot.getStackInSlot(0);
         if (!is.isEmpty() && is.getItem() instanceof IStorageComponent sc) {
             if (sc.isStorageComponent(is)) {
@@ -117,20 +145,25 @@ public class CondenserBlockEntity extends AEBaseInvBlockEntity implements IConfi
 
         // Produce as many items as the stored power allows and the output slot can hold in one go
         var power = this.getStoredPower();
-        var amount = (int) Math.min(power / requiredPower, output.getMaxStackSize());
-        if (amount <= 0) {
+        var perResult = output.getCount();
+        var results = (int) Math.min(power / requiredPower, output.getMaxStackSize() / perResult);
+        if (results <= 0) {
             return;
         }
-        output.setCount(amount);
-        amount -= this.outputSlot.insertItem(0, output, true).getCount();
-        if (amount > 0) {
-            this.setStoredPower(power - requiredPower * amount);
-            output.setCount(amount);
+        output.setCount(results * perResult);
+        results = (output.getCount() - this.outputSlot.insertItem(0, output, true).getCount()) / perResult;
+        if (results > 0) {
+            this.setStoredPower(power - requiredPower * results);
+            output.setCount(results * perResult);
             this.outputSlot.insertItem(0, output, false);
         }
     }
 
     boolean canAddOutput() {
+        // Do not destroy anything if the selected recipe does not exist anymore
+        if (this.selection.isMissing()) {
+            return false;
+        }
         return this.outputSlot.insertItem(0, getOutput(), true).isEmpty();
     }
 
@@ -139,16 +172,17 @@ public class CondenserBlockEntity extends AEBaseInvBlockEntity implements IConfi
     }
 
     private ItemStack getOutput() {
-
-        return switch (this.cm.getSetting(Settings.CONDENSER_OUTPUT)) {
-            case MATTER_BALLS -> AEItems.MATTER_BALL.stack();
-            case SINGULARITY -> AEItems.SINGULARITY.stack();
-            default -> ItemStack.EMPTY;
-        };
+        var recipe = this.selection.getRecipe();
+        if (recipe == null
+                || !recipe.catalysts().isEmpty() && !recipe.isCatalyst(this.storageSlot.getStackInSlot(0))) {
+            return ItemStack.EMPTY;
+        }
+        return recipe.result().copy();
     }
 
     public double getRequiredPower() {
-        return this.cm.getSetting(Settings.CONDENSER_OUTPUT).requiredPower;
+        var recipe = this.selection.getRecipe();
+        return recipe == null ? 0 : recipe.requiredPower();
     }
 
     @Override
@@ -164,7 +198,7 @@ public class CondenserBlockEntity extends AEBaseInvBlockEntity implements IConfi
 
     @Override
     public IConfigManager getConfigManager() {
-        return this.cm;
+        return this.selection.getConfigManager();
     }
 
     public double getStoredPower() {

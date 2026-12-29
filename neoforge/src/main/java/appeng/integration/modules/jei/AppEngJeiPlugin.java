@@ -29,7 +29,6 @@ import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 
-import appeng.api.config.CondenserOutput;
 import appeng.api.features.P2PTunnelAttunementInternal;
 import appeng.api.ids.AEComponents;
 import appeng.api.integrations.jei.IngredientConverters;
@@ -55,6 +54,7 @@ import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
 import appeng.recipes.AERecipeTypes;
+import appeng.recipes.condenser.CondenserRecipes;
 
 @JeiPlugin
 public class AppEngJeiPlugin implements IModPlugin {
@@ -119,8 +119,7 @@ public class AppEngJeiPlugin implements IModPlugin {
         registration.addRecipes(CrystalGrowthCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.CRYSTAL_GROWTH));
         registration.addRecipes(TransformCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.TRANSFORM));
         registration.addRecipes(EntropyCategory.TYPE, getRecipes(recipeManager, AERecipeTypes.ENTROPY));
-        registration.addRecipes(CondenserCategory.TYPE,
-                List.of(CondenserOutput.MATTER_BALLS, CondenserOutput.SINGULARITY));
+        registration.addRecipes(CondenserCategory.TYPE, CondenserRecipes.list(recipeManager));
         registration.addRecipes(AttunementCategory.TYPE, getAttunements(registration));
 
         registration.addRecipes(RecipeTypes.CRAFTING, ExtraCraftingRecipes.storageCellUpgrades(recipeManager));

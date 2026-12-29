@@ -114,6 +114,15 @@ NeoForge branch of this project.
 
 LGPL-3.0-or-later: [AE2AutoPatternUpload.txt](common/src/main/resources/META-INF/licenses/AE2AutoPatternUpload.txt)
 
+## AE2 Matter Condenser Recipe
+
+Data pack recipes for the Matter Condenser and the screen to pick its output (`recipes/condenser`, `CondenserOutputScreen`,
+`CondenserOutputButton`, `CondenserCatalystSlot`) come from
+[AE2 Matter Condenser Recipe](https://github.com/FalAut/AE2-Matter-Condenser-Recipe), Copyright (c) 2026 FalAut, by way of the
+NeoForge branch of this project.
+
+MIT License: [AE2MatterCondenserRecipe.txt](common/src/main/resources/META-INF/licenses/AE2MatterCondenserRecipe.txt)
+
 ## Wireless Terminal Color!
 
 Dyeing and renaming wireless terminals (`TerminalColor`, `ArmorDyeRecipeMixin`) and the textures of the dyed parts

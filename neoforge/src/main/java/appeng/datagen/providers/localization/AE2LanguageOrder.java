@@ -770,6 +770,9 @@ public final class AE2LanguageOrder {
                 "gui.ae2.PressUnlockedHint",
                 "gui.ae2.MolecularAssembler",
                 "gui.ae2.Condenser",
+                "gui.ae2.CondenserSelectOutput",
+                "gui.ae2.CondenserRequiredPower",
+                "gui.ae2.CondenserMissingRecipe",
                 "gui.ae2.VibrationChamber",
                 "gui.ae2.CellWorkbench",
                 "gui.ae2.SkyChest",
@@ -1445,6 +1448,7 @@ public final class AE2LanguageOrder {
                 "gui.ae2.RestoredGenericSettingSettings",
                 "gui.ae2.RestoredGenericSettingUpgrades");
         ORDER.group(
+                "exported_setting.ae2.exported_condenser_recipe",
                 "exported_setting.ae2.exported_config_inv",
                 "exported_setting.ae2.exported_custom_name",
                 "exported_setting.ae2.exported_level_emitter_value",

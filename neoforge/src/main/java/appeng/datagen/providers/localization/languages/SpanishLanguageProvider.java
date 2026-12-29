@@ -893,6 +893,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
                 "Las tuberías y los buses pueden sacar esta prensa: por su propio lado con lados separados, o si no cuando su trabajo ya no tiene entrada");
         add("gui.ae2.MolecularAssembler", "Ensamblador molecular");
         add("gui.ae2.Condenser", "Condensador de materia");
+        add("gui.ae2.CondenserSelectOutput", "Elegir producto");
+        add("gui.ae2.CondenserRequiredPower", "Materia necesaria: %s");
+        add("gui.ae2.CondenserMissingRecipe",
+                "La receta %s ya no existe. No acepta nada hasta que elijas otro producto.");
         add("gui.ae2.VibrationChamber", "Cámara de vibración");
         add("gui.ae2.CellWorkbench", "Banco de trabajo de celdas");
         add("gui.ae2.SkyChest", "Cofre de piedra del cielo");
@@ -1583,6 +1587,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.RestoredGenericSettingSettings", "configuración");
         add("gui.ae2.RestoredGenericSettingUpgrades", "mejoras");
 
+        add("exported_setting.ae2.exported_condenser_recipe", "Receta del condensador");
         add("exported_setting.ae2.exported_config_inv", "Filtro");
         add("exported_setting.ae2.exported_custom_name", "Nombre personalizado");
         add("exported_setting.ae2.exported_level_emitter_value", "Valor del emisor de nivel");

@@ -42,6 +42,7 @@ public class DataComponentTypeTagProvider extends TagsProvider<DataComponentType
             componentKeys.put(entry.get(), entry.getKey());
         }
 
+        addExportedComponentCategory("Condenser Recipe", AEComponents.EXPORTED_CONDENSER_RECIPE);
         addExportedComponentCategory("Filter", AEComponents.EXPORTED_CONFIG_INV);
         addExportedComponentCategory("Patterns", AEComponents.EXPORTED_PATTERNS);
         addExportedComponentCategory("Custom Name", AEComponents.EXPORTED_CUSTOM_NAME);

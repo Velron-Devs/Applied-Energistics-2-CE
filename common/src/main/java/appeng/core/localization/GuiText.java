@@ -56,6 +56,10 @@ public enum GuiText implements LocalizationEnum {
     CompatibleUpgrade("%s (%s)"),
     CompatibleUpgrades("Compatible Upgrades:"),
     Condenser("Matter Condenser"),
+    CondenserMissingRecipe(
+            "The recipe %s does not exist anymore. Nothing is accepted until you choose another output."),
+    CondenserRequiredPower("Required matter: %s"),
+    CondenserSelectOutput("Select Output"),
     Config("Config"),
     ConfigureImportedTypes("Configure Imported Types"),
     ConfigureVisibleTypes("Configure Visible Types"),

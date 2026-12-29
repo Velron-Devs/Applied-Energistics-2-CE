@@ -16,6 +16,10 @@ public class CondenserBlockEntity extends AEBaseInvBlockEntity implements IConfi
         super(blockEntityType, pos, blockState);
     }
 
+    public CondenserSelection getSelection() {
+        throw new AssertionError();
+    }
+
     public double getStorage() {
         throw new AssertionError();
     }

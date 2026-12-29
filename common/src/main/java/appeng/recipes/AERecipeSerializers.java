@@ -5,6 +5,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import appeng.core.AppEng;
 import appeng.platform.registries.DeferredRegister;
+import appeng.recipes.condenser.CondenserRecipeSerializer;
 import appeng.recipes.entropy.EntropyRecipeSerializer;
 import appeng.recipes.game.AddItemUpgradeRecipeSerializer;
 import appeng.recipes.game.CraftingUnitTransformRecipeSerializer;
@@ -36,6 +37,7 @@ public final class AERecipeSerializers {
         register("transform", TransformRecipeSerializer.INSTANCE);
         register("charger", ChargerRecipeSerializer.INSTANCE);
         register("crystal_growth", CrystalGrowthRecipe.SERIALIZER);
+        register("condenser", CondenserRecipeSerializer.INSTANCE);
         register("storage_cell_upgrade", StorageCellUpgradeRecipeSerializer.INSTANCE);
         register("add_item_upgrade", AddItemUpgradeRecipeSerializer.INSTANCE);
         register("remove_item_upgrade", RemoveItemUpgradeRecipeSerializer.INSTANCE);

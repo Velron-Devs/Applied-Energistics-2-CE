@@ -63,6 +63,7 @@ import appeng.datagen.providers.models.DecorationModelProvider;
 import appeng.datagen.providers.models.ItemModelProvider;
 import appeng.datagen.providers.models.PartModelProvider;
 import appeng.datagen.providers.recipes.ChargerRecipes;
+import appeng.datagen.providers.recipes.CondenserRecipeProvider;
 import appeng.datagen.providers.recipes.CraftingRecipes;
 import appeng.datagen.providers.recipes.DecorationBlockRecipes;
 import appeng.datagen.providers.recipes.DecorationRecipes;
@@ -143,6 +144,7 @@ public class AE2DataGenerators {
         pack.addProvider(bindRegistries(QuartzCuttingRecipesProvider::new, registries));
         pack.addProvider(bindRegistries(UpgradeRecipes::new, registries));
         pack.addProvider(bindRegistries(MegaRecipes::new, registries));
+        pack.addProvider(bindRegistries(CondenserRecipeProvider::new, registries));
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.TierRecipes::new, registries));
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.InfinityRecipes::new, registries));
 

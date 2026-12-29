@@ -487,6 +487,10 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.Inscriber", "Inscritor");
         add("gui.ae2.MolecularAssembler", "Montador Molecular");
         add("gui.ae2.Condenser", "Condensador de Matéria");
+        add("gui.ae2.CondenserSelectOutput", "Escolher produto");
+        add("gui.ae2.CondenserRequiredPower", "Matéria necessária: %s");
+        add("gui.ae2.CondenserMissingRecipe",
+                "A receita %s não existe mais. Nada é aceito até você escolher outro produto.");
         add("gui.ae2.VibrationChamber", "Câmara de Vibração");
         add("gui.ae2.CellWorkbench", "Bancada de Células");
         add("gui.ae2.SkyChest", "Baú de Pedra do Céu");
@@ -1050,6 +1054,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.RestoredGenericSettingSettings", "configurações");
         add("gui.ae2.RestoredGenericSettingUpgrades", "melhorias");
 
+        add("exported_setting.ae2.exported_condenser_recipe", "Receita do condensador");
         add("exported_setting.ae2.exported_config_inv", "Filtro");
         add("exported_setting.ae2.exported_custom_name", "Nome personalizado");
         add("exported_setting.ae2.exported_level_emitter_value", "Valor do Emissor de Nível");
