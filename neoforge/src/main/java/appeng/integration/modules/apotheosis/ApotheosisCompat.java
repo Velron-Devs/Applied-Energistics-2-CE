@@ -46,11 +46,13 @@ public final class ApotheosisCompat {
             return;
         }
 
+        var purities = Purity.values();
+        var gemLevel = index + rollBonus(level.random);
+        var purity = purities[Math.min(gemLevel, purities.length - 1)];
         var gems = new ArrayList<Gem>(GemRegistry.INSTANCE.getValues());
+        // Apotheosis would raise the others to the lowest purity they have, however low the weapon is
+        gems.removeIf(gem -> gem.getMinPurity().ordinal() > purity.ordinal());
         if (!gems.isEmpty()) {
-            var purities = Purity.values();
-            var gemLevel = index + rollBonus(level.random);
-            var purity = purities[Math.min(gemLevel, purities.length - 1)];
             var stack = GemRegistry.createGemStack(gems.get(level.random.nextInt(gems.size())), purity);
             stack.setCount(gemLevel >= purities.length ? 2 : 1);
             output.accept(stack);
