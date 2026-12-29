@@ -841,6 +841,67 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.TransceiverReceivers", "リンクした受信機: %s");
         add("gui.ae2.TransceiverChannels", "使用中のチャンネル: %s");
 
+        // Occultism
+        add("block.ae2.soul_reliquary", "魂の祭壇");
+        add("item.ae2.reliquary_card_range", "祭壇範囲カード");
+        add("item.ae2.reliquary_card_amplifier", "祭壇増幅カード");
+        add("item.ae2.soul_designator", "魂の指定器");
+        add("item.ae2.mob_soul_storage_cell_1k", "1k MEモブの魂ストレージセル");
+        add("item.ae2.mob_soul_storage_cell_4k", "4k MEモブの魂ストレージセル");
+        add("item.ae2.mob_soul_storage_cell_16k", "16k MEモブの魂ストレージセル");
+        add("item.ae2.mob_soul_storage_cell_64k", "64k MEモブの魂ストレージセル");
+        add("item.ae2.spirit_quartz", "妖霊クォーツ");
+        add("item.ae2.anima_alloy_ingot", "アニマ合金");
+        add("item.ae2.anima_press", "アニマ回路の金型");
+        add("item.ae2.printed_anima_circuit", "アニマ回路");
+        add("item.ae2.anima_processor", "アニマプロセッサ");
+        add("item.ae2.chalk_anima", "アニマのチョーク");
+        add("item.ae2.chalk_anima_impure", "不純なアニマのチョーク");
+        add("block.ae2.chalk_glyph_anima", "アニマのチョークのグリフ");
+        add("ritual.ae2.sacrifice.anima_donors", "一般的なモブ");
+        add("ritual.ae2.craft_anima_alloy.started", "儀式が開始されました：アニマ合金のクラフト");
+        add("ritual.ae2.craft_anima_alloy.finished", "儀式が完了しました：アニマ合金のクラフト");
+        add("ritual.ae2.craft_anima_alloy.interrupted", "儀式が中断されました：アニマ合金のクラフト");
+        add("ritual.ae2.craft_anima_alloy.conditions", "儀式に必要な条件が満たされていません");
+        add("ritual.ae2.craft_anima_press.started", "儀式が開始されました：アニマ回路の金型のクラフト");
+        add("ritual.ae2.craft_anima_press.finished", "儀式が完了しました：アニマ回路の金型のクラフト");
+        add("ritual.ae2.craft_anima_press.interrupted", "儀式が中断されました：アニマ回路の金型のクラフト");
+        add("ritual.ae2.craft_anima_press.conditions", "儀式に必要な条件が満たされていません");
+        add("multiblock.ae2.anima_djinni", "アニマの円");
+        add("book.ae2.anima_djinni.name", "アニマの円");
+        add("book.ae2.anima_djinni.description", "Applied Energistics 2の儀式用");
+        add("book.ae2.anima_djinni.page0.title", "アニマの円");
+        add("book.ae2.anima_djinni.page0.text",
+                "**目的：** アニマ合金とアニマ回路の金型のクラフト。\n\nアニマのチョークは、不純な白色のチョーク、妖霊クォーツ2個、ソウルサンドまたはソウルソイルから作り、妖霊の炎で浄化します。妖霊クォーツは、チャージ済みケルタスクォーツの水晶を妖霊の炎に投げ込むと得られます。\n\n材料は、他の儀式と同じように近くの供物の鉢に入れます。");
+        add("book.ae2.anima_djinni.page2.title", "材料");
+        add("book.ae2.anima_djinni.page2.text",
+                "- 中央に金の儀式の鉢 1個\n- アニマのチョークのグリフ 16個\n- 任意の色の基礎グリフ 4個\n- 白色以外の基礎グリフ 4個\n- 紫色のグリフ 4個\n- 黄緑色のグリフ 16個\n- ろうそく 4本\n- スケルトンの頭蓋骨 4個");
+        add("gui.ae2.occultism.MobSouls", "モブの魂");
+        add("gui.ae2.occultism.SoulOf", "%sの魂");
+        add("gui.ae2.occultism.RangeCardHint", "半径 +%s");
+        add("gui.ae2.occultism.AmplifierCardHint", "モブごとに魂 +1。ただし消費エネルギーが大幅に増えます");
+        add("gui.ae2.occultism.AltarArea", "範囲: %s×%s×%s");
+        add("gui.ae2.occultism.AltarHarvested", "収穫した魂: %s");
+        add("gui.ae2.occultism.AltarNoRoom", "ネットワークにこの魂の空きがありません");
+        add("gui.ae2.occultism.AltarOffline", "チャンネルまたは電力がありません");
+        add("gui.ae2.occultism.AltarFilterMode", "フィルターモード");
+        add("gui.ae2.occultism.AltarWhitelist", "フィルターにあるモブの魂だけを収穫します。空の場合はすべて収穫します。");
+        add("gui.ae2.occultism.AltarBlacklist", "フィルターにあるモブ以外のすべての魂を収穫します。");
+        add("gui.ae2.occultism.AltarShowRange", "範囲を表示");
+        add("gui.ae2.occultism.AltarShowRangeHint", "モブが魂を落とす範囲をパーティクルで示します。");
+        add("gui.ae2.occultism.AltarTagTooltip",
+                "モブをタグでも絞り込みます: | & ! ( ) *。例: minecraft:undead & !minecraft:skeletons");
+        add("gui.ae2.occultism.DesignatorLinked", "%s, %s, %s の魂の祭壇にリンクしました");
+        add("gui.ae2.occultism.DesignatorNotLinked", "未リンク: スニークしながら魂の祭壇を右クリック");
+        add("gui.ae2.occultism.DesignatorUnavailable", "魂の祭壇がないか、読み込まれていないか、別のディメンションにあります");
+        add("gui.ae2.occultism.DesignatorAdded", "%sをフィルターに追加しました");
+        add("gui.ae2.occultism.DesignatorRemoved", "%sをフィルターから削除しました");
+        add("gui.ae2.occultism.DesignatorFull", "フィルターがいっぱいです");
+        add("gui.ae2.occultism.DesignatorSoulless", "%sには収穫できる魂がありません");
+        add("gui.ae2.occultism.DesignatorTarget", "魂の祭壇: %s, %s, %s");
+        add("gui.ae2.occultism.DesignatorHint", "モブを右クリックでフィルターに追加、または削除");
+        add("exported_setting.ae2.exported_filter_blacklist", "フィルターモード");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");

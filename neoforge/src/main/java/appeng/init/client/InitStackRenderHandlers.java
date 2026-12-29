@@ -45,6 +45,8 @@ import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKeyType;
 import appeng.client.gui.style.FluidBlitter;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.client.OccultismClient;
 import appeng.util.Platform;
 
 public class InitStackRenderHandlers {
@@ -55,6 +57,9 @@ public class InitStackRenderHandlers {
         AEKeyRendering.register(AEKeyType.items(), AEItemKey.class, new ItemKeyRenderHandler());
         AEKeyRendering.register(AEKeyType.fluids(), AEFluidKey.class, new FluidKeyRenderHandler());
         appeng.resourcecells.client.ResourceKeyRendering.init();
+        if (OccultismCompat.isActive()) {
+            OccultismClient.registerKeyRendering();
+        }
     }
 
     private static class ItemKeyRenderHandler implements AEKeyRenderHandler<AEItemKey> {

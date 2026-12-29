@@ -39,6 +39,7 @@ import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.InternalInventoryHost;
 
 public class ItemGenBlockEntity extends AEBaseBlockEntity implements InternalInventoryHost {
+    private static final int MAX_DAMAGE_VALUES = 4096;
 
     private static final Queue<ItemStack> SHARED_POSSIBLE_ITEMS = new ArrayDeque<>();
 
@@ -114,9 +115,11 @@ public class ItemGenBlockEntity extends AEBaseBlockEntity implements InternalInv
         ItemStack sampleStack = item.getDefaultInstance();
         if (sampleStack.isDamageableItem()) {
             int maxDamage = sampleStack.getMaxDamage();
-            for (int dmg = 0; dmg < maxDamage; dmg++) {
+            // Some mods have items with a durability in the millions
+            int step = Math.ceilDiv(maxDamage, MAX_DAMAGE_VALUES);
+            for (long dmg = 0; dmg < maxDamage; dmg += step) {
                 ItemStack is = sampleStack.copy();
-                is.setDamageValue(dmg);
+                is.setDamageValue((int) dmg);
                 queue.add(is);
             }
         } else {

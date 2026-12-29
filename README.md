@@ -10,7 +10,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 |---|---|---|
 | Cell sizes | 5 (1k to 256k) | 25 (1k to 256Q), with components, presses and crafting storages |
 | Cells without a type limit | No | Yes, in all 25 sizes |
-| What cells can store | Items and fluids | Items, fluids, energy and XP; on NeoForge also source, mana, blood and souls |
+| What cells can store | Items and fluids | Items, fluids, energy and XP; on NeoForge also source, mana, blood, souls and the souls of mobs |
 | Full cell alert | No | Yes |
 | Channel modes | Default, x2, x3, x4, infinite | Default, x2 to x20, infinite |
 | Wireless terminals | Basic and crafting | Also pattern, pattern access, filter, drive and universal |
@@ -48,7 +48,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Loaders | NeoForge | NeoForge and Fabric |
 | Recipe viewer | EMI and REI (JEI with an add-on) | EMI, REI and JEI |
 
-Source cells need Ars Nouveau, mana cells Botania Revived, blood cells Neo Vitae and soul cells Industrial Foregoing Souls.
+Source cells need Ars Nouveau, mana cells Botania Revived, blood cells Neo Vitae, soul cells Industrial Foregoing Souls, and cells for the souls of mobs Occultism.
 
 ## Layout
 

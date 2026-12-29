@@ -135,6 +135,8 @@ import appeng.init.client.InitItemColors;
 import appeng.init.client.InitItemModelsProperties;
 import appeng.init.client.InitScreens;
 import appeng.init.client.InitStackRenderHandlers;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.client.OccultismClient;
 import appeng.items.storage.StorageCellTooltipComponent;
 import appeng.resourcecells.ResourceType;
 import appeng.resourcecells.compat.client.ArsNouveauClientCompat;
@@ -218,6 +220,9 @@ public class AppEngClient extends AppEngBase {
         }
         if (ResourceType.SOUL.isModLoaded()) {
             SoulClientCompat.init(modEventBus);
+        }
+        if (OccultismCompat.isActive()) {
+            OccultismClient.init(modEventBus);
         }
 
         BlockAttackHook.install();

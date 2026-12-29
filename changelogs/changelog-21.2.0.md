@@ -48,6 +48,9 @@
 
 ### NeoForge
 
+- With Occultism, the network stores the souls of mobs, each kind apart, in cells from 1k to 64k. The Soul Altar harvests those of the
+  mobs that die around it, with a filter by mob or by tags, and cards for more range and more souls. The Soul Designator sets that
+  filter by clicking mobs. Their energy use and range are the `soulAltar` options in the config.
 - Infinity cells for Kivi, with XyCraft World, and Ancient Stone, with Allthemodium.
 - Source, mana, blood and soul cells have a housing for each unit: k, M, B, T and Q. Each is made from the one before it, in
   the machines of its mod: the Enchanting Apparatus, the Terrestrial Agglomeration Plate, the altar of Neo Vitae and the

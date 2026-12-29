@@ -93,6 +93,7 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitStructures;
 import appeng.integration.Integrations;
+import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.transceiver.TransceiverRegistry;
 import appeng.recipes.AERecipeSerializers;
@@ -169,6 +170,9 @@ public abstract class AppEngBase implements AppEng {
         AEAttachmentTypes.register(modEventBus);
         ResourceCells.init();
         ResourceContent.init();
+        if (OccultismCompat.isActive()) {
+            OccultismCompat.init(modEventBus);
+        }
 
         modEventBus.addListener(this::registerRegistries);
         modEventBus.addListener(MainCreativeTab::initExternal);
@@ -281,12 +285,18 @@ public abstract class AppEngBase implements AppEng {
 
         InitUpgrades.init();
         ResourceCellsSetup.init();
+        if (OccultismCompat.isActive()) {
+            OccultismCompat.setup();
+        }
     }
 
     public void registerKeyTypes(Registry<AEKeyType> registry) {
         Registry.register(registry, AEKeyType.items().getId(), AEKeyType.items());
         Registry.register(registry, AEKeyType.fluids().getId(), AEKeyType.fluids());
         ResourceCellsSetup.registerKeyTypes(registry);
+        if (OccultismCompat.isActive()) {
+            OccultismCompat.registerKeyType(registry);
+        }
     }
 
     public void registerCommands(RegisterCommandsEvent evt) {

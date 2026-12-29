@@ -182,6 +182,12 @@ public final class AEComponents {
             builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
     /**
+     * Whether an exported filter excludes what is in it.
+     */
+    public static final DataComponentType<Boolean> EXPORTED_FILTER_BLACKLIST = register("exported_filter_blacklist",
+            builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    /**
      * The name inscribed by a {@link appeng.items.materials.NamePressItem}
      */
     public static final DataComponentType<Component> NAME_PRESS_NAME = register("name_press_name",
@@ -413,6 +419,10 @@ public final class AEComponents {
     // Souls
     public static final DataComponentType<Integer> SOUL_CARD_MULTIPLIER = registerInt("soul_card_multiplier");
     public static final DataComponentType<GlobalPos> BROADCAST_TARGET = register("broadcast_target",
+            builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+
+    /** The altar a Soul Designator is linked to. */
+    public static final DataComponentType<GlobalPos> SOUL_ALTAR = register("soul_altar",
             builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
     private static DataComponentType<BigInteger> registerBigInteger(String name) {

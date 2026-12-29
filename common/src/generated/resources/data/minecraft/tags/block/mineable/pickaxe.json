@@ -227,6 +227,10 @@
     {
       "id": "ae2:soul_broadcast",
       "required": false
+    },
+    {
+      "id": "ae2:soul_reliquary",
+      "required": false
     }
   ]
 }

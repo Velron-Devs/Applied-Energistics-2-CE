@@ -52,6 +52,7 @@ public class DataComponentTypeTagProvider extends TagsProvider<DataComponentType
         addExportedComponentCategory("Priority", AEComponents.EXPORTED_PRIORITY);
         addExportedComponentCategory("Push Direction", AEComponents.EXPORTED_PUSH_DIRECTION);
         addExportedComponentCategory("Tag Filter", AEComponents.EXPORTED_TAG_FILTER);
+        addExportedComponentCategory("Filter Mode", AEComponents.EXPORTED_FILTER_BLACKLIST);
         addExportedComponentCategory("Settings", AEComponents.EXPORTED_SETTINGS);
         addExportedComponentCategory("Transceiver Frequency", AEComponents.EXPORTED_TRANSCEIVER_LINK);
         addExportedComponentCategory("Upgrades", AEComponents.EXPORTED_UPGRADES);

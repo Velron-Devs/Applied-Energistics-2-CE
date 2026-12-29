@@ -1,0 +1,6 @@
+{
+  "parent": "occultism:block/chalk_glyph/chalk_glyph",
+  "textures": {
+    "texture": "ae2:block/chalk_glyph_anima/10"
+  }
+}

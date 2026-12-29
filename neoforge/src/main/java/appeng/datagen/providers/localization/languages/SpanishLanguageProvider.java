@@ -1285,6 +1285,76 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.TransceiverReceivers", "Receptores enlazados: %s");
         add("gui.ae2.TransceiverChannels", "Canales en uso: %s");
 
+        // Occultism
+        add("block.ae2.soul_reliquary", "Altar de almas");
+        add("item.ae2.reliquary_card_range", "Tarjeta de alcance del altar");
+        add("item.ae2.reliquary_card_amplifier", "Tarjeta amplificadora del altar");
+        add("item.ae2.soul_designator", "Designador de almas");
+        add("item.ae2.mob_soul_storage_cell_1k", "Celda de almacenamiento de almas de criaturas ME de 1k");
+        add("item.ae2.mob_soul_storage_cell_4k", "Celda de almacenamiento de almas de criaturas ME de 4k");
+        add("item.ae2.mob_soul_storage_cell_16k", "Celda de almacenamiento de almas de criaturas ME de 16k");
+        add("item.ae2.mob_soul_storage_cell_64k", "Celda de almacenamiento de almas de criaturas ME de 64k");
+        add("item.ae2.spirit_quartz", "Cuarzo espiritual");
+        add("item.ae2.anima_alloy_ingot", "Aleación de ánima");
+        add("item.ae2.anima_press", "Prensa de inscripción de ánima");
+        add("item.ae2.printed_anima_circuit", "Circuito de ánima impreso");
+        add("item.ae2.anima_processor", "Procesador de ánima");
+        add("item.ae2.chalk_anima", "Tiza de ánima");
+        add("item.ae2.chalk_anima_impure", "Tiza de ánima impura");
+        add("block.ae2.chalk_glyph_anima", "Glifo de tiza de ánima");
+        add("ritual.ae2.sacrifice.anima_donors", "una criatura común");
+        add("ritual.ae2.craft_anima_alloy.started", "Empieza el ritual: crear aleación de ánima.");
+        add("ritual.ae2.craft_anima_alloy.finished", "Ritual completado: crear aleación de ánima.");
+        add("ritual.ae2.craft_anima_alloy.interrupted", "Ritual interrumpido: crear aleación de ánima.");
+        add("ritual.ae2.craft_anima_alloy.conditions",
+                "No se cumplen todos los requisitos para este ritual.");
+        add("ritual.ae2.craft_anima_press.started", "Empieza el ritual: crear prensa de ánima.");
+        add("ritual.ae2.craft_anima_press.finished", "Ritual completado: crear prensa de ánima.");
+        add("ritual.ae2.craft_anima_press.interrupted", "Ritual interrumpido: crear prensa de ánima.");
+        add("ritual.ae2.craft_anima_press.conditions",
+                "No se cumplen todos los requisitos para este ritual.");
+        add("multiblock.ae2.anima_djinni", "Círculo de ánima");
+        add("book.ae2.anima_djinni.name", "Círculo de ánima");
+        add("book.ae2.anima_djinni.description", "Para rituales de Applied Energistics 2");
+        add("book.ae2.anima_djinni.page0.title", "Círculo de ánima");
+        add("book.ae2.anima_djinni.page0.text",
+                "**Propósito:** crear aleación de ánima y la prensa de ánima.\n\nLa tiza de ánima se hace con tiza blanca impura, dos de cuarzo espiritual y arena o tierra de almas, y se purifica en el fuego espiritual. El cuarzo espiritual es cuarzo certus cargado lanzado al fuego espiritual.\n\nLos ingredientes van en cuencos de sacrificio cercanos, como en cualquier otro ritual.");
+        add("book.ae2.anima_djinni.page2.title", "Materiales");
+        add("book.ae2.anima_djinni.page2.text",
+                "- 1 cuenco ritual dorado, en el centro\n- 16 glifos de tiza de ánima\n- 4 glifos base de cualquier color\n- 4 glifos base que no sean blancos\n- 4 glifos morados\n- 16 glifos verde lima\n- 4 velas\n- 4 calaveras de esqueleto");
+        add("gui.ae2.occultism.MobSouls", "Almas de criaturas");
+        add("gui.ae2.occultism.SoulOf", "Alma de %s");
+        add("gui.ae2.occultism.RangeCardHint", "+%s de radio");
+        add("gui.ae2.occultism.AmplifierCardHint",
+                "+1 alma por criatura, pero cada una cuesta mucha más energía");
+        add("gui.ae2.occultism.AltarArea", "Área: %s×%s×%s");
+        add("gui.ae2.occultism.AltarHarvested", "Almas recogidas: %s");
+        add("gui.ae2.occultism.AltarNoRoom", "No hay espacio en la red para esta alma");
+        add("gui.ae2.occultism.AltarOffline", "Sin canal o energía");
+        add("gui.ae2.occultism.AltarFilterMode", "Modo del filtro");
+        add("gui.ae2.occultism.AltarWhitelist",
+                "Solo recoge las almas de las criaturas del filtro, o todas si está vacío.");
+        add("gui.ae2.occultism.AltarBlacklist",
+                "Recoge las almas de todas las criaturas menos las del filtro.");
+        add("gui.ae2.occultism.AltarShowRange", "Mostrar alcance");
+        add("gui.ae2.occultism.AltarShowRangeHint",
+                "Marca con partículas el área donde las criaturas dan su alma.");
+        add("gui.ae2.occultism.AltarTagTooltip",
+                "También filtra las criaturas por sus etiquetas: | & ! ( ) *. Ejemplo: minecraft:undead & !minecraft:skeletons");
+        add("gui.ae2.occultism.DesignatorLinked", "Enlazado al altar de almas en %s, %s, %s");
+        add("gui.ae2.occultism.DesignatorNotLinked",
+                "Sin enlazar: agáchate y haz clic derecho en un altar de almas");
+        add("gui.ae2.occultism.DesignatorUnavailable",
+                "El altar de almas ya no existe, no está cargado o está en otra dimensión");
+        add("gui.ae2.occultism.DesignatorAdded", "%s: añadido al filtro");
+        add("gui.ae2.occultism.DesignatorRemoved", "%s: quitado del filtro");
+        add("gui.ae2.occultism.DesignatorFull", "El filtro está lleno");
+        add("gui.ae2.occultism.DesignatorSoulless", "%s: no tiene un alma que recoger");
+        add("gui.ae2.occultism.DesignatorTarget", "Altar de almas: %s, %s, %s");
+        add("gui.ae2.occultism.DesignatorHint",
+                "Clic derecho en una criatura para añadirla al filtro o quitarla");
+        add("exported_setting.ae2.exported_filter_blacklist", "Modo del filtro");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Generador de criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de generadores");

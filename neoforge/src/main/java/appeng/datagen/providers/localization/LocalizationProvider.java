@@ -50,6 +50,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         addEnum(appeng.core.localization.MachinesText.class);
         addEnum(appeng.resourcecells.ResourceText.class);
         addEnum(appeng.resourcecells.compat.soul.SoulText.class);
+        addEnum(appeng.integration.modules.occultism.OccultismText.class);
         addEnum(ButtonToolTips.class);
         addEnum(PlayerMessages.class);
         addEnum(InGameTooltip.class);
@@ -156,6 +157,40 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("item.ae2.soul_card", "Soul Card");
         add("item.ae2.ender_star", "Ender Star");
         add("item.ae2.broadcast_connect_tool", "Broadcast Connect Tool");
+        add("block.ae2.soul_reliquary", "Soul Altar");
+        add("item.ae2.reliquary_card_range", "Altar Range Card");
+        add("item.ae2.reliquary_card_amplifier", "Altar Amplifier Card");
+        add("item.ae2.soul_designator", "Soul Designator");
+        add("item.ae2.mob_soul_storage_cell_1k", "1k ME Mob Soul Storage Cell");
+        add("item.ae2.mob_soul_storage_cell_4k", "4k ME Mob Soul Storage Cell");
+        add("item.ae2.mob_soul_storage_cell_16k", "16k ME Mob Soul Storage Cell");
+        add("item.ae2.mob_soul_storage_cell_64k", "64k ME Mob Soul Storage Cell");
+        add("item.ae2.spirit_quartz", "Spirit Quartz");
+        add("item.ae2.anima_alloy_ingot", "Anima Alloy");
+        add("item.ae2.anima_press", "Inscriber Anima Press");
+        add("item.ae2.printed_anima_circuit", "Printed Anima Circuit");
+        add("item.ae2.anima_processor", "Anima Processor");
+        add("item.ae2.chalk_anima", "Anima Chalk");
+        add("item.ae2.chalk_anima_impure", "Impure Anima Chalk");
+        add("block.ae2.chalk_glyph_anima", "Anima Chalk Glyph");
+        add("ritual.ae2.sacrifice.anima_donors", "a common mob");
+        add("ritual.ae2.craft_anima_alloy.started", "Starting the ritual: Craft Anima Alloy.");
+        add("ritual.ae2.craft_anima_alloy.finished", "Ritual completed successfully: Craft Anima Alloy.");
+        add("ritual.ae2.craft_anima_alloy.interrupted", "Interruption in the ritual: Craft Anima Alloy.");
+        add("ritual.ae2.craft_anima_alloy.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_anima_press.started", "Starting the ritual: Craft Anima Press.");
+        add("ritual.ae2.craft_anima_press.finished", "Ritual completed successfully: Craft Anima Press.");
+        add("ritual.ae2.craft_anima_press.interrupted", "Interruption in the ritual: Craft Anima Press.");
+        add("ritual.ae2.craft_anima_press.conditions", "Not all requirements for this ritual are met.");
+        add("multiblock.ae2.anima_djinni", "Anima Circle");
+        add("book.ae2.anima_djinni.name", "Anima Circle");
+        add("book.ae2.anima_djinni.description", "For rituals of Applied Energistics 2");
+        add("book.ae2.anima_djinni.page0.title", "Anima Circle");
+        add("book.ae2.anima_djinni.page0.text",
+                "**Purpose:** crafting Anima Alloy and the Anima Press.\n\nThe Anima Chalk is made from impure white chalk, two Spirit Quartz and soul sand or soul soil, and purified in Spiritfire. Spirit Quartz is Charged Certus Quartz thrown into Spiritfire.\n\nThe ingredients go in sacrificial bowls nearby, as in any other ritual.");
+        add("book.ae2.anima_djinni.page2.title", "Materials");
+        add("book.ae2.anima_djinni.page2.text",
+                "- 1 Golden Ritual Bowl, in the center\n- 16 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 foundation glyphs that are not white\n- 4 purple glyphs\n- 16 lime glyphs\n- 4 candles\n- 4 skeleton skulls");
         for (var type : java.util.List.of("Mana", "Source", "Spell")) {
             var tunnel = type.toLowerCase(java.util.Locale.ROOT) + "_p2p_tunnel";
             add("item.ae2." + tunnel, type + " P2P Tunnel");

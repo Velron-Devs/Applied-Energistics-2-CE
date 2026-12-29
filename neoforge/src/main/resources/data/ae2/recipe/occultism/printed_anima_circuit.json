@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "occultae" }
+    }
+  ],
+  "type": "ae2:inscriber",
+  "ingredients": {
+    "middle": { "item": "ae2:anima_alloy_ingot" },
+    "top": { "item": "ae2:anima_press" }
+  },
+  "mode": "inscribe",
+  "result": { "count": 1, "id": "ae2:printed_anima_circuit" }
+}

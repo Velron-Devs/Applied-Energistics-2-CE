@@ -78,7 +78,7 @@ public final class TagExpression {
         } else if (key instanceof AEFluidKey fluidKey) {
             return fluidKey.getFluid().builtInRegistryHolder().tags();
         }
-        return Stream.empty();
+        return key.getType().getTagNames().filter(key::isTagged);
     }
 
     private static final class Parser {

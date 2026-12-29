@@ -177,7 +177,9 @@ dependencies {
     compattestImplementation "curse.maven:apotheosis-${apotheosis_id}:${apotheosis_file_id}"
     compattestImplementation "curse.maven:placebo-${placebo_id}:${placebo_file_id}"
     compattestRuntimeOnly "curse.maven:apothic-attributes-${apothic_attributes_id}:${apothic_attributes_file_id}"
-    // What Ars Nouveau, Botania and Neo Vitae need to run.
+    compattestImplementation "curse.maven:occultism-${occultism_id}:${occultism_file_id}"
+    compattestRuntimeOnly "curse.maven:smartbrainlib-${smartbrainlib_id}:${smartbrainlib_file_id}"
+    // What Ars Nouveau, Botania, Neo Vitae and Occultism need to run.
     compattestRuntimeOnly "maven.modrinth:modonomicon:${modonomicon_version}"
     compattestRuntimeOnly("top.theillusivec4.curios:curios-neoforge:${curios_neoforge_runtime_version}") { transitive = false }
     compattestImplementation("software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}") { transitive = false }
@@ -206,6 +208,7 @@ dependencies {
     compileOnly "com.github.Modern-Mods:Modern-Mekanism:${modernmekanism_version}"
     compileOnly "curse.maven:apotheosis-${apotheosis_id}:${apotheosis_file_id}"
     compileOnly "curse.maven:placebo-${placebo_id}:${placebo_file_id}"
+    compileOnly "curse.maven:occultism-${occultism_id}:${occultism_file_id}"
     compileOnly "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
 
     // The ones the dev runs load: see gradle.properties.

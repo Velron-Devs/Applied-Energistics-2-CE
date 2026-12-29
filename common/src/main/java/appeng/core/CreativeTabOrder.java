@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
  */
 final class CreativeTabOrder {
     private static final List<String> KINDS = List.of("item", "fluid", "energy", "xp", "source", "mana", "blood",
-            "soul",
+            "soul", "mob_soul",
             "bulk", "infinity", "spatial");
 
     private static final int HOUSING = 0;
@@ -27,7 +27,7 @@ final class CreativeTabOrder {
     private static final int PORTABLE = 4;
 
     private static final Pattern SIZED_CELL = Pattern
-            .compile("(typeless_|portable_)?([a-z]+)_(?:storage_)?cell_(\\d+)([kmbtq]?)");
+            .compile("(typeless_|portable_)?(mob_soul|[a-z]+)_(?:storage_)?cell_(\\d+)([kmbtq]?)");
     private static final Pattern SIZED_COMPONENT = Pattern.compile("(?:([a-z]+)_)?cell_component_(\\d+)([kmbtq]?)");
     private static final Pattern CELL_HOUSING = Pattern.compile("([a-z]+)_cell_housing(?:_([mbtq]))?");
 

@@ -851,6 +851,75 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.TransceiverReceivers", "Receptores vinculados: %s");
         add("gui.ae2.TransceiverChannels", "Canais em uso: %s");
 
+        // Occultism
+        add("block.ae2.soul_reliquary", "Altar de Almas");
+        add("item.ae2.reliquary_card_range", "Cartão de Alcance do Altar");
+        add("item.ae2.reliquary_card_amplifier", "Cartão Amplificador do Altar");
+        add("item.ae2.soul_designator", "Designador de Almas");
+        add("item.ae2.mob_soul_storage_cell_1k", "Célula de Armazenamento de 1k para Almas de Criaturas");
+        add("item.ae2.mob_soul_storage_cell_4k", "Célula de Armazenamento de 4k para Almas de Criaturas");
+        add("item.ae2.mob_soul_storage_cell_16k", "Célula de Armazenamento de 16k para Almas de Criaturas");
+        add("item.ae2.mob_soul_storage_cell_64k", "Célula de Armazenamento de 64k para Almas de Criaturas");
+        add("item.ae2.spirit_quartz", "Quartzo Espiritual");
+        add("item.ae2.anima_alloy_ingot", "Liga de Anima");
+        add("item.ae2.anima_press", "Prensa Inscritora de Anima");
+        add("item.ae2.printed_anima_circuit", "Circuito Impresso de Anima");
+        add("item.ae2.anima_processor", "Processador de Anima");
+        add("item.ae2.chalk_anima", "Giz de Anima");
+        add("item.ae2.chalk_anima_impure", "Giz de Anima Impuro");
+        add("block.ae2.chalk_glyph_anima", "Glifo de Giz de Anima");
+        add("ritual.ae2.sacrifice.anima_donors", "uma criatura comum");
+        add("ritual.ae2.craft_anima_alloy.started", "Iniciando o ritual: Criar Liga de Anima.");
+        add("ritual.ae2.craft_anima_alloy.finished", "Ritual concluído com sucesso: Criar Liga de Anima.");
+        add("ritual.ae2.craft_anima_alloy.interrupted", "Interrupção no ritual: Criar Liga de Anima.");
+        add("ritual.ae2.craft_anima_alloy.conditions",
+                "Nem todos os requisitos para este ritual foram atendidos.");
+        add("ritual.ae2.craft_anima_press.started", "Iniciando o ritual: Criar Prensa de Anima.");
+        add("ritual.ae2.craft_anima_press.finished", "Ritual concluído com sucesso: Criar Prensa de Anima.");
+        add("ritual.ae2.craft_anima_press.interrupted", "Interrupção no ritual: Criar Prensa de Anima.");
+        add("ritual.ae2.craft_anima_press.conditions",
+                "Nem todos os requisitos para este ritual foram atendidos.");
+        add("multiblock.ae2.anima_djinni", "Círculo de Anima");
+        add("book.ae2.anima_djinni.name", "Círculo de Anima");
+        add("book.ae2.anima_djinni.description", "Para rituais do Applied Energistics 2");
+        add("book.ae2.anima_djinni.page0.title", "Círculo de Anima");
+        add("book.ae2.anima_djinni.page0.text",
+                "**Propósito:** criar Liga de Anima e a Prensa de Anima.\n\nO Giz de Anima é feito com giz branco impuro, dois Quartzos Espirituais e areia ou terra das almas, e purificado no Fogo Espiritual. O Quartzo Espiritual é Quartzo Certus Carregado jogado no Fogo Espiritual.\n\nOs ingredientes vão em tigelas de sacrifício próximas, como em qualquer outro ritual.");
+        add("book.ae2.anima_djinni.page2.title", "Materiais");
+        add("book.ae2.anima_djinni.page2.text",
+                "- 1 Tigela Ritualística Dourada, no centro\n- 16 glifos de Giz de Anima\n- 4 glifos de base de qualquer cor\n- 4 glifos de base que não sejam brancos\n- 4 glifos roxos\n- 16 glifos verde-limão\n- 4 velas\n- 4 crânios de esqueleto");
+        add("gui.ae2.occultism.MobSouls", "Almas de Criaturas");
+        add("gui.ae2.occultism.SoulOf", "Alma de %s");
+        add("gui.ae2.occultism.RangeCardHint", "+%s de raio");
+        add("gui.ae2.occultism.AmplifierCardHint",
+                "+1 alma por criatura, mas cada uma custa muito mais energia");
+        add("gui.ae2.occultism.AltarArea", "Área: %s×%s×%s");
+        add("gui.ae2.occultism.AltarHarvested", "Almas colhidas: %s");
+        add("gui.ae2.occultism.AltarNoRoom", "A rede não tem espaço para esta alma");
+        add("gui.ae2.occultism.AltarOffline", "Sem canal ou energia");
+        add("gui.ae2.occultism.AltarFilterMode", "Modo do Filtro");
+        add("gui.ae2.occultism.AltarWhitelist",
+                "Colhe apenas as almas das criaturas do filtro, ou todas se ele estiver vazio.");
+        add("gui.ae2.occultism.AltarBlacklist", "Colhe as almas de todas as criaturas, menos as do filtro.");
+        add("gui.ae2.occultism.AltarShowRange", "Mostrar Alcance");
+        add("gui.ae2.occultism.AltarShowRangeHint",
+                "Marca com partículas a área onde as criaturas dão sua alma.");
+        add("gui.ae2.occultism.AltarTagTooltip",
+                "Também filtra as criaturas pelas suas tags: | & ! ( ) *. Exemplo: minecraft:undead & !minecraft:skeletons");
+        add("gui.ae2.occultism.DesignatorLinked", "Vinculado ao Altar de Almas em %s, %s, %s");
+        add("gui.ae2.occultism.DesignatorNotLinked",
+                "Sem vínculo: agache e clique com o botão direito em um Altar de Almas");
+        add("gui.ae2.occultism.DesignatorUnavailable",
+                "O Altar de Almas não existe mais, não está carregado ou está em outra dimensão");
+        add("gui.ae2.occultism.DesignatorAdded", "%s: adicionado ao filtro");
+        add("gui.ae2.occultism.DesignatorRemoved", "%s: removido do filtro");
+        add("gui.ae2.occultism.DesignatorFull", "O filtro está cheio");
+        add("gui.ae2.occultism.DesignatorSoulless", "%s: não tem alma para colher");
+        add("gui.ae2.occultism.DesignatorTarget", "Altar de Almas: %s, %s, %s");
+        add("gui.ae2.occultism.DesignatorHint",
+                "Clique com o botão direito em uma criatura para adicioná-la ao filtro ou removê-la");
+        add("exported_setting.ae2.exported_filter_blacklist", "Modo do Filtro");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Gerador de Criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de Geradores");
