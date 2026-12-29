@@ -841,6 +841,53 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.TransceiverReceivers", "リンクした受信機: %s");
         add("gui.ae2.TransceiverChannels", "使用中のチャンネル: %s");
 
+        // ME Spawner
+        add("block.ae2.me_spawner", "MEスポナー");
+        add("block.ae2.spawner_controller", "スポナーコントローラー");
+        add("block.ae2.experience_liquefier", "経験値液化機");
+        add("block.ae2.experience_fluid_block", "液体経験値");
+        add("item.ae2.experience_crystal", "経験値クリスタル");
+        add("item.ae2.experience_crystal_block", "経験値クリスタルブロック");
+        add("item.ae2.experience_conversion_card", "経験値変換カード");
+        add("item.ae2.experience_differentiation_card", "経験値分化カード");
+        add("item.ae2.probability_card", "確率カード");
+        add("item.ae2.looting_card", "ドロップ増加カード");
+        add("item.ae2.compressed_looting_card", "圧縮ドロップ増加カード");
+        add("item.ae2.ultimate_looting_card", "究極ドロップ増加カード");
+        add("item.ae2.spawner_cell_1k", "スポナーセル 1x");
+        add("item.ae2.spawner_cell_4k", "スポナーセル 4x");
+        add("item.ae2.spawner_cell_16k", "スポナーセル 16x");
+        add("item.ae2.spawner_cell_64k", "スポナーセル 64x");
+        add("item.ae2.spawner_cell_256k", "スポナーセル 256x");
+        add("item.ae2.monster_disk_1k", "モンスターディスク 1x");
+        add("item.ae2.monster_disk_4k", "モンスターディスク 4x");
+        add("item.ae2.monster_disk_16k", "モンスターディスク 16x");
+        add("item.ae2.monster_disk_64k", "モンスターディスク 64x");
+        add("item.ae2.monster_disk_256k", "モンスターディスク 256x");
+        add("gui.ae2.spawner.StatusIdle", "待機中");
+        add("gui.ae2.spawner.StatusWorking", "稼働中");
+        add("gui.ae2.spawner.StatusNoPower", "エネルギー不足");
+        add("gui.ae2.spawner.PowerUsage", "消費電力: %s AE/t");
+        add("gui.ae2.spawner.StorageMode", "生成物の搬出先");
+        add("gui.ae2.spawner.StorageModeNetwork", "生成物はMEネットワークに送られます。");
+        add("gui.ae2.spawner.StorageModeAdjacent", "生成物は有効な面に隣接するコンテナにのみ送られます。入りきらない分は破棄されます。");
+        add("gui.ae2.spawner.OutputSides", "搬出面");
+        add("gui.ae2.spawner.OutputSidesOpen", "搬出面を設定");
+        add("gui.ae2.spawner.SideEnabled", "有効");
+        add("gui.ae2.spawner.SideDisabled", "無効");
+        add("gui.ae2.spawner.ControllerConflict", "コントローラーが競合しています");
+        add("gui.ae2.spawner.TankAmount", "%s / %s");
+        add("gui.ae2.spawner.TankEmpty", "液体タンク");
+        add("gui.ae2.spawner.TargetFluid", "出力する液体: %s (クリックで切り替え)");
+        add("gui.ae2.spawner.DiskStored", "保存しました: %s");
+        add("gui.ae2.spawner.DiskFull", "ディスクがいっぱいです");
+        add("gui.ae2.spawner.DiskRecorded", "討伐数をディスクに記録しました");
+        add("gui.ae2.spawner.DiskTitle", "モンスターディスク");
+        add("gui.ae2.spawner.DiskMobs", "モブ: %s / %s");
+        add("gui.ae2.spawner.DiskHealth", "体力: %s");
+        add("gui.ae2.spawner.CrystalInfo", "スポナーコントローラーに経験値変換カードを入れると、破棄される生成物が経験値クリスタルに変わります。");
+        add("gui.ae2.spawner.UpgradeGroupLooting", "スポナーのドロップ増加カード");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "自動クラフト");
         add("gui.ae2.CraftingPlan", "クラフト計画 - %s");

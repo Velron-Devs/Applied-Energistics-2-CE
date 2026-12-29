@@ -126,6 +126,9 @@ public class AE2DataGenerators {
         pack.addProvider(
                 packOutput -> new appeng.datagen.providers.models.InfinityModels(packOutput, existingFileHelper));
 
+        pack.addProvider(
+                packOutput -> new appeng.datagen.providers.models.SpawnerModels(packOutput, existingFileHelper));
+
         // Misc
         pack.addProvider(packOutput -> new AdvancementProvider(packOutput, registries, existingFileHelper, List.of(
                 new AdvancementGenerator(localization))));
@@ -147,6 +150,7 @@ public class AE2DataGenerators {
         pack.addProvider(bindRegistries(CondenserRecipeProvider::new, registries));
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.TierRecipes::new, registries));
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.InfinityRecipes::new, registries));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.SpawnerRecipes::new, registries));
 
         // DataMaps
         pack.addProvider(bindRegistries(RaidHeroGiftsProvider::new, registries));

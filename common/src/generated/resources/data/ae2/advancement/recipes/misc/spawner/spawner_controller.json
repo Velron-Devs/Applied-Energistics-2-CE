@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spawner": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:me_spawner"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2:spawner/spawner_controller"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spawner"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:spawner/spawner_controller"
+    ]
+  }
+}

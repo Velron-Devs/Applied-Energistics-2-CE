@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ae2:ender_dust"
+    },
+    "B": {
+      "item": "ae2:spawner_cell_64k"
+    },
+    "C": {
+      "item": "ae2:spatial_cell_component_128"
+    },
+    "D": {
+      "item": "ae2:singularity"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:spawner_cell_256k"
+  }
+}

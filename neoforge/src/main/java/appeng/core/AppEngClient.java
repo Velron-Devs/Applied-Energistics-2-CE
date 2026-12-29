@@ -30,6 +30,8 @@ import org.slf4j.LoggerFactory;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.util.RandomSource;
@@ -114,6 +116,7 @@ import appeng.core.definitions.AEAttachmentTypes;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
+import appeng.core.definitions.spawner.ExperienceFluids;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.MouseWheelPacket;
 import appeng.core.network.serverbound.UpdateHoldingCtrlPacket;
@@ -251,6 +254,7 @@ public class AppEngClient extends AppEngBase {
 
     private void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerBlock(new CableBusClientExtensions(), AEBlocks.CABLE_BUS.block());
+        ExperienceFluids.Client.register(event);
     }
 
     private void registerDimensionSpecialEffects(RegisterDimensionSpecialEffectsEvent event) {
@@ -414,6 +418,8 @@ public class AppEngClient extends AppEngBase {
 
     public void modelRegistryEvent(RegisterGeometryLoaders event) {
         InitItemModelsProperties.init();
+        ItemBlockRenderTypes.setRenderLayer(ExperienceFluids.SOURCE.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ExperienceFluids.FLOWING.get(), RenderType.translucent());
     }
 
     private void wheelEvent(final InputEvent.MouseScrollingEvent me) {

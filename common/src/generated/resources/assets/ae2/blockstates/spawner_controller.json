@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "ae2:block/spawner_controller"
+    },
+    "online=true": {
+      "model": "ae2:block/spawner_controller_online"
+    }
+  }
+}

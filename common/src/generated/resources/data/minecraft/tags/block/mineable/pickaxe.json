@@ -186,6 +186,9 @@
     "ae2:condenser_mk6",
     "ae2:condenser_mk7",
     "ae2:condenser_mk8",
+    "ae2:me_spawner",
+    "ae2:spawner_controller",
+    "ae2:experience_liquefier",
     {
       "id": "ae2:fluix_mana_pool",
       "required": false

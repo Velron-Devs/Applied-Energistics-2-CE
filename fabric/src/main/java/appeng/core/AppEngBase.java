@@ -29,6 +29,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -56,6 +57,8 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.infinity.InfinityCells;
+import appeng.core.definitions.spawner.ExperienceFluids;
+import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.InitNetwork;
@@ -80,6 +83,7 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitOres;
 import appeng.init.worldgen.InitStructures;
+import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.transceiver.TransceiverRegistry;
 import appeng.platform.network.PacketDistributor;
 import appeng.recipes.AERecipeSerializers;
@@ -139,8 +143,10 @@ public abstract class AppEngBase implements AppEng {
         ResourceCells.init();
         ExtraTiers.init();
         InfinityCells.init();
+        SpawnerModule.init();
 
         registerSounds(BuiltInRegistries.SOUND_EVENT);
+        ExperienceFluids.DR.register();
         AEBlocks.DR.register();
         AEEntities.DR.register();
         AEItems.DR.register();
@@ -188,6 +194,9 @@ public abstract class AppEngBase implements AppEng {
         UseBlockCallback.EVENT.register(WrenchHook::onPlayerUseBlock);
         UseBlockCallback.EVENT.register(ToolItemHook::onPlayerUseBlock);
         UseBlockCallback.EVENT.register(SkyStoneVariantConversion::onUseBlock);
+        UseEntityCallback.EVENT
+                .register((player, level, hand, entity, hitResult) -> MonsterDiskItem.onEntityInteract(player,
+                        hand, entity));
 
         WirelessFeatures.init();
         InitOres.init();

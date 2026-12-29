@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ae2:block/me_spawner",
+    "side": "ae2:block/me_spawner"
+  }
+}

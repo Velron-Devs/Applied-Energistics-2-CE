@@ -94,6 +94,10 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public int getSpawnerEnergyCost() {
+        throw new AssertionError();
+    }
+
     public double getWirelessTransceiverPowerDrain() {
         throw new AssertionError();
     }

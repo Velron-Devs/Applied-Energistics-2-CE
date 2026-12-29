@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -69,6 +70,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
@@ -89,11 +91,16 @@ import appeng.api.ids.AECreativeTabIds;
 import appeng.api.parts.IPartHost;
 import appeng.api.parts.IPartItem;
 import appeng.api.parts.PartHelper;
+import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.GenericStack;
 import appeng.api.util.AEColor;
 import appeng.api.util.DimensionalBlockPos;
 import appeng.blockentity.misc.CondenserBlockEntity;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.networking.WirelessTransceiverBlockEntity;
+import appeng.blockentity.spawner.ExperienceLiquefierBlockEntity;
+import appeng.blockentity.spawner.MESpawnerBlockEntity;
+import appeng.blockentity.spawner.SpawnerControllerBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.blockentity.storage.MEChestBlockEntity;
 import appeng.blockentity.tiers.TieredAssemblerBlockEntity;
@@ -102,7 +109,9 @@ import appeng.client.config.ConfigScreen;
 import appeng.client.gui.me.common.MEStorageScreen;
 import appeng.client.gui.me.common.TerminalSettingsScreen;
 import appeng.client.gui.me.wireless.WirelessSettingsScreen;
+import appeng.client.gui.spawner.MonsterDiskScreen;
 import appeng.client.gui.upload.RecipeSearchKey;
+import appeng.client.gui.widgets.IconButton;
 import appeng.client.render.overlay.IOverlayDataSource;
 import appeng.client.render.overlay.OverlayManager;
 import appeng.core.AEConfig;
@@ -112,7 +121,10 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.SkyStoneVariants;
+import appeng.core.definitions.spawner.ExperienceFluids;
+import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.localization.GuiText;
+import appeng.core.localization.SpawnerText;
 import appeng.core.localization.UploadText;
 import appeng.crafting.CraftingEvent;
 import appeng.entity.TinyTNTPrimedEntity;
@@ -156,6 +168,9 @@ public class Ae2Playtest implements ClientModInitializer {
             "tiered_molecular_assemblers",
             "tiered_condensers",
             "condenser_recipes",
+            "me_spawner",
+            "spawner_controller",
+            "experience_liquefier",
             "infinity_cell_drives",
             "storage_warning_network",
             "wireless_transceiver",
@@ -832,6 +847,14 @@ public class Ae2Playtest implements ClientModInitializer {
             condenser(startPos);
         }
 
+        if (plot.equals("me_spawner")) {
+            spawner(startPos);
+        } else if (plot.equals("spawner_controller")) {
+            openGuiAt(startPos, SpawnerControllerBlockEntity.class::isInstance, "gui_spawner_controller");
+        } else if (plot.equals("experience_liquefier")) {
+            liquefier(startPos);
+        }
+
         if (plot.equals("wireless_transceiver")) {
             transceiver(startPos);
         }
@@ -858,6 +881,88 @@ public class Ae2Playtest implements ClientModInitializer {
                 return false;
             }, "gui_me_chest_long_title");
         }
+    }
+
+    private static final List<ItemLike> SPAWNER_ITEMS = List.of(SpawnerModule.LOOTING_CARD,
+            SpawnerModule.COMPRESSED_LOOTING_CARD, SpawnerModule.ULTIMATE_LOOTING_CARD, SpawnerModule.PROBABILITY_CARD,
+            SpawnerModule.EXPERIENCE_CONVERSION_CARD, SpawnerModule.EXPERIENCE_DIFFERENTIATION_CARD,
+            SpawnerModule.ME_SPAWNER, SpawnerModule.SPAWNER_CONTROLLER, SpawnerModule.EXPERIENCE_LIQUEFIER);
+
+    private static void spawner(BlockPos startPos) {
+        // To see the textures of the items in the inventory
+        onServer(srv -> {
+            var inventory = player(srv).getInventory();
+            var slot = 9;
+            for (var item : BuiltInRegistries.ITEM) {
+                if (item.getClass().getPackageName().startsWith("appeng.items.spawner")
+                        || SpawnerModule.SPAWNER_CELLS.stream().anyMatch(cell -> cell.asItem() == item)
+                        || SPAWNER_ITEMS.stream().anyMatch(def -> def.asItem() == item)) {
+                    if (slot < 36) {
+                        inventory.setItem(slot++, new ItemStack(item));
+                    }
+                }
+            }
+            return null;
+        });
+        openGuiAt(startPos, be -> {
+            if (be instanceof MESpawnerBlockEntity spawner) {
+                spawner.getEggSlot().setItemDirect(0, new ItemStack(Items.BLAZE_SPAWN_EGG));
+                spawner.getWeaponSlot().setItemDirect(0, new ItemStack(Items.IRON_SWORD));
+                spawner.toggleExportToNetwork();
+                return true;
+            }
+            return false;
+        }, "gui_me_spawner", () -> {
+            onClient(mc -> {
+                for (var child : mc.screen.children()) {
+                    if (child instanceof IconButton button && button.visible
+                            && button.getTooltipMessage().contains(SpawnerText.OutputSidesOpen.text())) {
+                        button.onPress();
+                        break;
+                    }
+                }
+                return null;
+            });
+            waitTicks(10);
+            screenshot("gui_spawner_output_sides");
+        });
+        onClient(mc -> {
+            var entries = new HashMap<ResourceLocation, Integer>();
+            entries.put(ResourceLocation.withDefaultNamespace("blaze"), 1_000_000);
+            entries.put(ResourceLocation.withDefaultNamespace("warden"), 1);
+            entries.put(ResourceLocation.withDefaultNamespace("cow"), 40);
+            MonsterDiskScreen.open(entries, 16);
+            return null;
+        });
+        waitTicks(10);
+        screenshot("gui_monster_disk");
+        closeScreen();
+    }
+
+    private static void liquefier(BlockPos startPos) {
+        openGuiAt(startPos, be -> {
+            if (be instanceof ExperienceLiquefierBlockEntity liquefier) {
+                liquefier.getInputInventory().setItemDirect(0, SpawnerModule.EXPERIENCE_CRYSTAL_BLOCK.stack(1500));
+                liquefier.getUpgrades().addItems(SpawnerModule.EXPERIENCE_DIFFERENTIATION_CARD.stack());
+                liquefier.getStorage().setStack(ExperienceLiquefierBlockEntity.TANK_SLOT,
+                        new GenericStack(AEFluidKey.of(ExperienceFluids.SOURCE.get()), 12 * AEFluidKey.AMOUNT_BUCKET));
+                liquefier.toggleExportToNetwork();
+                liquefier.clearOutputSides();
+                return true;
+            }
+            return false;
+        }, "gui_experience_liquefier");
+        // The fluid as a block
+        onServer(srv -> {
+            srv.overworld().setBlockAndUpdate(player(srv).blockPosition().offset(0, 0, -4),
+                    SpawnerModule.EXPERIENCE_FLUID_BLOCK.get().defaultBlockState());
+            player(srv).teleportTo(srv.overworld(), player(srv).getX(), player(srv).getY() + 1.5,
+                    player(srv).getZ() - 1,
+                    Set.of(), 180, 45);
+            return null;
+        });
+        waitTicks(40);
+        screenshot("experience_fluid");
     }
 
     /**
@@ -1273,6 +1378,12 @@ public class Ae2Playtest implements ClientModInitializer {
      * Finds a block entity near the plot, moves the player next to it, right-clicks it and screenshots the GUI.
      */
     private static void openGuiAt(BlockPos origin, Predicate<BlockEntity> filter, String screenshot) {
+        openGuiAt(origin, filter, screenshot, () -> {
+        });
+    }
+
+    private static void openGuiAt(BlockPos origin, Predicate<BlockEntity> filter, String screenshot,
+            Runnable whileOpen) {
         var target = onServer(srv -> {
             var level = srv.overworld();
             for (var pos : BlockPos.betweenClosed(origin.offset(-2, -2, -2), origin.offset(40, 8, 40))) {
@@ -1292,6 +1403,7 @@ public class Ae2Playtest implements ClientModInitializer {
         waitTicks(20);
         rightClick(target);
         screenshot(screenshot);
+        whileOpen.run();
         closeScreen();
     }
 

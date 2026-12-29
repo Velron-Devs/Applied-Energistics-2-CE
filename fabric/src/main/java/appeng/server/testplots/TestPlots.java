@@ -184,6 +184,7 @@ public final class TestPlots {
                 FeedingCardTestPlots.class,
                 TerminalColorTestPlots.class,
                 CondenserRecipeTestPlots.class,
+                SpawnerTestPlots.class,
                 GuidebookPlot.class,
                 ImportBusTestPlots.class,
                 InscriberTestPlots.class,

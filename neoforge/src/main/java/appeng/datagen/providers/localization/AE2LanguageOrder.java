@@ -455,6 +455,57 @@ public final class AE2LanguageOrder {
                 "item.ae2.export_card",
                 "item.ae2.feeding_card");
 
+        ORDER.section("spawner", "ME Spawner");
+        ORDER.group(
+                "block.ae2.me_spawner",
+                "block.ae2.spawner_controller",
+                "block.ae2.experience_liquefier",
+                "block.ae2.experience_fluid_block",
+                "item.ae2.experience_crystal",
+                "item.ae2.experience_crystal_block",
+                "item.ae2.experience_conversion_card",
+                "item.ae2.experience_differentiation_card",
+                "item.ae2.probability_card",
+                "item.ae2.looting_card",
+                "item.ae2.compressed_looting_card",
+                "item.ae2.ultimate_looting_card");
+        ORDER.group(
+                "item.ae2.spawner_cell_1k",
+                "item.ae2.spawner_cell_4k",
+                "item.ae2.spawner_cell_16k",
+                "item.ae2.spawner_cell_64k",
+                "item.ae2.spawner_cell_256k");
+        ORDER.group(
+                "item.ae2.monster_disk_1k",
+                "item.ae2.monster_disk_4k",
+                "item.ae2.monster_disk_16k",
+                "item.ae2.monster_disk_64k",
+                "item.ae2.monster_disk_256k");
+        ORDER.group(
+                "gui.ae2.spawner.StatusIdle",
+                "gui.ae2.spawner.StatusWorking",
+                "gui.ae2.spawner.StatusNoPower",
+                "gui.ae2.spawner.PowerUsage",
+                "gui.ae2.spawner.StorageMode",
+                "gui.ae2.spawner.StorageModeNetwork",
+                "gui.ae2.spawner.StorageModeAdjacent",
+                "gui.ae2.spawner.OutputSides",
+                "gui.ae2.spawner.OutputSidesOpen",
+                "gui.ae2.spawner.SideEnabled",
+                "gui.ae2.spawner.SideDisabled",
+                "gui.ae2.spawner.ControllerConflict",
+                "gui.ae2.spawner.TankAmount",
+                "gui.ae2.spawner.TankEmpty",
+                "gui.ae2.spawner.TargetFluid",
+                "gui.ae2.spawner.DiskStored",
+                "gui.ae2.spawner.DiskFull",
+                "gui.ae2.spawner.DiskRecorded",
+                "gui.ae2.spawner.DiskTitle",
+                "gui.ae2.spawner.DiskMobs",
+                "gui.ae2.spawner.DiskHealth",
+                "gui.ae2.spawner.CrystalInfo",
+                "gui.ae2.spawner.UpgradeGroupLooting");
+
         ORDER.section("patterns", "Patterns");
         ORDER.group(
                 "item.ae2.blank_pattern",

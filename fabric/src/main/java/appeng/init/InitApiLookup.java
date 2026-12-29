@@ -33,6 +33,7 @@ import appeng.blockentity.tiers.TieredProviderBlockEntity;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.helpers.externalstorage.GenericStackFluidStorage;
 import appeng.helpers.externalstorage.GenericStackItemStorage;
@@ -67,6 +68,7 @@ public final class InitApiLookup {
 
         initInterface();
         initReplenisher();
+        initSpawner();
         initPatternProvider();
         initCondenser();
         initMEChest();
@@ -112,6 +114,11 @@ public final class InitApiLookup {
             }
             return null;
         });
+    }
+
+    private static void initSpawner() {
+        AECapabilities.GENERIC_INTERNAL_INV.registerForBlockEntity((be, context) -> be.getStorage(),
+                SpawnerModule.EXPERIENCE_LIQUEFIER_ENTITY.get());
     }
 
     private static void initReplenisher() {

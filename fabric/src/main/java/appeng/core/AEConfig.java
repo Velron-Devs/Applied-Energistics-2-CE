@@ -265,6 +265,10 @@ public final class AEConfig {
         return common.formationPlaneEntityLimit.get();
     }
 
+    public int getSpawnerEnergyCost() {
+        return common.spawnerEnergyCost.get();
+    }
+
     public double getWirelessTransceiverPowerDrain() {
         return common.wirelessTransceiverPowerDrain.get();
     }
@@ -806,6 +810,7 @@ public final class AEConfig {
         public final DoubleValue wirelessMagnetCardRange;
         public final IntValue wirelessTransferInterval;
         public final BooleanValue cardExportEnergy;
+        public final IntValue spawnerEnergyCost;
         public final DoubleValue wirelessTransceiverPowerDrain;
         public final DoubleValue wirelessTransceiverCrossDimensionDrain;
         public final BooleanValue wirelessTransceiverCrossDimension;
@@ -926,6 +931,8 @@ public final class AEConfig {
             this.wirelessTransferInterval = builder
                     .comment("Ticks between two runs of the import and export cards")
                     .defineInRange("cardTransferIntervalTicks", 1, 1, 1200);
+            this.spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
+                    "AE used by the ME Spawner per mob and work cycle");
             this.wirelessTransceiverPowerDrain = define(builder, "wirelessTransceiverPowerDrain", 10.0, 0.0, 100_000.0,
                     "AE/t used by each wireless transceiver");
             this.wirelessTransceiverCrossDimensionDrain = define(builder, "wirelessTransceiverCrossDimensionDrain",

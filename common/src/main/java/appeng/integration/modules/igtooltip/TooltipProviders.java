@@ -20,12 +20,15 @@ import appeng.block.crafting.PatternProviderBlock;
 import appeng.block.misc.ChargerBlock;
 import appeng.block.networking.CableBusBlock;
 import appeng.block.networking.CrystalResonanceGeneratorBlock;
+import appeng.block.spawner.SpawnerMachineBlock;
 import appeng.blockentity.AEBaseBlockEntity;
 import appeng.blockentity.crafting.CraftingMonitorBlockEntity;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.misc.ChargerBlockEntity;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.networking.CrystalResonanceGeneratorBlockEntity;
+import appeng.blockentity.spawner.MESpawnerBlockEntity;
+import appeng.blockentity.spawner.SpawnerControllerBlockEntity;
 import appeng.core.AppEng;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
 import appeng.integration.modules.igtooltip.blocks.ChargerDataProvider;
@@ -34,6 +37,7 @@ import appeng.integration.modules.igtooltip.blocks.CrystalResonanceGeneratorProv
 import appeng.integration.modules.igtooltip.blocks.GridNodeStateDataProvider;
 import appeng.integration.modules.igtooltip.blocks.PatternProviderDataProvider;
 import appeng.integration.modules.igtooltip.blocks.PowerStorageDataProvider;
+import appeng.integration.modules.igtooltip.blocks.SpawnerTooltips;
 import appeng.integration.modules.igtooltip.parts.AnnihilationPlaneDataProvider;
 import appeng.integration.modules.igtooltip.parts.ChannelDataProvider;
 import appeng.integration.modules.igtooltip.parts.GridNodeStateProvider;
@@ -171,6 +175,14 @@ public final class TooltipProviders implements TooltipProvider {
                 AppEng.makeId("pattern_provider"),
                 PatternProviderBlockEntity.class,
                 new PatternProviderDataProvider());
+        registration.addBlockEntityData(
+                AppEng.makeId("spawner"),
+                MESpawnerBlockEntity.class,
+                new SpawnerTooltips.Spawner());
+        registration.addBlockEntityData(
+                AppEng.makeId("spawner_controller"),
+                SpawnerControllerBlockEntity.class,
+                new SpawnerTooltips.Controller());
     }
 
     @Override
@@ -195,6 +207,16 @@ public final class TooltipProviders implements TooltipProvider {
                 PatternProviderBlock.class,
                 TooltipIds.PATTERN_PROVIDER,
                 new PatternProviderDataProvider());
+        registration.addBlockEntityBody(
+                MESpawnerBlockEntity.class,
+                SpawnerMachineBlock.class,
+                AppEng.makeId("spawner"),
+                new SpawnerTooltips.Spawner());
+        registration.addBlockEntityBody(
+                SpawnerControllerBlockEntity.class,
+                SpawnerMachineBlock.class,
+                AppEng.makeId("spawner_controller"),
+                new SpawnerTooltips.Controller());
     }
 
     @Override

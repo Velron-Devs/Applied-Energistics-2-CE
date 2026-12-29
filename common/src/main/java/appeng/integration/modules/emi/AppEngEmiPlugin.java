@@ -188,6 +188,8 @@ public class AppEngEmiPlugin implements EmiPlugin {
     private void registerDescriptions(EmiRegistry registry) {
 
         addDescription(registry, AEItems.CERTUS_QUARTZ_CRYSTAL, GuiText.CertusQuartzObtain);
+        addDescription(registry, appeng.core.definitions.spawner.SpawnerModule.EXPERIENCE_CRYSTAL,
+                appeng.core.localization.SpawnerText.CrystalInfo);
 
         if (AEConfig.instance().isSpawnPressesInMeteoritesEnabled()) {
             addDescription(registry, AEItems.LOGIC_PROCESSOR_PRESS, GuiText.inWorldCraftingPresses);

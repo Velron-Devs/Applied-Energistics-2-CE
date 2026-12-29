@@ -15,6 +15,9 @@
   They can be searched, and are an interface at the same time. When broken, many patterns come out in packages.
 - Matter Condensers from Mk1 to Mk8, where each item counts as 2 up to 256.
 - Data packs, and KubeJS on NeoForge, can add outputs to the Matter Condenser. A new button lists all of them.
+- ME Spawner: puts the drops of a mob into the network without spawning it, from a spawn egg or a Monster Disk with up to 256 mobs.
+  It uses `spawnerEnergyCost` per mob (100000 AE) every 10 seconds. The Spawner Controller filters the drops of all spawners, and the
+  Experience Liquefier turns Experience Crystals into liquid experience.
 - Infinity cells for 39 materials, such as water, lava, cobblestone, sand and dyes: they supply it without limit, and destroy what is
   put in of it. Their power use is `infinityCellPowerDrain` in the config. They look like a night sky with a dark halo.
 - Terminals warn when they are opened and at most 10% of the storage of the network is free. Each player

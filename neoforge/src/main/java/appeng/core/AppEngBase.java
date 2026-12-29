@@ -31,6 +31,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.Level;
@@ -42,6 +43,7 @@ import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -65,6 +67,8 @@ import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
 import appeng.core.definitions.infinity.InfinityCells;
+import appeng.core.definitions.spawner.ExperienceFluids;
+import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.InitNetwork;
@@ -88,6 +92,7 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitStructures;
 import appeng.integration.Integrations;
+import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.transceiver.TransceiverRegistry;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
@@ -144,6 +149,8 @@ public abstract class AppEngBase implements AppEng {
         AEParts.init();
         ExtraTiers.init();
         InfinityCells.init();
+        SpawnerModule.init();
+        ExperienceFluids.register(modEventBus);
         AEBlocks.DR.register(modEventBus);
         AEItems.DR.register(modEventBus);
         AEBlockEntities.DR.register(modEventBus);
@@ -219,6 +226,14 @@ public abstract class AppEngBase implements AppEng {
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> {
             if (event.getLevel() instanceof ServerLevel level) {
                 ServerCompassService.onLevelUnload(level);
+            }
+        });
+
+        NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.EntityInteract event) -> {
+            var result = MonsterDiskItem.onEntityInteract(event.getEntity(), event.getHand(), event.getTarget());
+            if (result != InteractionResult.PASS) {
+                event.setCanceled(true);
+                event.setCancellationResult(result);
             }
         });
 

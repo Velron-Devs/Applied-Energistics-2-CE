@@ -75,6 +75,9 @@ import appeng.menu.me.wireless.WirelessFilterTermMenu;
 import appeng.menu.me.wireless.WirelessPatternAccessTermMenu;
 import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
 import appeng.menu.me.wireless.WirelessTrashMenu;
+import appeng.menu.spawner.ExperienceLiquefierMenu;
+import appeng.menu.spawner.MESpawnerMenu;
+import appeng.menu.spawner.SpawnerControllerMenu;
 
 public final class InitMenuTypes {
     private static final Map<ResourceLocation, MenuType<?>> REGISTRATION_QUEUE = new HashMap<>();
@@ -147,7 +150,10 @@ public final class InitMenuTypes {
                 TransferCardMenu.EXPORT_TYPE,
                 WirelessTrashMenu.TYPE,
                 WirelessAccessPointMenu.TYPE,
-                WirelessTransceiverMenu.TYPE);
+                WirelessTransceiverMenu.TYPE,
+                MESpawnerMenu.TYPE,
+                SpawnerControllerMenu.TYPE,
+                ExperienceLiquefierMenu.TYPE);
     }
 
     private static void registerAll(Registry<MenuType<?>> registry, MenuType<?>... types) {

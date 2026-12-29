@@ -851,6 +851,55 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.TransceiverReceivers", "Receptores vinculados: %s");
         add("gui.ae2.TransceiverChannels", "Canais em uso: %s");
 
+        // ME Spawner
+        add("block.ae2.me_spawner", "Gerador de Criaturas ME");
+        add("block.ae2.spawner_controller", "Controlador de Geradores");
+        add("block.ae2.experience_liquefier", "Liquefator de Experiência");
+        add("block.ae2.experience_fluid_block", "Experiência Líquida");
+        add("item.ae2.experience_crystal", "Cristal de Experiência");
+        add("item.ae2.experience_crystal_block", "Bloco de Cristal de Experiência");
+        add("item.ae2.experience_conversion_card", "Cartão de Conversão em Experiência");
+        add("item.ae2.experience_differentiation_card", "Cartão de Diferenciação de Experiência");
+        add("item.ae2.probability_card", "Cartão de Probabilidade");
+        add("item.ae2.looting_card", "Cartão de Pilhagem");
+        add("item.ae2.compressed_looting_card", "Cartão de Pilhagem Comprimido");
+        add("item.ae2.ultimate_looting_card", "Cartão de Pilhagem Supremo");
+        add("item.ae2.spawner_cell_1k", "Célula de Gerador 1x");
+        add("item.ae2.spawner_cell_4k", "Célula de Gerador 4x");
+        add("item.ae2.spawner_cell_16k", "Célula de Gerador 16x");
+        add("item.ae2.spawner_cell_64k", "Célula de Gerador 64x");
+        add("item.ae2.spawner_cell_256k", "Célula de Gerador 256x");
+        add("item.ae2.monster_disk_1k", "Disco de Monstros 1x");
+        add("item.ae2.monster_disk_4k", "Disco de Monstros 4x");
+        add("item.ae2.monster_disk_16k", "Disco de Monstros 16x");
+        add("item.ae2.monster_disk_64k", "Disco de Monstros 64x");
+        add("item.ae2.monster_disk_256k", "Disco de Monstros 256x");
+        add("gui.ae2.spawner.StatusIdle", "Ocioso");
+        add("gui.ae2.spawner.StatusWorking", "Trabalhando");
+        add("gui.ae2.spawner.StatusNoPower", "Falta energia");
+        add("gui.ae2.spawner.PowerUsage", "Consumo de energia: %s AE/t");
+        add("gui.ae2.spawner.StorageMode", "Destino dos produtos");
+        add("gui.ae2.spawner.StorageModeNetwork", "Os produtos vão para a rede ME.");
+        add("gui.ae2.spawner.StorageModeAdjacent",
+                "Os produtos só vão para os recipientes adjacentes dos lados ativados. O que não couber é destruído.");
+        add("gui.ae2.spawner.OutputSides", "Lados");
+        add("gui.ae2.spawner.OutputSidesOpen", "Configurar os lados de saída");
+        add("gui.ae2.spawner.SideEnabled", "Ativado");
+        add("gui.ae2.spawner.SideDisabled", "Desativado");
+        add("gui.ae2.spawner.ControllerConflict", "Conflito de controladores");
+        add("gui.ae2.spawner.TankAmount", "%s / %s");
+        add("gui.ae2.spawner.TankEmpty", "Tanque de fluido");
+        add("gui.ae2.spawner.TargetFluid", "Fluido de saída: %s (clique para trocar)");
+        add("gui.ae2.spawner.DiskStored", "Guardado: %s");
+        add("gui.ae2.spawner.DiskFull", "O disco está cheio");
+        add("gui.ae2.spawner.DiskRecorded", "Mortes copiadas para o disco");
+        add("gui.ae2.spawner.DiskTitle", "Disco de Monstros");
+        add("gui.ae2.spawner.DiskMobs", "Criaturas: %s / %s");
+        add("gui.ae2.spawner.DiskHealth", "Vida: %s");
+        add("gui.ae2.spawner.CrystalInfo",
+                "Com um Cartão de Conversão em Experiência no Controlador de Geradores, os produtos destruídos viram Cristais de Experiência.");
+        add("gui.ae2.spawner.UpgradeGroupLooting", "Cartões de pilhagem do gerador");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "Fabricação Automática");
         add("gui.ae2.CraftingPlan", "Plano de Fabricação: %s");

@@ -28,6 +28,7 @@ import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
 import appeng.core.definitions.ResourceCells;
+import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.helpers.externalstorage.GenericStackFluidStorage;
 import appeng.helpers.externalstorage.GenericStackItemStorage;
@@ -78,6 +79,7 @@ public final class InitCapabilityProviders {
 
         initInterface(event);
         initReplenisher(event);
+        initSpawner(event);
         initPatternProvider(event);
         initCondenser(event);
         initMEChest(event);
@@ -164,6 +166,11 @@ public final class InitCapabilityProviders {
                 (blockEntity, context) -> {
                     return blockEntity.getInterfaceLogic().getInventory();
                 });
+    }
+
+    private static void initSpawner(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(AECapabilities.GENERIC_INTERNAL_INV, SpawnerModule.EXPERIENCE_LIQUEFIER_ENTITY.get(),
+                (be, context) -> be.getStorage());
     }
 
     private static void initReplenisher(RegisterCapabilitiesEvent event) {

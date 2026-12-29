@@ -45,6 +45,7 @@ public final class AERecipeSerializers {
         register("crafting_unit_transform", CraftingUnitTransformRecipeSerializer.INSTANCE);
         register("storage_cell_disassembly", StorageCellDisassemblyRecipeSerializer.INSTANCE);
         register("universal_wireless_terminal", UniversalTerminalRecipe.SERIALIZER);
+        register("disk_egg_crafting", appeng.recipes.spawner.DiskEggRecipe.SERIALIZER);
     }
 
     private static void register(String id, RecipeSerializer<?> serializer) {

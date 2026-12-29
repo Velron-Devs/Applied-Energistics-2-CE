@@ -23,13 +23,17 @@ import java.util.HashSet;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 
+import appeng.block.spawner.ExperienceFluid;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.BlockDefinition;
 import appeng.core.definitions.SkyStoneVariants;
+import appeng.core.definitions.spawner.ExperienceFluids;
 import appeng.core.definitions.tiers.ExtraTiers;
 
 /**
@@ -95,6 +99,12 @@ public final class InitRenderTypes {
         for (var definition : ExtraTiers.ASSEMBLERS.values()) {
             BlockRenderLayerMap.INSTANCE.putBlock(definition.block(), RenderType.translucent());
         }
+
+        // The vanilla water textures, tinted green
+        FluidRenderHandlerRegistry.INSTANCE.register(ExperienceFluids.SOURCE.get(), ExperienceFluids.FLOWING.get(),
+                SimpleFluidRenderHandler.coloredWater(ExperienceFluid.COLOR));
+        BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(), ExperienceFluids.SOURCE.get(),
+                ExperienceFluids.FLOWING.get());
 
         // Only the default: its model emits each quad for its own layer (see IDynamicBakedModel)
         BlockRenderLayerMap.INSTANCE.putBlock(AEBlocks.CABLE_BUS.block(), RenderType.cutout());

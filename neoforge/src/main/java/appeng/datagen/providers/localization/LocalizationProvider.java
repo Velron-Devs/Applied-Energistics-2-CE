@@ -46,6 +46,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         addEnum(appeng.core.localization.TierText.class);
         addEnum(appeng.core.localization.InfinityText.class);
         addEnum(appeng.core.localization.UploadText.class);
+        addEnum(appeng.core.localization.SpawnerText.class);
         addEnum(appeng.resourcecells.ResourceText.class);
         addEnum(appeng.resourcecells.compat.soul.SoulText.class);
         addEnum(ButtonToolTips.class);

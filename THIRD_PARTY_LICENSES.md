@@ -123,6 +123,16 @@ NeoForge branch of this project.
 
 MIT License: [AE2MatterCondenserRecipe.txt](common/src/main/resources/META-INF/licenses/AE2MatterCondenserRecipe.txt)
 
+## ME Spawner
+
+The ME Spawner, Spawner Controller, Experience Liquefier, experience crystals, monster disks and their cards (code in the
+`spawner` subpackages) come from [ME Spawner](https://github.com/CreativeEVW/ME-Spawner) by CreativeEVW, by way of the NeoForge
+branch of this project. The textures of the disks, spawner
+cells, cards and crystals are edited versions of its own, with new icons on the cards. Those of the machines were made here after
+them.
+
+MIT License: [MESpawner.txt](common/src/main/resources/META-INF/licenses/MESpawner.txt)
+
 ## Wireless Terminal Color!
 
 Dyeing and renaming wireless terminals (`TerminalColor`, `ArmorDyeRecipeMixin`) and the textures of the dyed parts

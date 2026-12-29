@@ -228,6 +228,8 @@ public class AppEngJeiPlugin implements IModPlugin {
 
     private static void registerDescriptions(IRecipeRegistration registration) {
         addDescription(registration, AEItems.CERTUS_QUARTZ_CRYSTAL.stack(), GuiText.CertusQuartzObtain);
+        addDescription(registration, appeng.core.definitions.spawner.SpawnerModule.EXPERIENCE_CRYSTAL.stack(),
+                appeng.core.localization.SpawnerText.CrystalInfo);
 
         if (AEConfig.instance().isSpawnPressesInMeteoritesEnabled()) {
             addDescription(registration, AEItems.LOGIC_PROCESSOR_PRESS.stack(), GuiText.inWorldCraftingPresses);

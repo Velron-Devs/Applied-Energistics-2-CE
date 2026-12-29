@@ -22,10 +22,12 @@ import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import appeng.api.ids.AETags;
 import appeng.core.AppEng;
+import appeng.core.definitions.spawner.ExperienceFluids;
 import appeng.datagen.providers.IAE2DataProvider;
 
 public class FluidTagsProvider extends net.minecraft.data.tags.FluidTagsProvider implements IAE2DataProvider {
@@ -39,5 +41,6 @@ public class FluidTagsProvider extends net.minecraft.data.tags.FluidTagsProvider
     protected void addTags(HolderLookup.Provider registries) {
         // Provide an empty fluid blacklist
         tag(AETags.ANNIHILATION_PLANE_FLUID_BLACKLIST);
+        tag(Tags.Fluids.EXPERIENCE).add(ExperienceFluids.SOURCE.get(), ExperienceFluids.FLOWING.get());
     }
 }
