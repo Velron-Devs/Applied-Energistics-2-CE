@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
@@ -27,6 +28,7 @@ import net.fabricmc.fabric.api.client.itemgroup.v1.FabricCreativeInventoryScreen
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -59,6 +61,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -93,6 +96,7 @@ import appeng.blockentity.tiers.TieredProviderBlockEntity;
 import appeng.client.config.ConfigScreen;
 import appeng.client.gui.me.common.MEStorageScreen;
 import appeng.client.gui.me.common.TerminalSettingsScreen;
+import appeng.client.gui.upload.RecipeSearchKey;
 import appeng.client.render.overlay.IOverlayDataSource;
 import appeng.client.render.overlay.OverlayManager;
 import appeng.core.AEConfig;
@@ -103,10 +107,13 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.SkyStoneVariants;
 import appeng.core.localization.GuiText;
+import appeng.core.localization.UploadText;
 import appeng.crafting.CraftingEvent;
 import appeng.entity.TinyTNTPrimedEntity;
 import appeng.hotkeys.HotkeyActions;
+import appeng.integration.abstraction.ItemListMod;
 import appeng.integration.modules.accessories.WornItems;
+import appeng.integration.modules.jei.transfer.JeiRecipeCategories;
 import appeng.items.parts.FacadeItem;
 import appeng.items.tools.powered.UniversalTerminalItem;
 import appeng.menu.MenuOpener;
@@ -114,6 +121,7 @@ import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.QuartzKnifeMenu;
 import appeng.menu.locator.MenuLocators;
 import appeng.menu.me.common.MEStorageMenu;
+import appeng.parts.encoding.PatternEncodingTerminalPart;
 import appeng.parts.reporting.CraftingTerminalPart;
 import appeng.platform.LoaderClientHooks;
 import appeng.platform.LoaderInfo;
@@ -137,6 +145,7 @@ public class Ae2Playtest implements ClientModInitializer {
             "channel_assignment_test",
             "tiered_cables",
             "tiered_pattern_providers",
+            "pattern_upload",
             "tiered_molecular_assemblers",
             "tiered_condensers",
             "infinity_cell_drives",
@@ -793,6 +802,10 @@ public class Ae2Playtest implements ClientModInitializer {
             transceiver(startPos);
         }
 
+        if (plot.equals("pattern_upload")) {
+            patternUpload(startPos);
+        }
+
         if (plot.equals("storage_warning_network")) {
             storageWarning(startPos);
         }
@@ -1045,6 +1058,109 @@ public class Ae2Playtest implements ClientModInitializer {
         pressButton(GuiText.StorageWarningTypesTitle.text());
         screenshot("gui_storage_warning_types_from_settings");
         closeScreen();
+    }
+
+    /**
+     * The pattern terminal, its settings, the choice of provider and the upload without asking.
+     */
+    private static void patternUpload(BlockPos origin) {
+        onClient(mc -> {
+            mc.options.languageCode = "es_es";
+            mc.getLanguageManager().setSelected("es_es");
+            return mc.reloadResourcePacks();
+        });
+        waitFor(() -> onClient(mc -> mc.getOverlay() == null));
+        var terminal = onServer(srv -> {
+            var level = srv.overworld();
+            for (var pos : BlockPos.betweenClosed(origin.offset(-2, -2, -2), origin.offset(40, 8, 40))) {
+                if (level.getBlockEntity(pos) instanceof CableBusBlockEntity bus
+                        && bus.getPart(Direction.NORTH) instanceof PatternEncodingTerminalPart) {
+                    player(srv).teleportTo(level, pos.getX() + 0.5, pos.getY() - 0.9, pos.getZ() - 1.6, Set.of(), 0, 0);
+                    return pos.immutable();
+                }
+            }
+            throw new IllegalStateException("No terminal");
+        });
+        waitTicks(20);
+        rightClick(terminal);
+        screenshot("gui_pattern_upload_terminal");
+        onClient(mc -> {
+            // The tutorial would cover the tabs
+            mc.options.tutorialStep = TutorialSteps.NONE;
+            mc.getTutorial().setStep(TutorialSteps.NONE);
+            mc.getToasts().clear();
+            openSettings((MEStorageScreen<?>) mc.screen);
+            return null;
+        });
+        waitTicks(10);
+        screenshot("gui_pattern_upload_settings_tabs");
+        pressButton(GuiText.PatternTerminalSettingsTitle.text());
+        screenshot("gui_pattern_upload_settings");
+        closeScreen();
+
+        rightClick(terminal);
+        pressButton(UploadText.UploadButton.text());
+        screenshot("gui_pattern_upload_providers");
+        pressButton(UploadText.MappingManagement.text());
+        screenshot("gui_pattern_upload_mappings");
+        closeScreen();
+
+        // The category of a recipe encoded from JEI, which no provider is named after
+        rightClick(terminal);
+        onClient(mc -> {
+            JeiRecipeCategories.record(mc.level.getRecipeManager().getAllRecipesFor(RecipeType.SMELTING).getFirst());
+            return null;
+        });
+        pressButton(UploadText.UploadButton.text());
+        screenshot("gui_pattern_upload_jei_category");
+        closeScreen();
+
+        // F over the first item of the JEI list
+        rightClick(terminal);
+        onClient(mc -> {
+            var window = mc.getWindow();
+            for (var y = 60; y < 90; y += 5) {
+                for (var x = window.getGuiScaledWidth() - 1; x > window.getGuiScaledWidth() * 2 / 3; x -= 5) {
+                    setMouse(mc, x * window.getGuiScale(), y * window.getGuiScale());
+                    if (ItemListMod.getHoveredIngredientName() != null) {
+                        mc.screen.keyPressed(GLFW.GLFW_KEY_F, 0, 0);
+                        mc.screen.charTyped('f', 0);
+                        return null;
+                    }
+                }
+            }
+            throw new IllegalStateException("No item under the mouse");
+        });
+        waitTicks(10);
+        screenshot("gui_pattern_upload_search_key");
+        closeScreen();
+
+        // As if the recipe was encoded from a recipe viewer
+        rightClick(terminal);
+        onClient(mc -> {
+            RecipeSearchKey.record(null, "furnace");
+            return null;
+        });
+        pressButton(UploadText.UploadButton.text());
+        screenshot("gui_pattern_upload_auto");
+        closeScreen();
+        waitTicks(5);
+        screenshot("gui_pattern_upload_auto_message");
+    }
+
+    /**
+     * Where the game thinks the mouse is, without moving the one of the user.
+     */
+    private static void setMouse(Minecraft mc, double x, double y) {
+        try {
+            for (var entry : Map.of("xpos", x, "ypos", y).entrySet()) {
+                var field = MouseHandler.class.getDeclaredField(entry.getKey());
+                field.setAccessible(true);
+                field.setDouble(mc.mouseHandler, entry.getValue());
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private static <C extends MEStorageMenu> void openSettings(MEStorageScreen<C> screen) {

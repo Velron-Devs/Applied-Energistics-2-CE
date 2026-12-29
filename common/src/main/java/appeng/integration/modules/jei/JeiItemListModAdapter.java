@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.google.common.base.Strings;
 
+import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.runtime.IJeiRuntime;
 
 import appeng.api.stacks.GenericStack;
@@ -36,6 +37,19 @@ class JeiItemListModAdapter implements ItemListModAdapter {
     @Override
     public void setSearchText(String text) {
         runtime.getIngredientFilter().setFilterText(Strings.nullToEmpty(text));
+    }
+
+    @Override
+    public String getHoveredIngredientName() {
+        return runtime.getIngredientListOverlay().getIngredientUnderMouse()
+                .or(() -> runtime.getBookmarkOverlay().getIngredientUnderMouse())
+                .map(this::getDisplayName)
+                .orElse(null);
+    }
+
+    private <T> String getDisplayName(ITypedIngredient<T> ingredient) {
+        return runtime.getIngredientManager().getIngredientHelper(ingredient.getType())
+                .getDisplayName(ingredient.getIngredient());
     }
 
     @Override

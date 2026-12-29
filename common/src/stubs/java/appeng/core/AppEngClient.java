@@ -11,6 +11,7 @@ import appeng.client.EffectType;
 
 public class AppEngClient extends AppEngBase {
     public static KeyMapping PIN_ENTRY;
+    public static KeyMapping SEARCH_VIEWER_INGREDIENT;
     public static KeyMapping FAVORITE_ENTRY;
 
     public Level getClientLevel() {

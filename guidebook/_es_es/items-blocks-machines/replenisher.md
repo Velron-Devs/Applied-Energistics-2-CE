@@ -15,14 +15,14 @@ item_ids:
 <BlockImage id="replenisher" scale="8" />
 
 Una <ItemLink id="interface" /> grande pensada para mantener existencias: tiene 18 ranuras y cada una puede guardar
-mucho más que un montón normal. Haga clic central en una ranura configurada para indicar la cantidad. Usa un
+mucho más que un montón normal. Haz clic central en una ranura configurada para indicar la cantidad. Usa un
 [canal](../ae2-mechanics/channels.md).
 
 Un botón decide qué pasa con lo que supere la cantidad configurada: se queda en el reponedor o vuelve a la red.
 
 ## Mejoras
 
-*   La <ItemLink id="crafting_card" /> pide al [autocrafteo](../ae2-mechanics/autocrafting.md) lo que falte. Las
+*   La <ItemLink id="crafting_card" /> pide al [sistema de fabricación automática](../ae2-mechanics/autocrafting.md) lo que falte. Las
     cantidades enormes se fabrican en varios trabajos más pequeños.
 *   <ItemLink id="fuzzy_card" />
 

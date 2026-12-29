@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema.json",
+  "includes": ["../common/common.json"],
+  "generatedBackground": {
+    "width": 248,
+    "height": 118
+  },
+  "text": {
+    "dialog_title": {
+      "position": {
+        "left": 8,
+        "top": 7
+      },
+      "text": {
+        "translate": "gui.ae2.PatternTerminalSettingsTitle"
+      }
+    }
+  },
+  "widgets": {
+    "back": {
+      "left": 224,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "restockBlankPatterns": {
+      "left": 10,
+      "top": 25,
+      "width": 228
+    },
+    "returnPatternButton": {
+      "left": 10,
+      "top": 47,
+      "width": 228
+    },
+    "uploadButton": {
+      "left": 10,
+      "top": 69,
+      "width": 228
+    },
+    "uploadAuto": {
+      "left": 10,
+      "top": 91,
+      "width": 228
+    }
+  }
+}

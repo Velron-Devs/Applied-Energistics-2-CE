@@ -493,6 +493,50 @@ public final class AEConfig {
         }
     }
 
+    public boolean isRestockBlankPatterns() {
+        return client.restockBlankPatterns.get();
+    }
+
+    public void setRestockBlankPatterns(boolean enabled) {
+        if (enabled != client.restockBlankPatterns.getAsBoolean()) {
+            client.restockBlankPatterns.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isReturnPatternButton() {
+        return client.returnPatternButton.get();
+    }
+
+    public void setReturnPatternButton(boolean enabled) {
+        if (enabled != client.returnPatternButton.getAsBoolean()) {
+            client.returnPatternButton.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isPatternUploadButton() {
+        return client.patternUploadButton.get();
+    }
+
+    public void setPatternUploadButton(boolean enabled) {
+        if (enabled != client.patternUploadButton.getAsBoolean()) {
+            client.patternUploadButton.set(enabled);
+            client.spec.save();
+        }
+    }
+
+    public boolean isPatternUploadAuto() {
+        return client.patternUploadAuto.get();
+    }
+
+    public void setPatternUploadAuto(boolean enabled) {
+        if (enabled != client.patternUploadAuto.getAsBoolean()) {
+            client.patternUploadAuto.set(enabled);
+            client.spec.save();
+        }
+    }
+
     public boolean isDarkMode() {
         // Styles can be used before the config is loaded
         return client.spec.isLoaded() && client.darkMode.get();
@@ -572,6 +616,10 @@ public final class AEConfig {
         public final IntValue manualPinRows;
         public final IntValue favoriteRows;
         public final BooleanValue clearGridOnClose;
+        public final BooleanValue restockBlankPatterns;
+        public final BooleanValue returnPatternButton;
+        public final BooleanValue patternUploadButton;
+        public final BooleanValue patternUploadAuto;
         public final BooleanValue darkMode;
         public final IntValue terminalMargin;
         public final BooleanValue storageWarnings;
@@ -628,6 +676,14 @@ public final class AEConfig {
                     "Number of rows for favorite entries in terminals. Limited by the height of the terminal");
             this.clearGridOnClose = define(builder, "clearGridOnClose", false,
                     "Automatically clear the crafting/encoding grid when closing the terminal");
+            this.restockBlankPatterns = define(builder, "restockBlankPatterns", true,
+                    "Refill the blank pattern slot of the pattern encoding terminal with a whole stack");
+            this.returnPatternButton = define(builder, "returnPatternButton", true,
+                    "Show the button that turns an encoded pattern back into a blank one");
+            this.patternUploadButton = define(builder, "patternUploadButton", true,
+                    "Show the button that uploads the encoded pattern to a pattern provider");
+            this.patternUploadAuto = define(builder, "patternUploadAuto", true,
+                    "Upload the pattern without asking when exactly one provider matches the recipe");
             this.darkMode = define(builder, "darkMode", false,
                     "Use the dark theme for AE2 screens");
             this.terminalMargin = define(builder, "terminalMargin", 25,

@@ -125,6 +125,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
     private TabButton craftingStatusBtn;
     private final AETextField searchField;
     private final SearchSuggestions suggestions;
+    private boolean swallowTypedChar;
     private int rows = 0;
     private SettingToggleButton<ViewItems> viewModeToggle;
     private SettingToggleButton<SortOrder> sortByToggle;
@@ -822,6 +823,12 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     public boolean charTyped(char character, int modifiers) {
+        // The key that searched for an ingredient of the recipe viewer must not also be typed
+        if (swallowTypedChar) {
+            swallowTypedChar = false;
+            return true;
+        }
+
         if (character == ' ' && this.searchField.getValue().isEmpty()) {
             return true;
         }
@@ -834,6 +841,23 @@ public class MEStorageScreen<C extends MEStorageMenu>
         return result;
     }
 
+    /**
+     * Searches for the ingredient under the mouse cursor in the recipe viewer.
+     */
+    private boolean searchViewerIngredient() {
+        var name = ItemListMod.getHoveredIngredientName();
+        if (name == null || name.isBlank()) {
+            return false;
+        }
+        if (this.searchField.isVisible()) {
+            this.searchField.setValue(name);
+        } else {
+            // With the external search, the terminal follows the search of the recipe viewer
+            ItemListMod.setSearchText(name);
+        }
+        return true;
+    }
+
     private boolean shouldAutoFocus() {
         return config.isAutoFocusSearch()
                 && !config.isUseExternalSearch();
@@ -841,6 +865,13 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int p_keyPressed_3_) {
+        swallowTypedChar = false;
+        if (LoaderClientHooks.matches(AppEngClient.SEARCH_VIEWER_INGREDIENT, keyCode, scanCode)
+                && !ItemListMod.hasSearchFocus() && searchViewerIngredient()) {
+            swallowTypedChar = true;
+            return true;
+        }
+
         if (this.suggestions.keyPressed(keyCode)) {
             return true;
         }

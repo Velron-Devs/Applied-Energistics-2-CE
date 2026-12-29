@@ -10,7 +10,7 @@ categories:
 
 # Controladores de colores
 
-Use un tinte o el aplicador de color en un <ItemLink id="controller" /> para colorearlo.
+Usa un tinte o el aplicador de color en un <ItemLink id="controller" /> para colorearlo.
 
 # Meteoritos
 
@@ -19,7 +19,7 @@ o sin cráter, cada cosa con su opción.
 
 # Canales
 
-El modo de canales se puede poner de `x2` hasta `x20`, o infinito. Vea [canales](../ae2-mechanics/channels.md).
+El modo de canales se puede poner de `x2` hasta `x20`, o infinito. Consulta [canales](../ae2-mechanics/channels.md).
 
 # Unidades de energía
 
@@ -36,5 +36,5 @@ entre AE, FE y EU. Solo cambia lo que se muestra. Cuánto vale un EU es la opci�
 | `storageWarnings` | Cliente | Desactiva esos avisos |
 | `notifyMissingCraftingIngredients` | Común | El mensaje cuando a una máquina le faltan ingredientes para un trabajo |
 | `spawnFlawlessOnly` | Común | Hace que todos los brotadores de certus de los meteoritos sean impecables |
-| `chatMessageForFinishedCraftingJobs` | Cliente | El mensaje cuando termina un trabajo que usted pidió |
+| `chatMessageForFinishedCraftingJobs` | Cliente | El mensaje cuando termina un trabajo que pediste |
 | `showPlacementPreview` | Cliente | La [vista previa](../ae2-mechanics/cable-subparts.md) de partes y fachadas antes de colocarlas |

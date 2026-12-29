@@ -64,7 +64,8 @@ public final class LoaderClientHooks {
      * Keys that only do something in a terminal.
      */
     public static boolean isGuiKey(KeyMapping mapping) {
-        return mapping == AppEngClient.PIN_ENTRY || mapping == AppEngClient.FAVORITE_ENTRY;
+        return mapping == AppEngClient.PIN_ENTRY || mapping == AppEngClient.FAVORITE_ENTRY
+                || mapping == AppEngClient.SEARCH_VIEWER_INGREDIENT;
     }
 
     public static boolean matches(KeyMapping mapping, int keyCode, int scanCode) {

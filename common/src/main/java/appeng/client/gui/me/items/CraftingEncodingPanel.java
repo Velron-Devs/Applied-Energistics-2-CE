@@ -29,7 +29,7 @@ public class CraftingEncodingPanel extends EncodingModePanel {
         super(screen, widgets);
 
         // Add buttons for the crafting mode
-        clearBtn = new ActionButton(ActionItems.S_CLOSE, act -> menu.clear());
+        clearBtn = new ActionButton(ActionItems.S_CLOSE, act -> screen.clearRecipe());
         clearBtn.setHalfSize(true);
         clearBtn.setDisableBackground(true);
         widgets.add("craftingClearPattern", clearBtn);

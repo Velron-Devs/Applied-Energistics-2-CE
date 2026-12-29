@@ -63,6 +63,28 @@ Existem vários tipos diferentes de padrão para coisas diferentes:
 disso, você pode fazer um padrão dizer, por exemplo, 8 pedregulhos = 8 pedras em vez de 1 pedregulho = 1 pedra, e o
 provedor de padrões vai inserir 8 pedregulhos na sua montagem de fundição a cada operação, em vez de um por vez.
 
+## Enviar a um provedor de padrões
+
+A setinha ao lado do botão de codificar do <ItemLink id="pattern_encoding_terminal" /> coloca o padrão codificado em um
+<ItemLink id="pattern_provider" /> da rede, inclusive nos [de nível superior](tiered_pattern_providers.md), sem precisar levá-lo até
+lá.
+
+*   A lista mostra os provedores que têm slots livres para esse padrão e estão visíveis no
+    <ItemLink id="pattern_access_terminal" />. Os que têm o mesmo nome aparecem uma vez só, com os slots livres e quantos
+    são. Clique com o botão direito em uma entrada para fixá-la.
+*   Depois de codificar uma receita pelo JEI, REI ou EMI, a lista já pesquisa o nome da categoria da receita. Se só um
+    provedor corresponder, o padrão é enviado sem perguntar.
+*   Se seus provedores não têm o nome da categoria, associe a categoria, ou o ID do tipo de receita, ao nome que você usa.
+
+Com um terminal aberto, pressione F sobre um item do JEI, REI ou EMI para pesquisá-lo no terminal.
+
+## Padrões em branco
+
+Quando o slot de padrões em branco do terminal está vazio, ele é reposto pela rede com uma pilha inteira. A cruzinha ao
+lado de um padrão codificado faz com que ele volte a ficar em branco.
+
+Tudo isso pode ser desativado na aba *Configurações de padrões* das configurações do terminal.
+
 ## Receita
 
 <RecipeFor id="blank_pattern" />

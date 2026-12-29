@@ -19,11 +19,11 @@ es el **emisor** y los demás, tantos como se quiera, son **receptores**. Juntos
 
 ## Enlazar
 
-1. Coloque un transceptor en cada lado y conéctelo a la red con cables.
-2. Abra el primero, escriba un nombre de frecuencia, presione *Fijar* y póngalo en modo emisor.
-3. Abra los demás, escriba el mismo nombre y déjelos como receptores.
+1. Coloca un transceptor en cada lado y conéctalo a la red con cables.
+2. Abre el primero, escribe un nombre de frecuencia, presiona *Fijar* y ponlo en modo emisor.
+3. Abre los demás, escribe el mismo nombre y déjalos como receptores.
 
-Con una <ItemLink id="memory_card" /> es más rápido: haga Shift + clic derecho en el emisor para copiar la frecuencia y luego clic
+Con una <ItemLink id="memory_card" /> es más rápido: haz Shift + clic derecho en el emisor para copiar la frecuencia y luego clic
 derecho en cada receptor.
 
 Las frecuencias pertenecen al jugador que colocó el transceptor. Los demás jugadores no pueden abrir sus transceptores, y el mismo
@@ -32,7 +32,7 @@ nombre usado por otra persona es otra frecuencia. Cada frecuencia tiene un solo 
 ## Canales y energía
 
 Todos los receptores de una frecuencia comparten los canales del emisor, que son tantos como los de un cable denso. Los
-transceptores no usan ningún canal. Igual que con los cables, no una dos controladores de esta forma.
+transceptores no usan ningún canal. Igual que con los cables, no unas dos controladores de esta forma.
 
 Cada transceptor consume energía, y un receptor consume más si su emisor está en otra dimensión. En la configuración común están las
 opciones `wirelessTransceiverPowerDrain`, `wirelessTransceiverCrossDimensionDrain` y `wirelessTransceiverCrossDimension`, que
@@ -40,7 +40,7 @@ permite o no los enlaces entre dimensiones.
 
 ## Carga de chunks
 
-El enlace solo existe mientras los dos extremos están cargados. Los transceptores no cargan chunks: use un
+El enlace solo existe mientras los dos extremos están cargados. Los transceptores no cargan chunks: usa un
 <ItemLink id="spatial_anchor" /> para eso.
 
 ## Receta

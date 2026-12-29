@@ -17,6 +17,7 @@ import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.widgets.Slot;
 import me.shedaniel.rei.api.client.gui.widgets.Tooltip;
 import me.shedaniel.rei.api.client.gui.widgets.Widget;
+import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.entry.EntryRegistry;
 import me.shedaniel.rei.api.client.registry.transfer.TransferHandlerRenderer;
 import me.shedaniel.rei.api.common.display.Display;
@@ -26,6 +27,7 @@ import me.shedaniel.rei.api.common.util.EntryStacks;
 
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
+import appeng.client.gui.upload.RecipeSearchKey;
 import appeng.core.localization.ItemModText;
 import appeng.integration.modules.itemlists.EncodingHelper;
 import appeng.integration.modules.itemlists.ExtraPatternInputs;
@@ -69,6 +71,9 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu> ext
                         ExtraPatternInputs.addTo(recipe, GenericEntryStackHelper.ofInputs(display)),
                         GenericEntryStackHelper.ofOutputs(display));
             }
+            var category = display.getCategoryIdentifier();
+            CategoryRegistry.getInstance().tryGet(category).ifPresent(config -> RecipeSearchKey.record(
+                    category.getIdentifier(), config.getCategory().getTitle().getString()));
         } else {
             var repo = menu.getClientRepo();
             Set<AEKey> craftableKeys = repo != null ? repo.getAllEntries().stream()

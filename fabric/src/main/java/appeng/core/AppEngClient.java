@@ -169,6 +169,13 @@ public class AppEngClient extends AppEngBase {
             "key.ae2.pin_entry", InputConstants.Type.KEYSYM,
             InputConstants.KEY_F, "key.ae2.category");
 
+    /**
+     * Searches the terminal for the ingredient under the mouse cursor in the recipe viewer.
+     */
+    public static final KeyMapping SEARCH_VIEWER_INGREDIENT = new KeyMapping(
+            "key.ae2.search_viewer_ingredient", InputConstants.Type.KEYSYM,
+            InputConstants.KEY_F, "key.ae2.category");
+
     public static final KeyMapping FAVORITE_ENTRY = new KeyMapping(
             "key.ae2.favorite_entry", InputConstants.Type.KEYSYM,
             InputConstants.KEY_LCONTROL, "key.ae2.category");
@@ -279,6 +286,7 @@ public class AppEngClient extends AppEngBase {
         KeyBindingHelper.registerKeyBinding(MOUSE_WHEEL_ITEM_MODIFIER);
         KeyBindingHelper.registerKeyBinding(PART_PLACEMENT_OPPOSITE);
         KeyBindingHelper.registerKeyBinding(PIN_ENTRY);
+        KeyBindingHelper.registerKeyBinding(SEARCH_VIEWER_INGREDIENT);
         KeyBindingHelper.registerKeyBinding(FAVORITE_ENTRY);
         Hotkeys.finalizeRegistration(KeyBindingHelper::registerKeyBinding);
     }

@@ -31,6 +31,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
@@ -59,6 +60,7 @@ import appeng.crafting.pattern.AECraftingPattern;
 import appeng.crafting.pattern.AEProcessingPattern;
 import appeng.crafting.pattern.PatternInputTags;
 import appeng.helpers.IPatternTerminalMenuHost;
+import appeng.helpers.upload.PatternUpload;
 import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.GuiSync;
 import appeng.menu.implementations.MenuTypeBuilder;
@@ -89,6 +91,11 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
     private static final String ACTION_SET_STONECUTTING_RECIPE_ID = "setStonecuttingRecipeId";
     private static final String ACTION_CYCLE_PROCESSING_OUTPUT = "cycleProcessingOutput";
     private static final String ACTION_SET_INPUT_TAG = "setInputTag";
+    private static final String ACTION_RETURN_PATTERN = "returnPattern";
+    private static final String ACTION_SET_BLANK_RESTOCK = "setBlankRestock";
+    private static final String ACTION_REQUEST_PROVIDERS = "requestPatternProviders";
+    private static final String ACTION_UPLOAD_PATTERN = "uploadPattern";
+    private static final String ACTION_AUTO_UPLOAD_PATTERN = "autoUploadPattern";
 
     public static final MenuType<PatternEncodingTermMenu> TYPE = MenuTypeBuilder
             .create(PatternEncodingTermMenu::new, IPatternTerminalMenuHost.class)
@@ -113,6 +120,10 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
     private RecipeHolder<CraftingRecipe> currentRecipe;
     // The current mode is essentially the last-known client-side version of mode
     private EncodingMode currentMode;
+
+    private final PatternUpload patternUpload = new PatternUpload();
+    // Chosen by the player on the client
+    private boolean restockBlanks = true;
 
     @GuiSync(97)
     public EncodingMode mode = EncodingMode.CRAFTING;
@@ -200,6 +211,11 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
         this.encodedPatternSlot.setStackLimit(1);
 
         registerClientAction(ACTION_ENCODE, this::encode);
+        registerClientAction(ACTION_RETURN_PATTERN, this::returnEncodedPattern);
+        registerClientAction(ACTION_SET_BLANK_RESTOCK, Boolean.class, this::setRestockBlanks);
+        registerClientAction(ACTION_REQUEST_PROVIDERS, this::requestPatternProviders);
+        registerClientAction(ACTION_UPLOAD_PATTERN, Integer.class, this::uploadPattern);
+        registerClientAction(ACTION_AUTO_UPLOAD_PATTERN, Integer.class, this::autoUploadPattern);
         registerClientAction(ACTION_SET_STONECUTTING_RECIPE_ID, ResourceLocation.class,
                 encodingLogic::setStonecuttingRecipeId);
         registerClientAction(ACTION_CLEAR, this::clear);
@@ -321,14 +337,15 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
     }
 
     /**
-     * Refills the blank pattern slot if it is empty by pulling one from the grid storage
+     * Refills the blank pattern slot if it is empty by pulling a stack from the grid storage, or just one if the player
+     * does not want it to be restocked
      */
     public void refillBlank() {
         if (this.blankPatternSlot.getItem().isEmpty()) {
             long extracted = Objects.requireNonNull(this.getGridNode()).getGrid().getStorageService()
                     .getInventory().extract(
                             AEItemKey.of(AEItems.BLANK_PATTERN),
-                            1,
+                            restockBlanks ? AEItems.BLANK_PATTERN.stack().getMaxStackSize() : 1,
                             Actionable.MODULATE,
                             IActionSource.ofMachine(this.getActionHost()));
 
@@ -337,6 +354,86 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
             } else {
                 this.blankPatternSlot.set(ItemStack.EMPTY);
             }
+        }
+    }
+
+    public void setRestockBlanks(boolean restock) {
+        this.restockBlanks = restock;
+        if (isClientSide()) {
+            sendClientAction(ACTION_SET_BLANK_RESTOCK, restock);
+        }
+    }
+
+    /**
+     * Turns the encoded pattern back into a blank one. It goes into the blank pattern slot, else into the network, else
+     * to the player.
+     */
+    public void returnEncodedPattern() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_RETURN_PATTERN);
+            return;
+        }
+
+        var encoded = this.encodedPatternSlot.getItem();
+        if (!PatternDetailsHelper.isEncodedPattern(encoded)) {
+            return;
+        }
+
+        var blanks = AEItems.BLANK_PATTERN.stack(encoded.getCount());
+        this.encodedPatternSlot.set(ItemStack.EMPTY);
+
+        var inSlot = this.blankPatternSlot.getItem();
+        if (inSlot.isEmpty()) {
+            this.blankPatternSlot.set(blanks);
+            return;
+        }
+        if (AEItems.BLANK_PATTERN.is(inSlot) && inSlot.getCount() + blanks.getCount() <= inSlot.getMaxStackSize()) {
+            this.blankPatternSlot.set(inSlot.copyWithCount(inSlot.getCount() + blanks.getCount()));
+            return;
+        }
+
+        var node = this.getGridNode();
+        if (node != null && node.isActive()) {
+            var inserted = node.getGrid().getStorageService().getInventory().insert(
+                    AEItemKey.of(AEItems.BLANK_PATTERN), blanks.getCount(), Actionable.MODULATE,
+                    IActionSource.ofMachine(this.getActionHost()));
+            blanks.shrink((int) inserted);
+        }
+        if (!blanks.isEmpty()) {
+            getPlayerInventory().placeItemBackInInventory(blanks);
+        }
+    }
+
+    /**
+     * Asks for the pattern providers the encoded pattern can be uploaded to.
+     */
+    public void requestPatternProviders() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_REQUEST_PROVIDERS);
+        } else if (getPlayer() instanceof ServerPlayer player) {
+            patternUpload.sendProviders(this, player, encodedPatternSlot);
+        }
+    }
+
+    /**
+     * Uploads the encoded pattern to a provider of the list last sent to the client.
+     */
+    public void uploadPattern(int provider) {
+        if (isClientSide()) {
+            sendClientAction(ACTION_UPLOAD_PATTERN, provider);
+        } else if (getPlayer() instanceof ServerPlayer player) {
+            patternUpload.upload(this, player, encodedPatternSlot, provider, false);
+        }
+    }
+
+    /**
+     * Like {@link #uploadPattern}, but tells the player where the pattern went.
+     */
+    public void autoUploadPattern(int provider) {
+        if (isClientSide()) {
+            sendClientAction(ACTION_AUTO_UPLOAD_PATTERN, provider);
+        } else if (getPlayer() instanceof ServerPlayer player) {
+            patternUpload.upload(this, player, encodedPatternSlot, provider, true);
         }
     }
 

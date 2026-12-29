@@ -789,6 +789,42 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.StorageWarningTypes", "- %s: タイプの空き %s%%");
         add("gui.ae2.StorageWarningIgnore", "無視");
 
+        add("gui.ae2.PatternTerminalSettingsTitle", "パターン設定");
+        add("gui.ae2.TerminalSettingsRestockPatterns", "空のパターンをスタック単位で補充する");
+        add("gui.ae2.TerminalSettingsReturnPattern", "パターンを空に戻すボタン");
+        add("gui.ae2.ReturnPattern", "空のパターンに戻す");
+        add("gui.ae2.upload.SettingButton", "パターンをプロバイダーに送るボタン");
+        add("gui.ae2.upload.SettingAutoUpload", "一致が1つだけなら確認せずに送る");
+        add("gui.ae2.upload.UploadButton", "パターンをプロバイダーに送る");
+        add("gui.ae2.upload.ProviderTitle", "パターンプロバイダーを選択");
+        add("gui.ae2.upload.Search", "プロバイダーを検索");
+        add("gui.ae2.upload.NoProviders", "利用可能なプロバイダーがありません");
+        add("gui.ae2.upload.NoMatch", "検索に一致するプロバイダーがありません");
+        add("gui.ae2.upload.BackTooltip", "パターンエンコーディングターミナルに戻る");
+        add("gui.ae2.upload.AutoUpload", "自動: %s");
+        add("gui.ae2.upload.AutoUploadTooltip", "レシピに一致するプロバイダーが1つだけなら確認せずに送る");
+        add("gui.ae2.upload.On", "オン");
+        add("gui.ae2.upload.Off", "オフ");
+        add("gui.ae2.upload.Uploaded", "パターンの送り先: %s");
+        add("gui.ae2.upload.UploadFailed", "パターンをパターンプロバイダーに送れませんでした");
+        add("gui.ae2.upload.MappingManagement", "対応付け");
+        add("gui.ae2.upload.MappingTitle", "レシピタイプの対応付け");
+        add("gui.ae2.upload.MappingFilter", "絞り込み");
+        add("gui.ae2.upload.MappingKey", "レシピタイプのIDまたは名前");
+        add("gui.ae2.upload.MappingValue", "検索する名前");
+        add("gui.ae2.upload.MappingAdd", "対応付ける");
+        add("gui.ae2.upload.MappingNew", "新規");
+        add("gui.ae2.upload.MappingSave", "保存");
+        add("gui.ae2.upload.MappingDelete", "削除");
+        add("gui.ae2.upload.MappingReload", "再読み込み");
+        add("gui.ae2.upload.MappingPage", "%s/%s ページ、%s 件");
+        add("gui.ae2.upload.MappingRequired", "レシピタイプと名前が必要です");
+        add("gui.ae2.upload.MappingSaved", "対応付けを保存しました");
+        add("gui.ae2.upload.MappingSaveFailed", "対応付けを保存できませんでした");
+        add("gui.ae2.upload.MappingDeleted", "対応付けを削除しました");
+        add("gui.ae2.upload.MappingDeleteFailed", "対応付けを削除できませんでした");
+        add("gui.ae2.upload.MappingReloaded", "対応付けを再読み込みしました");
+
         add("gui.ae2.TransceiverApply", "設定");
         add("gui.ae2.TransceiverSender", "モード: 送信機");
         add("gui.ae2.TransceiverReceiver", "モード: 受信機");
@@ -1250,6 +1286,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("key.ae2.portable_fluid_cell", "ポータブル流体セルを開く");
         add("key.ae2.part_placement_opposite", "反対側にパーツを置く");
         add("key.ae2.mouse_wheel_item_modifier", "マウスホイールアイテムの追加オプション");
+        add("key.ae2.search_viewer_ingredient", "カーソル位置の材料をターミナルで検索");
         add("key.toggle_focus.desc", "検索ボックスのフォーカスの切り替え");
 
         // Entities, dimension, deaths and statistics

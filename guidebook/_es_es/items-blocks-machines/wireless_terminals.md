@@ -99,8 +99,8 @@ También hay versiones inalámbricas de las terminales de codificación de patro
 
 <ItemImage id="wireless_universal_terminal" scale="4" />
 
-Combine dos terminales inalámbricas distintas para tener una que cambia entre ellas, con un botón que abre la lista o
-con Mayús + rueda del ratón mientras la sostiene. Se pueden añadir más del mismo modo.
+Combina dos terminales inalámbricas distintas para tener una que cambia entre ellas, con un botón que abre la lista o
+con Shift + rueda del ratón mientras la sostienes. Se pueden añadir más del mismo modo.
 
 # Tarjetas inalámbricas
 
@@ -111,18 +111,18 @@ con Mayús + rueda del ratón mientras la sostiene. Se pueden añadir más del m
 
 # Reposición
 
-Con la reposición activada en los ajustes de la terminal, o con su tecla, los montones que gaste se rellenan desde la
+Con la reposición activada en los ajustes de la terminal, o con su tecla, los montones que gastes se rellenan desde la
 red.
 
 La barra de acceso rápido muestra cuánto queda de cada objeto en la red.
 
 # Elegir bloque
 
-Al usar "elegir bloque" (normalmente el clic central) en un bloque que no lleva en el inventario, sale un montón de la
-red y se pone en su barra de acceso rápido. La terminal tiene que estar conectada, pero no hace falta tenerla en la mano.
+Al usar "elegir bloque" (normalmente el clic central) en un bloque que no llevas en el inventario, sale un montón de la
+red y se pone en tu barra de acceso rápido. La terminal tiene que estar conectada, pero no hace falta tenerla en la mano.
 
 Viene activado. Los ajustes inalámbricos, un botón de la barra lateral de la terminal, permiten desactivarlo, y también
-tienen **Fabricar si falta**: si la red no tiene ninguno pero lo puede fabricar, pregunta cuántos quiere.
+tienen **Fabricar si falta**: si la red no tiene ninguno pero lo puede fabricar, pregunta cuántos quieres.
 
 # Modos del imán
 
@@ -139,12 +139,12 @@ El filtro del imán, en los ajustes inalámbricos, elige qué objetos atrae y cu
 
 # Teclas
 
-Están en los controles del juego, en Applied Energistics 2. No tienen tecla hasta que usted elija una:
+Están en los controles del juego, en Applied Energistics 2. No tienen tecla hasta que elijas una:
 
 * Abrir cada terminal inalámbrica, o una celda portátil, sin tenerla en la mano
 * Activar o desactivar la reposición
 * Cambiar el modo del imán
-* Guardar en la red lo que tiene en la mano
+* Guardar en la red lo que tienes en la mano
 
 # Llevar puesta la terminal
 

@@ -1230,6 +1230,42 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.StorageWarningTypes", "- %s: %s%% de tipos libres");
         add("gui.ae2.StorageWarningIgnore", "Ignorar");
 
+        add("gui.ae2.PatternTerminalSettingsTitle", "Ajustes de patrones");
+        add("gui.ae2.TerminalSettingsRestockPatterns", "Rellenar los patrones en blanco por montones");
+        add("gui.ae2.TerminalSettingsReturnPattern", "Botón para volver a dejar en blanco un patrón");
+        add("gui.ae2.ReturnPattern", "Volver a dejar en blanco");
+        add("gui.ae2.upload.SettingButton", "Botón para subir patrones a un proveedor");
+        add("gui.ae2.upload.SettingAutoUpload", "Subir sin preguntar si solo coincide uno");
+        add("gui.ae2.upload.UploadButton", "Subir el patrón a un proveedor");
+        add("gui.ae2.upload.ProviderTitle", "Elegir proveedor de patrones");
+        add("gui.ae2.upload.Search", "Buscar proveedor");
+        add("gui.ae2.upload.NoProviders", "No hay proveedores disponibles");
+        add("gui.ae2.upload.NoMatch", "Ningún proveedor coincide con la búsqueda");
+        add("gui.ae2.upload.BackTooltip", "Volver a la terminal de codificación de patrones");
+        add("gui.ae2.upload.AutoUpload", "Automático: %s");
+        add("gui.ae2.upload.AutoUploadTooltip", "Subir sin preguntar cuando un solo proveedor coincide con la receta");
+        add("gui.ae2.upload.On", "Sí");
+        add("gui.ae2.upload.Off", "No");
+        add("gui.ae2.upload.Uploaded", "Patrón subido a: %s");
+        add("gui.ae2.upload.UploadFailed", "No se pudo subir el patrón al proveedor de patrones");
+        add("gui.ae2.upload.MappingManagement", "Asociaciones");
+        add("gui.ae2.upload.MappingTitle", "Asociaciones de tipos de receta");
+        add("gui.ae2.upload.MappingFilter", "Filtrar");
+        add("gui.ae2.upload.MappingKey", "ID o nombre del tipo de receta");
+        add("gui.ae2.upload.MappingValue", "Nombre que buscar");
+        add("gui.ae2.upload.MappingAdd", "Asociar");
+        add("gui.ae2.upload.MappingNew", "Nueva");
+        add("gui.ae2.upload.MappingSave", "Guardar");
+        add("gui.ae2.upload.MappingDelete", "Borrar");
+        add("gui.ae2.upload.MappingReload", "Recargar");
+        add("gui.ae2.upload.MappingPage", "Página %s/%s, %s entradas");
+        add("gui.ae2.upload.MappingRequired", "Hacen falta el tipo de receta y el nombre");
+        add("gui.ae2.upload.MappingSaved", "Asociación guardada");
+        add("gui.ae2.upload.MappingSaveFailed", "No se pudo guardar la asociación");
+        add("gui.ae2.upload.MappingDeleted", "Asociación borrada");
+        add("gui.ae2.upload.MappingDeleteFailed", "No se pudo borrar la asociación");
+        add("gui.ae2.upload.MappingReloaded", "Asociaciones recargadas");
+
         add("gui.ae2.TransceiverApply", "Fijar");
         add("gui.ae2.TransceiverSender", "Modo: emisor");
         add("gui.ae2.TransceiverReceiver", "Modo: receptor");
@@ -1845,6 +1881,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("key.ae2.wireless_magnet", "Cambiar el modo de la tarjeta magnética");
         add("key.ae2.wireless_stow", "Guardar lo que tienes en la mano en la red ME");
         add("key.ae2.pin_entry", "Fijar entrada de la terminal");
+        add("key.ae2.search_viewer_ingredient", "Buscar en la terminal el ingrediente señalado");
         add("key.ae2.favorite_entry", "Marcar favorito (mantener y hacer clic)");
 
         // Entities, dimension, deaths and statistics

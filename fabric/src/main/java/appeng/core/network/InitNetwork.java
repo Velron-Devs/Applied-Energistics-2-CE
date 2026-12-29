@@ -25,6 +25,7 @@ import appeng.core.network.clientbound.MatterCannonPacket;
 import appeng.core.network.clientbound.MockExplosionPacket;
 import appeng.core.network.clientbound.NetworkStatusPacket;
 import appeng.core.network.clientbound.PatternAccessTerminalPacket;
+import appeng.core.network.clientbound.PatternProviderListPacket;
 import appeng.core.network.clientbound.RestockCountsPacket;
 import appeng.core.network.clientbound.SetLinkStatusPacket;
 import appeng.core.network.clientbound.StorageWarningPacket;
@@ -79,6 +80,7 @@ public class InitNetwork {
         clientbound(registrar, RestockCountsPacket.TYPE, RestockCountsPacket.STREAM_CODEC);
         clientbound(registrar, SetLinkStatusPacket.TYPE, SetLinkStatusPacket.STREAM_CODEC);
         clientbound(registrar, StorageWarningPacket.TYPE, StorageWarningPacket.STREAM_CODEC);
+        clientbound(registrar, PatternProviderListPacket.TYPE, PatternProviderListPacket.STREAM_CODEC);
         clientbound(registrar, WirelessTerminalModePacket.TYPE, WirelessTerminalModePacket.STREAM_CODEC);
         clientbound(registrar, ExportedGridContent.TYPE, ExportedGridContent.STREAM_CODEC);
 

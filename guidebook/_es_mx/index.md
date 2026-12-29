@@ -36,8 +36,8 @@ transportar objetos por tu base.
 * Fabricación automática: [proveedores de patrones](items-blocks-machines/tiered_pattern_providers.md), [ensambladores moleculares](items-blocks-machines/tiered_molecular_assemblers.md) y
   [condensadores de materia](items-blocks-machines/tiered_condensers.md) por niveles
 * Terminales: [avisos de almacenamiento](items-blocks-machines/storage_warnings.md), [terminales de discos y filtros](items-blocks-machines/management_terminals.md),
-  [extras de terminales y crafteo](items-blocks-machines/terminal_extras.md) y
-  [favoritos y etiquetas de crafteo](items-blocks-machines/favorites_and_craft_tags.md)
+  [extras de terminales y fabricación](items-blocks-machines/terminal_extras.md) y
+  [favoritos y etiquetas de fabricación](items-blocks-machines/favorites_and_craft_tags.md)
 * Inalámbrico: [transceptores](items-blocks-machines/wireless_transceiver.md), [tarjetas de alcance](items-blocks-machines/range_cards.md),
   [tarjetas de importación y exportación](items-blocks-machines/transfer_cards.md) y [mejoras Remote](items-blocks-machines/remote_upgrades.md)
 * Mundo: [mena de cuarzo certus](items-blocks-machines/certus_quartz_ore.md),

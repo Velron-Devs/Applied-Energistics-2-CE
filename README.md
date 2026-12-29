@@ -37,6 +37,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Wireless transceiver (network without cables) | No | Yes |
 | Infinity cells for common materials | With an add-on | Yes |
 | Warning when the storage is almost full | With an add-on | Yes |
+| Uploading patterns from the terminal to a provider | With an add-on | Yes |
 | Bulk cells, ME Cell Dock and Portable Cell Workbench | With an add-on | Yes |
 | Network used by Botania, Ars Nouveau and Industrial Foregoing Souls | With add-ons | On NeoForge |
 | Loaders | NeoForge | NeoForge and Fabric |

@@ -62,6 +62,29 @@ hacer que un patrón diga, por ejemplo, 8 de piedra labrada = 8 de piedra en vez
 el proveedor de patrones meterá 8 bloques de piedra labrada en tu montaje de fundición en cada operación en vez de uno
 por uno.
 
+## Subir a un proveedor de patrones
+
+La flecha pequeña junto al botón de codificar de la <ItemLink id="pattern_encoding_terminal" /> mete el patrón
+codificado en un <ItemLink id="pattern_provider" /> de la red, también en los [de nivel superior](tiered_pattern_providers.md), sin
+tener que llevarlo hasta allí.
+
+*   La lista muestra los proveedores que tienen ranuras libres para ese patrón y son visibles en la
+    <ItemLink id="pattern_access_terminal" />. Los que tienen el mismo nombre aparecen una sola vez, con sus ranuras
+    libres y cuántos son. Haz clic derecho en una entrada para fijarla.
+*   Después de codificar una receta desde JEI, REI o EMI, la lista ya busca el nombre de la categoría de la receta. Si
+    solo coincide un proveedor, el patrón se sube sin preguntar.
+*   Si tus proveedores no se llaman como la categoría, asocia la categoría, o el ID de su tipo de receta, al nombre que
+    uses.
+
+Con una terminal abierta, presiona F sobre un objeto de JEI, REI o EMI para buscarlo en la terminal.
+
+## Patrones en blanco
+
+Cuando la ranura de patrones en blanco de la terminal está vacía, se rellena desde la red con un montón entero. La cruz
+pequeña junto a un patrón codificado lo vuelve a dejar en blanco.
+
+Todo esto se puede desactivar en la pestaña *Ajustes de patrones* de la configuración de la terminal.
+
 ## Receta
 
 <RecipeFor id="blank_pattern" />

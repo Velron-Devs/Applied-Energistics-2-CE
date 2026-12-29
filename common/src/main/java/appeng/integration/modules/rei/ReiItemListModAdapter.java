@@ -5,6 +5,7 @@ import java.util.Objects;
 import com.google.common.base.Strings;
 
 import me.shedaniel.rei.api.client.REIRuntime;
+import me.shedaniel.rei.api.client.overlay.OverlayListWidget;
 
 import appeng.integration.abstraction.ItemListModAdapter;
 
@@ -41,6 +42,19 @@ class ReiItemListModAdapter implements ItemListModAdapter {
         if (searchField != null) {
             searchField.setText(text);
         }
+    }
+
+    @Override
+    public String getHoveredIngredientName() {
+        var overlay = runtime.getOverlay().orElse(null);
+        if (overlay == null) {
+            return null;
+        }
+        var stack = overlay.getEntryList().getFocusedStack();
+        if (stack.isEmpty()) {
+            stack = overlay.getFavoritesList().map(OverlayListWidget::getFocusedStack).orElse(null);
+        }
+        return stack == null || stack.isEmpty() ? null : stack.asFormattedText().getString();
     }
 
     @Override

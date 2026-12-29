@@ -13,7 +13,7 @@ categories:
 Al abrir una terminal, esta revisa las [celdas de almacenamiento](storage_cells.md) de cada <ItemLink id="drive" /> y
 <ItemLink id="chest" /> de la red, o la celda portátil que se abrió. Si queda libre como máximo el 10% de los
 [bytes o tipos](../ae2-mechanics/bytes-and-types.md) de una clase de recurso (objetos, fluidos, etc.), primero aparece un aviso.
-Presione *Ignorar* para seguir a la terminal.
+Presiona *Ignorar* para seguir a la terminal.
 
 Todas las celdas de la misma clase de recurso cuentan juntas. Hay almacenamiento que no se revisa:
 

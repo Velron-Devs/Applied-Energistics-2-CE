@@ -4,6 +4,8 @@ import java.util.List;
 
 import com.google.common.base.Strings;
 
+import org.jetbrains.annotations.Nullable;
+
 import appeng.api.stacks.GenericStack;
 
 /**
@@ -40,6 +42,14 @@ public class ItemListMod {
 
     public static boolean hasSearchFocus() {
         return adapter.hasSearchFocus();
+    }
+
+    /**
+     * @return The name of the ingredient under the mouse cursor in the item list or bookmarks, or null.
+     */
+    @Nullable
+    public static String getHoveredIngredientName() {
+        return adapter.getHoveredIngredientName();
     }
 
     public static boolean hasBookmarks() {

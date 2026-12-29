@@ -22,8 +22,8 @@ un solo sitio, y las dos usan un [canal](../ae2-mechanics/channels.md). También
 <ItemImage id="drive_terminal" scale="4" />
 
 Muestra cada <ItemLink id="drive" /> de la red con su nombre, posición, prioridad y discos. Se pueden sacar, meter y
-cambiar discos sin ir hasta el rack. Con Mayús+clic en un disco del inventario se coloca en la primera ranura libre.
-El buscador encuentra nombres de racks, posiciones y nombres de discos.
+cambiar discos sin ir hasta la unidad ME. Con Shift + clic en un disco del inventario se coloca en la primera ranura libre.
+El buscador encuentra nombres de unidades ME, posiciones y nombres de discos.
 
 <RecipeFor id="drive_terminal" />
 
@@ -34,9 +34,9 @@ El buscador encuentra nombres de racks, posiciones y nombres de discos.
 Muestra los filtros de todos los <ItemLink id="storage_bus" />, <ItemLink id="import_bus" />,
 <ItemLink id="export_bus" /> y <ItemLink id="formation_plane" /> de la red, junto con el bloque al que apunta cada uno.
 
-* Haga clic en una ranura de filtro con algo en la mano para filtrarlo, o clic derecho con un recipiente lleno para
+* Haz clic en una ranura de filtro con algo en la mano para filtrarlo, o clic derecho con un recipiente lleno para
   filtrar su contenido
-* Haga clic con la mano vacía o Mayús+clic para vaciar una ranura
-* Haga clic en la estrella para dejar un dispositivo arriba de la lista
+* Haz clic con la mano vacía o Shift + clic para vaciar una ranura
+* Haz clic en la estrella para dejar un dispositivo arriba de la lista
 
 <RecipeFor id="filter_terminal" />

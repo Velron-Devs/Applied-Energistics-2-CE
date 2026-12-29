@@ -799,6 +799,42 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.StorageWarningTypes", "- %s: %s%% de tipos livres");
         add("gui.ae2.StorageWarningIgnore", "Ignorar");
 
+        add("gui.ae2.PatternTerminalSettingsTitle", "Configurações de padrões");
+        add("gui.ae2.TerminalSettingsRestockPatterns", "Repor padrões em branco em pilhas");
+        add("gui.ae2.TerminalSettingsReturnPattern", "Botão para voltar o padrão a em branco");
+        add("gui.ae2.ReturnPattern", "Voltar a padrão em branco");
+        add("gui.ae2.upload.SettingButton", "Botão para enviar padrões a um provedor");
+        add("gui.ae2.upload.SettingAutoUpload", "Enviar sem perguntar se só um corresponder");
+        add("gui.ae2.upload.UploadButton", "Enviar o padrão a um provedor");
+        add("gui.ae2.upload.ProviderTitle", "Escolher provedor de padrões");
+        add("gui.ae2.upload.Search", "Pesquisar provedor");
+        add("gui.ae2.upload.NoProviders", "Nenhum provedor disponível");
+        add("gui.ae2.upload.NoMatch", "Nenhum provedor corresponde à pesquisa");
+        add("gui.ae2.upload.BackTooltip", "Voltar ao terminal de codificação de padrões");
+        add("gui.ae2.upload.AutoUpload", "Automático: %s");
+        add("gui.ae2.upload.AutoUploadTooltip", "Enviar sem perguntar quando só um provedor corresponder à receita");
+        add("gui.ae2.upload.On", "Sim");
+        add("gui.ae2.upload.Off", "Não");
+        add("gui.ae2.upload.Uploaded", "Padrão enviado a: %s");
+        add("gui.ae2.upload.UploadFailed", "Não foi possível enviar o padrão ao provedor de padrões");
+        add("gui.ae2.upload.MappingManagement", "Associações");
+        add("gui.ae2.upload.MappingTitle", "Associações de tipos de receita");
+        add("gui.ae2.upload.MappingFilter", "Filtrar");
+        add("gui.ae2.upload.MappingKey", "ID ou nome do tipo de receita");
+        add("gui.ae2.upload.MappingValue", "Nome a pesquisar");
+        add("gui.ae2.upload.MappingAdd", "Associar");
+        add("gui.ae2.upload.MappingNew", "Nova");
+        add("gui.ae2.upload.MappingSave", "Salvar");
+        add("gui.ae2.upload.MappingDelete", "Excluir");
+        add("gui.ae2.upload.MappingReload", "Recarregar");
+        add("gui.ae2.upload.MappingPage", "Página %s/%s, %s entradas");
+        add("gui.ae2.upload.MappingRequired", "São necessários o tipo de receita e o nome");
+        add("gui.ae2.upload.MappingSaved", "Associação salva");
+        add("gui.ae2.upload.MappingSaveFailed", "Não foi possível salvar a associação");
+        add("gui.ae2.upload.MappingDeleted", "Associação excluída");
+        add("gui.ae2.upload.MappingDeleteFailed", "Não foi possível excluir a associação");
+        add("gui.ae2.upload.MappingReloaded", "Associações recarregadas");
+
         add("gui.ae2.TransceiverApply", "Definir");
         add("gui.ae2.TransceiverSender", "Modo: emissor");
         add("gui.ae2.TransceiverReceiver", "Modo: receptor");
@@ -1279,6 +1315,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("key.ae2.portable_fluid_cell", "Abrir Célula Portátil para Fluidos");
         add("key.ae2.part_placement_opposite", "Coloque partes no lado oposto");
         add("key.ae2.mouse_wheel_item_modifier", "Modificador da Roda Mouse");
+        add("key.ae2.search_viewer_ingredient", "Pesquisar no terminal o ingrediente apontado");
         add("key.toggle_focus.desc", "Alternar foco da barra de pesquisa");
 
         // Entities, dimension, deaths and statistics

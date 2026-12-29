@@ -7,10 +7,12 @@ import appeng.client.gui.Icon;
 import appeng.client.gui.widgets.AECheckbox;
 import appeng.client.gui.widgets.TabButton;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.menu.SlotSemantics;
 import appeng.menu.me.common.MEStorageMenu;
+import appeng.menu.me.items.PatternEncodingTermMenu;
 
 public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen<C, MEStorageScreen<C>> {
 
@@ -36,6 +38,13 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
                     returnToParent();
                     StorageWarningTypesScreen.open(getParent());
                 }));
+        if (menu instanceof PatternEncodingTermMenu) {
+            widgets.add("patternSettings", new TabButton(AEItems.BLANK_PATTERN.stack(),
+                    GuiText.PatternTerminalSettingsTitle.text(), btn -> {
+                        returnToParent();
+                        PatternTerminalSettingsScreen.open(getParent());
+                    }));
+        }
 
         Component externalSearchMod;
         boolean hasExternalSearch;

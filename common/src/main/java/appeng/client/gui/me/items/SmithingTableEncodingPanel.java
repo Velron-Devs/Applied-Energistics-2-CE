@@ -32,7 +32,7 @@ public class SmithingTableEncodingPanel extends EncodingModePanel {
     public SmithingTableEncodingPanel(PatternEncodingTermScreen<?> screen, WidgetContainer widgets) {
         super(screen, widgets);
 
-        clearBtn = new ActionButton(ActionItems.S_CLOSE, act -> menu.clear());
+        clearBtn = new ActionButton(ActionItems.S_CLOSE, act -> screen.clearRecipe());
         clearBtn.setHalfSize(true);
         clearBtn.setDisableBackground(true);
         widgets.add("smithingTableClearPattern", clearBtn);

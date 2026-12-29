@@ -48,6 +48,7 @@ import appeng.integration.abstraction.ItemListMod;
 import appeng.integration.modules.itemlists.CompatLayerHelper;
 import appeng.integration.modules.itemlists.ItemPredicates;
 import appeng.integration.modules.jei.transfer.EncodePatternTransferHandler;
+import appeng.integration.modules.jei.transfer.JeiRecipeCategories;
 import appeng.integration.modules.jei.transfer.UseCraftingRecipeTransferHandler;
 import appeng.menu.me.items.CraftingTermMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
@@ -183,6 +184,7 @@ public class AppEngJeiPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        JeiRecipeCategories.setRuntime(jeiRuntime);
         // If EMI or REI are installed, their adapters take precedence
         var modList = ModList.get();
         if (!modList.isLoaded("emi")

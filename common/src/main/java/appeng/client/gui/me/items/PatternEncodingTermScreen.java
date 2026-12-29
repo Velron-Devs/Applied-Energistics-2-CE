@@ -23,6 +23,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -33,10 +35,13 @@ import net.minecraft.world.item.ItemStack;
 import appeng.api.behaviors.ContainerItemStrategies;
 import appeng.api.behaviors.EmptyingAction;
 import appeng.api.config.ActionItems;
+import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.stacks.GenericStack;
 import appeng.client.gui.me.common.MEStorageScreen;
 import appeng.client.gui.me.common.StackSizeRenderer;
 import appeng.client.gui.style.ScreenStyle;
+import appeng.client.gui.upload.RecipeSearchKey;
+import appeng.client.gui.upload.UploadPatternButton;
 import appeng.client.gui.widgets.ActionButton;
 import appeng.client.gui.widgets.TabButton;
 import appeng.core.AEConfig;
@@ -55,6 +60,12 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
     private final Map<EncodingMode, EncodingModePanel> modePanels = new EnumMap<>(EncodingMode.class);
     private final Map<EncodingMode, TabButton> modeTabButtons = new EnumMap<>(EncodingMode.class);
 
+    private final ActionButton encodeButton;
+    private final ActionButton returnPatternButton;
+    private final UploadPatternButton uploadPatternButton;
+    @Nullable
+    private Boolean sentRestockBlanks;
+
     public PatternEncodingTermScreen(C menu, Inventory playerInventory,
             Component title, ScreenStyle style) {
         super(menu, playerInventory, title, style);
@@ -69,7 +80,10 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
             var tabButton = new TabButton(
                     panel.getIcon(),
                     panel.getTabTooltip(),
-                    btn -> getMenu().setMode(mode));
+                    btn -> {
+                        RecipeSearchKey.clear();
+                        getMenu().setMode(mode);
+                    });
             tabButton.setStyle(TabButton.Style.HORIZONTAL);
 
             var modeIndex = modeTabButtons.size();
@@ -79,20 +93,59 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
             modePanels.put(mode, panel);
         }
 
-        var encodeBtn = new ActionButton(ActionItems.ENCODE, act -> menu.encode());
-        widgets.add("encodePattern", encodeBtn);
+        encodeButton = new ActionButton(ActionItems.ENCODE, act -> menu.encode());
+        widgets.add("encodePattern", encodeButton);
 
+        uploadPatternButton = new UploadPatternButton(btn -> menu.requestPatternProviders());
+
+        returnPatternButton = new ActionButton(ActionItems.S_CLOSE, act -> menu.returnEncodedPattern());
+        returnPatternButton.setHalfSize(true);
+        returnPatternButton.setDisableBackground(true);
+        returnPatternButton.setMessage(GuiText.ReturnPattern.text());
+    }
+
+    @Override
+    public void init() {
+        super.init();
+        addRenderableWidget(returnPatternButton);
+        addRenderableWidget(uploadPatternButton);
     }
 
     @Override
     protected void updateBeforeRender() {
         super.updateBeforeRender();
 
+        var restockBlanks = config.isRestockBlankPatterns();
+        if (sentRestockBlanks == null || sentRestockBlanks != restockBlanks) {
+            sentRestockBlanks = restockBlanks;
+            menu.setRestockBlanks(restockBlanks);
+        }
+        updatePatternButtons();
+
         for (var mode : EncodingMode.values()) {
             var selected = menu.getMode() == mode;
             modeTabButtons.get(mode).setSelected(selected);
             modePanels.get(mode).setVisible(selected);
         }
+    }
+
+    void clearRecipe() {
+        RecipeSearchKey.clear();
+        menu.clear();
+    }
+
+    private void updatePatternButtons() {
+        var encodedSlot = menu.getSlots(SlotSemantics.ENCODED_PATTERN).getFirst();
+        var encoded = PatternDetailsHelper.isEncodedPattern(encodedSlot.getItem());
+
+        uploadPatternButton.setX(encodeButton.getX() - UploadPatternButton.SIZE - 2);
+        uploadPatternButton.setY(encodeButton.getY() + 4);
+        uploadPatternButton.visible = config.isPatternUploadButton();
+        uploadPatternButton.active = encoded;
+
+        returnPatternButton.setX(leftPos + encodedSlot.x + 14);
+        returnPatternButton.setY(topPos + encodedSlot.y - 6);
+        returnPatternButton.setVisibility(config.isReturnPatternButton() && encoded);
     }
 
     @Override
@@ -248,6 +301,7 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
 
     @Override
     public void onClose() {
+        RecipeSearchKey.clear();
         if (AEConfig.instance().isClearGridOnClose()) {
             this.getMenu().clear();
         }

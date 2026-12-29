@@ -278,6 +278,34 @@ public final class AEConfig {
     public void setClearGridOnClose(boolean enabled) {
     }
 
+    public boolean isRestockBlankPatterns() {
+        throw new AssertionError();
+    }
+
+    public void setRestockBlankPatterns(boolean enabled) {
+    }
+
+    public boolean isReturnPatternButton() {
+        throw new AssertionError();
+    }
+
+    public void setReturnPatternButton(boolean enabled) {
+    }
+
+    public boolean isPatternUploadButton() {
+        throw new AssertionError();
+    }
+
+    public void setPatternUploadButton(boolean enabled) {
+    }
+
+    public boolean isPatternUploadAuto() {
+        throw new AssertionError();
+    }
+
+    public void setPatternUploadAuto(boolean enabled) {
+    }
+
     public boolean isDarkMode() {
         throw new AssertionError();
     }

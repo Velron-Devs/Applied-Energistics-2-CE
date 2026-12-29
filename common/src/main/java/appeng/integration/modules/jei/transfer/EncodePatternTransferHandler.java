@@ -86,6 +86,7 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu>
                                 inputViews.stream().map(JeiStackHelper::toGenericStacks).toList()),
                         getOutputs(recipeSlots));
             }
+            JeiRecipeCategories.record(recipeObject);
             return null;
         }
 

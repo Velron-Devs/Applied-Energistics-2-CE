@@ -45,6 +45,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         addEnum(GuiText.class);
         addEnum(appeng.core.localization.TierText.class);
         addEnum(appeng.core.localization.InfinityText.class);
+        addEnum(appeng.core.localization.UploadText.class);
         addEnum(appeng.resourcecells.ResourceText.class);
         addEnum(appeng.resourcecells.compat.soul.SoulText.class);
         addEnum(ButtonToolTips.class);
@@ -210,6 +211,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("key.ae2.mouse_wheel_item_modifier", "Modifier for Mouse-Wheel Items");
         add("key.ae2.part_placement_opposite", "Place Parts on Opposite Side");
         add("key.ae2.pin_entry", "Pin Terminal Entry");
+        add("key.ae2.search_viewer_ingredient", "Search Terminal for Hovered Ingredient");
         add("key.ae2.favorite_entry", "Mark Favorite (hold and click)");
         add("key.toggle_focus.desc", "Toggle search box focus");
         add("stat.ae2.items_extracted", "Items extracted from ME Storage");

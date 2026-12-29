@@ -55,6 +55,27 @@ Multiple <ItemLink id="pattern_provider" />s with identical patterns are support
 for example, 8 cobblestone = 8 stone instead of 1 cobblestone = 1 stone, and the pattern provider will insert 8 cobblestone into
 your smelting setup every operation instead of one at a time.
 
+## Uploading to a pattern provider
+
+The small arrow next to the encode button of the <ItemLink id="pattern_encoding_terminal" /> puts the encoded pattern
+into a <ItemLink id="pattern_provider" /> of the network, also a [tiered one](tiered_pattern_providers.md), without carrying it there.
+
+*   The list shows the providers that have free slots for that pattern and are visible in the
+    <ItemLink id="pattern_access_terminal" />. Those with the same name are listed once, with their free slots and how
+    many there are. Right-click an entry to pin it.
+*   After encoding a recipe from JEI, REI or EMI, the list already searches for the name of the recipe's category. If
+    exactly one provider matches, the pattern is uploaded without asking.
+*   If your providers are not named like the category, map the category, or the ID of its recipe type, to the name you use.
+
+While a terminal is open, pressing F over an item of JEI, REI or EMI searches the terminal for it.
+
+## Blank patterns
+
+When the blank pattern slot of the terminal is empty, it is refilled from the network with a whole stack. The small cross
+next to an encoded pattern turns it back into a blank one.
+
+All of this can be turned off in the *Pattern Settings* tab of the terminal settings.
+
 ## Recipe
 
 <RecipeFor id="blank_pattern" />

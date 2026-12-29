@@ -187,6 +187,7 @@ public final class TestPlots {
                 InfinityCellTestPlots.class,
                 StorageWarningTestPlots.class,
                 TransceiverTestPlots.class,
+                PatternUploadTestPlots.class,
                 MegaTestPlots.class,
                 InterfaceTestPlots.class,
                 InvalidPatternTestPlot.class,

@@ -104,6 +104,15 @@ branch of this project.
 
 MIT License: [AE2StorageWarnings.txt](common/src/main/resources/META-INF/licenses/AE2StorageWarnings.txt)
 
+## AE2 Auto Pattern Upload
+
+Uploading encoded patterns from the pattern encoding terminal to a pattern provider (`PatternUpload`, `PatternProviderListPacket`,
+`UploadText`, `JeiRecipeCategories` and the `client/gui/upload` package) and searching the terminal for the ingredient under the mouse
+in the recipe viewer come from [AE2 Auto Pattern Upload](https://github.com/GaLicn/AE2-Auto-Pattern-Upload) by GaLi, by way of the
+NeoForge branch of this project.
+
+LGPL-3.0-or-later: [AE2AutoPatternUpload.txt](common/src/main/resources/META-INF/licenses/AE2AutoPatternUpload.txt)
+
 ## GuideME Community Edition
 
 Both jars contain [GuideME Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition), a fork of
