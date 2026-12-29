@@ -1,0 +1,34 @@
+package appeng.integration.modules.occultism.client;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+import appeng.init.client.InitScreens;
+import appeng.integration.modules.occultism.OccultismContent;
+import appeng.integration.modules.occultism.SoulAltarMenu;
+
+/**
+ * Only load this class if the integration is active.
+ */
+public final class OccultismClientEvents {
+    private OccultismClientEvents() {
+    }
+
+    public static void init(IEventBus modEventBus) {
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, SoulAltarMenu.TYPE,
+                SoulAltarScreen::new, "/screens/soul_reliquary.json"));
+        modEventBus.addListener((RegisterColorHandlersEvent.Block event) -> event.register(
+                (state, level, pos, tintIndex) -> OccultismContent.ANIMA_COLOR, OccultismContent.ANIMA_GLYPH.get()));
+        modEventBus.addListener((RegisterColorHandlersEvent.Item event) -> {
+            event.register((stack, tintIndex) -> tintIndex == 0 ? OccultismContent.ANIMA_COLOR : -1,
+                    OccultismContent.ANIMA_CHALK, OccultismContent.IMPURE_ANIMA_CHALK, OccultismContent.ANIMA_ALLOY);
+            for (var cell : OccultismContent.CELLS.values()) {
+                event.register(OccultismClient::getCellColor, cell);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> AltarRangeView.tick());
+    }
+}

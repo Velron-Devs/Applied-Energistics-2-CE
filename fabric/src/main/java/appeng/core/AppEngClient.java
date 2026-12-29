@@ -127,6 +127,8 @@ import appeng.init.client.InitItemModelsProperties;
 import appeng.init.client.InitRenderTypes;
 import appeng.init.client.InitScreens;
 import appeng.init.client.InitStackRenderHandlers;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.client.OccultismClientEvents;
 import appeng.items.storage.StorageCellTooltipComponent;
 import appeng.platform.LoaderClientHooks;
 import appeng.platform.network.PacketDistributor;
@@ -205,6 +207,9 @@ public class AppEngClient extends AppEngBase {
         this.registerDimensionSpecialEffects();
         InitScreens.init(MenuScreens::register);
         InitRenderTypes.init();
+        if (OccultismCompat.isActive()) {
+            OccultismClientEvents.init();
+        }
         InitItemModelsProperties.init();
         HudRenderCallback.EVENT.register(RestockCounterOverlay::render);
 

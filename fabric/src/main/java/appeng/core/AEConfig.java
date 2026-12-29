@@ -265,6 +265,30 @@ public final class AEConfig {
         return common.formationPlaneEntityLimit.get();
     }
 
+    public int getSoulAltarRadius() {
+        return common.soulAltarRadius.get();
+    }
+
+    public double getSoulAltarEnergyPerMob() {
+        return common.soulAltarEnergyPerMob.get();
+    }
+
+    public double getSoulAltarEnergyPerHealth() {
+        return common.soulAltarEnergyPerHealth.get();
+    }
+
+    public double getSoulAltarAmplifierEnergyFactor() {
+        return common.soulAltarAmplifierEnergyFactor.get();
+    }
+
+    public boolean isSoulAltarCleaningStuckMobs() {
+        return common.soulAltarCleanStuckMobs.get();
+    }
+
+    public int getSoulAltarStuckMobTicks() {
+        return common.soulAltarStuckMobTicks.get();
+    }
+
     public int getSpawnerEnergyCost() {
         return common.spawnerEnergyCost.get();
     }
@@ -810,6 +834,14 @@ public final class AEConfig {
         public final DoubleValue wirelessMagnetCardRange;
         public final IntValue wirelessTransferInterval;
         public final BooleanValue cardExportEnergy;
+        // Soul Altar, with Occultism
+        public final IntValue soulAltarRadius;
+        public final DoubleValue soulAltarEnergyPerMob;
+        public final DoubleValue soulAltarEnergyPerHealth;
+        public final DoubleValue soulAltarAmplifierEnergyFactor;
+        public final BooleanValue soulAltarCleanStuckMobs;
+        public final IntValue soulAltarStuckMobTicks;
+
         public final IntValue spawnerEnergyCost;
         public final DoubleValue wirelessTransceiverPowerDrain;
         public final DoubleValue wirelessTransceiverCrossDimensionDrain;
@@ -931,6 +963,18 @@ public final class AEConfig {
             this.wirelessTransferInterval = builder
                     .comment("Ticks between two runs of the import and export cards")
                     .defineInRange("cardTransferIntervalTicks", 1, 1, 1200);
+            this.soulAltarRadius = define(builder, "soulAltarRadius", 4, 1, 32,
+                    "Radius in blocks in which the Soul Altar harvests souls, without cards");
+            this.soulAltarEnergyPerMob = define(builder, "soulAltarEnergyPerMob", 100.0, 0.0, 1_000_000.0,
+                    "AE used by the Soul Altar per mob");
+            this.soulAltarEnergyPerHealth = define(builder, "soulAltarEnergyPerHealth", 5.0, 0.0, 1_000_000.0,
+                    "Extra AE used by the Soul Altar per point of maximum health of the mob");
+            this.soulAltarAmplifierEnergyFactor = define(builder, "soulAltarAmplifierEnergyFactor", 3.0, 1.0, 1000.0,
+                    "How many times more AE the Soul Altar uses with each Amplifier Card");
+            this.soulAltarCleanStuckMobs = define(builder, "soulAltarCleanStuckMobs", true,
+                    "Whether the Soul Altar removes mobs without health that never go away");
+            this.soulAltarStuckMobTicks = define(builder, "soulAltarStuckMobTicks", 100, 21, 72000,
+                    "Ticks after which it removes them");
             this.spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
                     "AE used by the ME Spawner per mob and work cycle");
             this.wirelessTransceiverPowerDrain = define(builder, "wirelessTransceiverPowerDrain", 10.0, 0.0, 100_000.0,

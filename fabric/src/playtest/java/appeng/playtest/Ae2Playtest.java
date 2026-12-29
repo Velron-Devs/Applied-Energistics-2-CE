@@ -16,6 +16,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+import com.klikli_dev.occultism.common.block.ChalkGlyphBlock;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import org.lwjgl.glfw.GLFW;
@@ -95,6 +96,7 @@ import appeng.api.parts.IPartItem;
 import appeng.api.parts.PartHelper;
 import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.GenericStack;
+import appeng.api.storage.StorageCells;
 import appeng.api.util.AEColor;
 import appeng.api.util.DimensionalBlockPos;
 import appeng.blockentity.machines.BrewingMachineBlockEntity;
@@ -140,8 +142,14 @@ import appeng.hotkeys.HotkeyActions;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.integration.modules.accessories.WornItems;
 import appeng.integration.modules.jei.transfer.JeiRecipeCategories;
+import appeng.integration.modules.occultism.MobSoulKey;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.OccultismContent;
+import appeng.integration.modules.occultism.SoulAltarBlockEntity;
+import appeng.integration.modules.occultism.client.AltarRangeView;
 import appeng.items.parts.FacadeItem;
 import appeng.items.tools.powered.UniversalTerminalItem;
+import appeng.me.helpers.BaseActionSource;
 import appeng.menu.MenuOpener;
 import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.QuartzKnifeMenu;
@@ -152,6 +160,7 @@ import appeng.parts.reporting.CraftingTerminalPart;
 import appeng.platform.LoaderClientHooks;
 import appeng.platform.LoaderInfo;
 import appeng.resourcecells.ResourceIngredients;
+import appeng.server.testworld.Plot;
 import appeng.server.testworld.TestWorldGenerator;
 
 /**
@@ -293,6 +302,9 @@ public class Ae2Playtest implements ClientModInitializer {
         }
         if (step("recipes") && FabricLoader.getInstance().isModLoaded("jei")) {
             recipes();
+        }
+        if (step("occultism") && OccultismCompat.isActive()) {
+            occultism();
         }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
@@ -1070,6 +1082,91 @@ public class Ae2Playtest implements ClientModInitializer {
      * {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,sky_stone,wireless,knife,config,worn,events,keys,probe,resources,recipes,plots,<plot id>}.
      * All by default.
      */
+    /**
+     * Mob souls and the Soul Altar. Needs -Pruntime_occultism=true.
+     */
+    private static void occultism() {
+        var origin = onServer(srv -> {
+            var level = srv.overworld();
+            var pos = new BlockPos(60, level.getMinBuildHeight() + 4, 0);
+            var plot = new Plot(AppEng.makeId("playtest_occultism"));
+            plot.creativeEnergyCell("1 0 0");
+            plot.block("0 0 0", OccultismContent.SOUL_ALTAR);
+            plot.cable("2 0 0");
+            plot.part("2 0 0", Direction.NORTH, AEParts.TERMINAL);
+            plot.block("3 0 0", AEBlocks.DRIVE);
+            plot.build(level, player(srv), pos);
+            for (int i = 0; i < 14; i++) {
+                level.setBlockAndUpdate(pos.offset(-1 - i % 5, 0, -i / 5), OccultismContent.ANIMA_GLYPH.get()
+                        .defaultBlockState().setValue(ChalkGlyphBlock.SIGN, i));
+            }
+            var cells = ((DriveBlockEntity) level.getBlockEntity(pos.offset(3, 0, 0))).getInternalInventory();
+            OccultismContent.CELLS.values().forEach(cell -> cells.addItems(cell.stack()));
+            var souls = StorageCells.getCellInventory(cells.getStackInSlot(0), null);
+            for (var type : List.of(EntityType.PIG, EntityType.ZOMBIE, EntityType.VILLAGER, EntityType.ENDERMAN,
+                    EntityType.GHAST, EntityType.BEE, EntityType.HORSE, EntityType.SLIME, EntityType.SPIDER,
+                    EntityType.SQUID, EntityType.IRON_GOLEM, EntityType.WARDEN)) {
+                souls.insert(MobSoulKey.of(type), 1 + type.toString().length(), Actionable.MODULATE,
+                        new BaseActionSource());
+            }
+            souls.persist();
+            var inventory = player(srv).getInventory();
+            inventory.clearContent();
+            var slot = 9;
+            for (var item : BuiltInRegistries.ITEM) {
+                var id = BuiltInRegistries.ITEM.getKey(item);
+                if (id.getNamespace().equals(AppEng.MOD_ID) && id.getPath()
+                        .matches(".*(anima|soul_reliquary|reliquary_card|soul_designator|mob_soul|spirit_quartz).*")) {
+                    inventory.setItem(slot++, new ItemStack(item));
+                }
+            }
+            return pos;
+        });
+        waitTicks(60);
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 0.5, origin.getY() + 2, origin.getZ() - 4,
+                    Set.of(), 0, 35);
+            return null;
+        });
+        waitTicks(20);
+        screenshot("occultism");
+
+        openGuiAt(origin, be -> {
+            if (be instanceof SoulAltarBlockEntity altar) {
+                altar.getConfig().setStack(0, new GenericStack(MobSoulKey.of(EntityType.PIG), 1));
+                altar.getConfig().setStack(1, new GenericStack(MobSoulKey.of(EntityType.ZOMBIE), 1));
+                altar.setTagFilter("minecraft:undead & !minecraft:skeletons");
+                altar.getUpgrades().addItems(OccultismContent.RANGE_CARD.stack());
+                return true;
+            }
+            return false;
+        }, "gui_soul_altar", () -> onClient(mc -> {
+            AltarRangeView.setShown(origin, true);
+            return null;
+        }));
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 0.5, origin.getY() + 6, origin.getZ() - 14,
+                    Set.of(), 0, 25);
+            return null;
+        });
+        waitTicks(40);
+        screenshot("occultism_range");
+        onClient(mc -> {
+            AltarRangeView.setShown(origin, false);
+            return null;
+        });
+
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 2.5, origin.getY() + 0.1, origin.getZ() - 1.6,
+                    Set.of(), 0, 0);
+            return null;
+        });
+        waitTicks(20);
+        rightClick(origin.offset(2, 0, 0));
+        screenshot("gui_mob_souls_terminal");
+        closeScreen();
+    }
+
     private static boolean step(String name) {
         var steps = System.getProperty("ae2.playtest.steps", "").trim();
         return steps.isEmpty() || Set.of(steps.split(",")).contains(name);

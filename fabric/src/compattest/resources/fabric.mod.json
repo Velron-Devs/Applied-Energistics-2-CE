@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "ae2_compattest",
+  "version": "1.0.0",
+  "name": "AE2 compatibility tests",
+  "description": "Tests of AE2 together with other mods. Development only, not shipped.",
+  "license": "LGPL-3.0-only",
+  "environment": "*",
+  "depends": {
+    "ae2": "*",
+    "occultism": "*"
+  }
+}

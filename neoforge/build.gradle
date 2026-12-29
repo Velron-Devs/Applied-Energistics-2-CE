@@ -9,6 +9,8 @@ def guidebook = rootProject.file('guidebook')
 // Tests with other mods installed, as a mod of their own. Not part of the jar.
 sourceSets {
     compattest {
+        // Those that Fabric runs too
+        java.srcDir(new File(common, 'src/compattest/java'))
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.output
     }

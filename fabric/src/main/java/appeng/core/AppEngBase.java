@@ -84,6 +84,9 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitOres;
 import appeng.init.worldgen.InitStructures;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.OccultismContent;
+import appeng.integration.modules.occultism.OccultismEvents;
 import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.transceiver.TransceiverRegistry;
 import appeng.platform.network.PacketDistributor;
@@ -149,6 +152,10 @@ public abstract class AppEngBase implements AppEng {
             MachinesModule.init();
         }
 
+        if (OccultismCompat.isActive()) {
+            OccultismContent.init();
+        }
+
         registerSounds(BuiltInRegistries.SOUND_EVENT);
         ExperienceFluids.DR.register();
         AEBlocks.DR.register();
@@ -202,6 +209,10 @@ public abstract class AppEngBase implements AppEng {
                 .register((player, level, hand, entity, hitResult) -> MonsterDiskItem.onEntityInteract(player,
                         hand, entity));
 
+        if (OccultismCompat.isActive()) {
+            OccultismEvents.init();
+        }
+
         WirelessFeatures.init();
         InitOres.init();
 
@@ -232,12 +243,18 @@ public abstract class AppEngBase implements AppEng {
 
         InitUpgrades.init();
         ResourceCellsSetup.init();
+        if (OccultismCompat.isActive()) {
+            OccultismCompat.setup();
+        }
     }
 
     public void registerKeyTypes(Registry<AEKeyType> registry) {
         Registry.register(registry, AEKeyType.items().getId(), AEKeyType.items());
         Registry.register(registry, AEKeyType.fluids().getId(), AEKeyType.fluids());
         ResourceCellsSetup.registerKeyTypes(registry);
+        if (OccultismCompat.isActive()) {
+            OccultismCompat.registerKeyType(registry);
+        }
     }
 
     public void registerSounds(Registry<SoundEvent> registry) {

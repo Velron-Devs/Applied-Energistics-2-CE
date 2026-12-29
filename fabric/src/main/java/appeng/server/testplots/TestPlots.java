@@ -172,8 +172,8 @@ public final class TestPlots {
      * FABRIC: NeoForge finds these through the mod's annotation scan data, which Fabric does not provide. Keep this
      * list in sync with the classes annotated with {@link TestPlotClass}.
      */
-    private static List<Class<?>> findAllTestPlotClasses() {
-        return List.of(
+    private static List<Class<?>> findAllTestPlotClasses() throws ClassNotFoundException {
+        var classes = new ArrayList<Class<?>>(List.of(
                 AnnihilationPlaneTests.class,
                 AutoCraftingTestPlots.class,
                 CellHousingTestPlots.class,
@@ -209,7 +209,14 @@ public final class TestPlots {
                 TestPlots.class,
                 TieredCableTestPlots.class,
                 TierTestPlots.class,
-                VanillaInteractionTestPlots.class);
+                VanillaInteractionTestPlots.class));
+        // Those of the tests with other mods, which are outside of this mod
+        for (var name : System.getProperty("appeng.testPlots", "").split(",")) {
+            if (!name.isBlank()) {
+                classes.add(Class.forName(name));
+            }
+        }
+        return classes;
     }
 
     public static List<ResourceLocation> getPlotIds() {

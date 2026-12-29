@@ -136,7 +136,7 @@ MIT License: [MESpawner.txt](common/src/main/resources/META-INF/licenses/MESpawn
 ## Occult AE
 
 Mob souls, their cells, the Soul Altar with its cards, the Soul Designator, the anima materials and the pentacle to make them
-(`integration/modules/occultism`, NeoForge only) come from Occult AE, Copyright (c) dyvehn, by way of the NeoForge branch of this
+(`integration/modules/occultism`) come from Occult AE, Copyright (c) dyvehn, by way of the NeoForge branch of this
 project. So do their textures, with the colors the original computes from those of AE2 and Occultism already applied.
 
 MIT License: [OccultAE.txt](common/src/main/resources/META-INF/licenses/OccultAE.txt)

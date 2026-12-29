@@ -26,7 +26,7 @@ item_ids:
 
 # Almas de Criaturas
 
-Com o Occultism, a rede pode guardar as almas das criaturas, cada tipo em separado. Isto só existe na versão para NeoForge.
+Com o Occultism, a rede pode guardar as almas das criaturas, cada tipo em separado.
 Elas não têm relação com as [almas](souls.md) do Industrial Foregoing Souls.
 
 As almas aparecem nos terminais com a forma da sua criatura. Suas células guardam 8 almas por byte e até 63 tipos de

@@ -18,6 +18,28 @@ sourceSets {
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.runtimeClasspath + main.output
     }
+    // Tests of AE2 together with other mods: see runCompatTest below. Not part
+    // of the jar. The tests are in common/, as NeoForge runs them too.
+    compattest {
+        java.srcDir(new File(common, 'src/compattest/java'))
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+loom.createRemapConfigurations(sourceSets.compattest)
+
+// The libraries inside Modonomicon's jar, which dev runs do not look into.
+configurations {
+    modonomiconJar
+}
+def modonomiconLibraries = tasks.register('modonomiconLibraries', Sync) {
+    from({ zipTree(configurations.modonomiconJar.singleFile) }) {
+        include 'META-INF/jars/*.jar'
+        eachFile { it.path = it.name }
+    }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('modonomiconLibraries')
 }
 
 dependencies {
@@ -62,6 +84,9 @@ dependencies {
     }
     // Without the libraries it needs to run: only its API is used.
     modCompileOnly("io.wispforest:accessories-fabric:${accessories_version}") { transitive = false }
+    // Souls of mobs in the network.
+    modCompileOnly("curse.maven:occultism-fabric-${occultism_fabric_id}:${occultism_fabric_file_id}") { transitive = false }
+    modCompileOnly("maven.modrinth:modonomicon:${modonomicon_fabric_version}") { transitive = false }
     // Opens the config screen.
     modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
 
@@ -84,11 +109,32 @@ dependencies {
         // Inside that mod's jar, which dev runs do not look into.
         localRuntime "com.electronwill.night-config:toml:3.8.0"
     }
+    if (runtime_occultism == 'true') {
+        modonomiconJar("maven.modrinth:modonomicon:${modonomicon_fabric_version}") { transitive = false }
+        localRuntime files(modonomiconLibraries).asFileTree
+        modLocalRuntime("curse.maven:occultism-fabric-${occultism_fabric_id}:${occultism_fabric_file_id}") { transitive = false }
+        modLocalRuntime("maven.modrinth:smartbrainlib:${smartbrainlib_fabric_version}") { transitive = false }
+        modLocalRuntime("maven.modrinth:modonomicon:${modonomicon_fabric_version}") { transitive = false }
+        modLocalRuntime("maven.modrinth:geckolib:${geckolib_fabric_version}") { transitive = false }
+        modLocalRuntime("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
+        localRuntime "com.electronwill.night-config:toml:3.8.0"
+    }
     if (runtime_curio == 'true') {
         modLocalRuntime "io.github.fromthearakiel:curiosfabric:${curios_fabric_version}"
         modLocalRuntime "curse.maven:geminilib-1758873:${geminilib_file_id}"
     }
     modLocalRuntime "com.terraformersmc:modmenu:${modmenu_version}"
+
+    // What runCompatTest loads.
+    modCompattestImplementation("curse.maven:occultism-fabric-${occultism_fabric_id}:${occultism_fabric_file_id}") { transitive = false }
+    // What Occultism needs to run. In the same configuration, as Loom only remaps
+    // what it inherits from Modonomicon if it sees both.
+    modCompattestImplementation("maven.modrinth:smartbrainlib:${smartbrainlib_fabric_version}") { transitive = false }
+    modCompattestImplementation("maven.modrinth:modonomicon:${modonomicon_fabric_version}") { transitive = false }
+    modCompattestImplementation("maven.modrinth:geckolib:${geckolib_fabric_version}") { transitive = false }
+    modCompattestImplementation("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
+    // Inside that mod's jar, which dev runs do not look into.
+    compattestRuntimeOnly "com.electronwill.night-config:toml:3.8.0"
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation platform("org.assertj:assertj-bom:${assertj_version}")
@@ -200,6 +246,9 @@ loom {
         "${mod_id}" {
             sourceSet sourceSets.main
         }
+        "${mod_id}_compattest" {
+            sourceSet sourceSets.compattest
+        }
         "${mod_id}-playtest" {
             sourceSet sourceSets.playtest
         }
@@ -260,6 +309,19 @@ loom {
             runDirectory = file("../run/${minecraft_version}/fabric/gametest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/gametest/report.xml"
+        }
+
+        // The game tests again, together with Occultism, and the tests of
+        // common/src/compattest: ./gradlew :fabric:runCompatTest
+        compatTest {
+            server()
+            displayName = 'Fabric Compat Tests'
+            source sourceSets.compattest
+            // They are not found by themselves on Fabric
+            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots'
+            runDirectory = file("../run/${minecraft_version}/fabric/compattest")
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"
         }
 
         // Opens the game, builds a small network, takes screenshots of it and

@@ -94,6 +94,7 @@ import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitStructures;
 import appeng.integration.Integrations;
 import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.OccultismEvents;
 import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.transceiver.TransceiverRegistry;
 import appeng.recipes.AERecipeSerializers;
@@ -171,7 +172,7 @@ public abstract class AppEngBase implements AppEng {
         ResourceCells.init();
         ResourceContent.init();
         if (OccultismCompat.isActive()) {
-            OccultismCompat.init(modEventBus);
+            OccultismEvents.init(modEventBus);
         }
 
         modEventBus.addListener(this::registerRegistries);

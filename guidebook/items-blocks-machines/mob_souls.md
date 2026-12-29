@@ -26,7 +26,7 @@ item_ids:
 
 # Mob Souls
 
-With Occultism, the network can store the souls of mobs, each kind apart. This is only in the NeoForge version. They have
+With Occultism, the network can store the souls of mobs, each kind apart. They have
 nothing to do with the [souls](souls.md) of Industrial Foregoing Souls.
 
 Souls show up in terminals as their mob. Their cells hold 8 souls per byte and up to 63 kinds of mobs. A cell can be

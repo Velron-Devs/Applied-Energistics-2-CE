@@ -94,6 +94,30 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public int getSoulAltarRadius() {
+        throw new AssertionError();
+    }
+
+    public double getSoulAltarEnergyPerMob() {
+        throw new AssertionError();
+    }
+
+    public double getSoulAltarEnergyPerHealth() {
+        throw new AssertionError();
+    }
+
+    public double getSoulAltarAmplifierEnergyFactor() {
+        throw new AssertionError();
+    }
+
+    public boolean isSoulAltarCleaningStuckMobs() {
+        throw new AssertionError();
+    }
+
+    public int getSoulAltarStuckMobTicks() {
+        throw new AssertionError();
+    }
+
     public int getSpawnerEnergyCost() {
         throw new AssertionError();
     }
