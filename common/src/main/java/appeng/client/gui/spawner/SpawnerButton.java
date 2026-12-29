@@ -14,22 +14,22 @@ import appeng.client.gui.widgets.IconButton;
 /**
  * A button whose icon, item and tooltip are asked for every frame.
  */
-class SpawnerButton extends IconButton {
+public class SpawnerButton extends IconButton {
     private final Supplier<Icon> icon;
     private Supplier<@Nullable Item> item = () -> null;
     private Supplier<List<Component>> tooltip = List::of;
 
-    SpawnerButton(Supplier<Icon> icon, Runnable onPress) {
+    public SpawnerButton(Supplier<Icon> icon, Runnable onPress) {
         super(button -> onPress.run());
         this.icon = icon;
     }
 
-    SpawnerButton item(Supplier<@Nullable Item> item) {
+    public SpawnerButton item(Supplier<@Nullable Item> item) {
         this.item = item;
         return this;
     }
 
-    SpawnerButton tooltip(Supplier<List<Component>> tooltip) {
+    public SpawnerButton tooltip(Supplier<List<Component>> tooltip) {
         this.tooltip = tooltip;
         return this;
     }

@@ -65,6 +65,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
@@ -95,6 +97,10 @@ import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.util.AEColor;
 import appeng.api.util.DimensionalBlockPos;
+import appeng.blockentity.machines.BrewingMachineBlockEntity;
+import appeng.blockentity.machines.ContainerProtectionBlockEntity;
+import appeng.blockentity.machines.EnchantingMachineBlockEntity;
+import appeng.blockentity.machines.FishingMachineBlockEntity;
 import appeng.blockentity.misc.CondenserBlockEntity;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.networking.WirelessTransceiverBlockEntity;
@@ -129,6 +135,7 @@ import appeng.core.localization.UploadText;
 import appeng.crafting.CraftingEvent;
 import appeng.entity.TinyTNTPrimedEntity;
 import appeng.helpers.WirelessTerminalMenuHost;
+import appeng.helpers.machines.FishingLoot;
 import appeng.hotkeys.HotkeyActions;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.integration.modules.accessories.WornItems;
@@ -171,6 +178,11 @@ public class Ae2Playtest implements ClientModInitializer {
             "me_spawner",
             "spawner_controller",
             "experience_liquefier",
+            "ae_enchanting_table",
+            "ae_fish",
+            "ae_brewing",
+            "ae_container_protection",
+            "parallel_inscribers",
             "infinity_cell_drives",
             "storage_warning_network",
             "wireless_transceiver",
@@ -855,6 +867,8 @@ public class Ae2Playtest implements ClientModInitializer {
             liquefier(startPos);
         }
 
+        machines(plot, startPos);
+
         if (plot.equals("wireless_transceiver")) {
             transceiver(startPos);
         }
@@ -939,6 +953,62 @@ public class Ae2Playtest implements ClientModInitializer {
         closeScreen();
     }
 
+    private static void machines(String plot, BlockPos startPos) {
+        switch (plot) {
+            case "ae_enchanting_table" -> openGuiAt(startPos, be -> {
+                if (be instanceof EnchantingMachineBlockEntity table) {
+                    table.getInput().setItemDirect(0, new ItemStack(Items.DIAMOND_SWORD));
+                    table.setTarget(ResourceLocation.withDefaultNamespace("fire_aspect"), 2);
+                    table.setTarget(ResourceLocation.withDefaultNamespace("bane_of_arthropods"), 3);
+                    return true;
+                }
+                return false;
+            }, "gui_ae_enchanting_table");
+            case "ae_fish" -> openGuiAt(startPos, be -> {
+                if (be instanceof FishingMachineBlockEntity machine) {
+                    machine.setAutoExport(true);
+                    machine.setMode(FishingLoot.Mode.FISH);
+                    machine.getOutput().setItemDirect(0, new ItemStack(Items.COD, 12));
+                    machine.getOutputSides().clear();
+                    machine.getRod().setItemDirect(0, new ItemStack(Items.FISHING_ROD));
+                    return true;
+                }
+                return false;
+            }, "gui_ae_fish", () -> {
+                waitTicks(110);
+                screenshot("gui_ae_fish_working");
+            });
+            case "ae_brewing" -> openGuiAt(startPos, be -> {
+                if (be instanceof BrewingMachineBlockEntity machine) {
+                    for (var i = 0; i < 3; i++) {
+                        machine.getInput().setItemDirect(i,
+                                PotionContents.createItemStack(Items.POTION, Potions.WATER));
+                    }
+                    machine.getInput().setItemDirect(3, new ItemStack(Items.NETHER_WART));
+                    return true;
+                }
+                return false;
+            }, "gui_ae_brewing", () -> {
+                waitTicks(150);
+                screenshot("gui_ae_brewing_working");
+            });
+            case "ae_container_protection" -> openGuiAt(startPos, be -> {
+                if (be instanceof ContainerProtectionBlockEntity machine) {
+                    machine.setOwner(player(machine.getLevel().getServer()));
+                    return true;
+                }
+                return false;
+            }, "gui_ae_container_protection");
+            case "parallel_inscribers" -> {
+                openGuiAt(startPos, be -> be.getBlockState().is(AEBlocks.INSCRIBER_X8.block()), "gui_inscriber_x8");
+                openGuiAt(startPos, be -> be.getBlockState().is(AEBlocks.ADVANCED_INSCRIBER_X16.block()),
+                        "gui_advanced_inscriber_x16");
+            }
+            default -> {
+            }
+        }
+    }
+
     private static void liquefier(BlockPos startPos) {
         openGuiAt(startPos, be -> {
             if (be instanceof ExperienceLiquefierBlockEntity liquefier) {
@@ -947,7 +1017,7 @@ public class Ae2Playtest implements ClientModInitializer {
                 liquefier.getStorage().setStack(ExperienceLiquefierBlockEntity.TANK_SLOT,
                         new GenericStack(AEFluidKey.of(ExperienceFluids.SOURCE.get()), 12 * AEFluidKey.AMOUNT_BUCKET));
                 liquefier.toggleExportToNetwork();
-                liquefier.clearOutputSides();
+                liquefier.getOutputSides().clear();
                 return true;
             }
             return false;

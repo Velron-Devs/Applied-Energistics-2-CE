@@ -34,12 +34,13 @@ import appeng.api.ids.AEComponents;
 import appeng.api.integrations.jei.IngredientConverters;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.InscriberScreen;
-import appeng.client.gui.implementations.MultiInscriberScreen;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
+import appeng.core.MachinesConfig;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.machines.MachinesModule;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.ItemModText;
 import appeng.core.localization.LocalizationEnum;
@@ -138,9 +139,13 @@ public class AppEngJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(AEParts.CRAFTING_TERMINAL.stack(), RecipeTypes.CRAFTING);
         registration.addRecipeCatalyst(AEItems.WIRELESS_CRAFTING_TERMINAL.stack(), RecipeTypes.CRAFTING);
         registration.addRecipeCatalyst(AEItems.WIRELESS_UNIVERSAL_TERMINAL.stack(), RecipeTypes.CRAFTING);
-        registration.addRecipeCatalyst(AEBlocks.INSCRIBER.stack(), InscriberCategory.TYPE);
-        registration.addRecipeCatalyst(AEBlocks.ADVANCED_INSCRIBER.stack(), InscriberCategory.TYPE);
-        registration.addRecipeCatalyst(AEBlocks.MEGA_ADVANCED_INSCRIBER.stack(), InscriberCategory.TYPE);
+        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16,
+                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X16)) {
+            registration.addRecipeCatalyst(inscriber.stack(), InscriberCategory.TYPE);
+        }
+        if (MachinesConfig.enabled()) {
+            registration.addRecipeCatalyst(MachinesModule.BREWING_MACHINE.stack(), RecipeTypes.BREWING);
+        }
         registration.addRecipeCatalyst(AEBlocks.CHARGER.stack(), ChargerCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.CRYSTAL_GROWTH_CHAMBER.stack(), CrystalGrowthCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER.stack(), CrystalGrowthCategory.TYPE);
@@ -178,7 +183,6 @@ public class AppEngJeiPlugin implements IModPlugin {
         registration.addGenericGuiContainerHandler((Class) AEBaseScreen.class, new AeGuiContainerHandler());
         registration.addGhostIngredientHandler(AEBaseScreen.class, new AeGhostIngredientHandler());
         registration.addRecipeClickArea(InscriberScreen.class, 82, 39, 26, 16, InscriberCategory.TYPE);
-        registration.addRecipeClickArea(MultiInscriberScreen.class, 82, 45, 26, 16, InscriberCategory.TYPE);
     }
 
     @Override

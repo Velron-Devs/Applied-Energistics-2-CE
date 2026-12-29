@@ -1,0 +1,39 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json", "common/toolbox.json"],
+  "background": {
+    "texture": "guis/machines/fish.png",
+    "srcRect": [0, 0, 176, 224]
+  },
+  "slots": {
+    "MACHINE_INPUT": { "left": 8, "top": 113 },
+    "MACHINE_OUTPUT": { "left": 8, "top": 18, "grid": "BREAK_AFTER_9COLS" },
+    "PLAYER_INVENTORY": {
+      "left": 8,
+      "bottom": 84,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "PLAYER_HOTBAR": {
+      "left": 8,
+      "bottom": 26,
+      "grid": "HORIZONTAL"
+    }
+  },
+  "widgets": {
+    "fish": { "left": 60, "top": 113, "width": 16, "height": 16 },
+    "treasure": { "left": 80, "top": 113, "width": 16, "height": 16 },
+    "modded": { "left": 100, "top": 113, "width": 16, "height": 16 },
+    "skipUnstackable": { "left": 120, "top": 113, "width": 16, "height": 16 }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2.ae_fish"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

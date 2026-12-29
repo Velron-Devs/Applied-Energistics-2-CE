@@ -32,10 +32,12 @@ import appeng.api.upgrades.Upgrades;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
 import appeng.core.FacadeCreativeTab;
+import appeng.core.MachinesConfig;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.machines.MachinesModule;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.ItemModText;
 import appeng.core.localization.LocalizationEnum;
@@ -94,9 +96,13 @@ public class AppEngEmiPlugin implements EmiPlugin {
 
         // Inscriber
         registry.addCategory(EmiInscriberRecipe.CATEGORY);
-        registry.addWorkstation(EmiInscriberRecipe.CATEGORY, EmiStack.of(AEBlocks.INSCRIBER));
-        registry.addWorkstation(EmiInscriberRecipe.CATEGORY, EmiStack.of(AEBlocks.ADVANCED_INSCRIBER));
-        registry.addWorkstation(EmiInscriberRecipe.CATEGORY, EmiStack.of(AEBlocks.MEGA_ADVANCED_INSCRIBER));
+        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16,
+                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X16)) {
+            registry.addWorkstation(EmiInscriberRecipe.CATEGORY, EmiStack.of(inscriber));
+        }
+        if (MachinesConfig.enabled()) {
+            registry.addWorkstation(VanillaEmiRecipeCategories.BREWING, EmiStack.of(MachinesModule.BREWING_MACHINE));
+        }
         adaptRecipeType(registry, AERecipeTypes.INSCRIBER, EmiInscriberRecipe::new);
 
         // Charger

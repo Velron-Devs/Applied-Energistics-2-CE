@@ -18,7 +18,6 @@ item_ids:
 
 *   <ItemLink id="interface" />と<ItemLink id="pattern_provider" />(ブロック、ケーブル上のどちらも)
 *   <ItemLink id="molecular_assembler" />(空である必要があります)
-*   <ItemLink id="advanced_inscriber" />
 *   <ItemLink id="crystal_growth_chamber" />
 
 ## レシピ

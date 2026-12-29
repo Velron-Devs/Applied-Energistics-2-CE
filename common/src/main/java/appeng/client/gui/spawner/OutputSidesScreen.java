@@ -10,6 +10,7 @@ import net.minecraft.world.item.Items;
 import appeng.api.config.ActionItems;
 import appeng.api.orientation.RelativeSide;
 import appeng.api.parts.IPartHost;
+import appeng.blockentity.AEBaseBlockEntity;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.AESubScreen;
 import appeng.client.gui.Icon;
@@ -18,13 +19,15 @@ import appeng.client.gui.widgets.TabButton;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.SpawnerText;
 import appeng.menu.SlotSemantics;
-import appeng.menu.spawner.SpawnerMachineMenu;
+import appeng.menu.implementations.UpgradeableMenu;
+import appeng.menu.interfaces.IOutputSidesMenu;
 
 /**
  * Picks the sides the machine outputs to. Every button shows the block on its side.
  */
-class OutputSidesScreen<C extends SpawnerMachineMenu<?>, P extends AEBaseScreen<C>> extends AESubScreen<C, P> {
-    OutputSidesScreen(P parent) {
+public class OutputSidesScreen<C extends UpgradeableMenu<? extends AEBaseBlockEntity> & IOutputSidesMenu, P extends AEBaseScreen<C>>
+        extends AESubScreen<C, P> {
+    public OutputSidesScreen(P parent) {
         super(parent, "/screens/spawner_output_sides.json");
         var host = menu.getHost();
 

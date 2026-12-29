@@ -18,6 +18,13 @@
 - ME Spawner: puts the drops of a mob into the network without spawning it, from a spawn egg or a Monster Disk with up to 256 mobs.
   It uses `spawnerEnergyCost` per mob (100000 AE) every 10 seconds. The Spawner Controller filters the drops of all spawners, and the
   Experience Liquefier turns Experience Crystals into liquid experience.
+- Inscribers x8 and x16, and Advanced Inscribers x8 and x16: they do up to 8 or 16 operations at once, for the time and energy of one.
+- All inscribers can lock their presses, so that automation does not take them out. The presses start unlocked in the normal ones and
+  locked in the advanced ones.
+- The MEGA Advanced Inscriber was removed. Those in a world become Advanced Inscribers x8 and keep their cards and settings. What does
+  not fit goes to the next player who opens the inscriber.
+- Extra machines, off by default: AE Enchanting Table, AE Fishing Machine, AE Brewing Machine and AE Container Protection.
+  Turn them on with `enableExtraMachines` in `config/ae2-machines-startup.toml`, on the server and on its players.
 - Infinity cells for 39 materials, such as water, lava, cobblestone, sand and dyes: they supply it without limit, and destroy what is
   put in of it. Their power use is `infinityCellPowerDrain` in the config. They look like a night sky with a dark halo.
 - Terminals warn when they are opened and at most 10% of the storage of the network is free. Each player

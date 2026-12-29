@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/inscriber",
+  "textures": {
+    "base": "ae2:block/advanced_inscriber_x8",
+    "particle": "ae2:block/advanced_inscriber_x8"
+  }
+}

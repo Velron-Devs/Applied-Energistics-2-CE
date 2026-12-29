@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -14,6 +15,11 @@ public class DeferredRegister<T> {
     }
 
     public static <T> DeferredRegister<T> create(ResourceKey<? extends Registry<T>> registryKey, String namespace) {
+        throw new AssertionError();
+    }
+
+    /** Lets worlds and items saved with the old id load as the new one. */
+    public void addAlias(ResourceLocation from, ResourceLocation to) {
         throw new AssertionError();
     }
 

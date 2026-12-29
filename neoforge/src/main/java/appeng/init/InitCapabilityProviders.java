@@ -316,8 +316,6 @@ public final class InitCapabilityProviders {
                 InscriberBlockEntity::getCrankable);
         event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.ADVANCED_INSCRIBER.get(),
                 (be, side) -> be.getCrankable());
-        event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.MEGA_ADVANCED_INSCRIBER.get(),
-                (be, side) -> be.getCrankable());
         event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.CRYSTAL_GROWTH_CHAMBER.get(),
                 (be, side) -> be.getCrankable());
         event.registerBlockEntity(AECapabilities.CRANKABLE, AEBlockEntities.MEGA_CRYSTAL_GROWTH_CHAMBER.get(),

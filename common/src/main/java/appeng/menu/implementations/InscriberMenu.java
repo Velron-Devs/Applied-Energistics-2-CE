@@ -27,7 +27,7 @@ import appeng.api.config.InscriberInputCapacity;
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
 import appeng.api.util.IConfigManager;
-import appeng.blockentity.misc.InscriberBlockEntity;
+import appeng.blockentity.misc.InscriberHost;
 import appeng.blockentity.misc.InscriberRecipes;
 import appeng.client.gui.Icon;
 import appeng.core.definitions.AEItems;
@@ -43,10 +43,12 @@ import appeng.menu.slot.OutputSlot;
 /**
  * @see appeng.client.gui.implementations.InscriberScreen
  */
-public class InscriberMenu extends UpgradeableMenu<InscriberBlockEntity> implements IProgressProvider {
+public class InscriberMenu extends UpgradeableMenu<InscriberHost> implements IProgressProvider {
+    private static final String SET_TOP_LOCK = "setTopLock";
+    private static final String SET_BOTTOM_LOCK = "setBottomLock";
 
     public static final MenuType<InscriberMenu> TYPE = MenuTypeBuilder
-            .create(InscriberMenu::new, InscriberBlockEntity.class)
+            .create(InscriberMenu::new, InscriberHost.class)
             .build("inscriber");
 
     private final Slot top;
@@ -65,9 +67,15 @@ public class InscriberMenu extends UpgradeableMenu<InscriberBlockEntity> impleme
     public YesNo autoExport = YesNo.NO;
     @GuiSync(9)
     public InscriberInputCapacity bufferSize = InscriberInputCapacity.SIXTY_FOUR;
+    @GuiSync(10)
+    public boolean topLocked;
+    @GuiSync(11)
+    public boolean bottomLocked;
 
-    public InscriberMenu(int id, Inventory ip, InscriberBlockEntity host) {
+    public InscriberMenu(int id, Inventory ip, InscriberHost host) {
         super(TYPE, id, ip, host);
+        registerClientAction(SET_TOP_LOCK, Boolean.class, this::setTopLocked);
+        registerClientAction(SET_BOTTOM_LOCK, Boolean.class, this::setBottomLocked);
 
         var inv = host.getInternalInventory();
 
@@ -97,6 +105,24 @@ public class InscriberMenu extends UpgradeableMenu<InscriberBlockEntity> impleme
         this.addSlot(output, SlotSemantics.MACHINE_OUTPUT);
     }
 
+    public void setTopLocked(boolean locked) {
+        if (isClientSide()) {
+            sendClientAction(SET_TOP_LOCK, locked);
+        } else {
+            getHost().setTopLocked(locked);
+        }
+        topLocked = locked;
+    }
+
+    public void setBottomLocked(boolean locked) {
+        if (isClientSide()) {
+            sendClientAction(SET_BOTTOM_LOCK, locked);
+        } else {
+            getHost().setBottomLocked(locked);
+        }
+        bottomLocked = locked;
+    }
+
     @Override
     protected void loadSettingsFromHost(IConfigManager cm) {
         this.separateSides = getHost().getConfigManager().getSetting(Settings.INSCRIBER_SEPARATE_SIDES);
@@ -109,6 +135,8 @@ public class InscriberMenu extends UpgradeableMenu<InscriberBlockEntity> impleme
         if (isServerSide()) {
             this.maxProcessingTime = getHost().getMaxProcessingTime();
             this.processingTime = getHost().getProcessingTime();
+            this.topLocked = getHost().isTopLocked();
+            this.bottomLocked = getHost().isBottomLocked();
         }
         super.standardDetectAndSendChanges();
     }

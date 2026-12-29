@@ -65,7 +65,8 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         multiVariantGenerator(AEBlocks.INSCRIBER,
                 Variant.variant().with(VariantProperties.MODEL, inscriber.getLocation()))
                 .with(createFacingSpinDispatch());
-        for (var block : List.of(AEBlocks.ADVANCED_INSCRIBER, AEBlocks.MEGA_ADVANCED_INSCRIBER)) {
+        for (var block : List.of(AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16, AEBlocks.ADVANCED_INSCRIBER,
+                AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X16)) {
             var texture = makeId("block/" + modelPath(block));
             var model = models().getBuilder(modelPath(block)).parent(inscriber)
                     .texture("base", texture).texture("particle", texture);

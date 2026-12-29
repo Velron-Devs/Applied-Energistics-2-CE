@@ -19,7 +19,6 @@ contents, settings and cards. It works on:
 
 *   <ItemLink id="interface" /> and <ItemLink id="pattern_provider" />, as blocks and on cables
 *   <ItemLink id="molecular_assembler" />, which has to be empty
-*   <ItemLink id="advanced_inscriber" />
 *   <ItemLink id="crystal_growth_chamber" />
 
 ## Recipe

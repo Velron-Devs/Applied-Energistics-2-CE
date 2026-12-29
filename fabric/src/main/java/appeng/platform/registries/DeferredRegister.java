@@ -8,7 +8,9 @@
 package appeng.platform.registries;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -32,6 +34,7 @@ public class DeferredRegister<T> {
     private final ResourceKey<? extends Registry<T>> registryKey;
     private final String namespace;
     private final List<DeferredHolder<T, ?>> entries = new ArrayList<>();
+    private final Map<ResourceLocation, ResourceLocation> aliases = new LinkedHashMap<>();
     private boolean registered;
 
     protected DeferredRegister(ResourceKey<? extends Registry<T>> registryKey, String namespace) {
@@ -53,6 +56,11 @@ public class DeferredRegister<T> {
 
     public static Items createItems(String namespace) {
         return new Items(namespace);
+    }
+
+    /** Lets worlds and items saved with the old id load as the new one. */
+    public void addAlias(ResourceLocation from, ResourceLocation to) {
+        aliases.put(from, to);
     }
 
     public ResourceKey<? extends Registry<T>> getRegistryKey() {
@@ -109,6 +117,7 @@ public class DeferredRegister<T> {
         for (var entry : entries) {
             entry.bind(registry);
         }
+        aliases.forEach(registry::addAlias);
     }
 
     public static class Blocks extends DeferredRegister<Block> {

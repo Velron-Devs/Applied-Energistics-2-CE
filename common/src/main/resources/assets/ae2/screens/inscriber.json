@@ -48,6 +48,14 @@
     "progressBar": {
       "left": 135,
       "top": 39
+    },
+    "topLock": {
+      "left": 18,
+      "top": 21
+    },
+    "bottomLock": {
+      "left": 18,
+      "top": 53
     }
   }
 }

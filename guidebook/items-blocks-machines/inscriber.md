@@ -8,8 +8,11 @@ categories:
 - machines
 item_ids:
 - ae2:inscriber
+- ae2:inscriber_x8
+- ae2:inscriber_x16
 - ae2:advanced_inscriber
-- ae2:mega_advanced_inscriber
+- ae2:advanced_inscriber_x8
+- ae2:advanced_inscriber_x16
 ---
 
 # The Inscriber
@@ -48,6 +51,8 @@ While the name press can be used to name blocks similar to an anvil, useful for 
 * The inscriber can be set to push items into adjacent inventories.
 * The size of the input buffer can be adjusted, the large option is for a standalone inscriber you feed manually, the
 small option is to make large parallelized setups more viable.
+* Each press has a lock. Automation cannot take out a locked press. In a normal inscriber they start unlocked, and in an advanced one
+    locked.
 
 ## The GUI And Sidedness
 
@@ -84,18 +89,33 @@ The inscriber supports the following [upgrades](upgrade_cards.md):
 
 <RecipeFor id="inscriber" />
 
-# Advanced Inscribers
+# Bigger And Advanced Inscribers
 
 <Row>
-  <BlockImage id="advanced_inscriber" scale="4" />
+  <BlockImage id="inscriber_x8" scale="3" />
 
-  <BlockImage id="mega_advanced_inscriber" scale="4" />
+  <BlockImage id="inscriber_x16" scale="3" />
+
+  <BlockImage id="advanced_inscriber" scale="3" />
+
+  <BlockImage id="advanced_inscriber_x8" scale="3" />
+
+  <BlockImage id="advanced_inscriber_x16" scale="3" />
 </Row>
 
-The <ItemLink id="advanced_inscriber" /> works faster, and its presses can be locked so that automation does not take
-them out. The <ItemLink id="mega_advanced_inscriber" /> does 4 jobs at once, which the buttons on the left go through.
-Materials that are put into one job are shared with the others that have the same presses.
+Two lines of inscribers do more at once or work faster:
+
+*   The <ItemLink id="inscriber_x8" /> and the <ItemLink id="inscriber_x16" /> do up to 8 or 16 operations of the same recipe at once,
+    for the time and energy of one. All of them have to fit in the output slot.
+*   The <ItemLink id="advanced_inscriber" /> works faster and takes up to 5 <ItemLink id="speed_card" />s. The
+    <ItemLink id="advanced_inscriber_x8" /> and the <ItemLink id="advanced_inscriber_x16" /> also do up to 8 or 16 operations at once.
+
+<RecipeFor id="inscriber_x8" />
+
+<RecipeFor id="inscriber_x16" />
 
 <RecipeFor id="advanced_inscriber" />
 
-<RecipeFor id="mega_advanced_inscriber" />
+<RecipeFor id="advanced_inscriber_x8" />
+
+<RecipeFor id="advanced_inscriber_x16" />

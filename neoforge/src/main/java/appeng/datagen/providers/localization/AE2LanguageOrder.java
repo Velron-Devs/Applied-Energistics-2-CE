@@ -300,8 +300,11 @@ public final class AE2LanguageOrder {
         ORDER.section("machines", "Machines");
         ORDER.group(
                 "block.ae2.inscriber",
+                "block.ae2.inscriber_x8",
+                "block.ae2.inscriber_x16",
                 "block.ae2.advanced_inscriber",
-                "block.ae2.mega_advanced_inscriber",
+                "block.ae2.advanced_inscriber_x8",
+                "block.ae2.advanced_inscriber_x16",
                 "block.ae2.mega_molecular_assembler",
                 "block.ae2.dense_molecular_assembler",
                 "block.ae2.hyperdense_molecular_assembler",
@@ -505,6 +508,45 @@ public final class AE2LanguageOrder {
                 "gui.ae2.spawner.DiskHealth",
                 "gui.ae2.spawner.CrystalInfo",
                 "gui.ae2.spawner.UpgradeGroupLooting");
+
+        ORDER.section("machines", "Extra Machines");
+        ORDER.group(
+                "block.ae2.ae_enchanting_table",
+                "block.ae2.ae_fish",
+                "block.ae2.ae_brewing",
+                "block.ae2.ae_container_protection");
+        ORDER.group(
+                "gui.ae2.machines.EnergyStored",
+                "gui.ae2.machines.Offline",
+                "gui.ae2.machines.FishingFilter",
+                "gui.ae2.machines.FishingFish",
+                "gui.ae2.machines.FishingTreasure",
+                "gui.ae2.machines.FishingModded",
+                "gui.ae2.machines.FishingSkipUnstackable",
+                "gui.ae2.machines.ClickToTurnOn",
+                "gui.ae2.machines.ClickToTurnOff",
+                "gui.ae2.machines.BrewingWater",
+                "gui.ae2.machines.BrewingWaterHint",
+                "gui.ae2.machines.EnchantStart",
+                "gui.ae2.machines.EnchantCost",
+                "gui.ae2.machines.EnchantProgress",
+                "gui.ae2.machines.EnchantNothing",
+                "gui.ae2.machines.EnchantConflict",
+                "gui.ae2.machines.EnchantAtMaximum",
+                "gui.ae2.machines.EnchantClick",
+                "gui.ae2.machines.ProtectionThreshold",
+                "gui.ae2.machines.ProtectionThresholdHint",
+                "gui.ae2.machines.ProtectionProtect",
+                "gui.ae2.machines.ProtectionProtectHint",
+                "gui.ae2.machines.ProtectionCollect",
+                "gui.ae2.machines.ProtectionCollectHint",
+                "gui.ae2.machines.ProtectionOn",
+                "gui.ae2.machines.ProtectionOff",
+                "gui.ae2.machines.ProtectionActive",
+                "gui.ae2.machines.ProtectionNotOwner",
+                "gui.ae2.machines.ProtectionRefused",
+                "gui.ae2.machines.ProtectionNoRoom",
+                "gui.ae2.machines.ProtectionPending");
 
         ORDER.section("patterns", "Patterns");
         ORDER.group(
@@ -797,9 +839,6 @@ public final class AE2LanguageOrder {
                 "gui.ae2.RefillCatalyst",
                 "gui.ae2.RefillCatalystOn",
                 "gui.ae2.RefillCatalystOff",
-                "gui.ae2.InscribingJob",
-                "gui.ae2.NextInscribingJob",
-                "gui.ae2.PreviousInscribingJob",
                 "gui.ae2.BulkCellAmount",
                 "gui.ae2.BulkCellMismatch",
                 "gui.ae2.BulkCellPartition",
@@ -819,6 +858,7 @@ public final class AE2LanguageOrder {
                 "gui.ae2.BottomPressUnlocked",
                 "gui.ae2.PressLockedHint",
                 "gui.ae2.PressUnlockedHint",
+                "gui.ae2.PressUnlockedSidesHint",
                 "gui.ae2.MolecularAssembler",
                 "gui.ae2.Condenser",
                 "gui.ae2.CondenserSelectOutput",

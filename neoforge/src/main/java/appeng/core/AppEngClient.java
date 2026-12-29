@@ -102,20 +102,22 @@ import appeng.client.render.effects.LightningFX;
 import appeng.client.render.effects.MatterCannonFX;
 import appeng.client.render.effects.ParticleTypes;
 import appeng.client.render.effects.VibrantFX;
+import appeng.client.render.machines.EnchantingMachineRenderer;
 import appeng.client.render.model.GlassBakedModel;
 import appeng.client.render.overlay.OverlayManager;
+import appeng.client.render.tesr.AdvancedInscriberTESR;
 import appeng.client.render.tesr.ChargerBlockEntityRenderer;
 import appeng.client.render.tesr.ChestBlockEntityRenderer;
 import appeng.client.render.tesr.CrankRenderer;
 import appeng.client.render.tesr.DriveLedBlockEntityRenderer;
 import appeng.client.render.tesr.InscriberTESR;
-import appeng.client.render.tesr.MultiInscriberTESR;
 import appeng.client.render.tesr.SkyChestTESR;
 import appeng.client.render.tesr.SkyStoneTankBlockEntityRenderer;
 import appeng.core.definitions.AEAttachmentTypes;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
+import appeng.core.definitions.machines.MachinesModule;
 import appeng.core.definitions.spawner.ExperienceFluids;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.MouseWheelPacket;
@@ -372,8 +374,11 @@ public class AppEngClient extends AppEngBase {
 
         event.registerBlockEntityRenderer(AEBlockEntities.CRANK.get(), CrankRenderer::new);
         event.registerBlockEntityRenderer(AEBlockEntities.INSCRIBER.get(), InscriberTESR::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.ADVANCED_INSCRIBER.get(), MultiInscriberTESR::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.MEGA_ADVANCED_INSCRIBER.get(), MultiInscriberTESR::new);
+        event.registerBlockEntityRenderer(AEBlockEntities.ADVANCED_INSCRIBER.get(), AdvancedInscriberTESR::new);
+        if (MachinesConfig.enabled()) {
+            event.registerBlockEntityRenderer(MachinesModule.ENCHANTING_TABLE_ENTITY.get(),
+                    EnchantingMachineRenderer::new);
+        }
         event.registerBlockEntityRenderer(AEBlockEntities.SKY_CHEST.get(), SkyChestTESR::new);
         event.registerBlockEntityRenderer(AEBlockEntities.CHARGER.get(), ChargerBlockEntityRenderer.FACTORY);
         event.registerBlockEntityRenderer(AEBlockEntities.DRIVE.get(), DriveLedBlockEntityRenderer::new);

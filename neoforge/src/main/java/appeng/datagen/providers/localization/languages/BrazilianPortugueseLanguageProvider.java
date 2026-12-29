@@ -900,6 +900,48 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
                 "Com um Cartão de Conversão em Experiência no Controlador de Geradores, os produtos destruídos viram Cristais de Experiência.");
         add("gui.ae2.spawner.UpgradeGroupLooting", "Cartões de pilhagem do gerador");
 
+        add("block.ae2.ae_enchanting_table", "Mesa de Encantamentos AE");
+        add("block.ae2.ae_fish", "Máquina de Pesca AE");
+        add("block.ae2.ae_brewing", "Máquina de Poções AE");
+        add("block.ae2.ae_container_protection", "Proteção de Recipientes AE");
+        add("block.ae2.inscriber_x8", "Inscritor x8");
+        add("block.ae2.inscriber_x16", "Inscritor x16");
+        add("gui.ae2.machines.EnergyStored", "Energia: %s / %s AE");
+        add("gui.ae2.machines.Offline", "Sem canal ou sem energia");
+        add("gui.ae2.machines.FishingFilter", "Filtro de Capturas");
+        add("gui.ae2.machines.FishingFish", "Apenas peixes");
+        add("gui.ae2.machines.FishingTreasure", "Apenas tesouros");
+        add("gui.ae2.machines.FishingModded", "Apenas itens de mods");
+        add("gui.ae2.machines.FishingSkipUnstackable", "Descartar itens que não empilham");
+        add("gui.ae2.machines.ClickToTurnOn", "Clique para ativar");
+        add("gui.ae2.machines.ClickToTurnOff", "Clique para desativar");
+        add("gui.ae2.machines.BrewingWater", "Água");
+        add("gui.ae2.machines.BrewingWaterHint", "Frascos de vidro são enchidos de graça");
+        add("gui.ae2.machines.EnchantStart", "Encantar");
+        add("gui.ae2.machines.EnchantCost", "Custa %s AE");
+        add("gui.ae2.machines.EnchantProgress", "Pagos %s de %s AE");
+        add("gui.ae2.machines.EnchantNothing", "Escolha os encantamentos primeiro");
+        add("gui.ae2.machines.EnchantConflict", "Incompatível com outro encantamento");
+        add("gui.ae2.machines.EnchantAtMaximum", "Já está no nível máximo");
+        add("gui.ae2.machines.EnchantClick",
+                "Clique: um nível a mais. Clique direito: um nível a menos. Com Shift: o máximo ou nenhum.");
+        add("gui.ae2.machines.ProtectionThreshold", "Máximo de itens");
+        add("gui.ae2.machines.ProtectionThresholdHint", "Sufixos: k, M, G, T, P e E");
+        add("gui.ae2.machines.ProtectionProtect", "Proteger: %s");
+        add("gui.ae2.machines.ProtectionProtectHint",
+                "Você não pode quebrar recipientes que guardam mais itens do que isto.");
+        add("gui.ae2.machines.ProtectionCollect", "Coletar: %s");
+        add("gui.ae2.machines.ProtectionCollectHint",
+                "Com Proteger desligado, o conteúdo e os drops dos recipientes que você quebra vão para a rede.");
+        add("gui.ae2.machines.ProtectionOn", "Sim");
+        add("gui.ae2.machines.ProtectionOff", "Não");
+        add("gui.ae2.machines.ProtectionActive", "Ativa");
+        add("gui.ae2.machines.ProtectionNotOwner", "Só o dono pode alterá-la");
+        add("gui.ae2.machines.ProtectionRefused", "Este recipiente está protegido: guarda %s itens, mais de %s");
+        add("gui.ae2.machines.ProtectionNoRoom", "A rede não tem espaço para o conteúdo deste recipiente");
+        add("gui.ae2.machines.ProtectionPending",
+                "A Proteção de Recipientes AE ainda tem itens que não cabem na rede");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "Fabricação Automática");
         add("gui.ae2.CraftingPlan", "Plano de Fabricação: %s");

@@ -7,14 +7,11 @@ package appeng.blockentity.spawner;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.EnumSet;
 import java.util.List;
-import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -42,6 +39,7 @@ import appeng.api.upgrades.UpgradeInventories;
 import appeng.block.spawner.SpawnerMachineBlock;
 import appeng.blockentity.grid.AENetworkedPoweredBlockEntity;
 import appeng.core.definitions.spawner.SpawnerModule;
+import appeng.helpers.OutputSides;
 import appeng.helpers.patternprovider.PatternProviderTarget;
 import appeng.me.helpers.MachineSource;
 import appeng.util.inv.AppEngInternalInventory;
@@ -55,7 +53,7 @@ public abstract class SpawnerMachineBlockEntity extends AENetworkedPoweredBlockE
     private static final double MAX_POWER = 2_000_000;
 
     private final IUpgradeInventory upgrades;
-    private final Set<Direction> outputSides = EnumSet.allOf(Direction.class);
+    private final OutputSides outputSides = new OutputSides(this::onOutputChanged);
     protected final IActionSource source = new MachineSource(this);
     private boolean exportToNetwork = true;
     @Nullable
@@ -174,20 +172,8 @@ public abstract class SpawnerMachineBlockEntity extends AENetworkedPoweredBlockE
         onOutputChanged();
     }
 
-    public Set<Direction> getOutputSides() {
+    public OutputSides getOutputSides() {
         return outputSides;
-    }
-
-    public void toggleOutputSide(Direction side) {
-        if (!outputSides.remove(side)) {
-            outputSides.add(side);
-        }
-        onOutputChanged();
-    }
-
-    public void clearOutputSides() {
-        outputSides.clear();
-        onOutputChanged();
     }
 
     private void onOutputChanged() {
@@ -270,11 +256,7 @@ public abstract class SpawnerMachineBlockEntity extends AENetworkedPoweredBlockE
         super.saveAdditional(data, registries);
         upgrades.writeToNBT(data, "upgrades", registries);
         data.putBoolean("exportToNetwork", exportToNetwork);
-        var mask = 0;
-        for (var side : outputSides) {
-            mask |= 1 << side.ordinal();
-        }
-        data.putByte("outputSides", (byte) mask);
+        data.putByte("outputSides", (byte) outputSides.getMask());
     }
 
     @Override
@@ -283,13 +265,7 @@ public abstract class SpawnerMachineBlockEntity extends AENetworkedPoweredBlockE
         upgrades.readFromNBT(data, "upgrades", registries);
         if (data.contains("outputSides")) {
             exportToNetwork = data.getBoolean("exportToNetwork");
-            var mask = data.getByte("outputSides");
-            outputSides.clear();
-            for (var side : Direction.values()) {
-                if ((mask & 1 << side.ordinal()) != 0) {
-                    outputSides.add(side);
-                }
-            }
+            outputSides.setMask(data.getByte("outputSides"));
         }
     }
 

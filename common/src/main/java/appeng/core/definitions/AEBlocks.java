@@ -63,6 +63,7 @@ import appeng.block.crafting.CraftingUnitType;
 import appeng.block.crafting.MegaMolecularAssemblerBlock;
 import appeng.block.crafting.MolecularAssemblerBlock;
 import appeng.block.crafting.PatternProviderBlock;
+import appeng.block.misc.AdvancedInscriberBlock;
 import appeng.block.misc.CellWorkbenchBlock;
 import appeng.block.misc.ChargerBlock;
 import appeng.block.misc.CondenserBlock;
@@ -72,7 +73,6 @@ import appeng.block.misc.GrowthAcceleratorBlock;
 import appeng.block.misc.InscriberBlock;
 import appeng.block.misc.InterfaceBlock;
 import appeng.block.misc.LightDetectorBlock;
-import appeng.block.misc.MultiInscriberBlock;
 import appeng.block.misc.MysteriousCubeBlock;
 import appeng.block.misc.QuartzFixtureBlock;
 import appeng.block.misc.ReplenisherBlock;
@@ -120,6 +120,14 @@ import appeng.platform.registries.DeferredRegister;
  */
 public final class AEBlocks {
     public static final DeferredRegister.Blocks DR = DeferredRegister.createBlocks(AppEng.MOD_ID);
+
+    // Blocks that were replaced: the MEGA Advanced Inscriber of 20.2.0 and the Inscriber x64 of the NeoForge branch
+    static {
+        for (var register : List.of(DR, AEItems.DR)) {
+            register.addAlias(AppEng.makeId("mega_advanced_inscriber"), AppEng.makeId("advanced_inscriber_x8"));
+            register.addAlias(AppEng.makeId("inscriber_x64"), AppEng.makeId("inscriber_x16"));
+        }
+    }
 
     private static final List<BlockDefinition<?>> BLOCKS = new ArrayList<>();
     private static final Properties QUARTZ_CLUSTER_PROPERTIES = defaultProps(MapColor.COLOR_CYAN,
@@ -179,8 +187,11 @@ public final class AEBlocks {
     public static final BlockDefinition<NotSoMysteriousCubeBlock> NOT_SO_MYSTERIOUS_CUBE = block("Not So Mysterious Cube", AEBlockIds.NOT_SO_MYSTERIOUS_CUBE, NotSoMysteriousCubeBlock::new);
 
     public static final BlockDefinition<InscriberBlock> INSCRIBER = block("Inscriber", AEBlockIds.INSCRIBER, () -> new InscriberBlock(metalProps().noOcclusion()));
-    public static final BlockDefinition<MultiInscriberBlock> ADVANCED_INSCRIBER = block("Advanced Inscriber", AppEng.makeId("advanced_inscriber"), () -> new MultiInscriberBlock(metalProps().noOcclusion()));
-    public static final BlockDefinition<MultiInscriberBlock> MEGA_ADVANCED_INSCRIBER = block("MEGA Advanced Inscriber", AppEng.makeId("mega_advanced_inscriber"), () -> new MultiInscriberBlock(metalProps().noOcclusion()));
+    public static final BlockDefinition<InscriberBlock> INSCRIBER_X8 = block("Inscriber x8", AppEng.makeId("inscriber_x8"), () -> new InscriberBlock(metalProps().noOcclusion(), 8));
+    public static final BlockDefinition<InscriberBlock> INSCRIBER_X16 = block("Inscriber x16", AppEng.makeId("inscriber_x16"), () -> new InscriberBlock(metalProps().noOcclusion(), 16));
+    public static final BlockDefinition<AdvancedInscriberBlock> ADVANCED_INSCRIBER = block("Advanced Inscriber", AppEng.makeId("advanced_inscriber"), () -> new AdvancedInscriberBlock(metalProps().noOcclusion(), 1));
+    public static final BlockDefinition<AdvancedInscriberBlock> ADVANCED_INSCRIBER_X8 = block("Advanced Inscriber x8", AppEng.makeId("advanced_inscriber_x8"), () -> new AdvancedInscriberBlock(metalProps().noOcclusion(), 8));
+    public static final BlockDefinition<AdvancedInscriberBlock> ADVANCED_INSCRIBER_X16 = block("Advanced Inscriber x16", AppEng.makeId("advanced_inscriber_x16"), () -> new AdvancedInscriberBlock(metalProps().noOcclusion(), 16));
     public static final BlockDefinition<CrystalGrowthChamberBlock> CRYSTAL_GROWTH_CHAMBER = block("Crystal Growth Chamber", AppEng.makeId("crystal_growth_chamber"), CrystalGrowthChamberBlock::new);
     public static final BlockDefinition<CrystalGrowthChamberBlock> MEGA_CRYSTAL_GROWTH_CHAMBER = block("MEGA Crystal Growth Chamber", AppEng.makeId("mega_crystal_growth_chamber"), CrystalGrowthChamberBlock::new);
     public static final BlockDefinition<WirelessAccessPointBlock> WIRELESS_ACCESS_POINT = block("ME Wireless Access Point", AEBlockIds.WIRELESS_ACCESS_POINT, WirelessAccessPointBlock::new);

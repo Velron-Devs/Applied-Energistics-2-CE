@@ -401,8 +401,11 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 
         // Machines
         add("block.ae2.inscriber", "Prensador");
+        add("block.ae2.inscriber_x8", "Prensador x8");
+        add("block.ae2.inscriber_x16", "Prensador x16");
         add("block.ae2.advanced_inscriber", "Prensador avanzado");
-        add("block.ae2.mega_advanced_inscriber", "Prensador MEGA avanzado");
+        add("block.ae2.advanced_inscriber_x8", "Prensador avanzado x8");
+        add("block.ae2.advanced_inscriber_x16", "Prensador avanzado x16");
         add("block.ae2.mega_molecular_assembler", "Ensamblador molecular MEGA");
         add("block.ae2.dense_molecular_assembler", "Ensamblador molecular denso");
         add("block.ae2.hyperdense_molecular_assembler", "Ensamblador molecular hiperdenso");
@@ -867,9 +870,6 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.RefillCatalystOn", "Toma %s de la red ME para mantener llena la ranura del catalizador");
         add("gui.ae2.RefillCatalystOff",
                 "La ranura del catalizador solo se llena a mano, con tuberías y buses, o con los cristales cargados que hace esta cámara");
-        add("gui.ae2.InscribingJob", "Trabajo de inscripción %s de %s");
-        add("gui.ae2.NextInscribingJob", "Siguiente trabajo de inscripción");
-        add("gui.ae2.PreviousInscribingJob", "Trabajo de inscripción anterior");
         add("gui.ae2.BulkCellAmount", "Contiene: %s %s");
         add("gui.ae2.BulkCellMismatch", "El contenido no coincide con la partición y solo se puede sacar.");
         add("gui.ae2.BulkCellPartition", "Particionada para: %s");
@@ -890,7 +890,9 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.BottomPressUnlocked", "Prensa inferior: desbloqueada");
         add("gui.ae2.PressLockedHint", "Las tuberías y los buses no pueden sacar esta prensa");
         add("gui.ae2.PressUnlockedHint",
-                "Las tuberías y los buses pueden sacar esta prensa: por su propio lado con lados separados, o si no cuando su trabajo ya no tiene entrada");
+                "Las tuberías y los buses pueden sacar esta prensa: por su propio lado con lados separados, o si no cuando ya no queda entrada");
+        add("gui.ae2.PressUnlockedSidesHint",
+                "Las tuberÃ­as y los buses pueden sacar esta prensa por su propio lado con lados separados");
         add("gui.ae2.MolecularAssembler", "Ensamblador molecular");
         add("gui.ae2.Condenser", "Condensador de materia");
         add("gui.ae2.CondenserSelectOutput", "Elegir producto");
@@ -1331,6 +1333,47 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.spawner.CrystalInfo",
                 "Con una Tarjeta de conversión a experiencia en el Controlador de generadores, los productos destruidos se convierten en Cristales de experiencia.");
         add("gui.ae2.spawner.UpgradeGroupLooting", "Tarjetas de botín del generador");
+
+        add("block.ae2.ae_enchanting_table", "Mesa de encantamientos AE");
+        add("block.ae2.ae_fish", "Máquina de pesca AE");
+        add("block.ae2.ae_brewing", "Máquina de pociones AE");
+        add("block.ae2.ae_container_protection", "Protección de contenedores AE");
+        add("gui.ae2.machines.EnergyStored", "Energía: %s / %s AE");
+        add("gui.ae2.machines.Offline", "Sin canal o sin energía");
+        add("gui.ae2.machines.FishingFilter", "Filtro de capturas");
+        add("gui.ae2.machines.FishingFish", "Solo peces");
+        add("gui.ae2.machines.FishingTreasure", "Solo tesoros");
+        add("gui.ae2.machines.FishingModded", "Solo objetos de mods");
+        add("gui.ae2.machines.FishingSkipUnstackable", "Descartar los objetos que no se apilan");
+        add("gui.ae2.machines.ClickToTurnOn", "Haz clic para activarlo");
+        add("gui.ae2.machines.ClickToTurnOff", "Haz clic para desactivarlo");
+        add("gui.ae2.machines.BrewingWater", "Agua");
+        add("gui.ae2.machines.BrewingWaterHint", "Los frascos de cristal se llenan gratis");
+        add("gui.ae2.machines.EnchantStart", "Encantar");
+        add("gui.ae2.machines.EnchantCost", "Cuesta %s AE");
+        add("gui.ae2.machines.EnchantProgress", "Pagados %s de %s AE");
+        add("gui.ae2.machines.EnchantNothing", "Elige primero los encantamientos");
+        add("gui.ae2.machines.EnchantConflict", "Incompatible con otro encantamiento");
+        add("gui.ae2.machines.EnchantAtMaximum", "Ya está en el nivel más alto");
+        add("gui.ae2.machines.EnchantClick",
+                "Clic: un nivel más. Clic derecho: un nivel menos. Con Shift: el más alto o ninguno.");
+        add("gui.ae2.machines.ProtectionThreshold", "Máximo de objetos");
+        add("gui.ae2.machines.ProtectionThresholdHint", "Sufijos: k, M, G, T, P y E");
+        add("gui.ae2.machines.ProtectionProtect", "Proteger: %s");
+        add("gui.ae2.machines.ProtectionProtectHint",
+                "No puedes romper contenedores que guarden más objetos que estos.");
+        add("gui.ae2.machines.ProtectionCollect", "Recoger: %s");
+        add("gui.ae2.machines.ProtectionCollectHint",
+                "Con Proteger desactivado, el contenido y lo que sueltan los contenedores que rompes van a la red.");
+        add("gui.ae2.machines.ProtectionOn", "Sí");
+        add("gui.ae2.machines.ProtectionOff", "No");
+        add("gui.ae2.machines.ProtectionActive", "Activa");
+        add("gui.ae2.machines.ProtectionNotOwner", "Solo su propietario puede cambiarla");
+        add("gui.ae2.machines.ProtectionRefused",
+                "Este contenedor está protegido: guarda %s objetos, más de %s");
+        add("gui.ae2.machines.ProtectionNoRoom", "La red no tiene espacio para el contenido de este contenedor");
+        add("gui.ae2.machines.ProtectionPending",
+                "La Protección de contenedores AE aún tiene objetos que no caben en la red");
 
         add("gui.ae2.SearchTooltipHistory", "Flecha abajo: búsquedas recientes; Tab: completar");
         add("gui.ae2.PatternAccessAddFavorite", "Añadir a favoritos");
@@ -2130,5 +2173,6 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         replace("gui.tooltips.ae2.TrashController", "Eliminación al presionar Shift / Espacio.");
         replace("gui.ae2.TerminalPinnedEntry", "Fijado: presiona %s o Alt + clic para quitarlo");
         replace("tag.item.ae2.glass_cable", "Cables de vidrio");
+        replace("gui.ae2.machines.BrewingWaterHint", "Los frascos de vidrio se llenan gratis");
     }
 }

@@ -55,13 +55,11 @@ import appeng.api.networking.ticking.TickingRequest;
 import appeng.api.orientation.BlockOrientation;
 import appeng.api.orientation.RelativeSide;
 import appeng.api.upgrades.IUpgradeInventory;
-import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.UpgradeInventories;
 import appeng.api.util.AECableType;
 import appeng.api.util.IConfigManager;
-import appeng.api.util.IConfigurableObject;
+import appeng.block.misc.InscriberBlock;
 import appeng.blockentity.grid.AENetworkedPoweredBlockEntity;
-import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.settings.TickRates;
 import appeng.recipes.handlers.InscriberProcessType;
@@ -78,12 +76,14 @@ import appeng.util.inv.filter.IAEItemFilter;
  * @since rv0
  */
 public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
-        implements IGridTickable, IUpgradeableObject, IConfigurableObject {
+        implements IGridTickable, InscriberHost {
     private static final int MAX_PROCESSING_STEPS = 200;
 
     private final IUpgradeInventory upgrades;
     private final IConfigManager configManager;
     private int processingTime = 0;
+    private boolean topLocked;
+    private boolean bottomLocked;
     // cycles from 0 - 16, at 8 it preforms the action, at 16 it re-enables the
     // normal routine.
     private boolean smash;
@@ -125,7 +125,7 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
                 .addService(IGridTickable.class, this);
         this.setInternalMaxPower(1600);
 
-        this.upgrades = UpgradeInventories.forMachine(AEBlocks.INSCRIBER, 4, this::saveChanges);
+        this.upgrades = UpgradeInventories.forMachine(getItemFromBlockEntity(), 4, this::saveChanges);
         this.configManager = IConfigManager.builder(this::onConfigChanged)
                 .registerSetting(Settings.INSCRIBER_SEPARATE_SIDES, YesNo.NO)
                 .registerSetting(Settings.AUTO_EXPORT, YesNo.NO)
@@ -153,6 +153,8 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
         super.saveAdditional(data, registries);
         this.upgrades.writeToNBT(data, "upgrades", registries);
         this.configManager.writeToNBT(data, registries);
+        data.putBoolean("topLocked", topLocked);
+        data.putBoolean("bottomLocked", bottomLocked);
     }
 
     @Override
@@ -160,6 +162,8 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
         super.loadTag(data, registries);
         this.upgrades.readFromNBT(data, "upgrades", registries);
         this.configManager.readFromNBT(data, registries);
+        topLocked = data.getBoolean("topLocked");
+        bottomLocked = data.getBoolean("bottomLocked");
         // TODO 1.22: Remove compat with old format.
         if ("NO".equals(data.getString("inscriber_buffer_size"))) {
             this.configManager.putSetting(Settings.INSCRIBER_INPUT_CAPACITY, InscriberInputCapacity.FOUR);
@@ -313,15 +317,18 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
             if (this.finalStep == 8) {
                 final InscriberRecipe out = this.getTask();
                 if (out != null) {
-                    final ItemStack outputCopy = out.getResultItem().copy();
+                    final int batch = getBatchSize(out, getParallelOperations(), this.topItemHandler,
+                            this.bottomItemHandler, this.sideItemHandler);
+                    final ItemStack outputCopy = out.getResultItem().copyWithCount(
+                            out.getResultItem().getCount() * batch);
 
                     if (this.sideItemHandler.insertItem(1, outputCopy, false).isEmpty()) {
                         this.setProcessingTime(0);
                         if (out.getProcessType() == InscriberProcessType.PRESS) {
-                            this.topItemHandler.extractItem(0, 1, false);
-                            this.bottomItemHandler.extractItem(0, 1, false);
+                            this.topItemHandler.extractItem(0, batch, false);
+                            this.bottomItemHandler.extractItem(0, batch, false);
                         }
-                        this.sideItemHandler.extractItem(0, 1, false);
+                        this.sideItemHandler.extractItem(0, batch, false);
                     }
                 }
                 this.saveChanges();
@@ -378,6 +385,29 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
 
         return this.hasCraftWork() ? TickRateModulation.URGENT
                 : this.hasAutoExportWork() ? TickRateModulation.SLOWER : TickRateModulation.SLEEP;
+    }
+
+    private int getParallelOperations() {
+        return getBlockState().getBlock() instanceof InscriberBlock block ? block.getOperations() : 1;
+    }
+
+    /**
+     * How many operations the presses, the input and the room for the output are enough for.
+     */
+    static int getBatchSize(InscriberRecipe recipe, int operations, InternalInventory top, InternalInventory bottom,
+            InternalInventory side) {
+        int batch = Math.min(operations, side.getStackInSlot(0).getCount());
+        if (recipe.getProcessType() == InscriberProcessType.PRESS) {
+            for (var plates : List.of(top, bottom)) {
+                // One of the two plates may not be needed
+                if (!plates.getStackInSlot(0).isEmpty()) {
+                    batch = Math.min(batch, plates.getStackInSlot(0).getCount());
+                }
+            }
+        }
+        var result = recipe.getResultItem();
+        var room = Math.min(side.getSlotLimit(1), result.getMaxStackSize()) - side.getStackInSlot(1).getCount();
+        return Math.max(1, Math.min(batch, room / result.getCount()));
     }
 
     /**
@@ -500,12 +530,36 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
         this.repeatSmash = repeatSmash;
     }
 
+    @Override
     public int getMaxProcessingTime() {
         return this.MAX_PROCESSING_STEPS;
     }
 
+    @Override
     public int getProcessingTime() {
         return this.processingTime;
+    }
+
+    @Override
+    public boolean isTopLocked() {
+        return topLocked;
+    }
+
+    @Override
+    public void setTopLocked(boolean locked) {
+        topLocked = locked;
+        saveChanges();
+    }
+
+    @Override
+    public boolean isBottomLocked() {
+        return bottomLocked;
+    }
+
+    @Override
+    public void setBottomLocked(boolean locked) {
+        bottomLocked = locked;
+        saveChanges();
     }
 
     private void setProcessingTime(int processingTime) {
@@ -550,9 +604,9 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
                 return false;
             }
 
-            // Can only extract from top and bottom in separated sides mode
-            return isSeparateSides() && (inv == InscriberBlockEntity.this.topItemHandler
-                    || inv == InscriberBlockEntity.this.bottomItemHandler);
+            // Can only extract from top and bottom in separated sides mode, and only what isn't locked
+            return isSeparateSides()
+                    && (inv == topItemHandler && !topLocked || inv == bottomItemHandler && !bottomLocked);
         }
 
         @Override

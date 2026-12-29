@@ -35,6 +35,7 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import appeng.api.ids.AETags;
+import appeng.block.OptionalBlock;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.BlockDefinition;
@@ -166,7 +167,11 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
 
         for (var block : AEBlocks.getBlocks()) {
             for (var desiredTag : specialTags.getOrDefault(block, defaultTags)) {
-                tag(desiredTag).add(block.block());
+                if (block.block() instanceof OptionalBlock) {
+                    tag(desiredTag).addOptional(block.id());
+                } else {
+                    tag(desiredTag).add(block.block());
+                }
             }
         }
 

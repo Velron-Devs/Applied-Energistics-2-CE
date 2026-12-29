@@ -8,8 +8,11 @@ categories:
 - machines
 item_ids:
 - ae2:inscriber
+- ae2:inscriber_x8
+- ae2:inscriber_x16
 - ae2:advanced_inscriber
-- ae2:mega_advanced_inscriber
+- ae2:advanced_inscriber_x8
+- ae2:advanced_inscriber_x16
 ---
 
 # O Inscritor
@@ -51,6 +54,8 @@ um <ItemLink id="pattern_access_terminal" />.
 * O inscritor pode ser configurado para enviar itens aos inventários adjacentes.
 * O tamanho do buffer de entrada pode ser ajustado: a opção grande é para um inscritor isolado que você alimenta
   manualmente, e a opção pequena serve para tornar mais viáveis as grandes montagens em paralelo.
+* Cada prensa tem uma trava. A automação não pode retirar uma prensa travada. Nos inscritores normais elas começam destravadas, e nos
+    avançados, travadas.
 
 ## A Interface e os Lados
 
@@ -93,18 +98,33 @@ O inscritor aceita as seguintes [melhorias](upgrade_cards.md):
 
 <RecipeFor id="inscriber" />
 
-# Advanced Inscribers
+# Inscritores maiores e avançados
 
 <Row>
-  <BlockImage id="advanced_inscriber" scale="4" />
+  <BlockImage id="inscriber_x8" scale="3" />
 
-  <BlockImage id="mega_advanced_inscriber" scale="4" />
+  <BlockImage id="inscriber_x16" scale="3" />
+
+  <BlockImage id="advanced_inscriber" scale="3" />
+
+  <BlockImage id="advanced_inscriber_x8" scale="3" />
+
+  <BlockImage id="advanced_inscriber_x16" scale="3" />
 </Row>
 
-O <ItemLink id="advanced_inscriber" /> trabalha mais rápido, e suas prensas podem ser travadas para que a automação não
-as retire. O <ItemLink id="mega_advanced_inscriber" /> faz 4 trabalhos ao mesmo tempo, que você percorre com os botões à
-esquerda. Os materiais colocados em um trabalho são compartilhados com os outros que têm as mesmas prensas.
+Há inscritores que fazem mais ao mesmo tempo e outros que trabalham mais rápido:
+
+*   O <ItemLink id="inscriber_x8" /> e o <ItemLink id="inscriber_x16" /> fazem até 8 ou 16 operações da mesma receita ao mesmo tempo,
+    com o tempo e a energia de uma. Todas precisam caber no espaço de saída.
+*   O <ItemLink id="advanced_inscriber" /> trabalha mais rápido e aceita até 5 <ItemLink id="speed_card" />. O
+    <ItemLink id="advanced_inscriber_x8" /> e o <ItemLink id="advanced_inscriber_x16" /> também fazem até 8 ou 16 operações ao mesmo tempo.
+
+<RecipeFor id="inscriber_x8" />
+
+<RecipeFor id="inscriber_x16" />
 
 <RecipeFor id="advanced_inscriber" />
 
-<RecipeFor id="mega_advanced_inscriber" />
+<RecipeFor id="advanced_inscriber_x8" />
+
+<RecipeFor id="advanced_inscriber_x16" />

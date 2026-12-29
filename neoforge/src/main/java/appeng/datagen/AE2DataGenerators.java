@@ -151,6 +151,10 @@ public class AE2DataGenerators {
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.TierRecipes::new, registries));
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.InfinityRecipes::new, registries));
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.SpawnerRecipes::new, registries));
+        pack.addProvider(
+                packOutput -> new appeng.datagen.providers.models.MachinesModels(packOutput, existingFileHelper));
+        pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.MachinesRecipes::new, registries));
+        pack.addProvider(appeng.datagen.providers.loot.MachinesLootTables::new);
 
         // DataMaps
         pack.addProvider(bindRegistries(RaidHeroGiftsProvider::new, registries));

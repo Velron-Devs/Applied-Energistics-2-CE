@@ -261,8 +261,6 @@ public final class InitApiLookup {
         AECapabilities.CRANKABLE.registerForBlockEntity((be, side) -> be.getCrankable(),
                 AEBlockEntities.ADVANCED_INSCRIBER.get());
         AECapabilities.CRANKABLE.registerForBlockEntity((be, side) -> be.getCrankable(),
-                AEBlockEntities.MEGA_ADVANCED_INSCRIBER.get());
-        AECapabilities.CRANKABLE.registerForBlockEntity((be, side) -> be.getCrankable(),
                 AEBlockEntities.CRYSTAL_GROWTH_CHAMBER.get());
         AECapabilities.CRANKABLE.registerForBlockEntity((be, side) -> be.getCrankable(),
                 AEBlockEntities.MEGA_CRYSTAL_GROWTH_CHAMBER.get());

@@ -108,6 +108,8 @@ neoForge {
         // Runs AE2's game tests and exits: ./gradlew :neoforge:runGameTestServer
         gameTestServer {
             type = 'gameTestServer'
+            // The extra machines are off by default. compatTest leaves them off, to test that too.
+            systemProperty 'appeng.extraMachines', 'true'
             gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/gametest")
         }
 

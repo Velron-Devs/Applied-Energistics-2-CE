@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
@@ -17,13 +18,18 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import appeng.api.config.Actionable;
+import appeng.api.config.Settings;
+import appeng.api.config.YesNo;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.ids.AEComponents;
 import appeng.api.inventories.ISegmentedInventory;
+import appeng.api.inventories.InternalInventory;
 import appeng.api.networking.crafting.ICraftingCPU;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
@@ -31,13 +37,15 @@ import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.StorageCells;
+import appeng.blockentity.AEBaseBlockEntity;
 import appeng.blockentity.crafting.CraftingBlockEntity;
 import appeng.blockentity.crafting.MegaMolecularAssemblerBlockEntity;
 import appeng.blockentity.crafting.MegaPatternProviderBlockEntity;
 import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
+import appeng.blockentity.misc.AdvancedInscriberBlockEntity;
 import appeng.blockentity.misc.CrystalGrowthChamberBlockEntity;
+import appeng.blockentity.misc.InscriberHost;
 import appeng.blockentity.misc.MegaInterfaceBlockEntity;
-import appeng.blockentity.misc.MultiInscriberBlockEntity;
 import appeng.blockentity.networking.EnergyCellBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
@@ -180,37 +188,140 @@ public final class MegaTestPlots {
     }
 
     /**
-     * A stack that a pipe pushes into the first job is shared with the other jobs that have the same press.
+     * They finish as many operations at once as the inputs are enough for.
      */
-    @TestPlot("mega_advanced_inscriber")
-    public static void megaAdvancedInscriber(PlotBuilder plot) {
-        plot.creativeEnergyCell("0 -1 0");
-        plot.blockEntity("0 0 0", AEBlocks.MEGA_ADVANCED_INSCRIBER, inscriber -> {
-            for (int i = 0; i < 4; i++) {
-                inscriber.getUpgrades().addItems(AEItems.SPEED_CARD.stack());
-                inscriber.getJob(i).getInventory().setItemDirect(0, AEItems.UNIVERSAL_PRESS.stack());
-            }
-            inscriber.getExposedInventoryForSide(Direction.NORTH).addItems(new ItemStack(Items.DIAMOND, 64));
-        });
+    @TestPlot("parallel_inscribers")
+    public static void parallelInscribers(PlotBuilder plot) {
+        var blocks = List.of(AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16, AEBlocks.ADVANCED_INSCRIBER_X8,
+                AEBlocks.ADVANCED_INSCRIBER_X16);
+        plot.creativeEnergyCell("[0,3] -1 0");
+        for (var i = 0; i < blocks.size(); i++) {
+            plot.block(new BlockPos(i, 0, 0), blocks.get(i));
+        }
 
-        plot.test(helper -> helper.startSequence()
-                .thenWaitUntil(() -> {
-                    var inscriber = (MultiInscriberBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
-                    for (int i = 0; i < 4; i++) {
-                        var output = inscriber.getJob(i).getOutput();
-                        helper.check(AEItems.ENGINEERING_PROCESSOR_PRINT.is(output) && output.getCount() == 16,
-                                "job " + i + " made " + output);
-                    }
-                })
-                .thenExecute(() -> {
-                    var inscriber = (MultiInscriberBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
-                    var inv = inscriber.getExposedInventoryForSide(Direction.NORTH);
-                    helper.check(inv.extractItem(0, 1, true).isEmpty(), "locked press can be taken");
-                    inscriber.setTopLocked(false);
-                    helper.check(!inv.extractItem(0, 1, true).isEmpty(), "unlocked press can't be taken");
-                    helper.check(inv.extractItem(3, 64, true).getCount() == 16, "output can't be taken");
-                })
-                .thenSucceed());
+        plot.test(helper -> {
+            var expected = new int[] { 8, 16, 8, 16 };
+            var first = new int[expected.length];
+            helper.startSequence()
+                    .thenExecuteAfter(5, () -> {
+                        for (var i = 0; i < expected.length; i++) {
+                            var inv = getInscriber(helper, i).getInternalInventory();
+                            inv.setItemDirect(0, AEItems.LOGIC_PROCESSOR_PRINT.stack(20));
+                            inv.setItemDirect(1, AEItems.SILICON_PRINT.stack(20));
+                            inv.setItemDirect(2, new ItemStack(Items.REDSTONE, 24));
+                        }
+                    })
+                    .thenWaitUntil(() -> {
+                        for (var i = 0; i < expected.length; i++) {
+                            if (first[i] == 0) {
+                                first[i] = getInscriber(helper, i).getInternalInventory().getStackInSlot(3).getCount();
+                            }
+                        }
+                        // The last batches are smaller, and nothing is lost
+                        for (var i = 0; i < expected.length; i++) {
+                            var inv = getInscriber(helper, i).getInternalInventory();
+                            helper.check(inv.getStackInSlot(3).getCount() == 20 && inv.getStackInSlot(0).isEmpty()
+                                    && inv.getStackInSlot(1).isEmpty() && inv.getStackInSlot(2).getCount() == 4,
+                                    "inscriber " + i + " made " + inv.getStackInSlot(3));
+                            helper.check(first[i] == expected[i], "first batch of " + i + " made " + first[i]);
+                        }
+                    })
+                    .thenSucceed();
+        }).maxTicks(400);
+    }
+
+    private static InscriberHost getInscriber(PlotTestHelper helper, int x) {
+        return (InscriberHost) helper.getBlockEntity(new BlockPos(x, 0, 0));
+    }
+
+    /**
+     * The presses are unlocked in a normal inscriber and locked in an advanced one, until someone changes it.
+     */
+    @TestPlot("inscriber_press_locks")
+    public static void inscriberPressLocks(PlotBuilder plot) {
+        plot.block("0 0 0", AEBlocks.INSCRIBER);
+        plot.block("1 0 0", AEBlocks.ADVANCED_INSCRIBER);
+        plot.test(helper -> {
+            for (var x = 0; x < 2; x++) {
+                var pos = new BlockPos(x, 0, 0);
+                var advanced = x == 1;
+                var inscriber = getInscriber(helper, x);
+                inscriber.getInternalInventory().setItemDirect(0, AEItems.SILICON_PRESS.stack());
+                inscriber.getInternalInventory().setItemDirect(1, AEItems.SILICON_PRESS.stack());
+                var top = ((AEBaseBlockEntity) inscriber).getTop();
+
+                helper.check(!canTakePress(helper, pos, Direction.UP) || advanced && !inscriber.isTopLocked(),
+                        "press can be taken without separate sides");
+                inscriber.getConfigManager().putSetting(Settings.INSCRIBER_SEPARATE_SIDES, YesNo.YES);
+                helper.check(canTakePress(helper, pos, top) != advanced, "wrong default for the top");
+                helper.check(canTakePress(helper, pos, top.getOpposite()) != advanced, "wrong default for the bottom");
+
+                inscriber.setTopLocked(!advanced);
+                helper.check(canTakePress(helper, pos, top) == advanced, "top lock does nothing");
+                helper.check(canTakePress(helper, pos, top.getOpposite()) != advanced, "top lock changed the bottom");
+                inscriber.setBottomLocked(!advanced);
+                helper.check(canTakePress(helper, pos, top.getOpposite()) == advanced, "bottom lock does nothing");
+
+                // It is saved
+                var registries = helper.getLevel().registryAccess();
+                var saved = helper.getBlockEntity(pos).saveWithFullMetadata(registries);
+                var loaded = (InscriberHost) BlockEntity.loadStatic(pos, inscriber.getBlockState(), saved, registries);
+                helper.check(loaded.isTopLocked() != advanced && loaded.isBottomLocked() != advanced,
+                        "locks were not saved");
+            }
+            helper.succeed();
+        });
+    }
+
+    private static boolean canTakePress(PlotTestHelper helper, BlockPos pos, Direction side) {
+        var target = InternalInventory.wrapExternal(helper.getLevel(), helper.absolutePos(pos), side);
+        return target != null && !target.simulateRemove(1, ItemStack.EMPTY, null).isEmpty();
+    }
+
+    /**
+     * A MEGA Advanced Inscriber of an older version becomes an Advanced Inscriber x8, and what its other three jobs
+     * held isn't lost.
+     */
+    @TestPlot("mega_advanced_inscriber_conversion")
+    public static void megaAdvancedInscriberConversion(PlotBuilder plot) {
+        plot.test(helper -> {
+            var registries = helper.getLevel().registryAccess();
+
+            var stateTag = new CompoundTag();
+            stateTag.putString("Name", "ae2:mega_advanced_inscriber");
+            // As in a chunk
+            var state = BlockState.CODEC.parse(NbtOps.INSTANCE, stateTag).getOrThrow();
+            helper.check(state.is(AEBlocks.ADVANCED_INSCRIBER_X8.block()), "block became " + state);
+
+            var itemTag = new CompoundTag();
+            itemTag.putString("id", "ae2:mega_advanced_inscriber");
+            itemTag.putInt("count", 3);
+            var item = ItemStack.parseOptional(registries, itemTag);
+            helper.check(AEBlocks.ADVANCED_INSCRIBER_X8.is(item) && item.getCount() == 3, "item became " + item);
+
+            var inv = new CompoundTag();
+            for (var slot = 0; slot < 16; slot++) {
+                var stack = slot == 0 || slot == 4 ? AEItems.SILICON_PRESS.stack()
+                        : slot == 15 ? AEItems.SILICON_PRINT.stack(40) : ItemStack.EMPTY;
+                inv.put("item" + slot, stack.saveOptional(registries));
+            }
+            var tag = new CompoundTag();
+            tag.putString("id", "ae2:mega_advanced_inscriber");
+            tag.put("inv", inv);
+            var loaded = BlockEntity.loadStatic(BlockPos.ZERO, state, tag, registries);
+            helper.check(loaded instanceof AdvancedInscriberBlockEntity, "block entity became " + loaded);
+            // Once more, in the new format
+            loaded = BlockEntity.loadStatic(BlockPos.ZERO, state, loaded.saveWithFullMetadata(registries), registries);
+            var inscriber = (AdvancedInscriberBlockEntity) loaded;
+            helper.check(AEItems.SILICON_PRESS.is(inscriber.getInternalInventory().getStackInSlot(0)), "press lost");
+
+            var drops = new ArrayList<ItemStack>();
+            inscriber.addAdditionalDrops(helper.getLevel(), BlockPos.ZERO, drops);
+            helper.check(drops.stream().filter(AEItems.SILICON_PRESS::is).count() == 2, "dropped " + drops);
+            helper.check(drops.stream().filter(AEItems.SILICON_PRINT::is).mapToInt(ItemStack::getCount).sum() == 40,
+                    "dropped " + drops);
+            helper.succeed();
+        });
     }
 
     /**
@@ -227,7 +338,7 @@ public final class MegaTestPlots {
         });
 
         plot.test(helper -> helper.succeedWhen(() -> {
-            var inscriber = (MultiInscriberBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
+            var inscriber = (AdvancedInscriberBlockEntity) helper.getBlockEntity(BlockPos.ZERO);
             var inv = inscriber.getInternalInventory();
             helper.check(inv.getStackInSlot(0).isEmpty() && inv.getStackInSlot(1).isEmpty()
                     && inv.getStackInSlot(2).isEmpty(), "ingredients left");

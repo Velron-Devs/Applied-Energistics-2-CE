@@ -44,6 +44,7 @@ import appeng.blockentity.crafting.MegaMolecularAssemblerBlockEntity;
 import appeng.blockentity.crafting.MegaPatternProviderBlockEntity;
 import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
+import appeng.blockentity.misc.AdvancedInscriberBlockEntity;
 import appeng.blockentity.misc.CellWorkbenchBlockEntity;
 import appeng.blockentity.misc.ChargerBlockEntity;
 import appeng.blockentity.misc.CondenserBlockEntity;
@@ -54,7 +55,6 @@ import appeng.blockentity.misc.InscriberBlockEntity;
 import appeng.blockentity.misc.InterfaceBlockEntity;
 import appeng.blockentity.misc.LightDetectorBlockEntity;
 import appeng.blockentity.misc.MegaInterfaceBlockEntity;
-import appeng.blockentity.misc.MultiInscriberBlockEntity;
 import appeng.blockentity.misc.MysteriousCubeBlockEntity;
 import appeng.blockentity.misc.PaintSplotchesBlockEntity;
 import appeng.blockentity.misc.ReplenisherBlockEntity;
@@ -89,16 +89,18 @@ public final class AEBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> DR = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,
             AppEng.MOD_ID);
 
+    static {
+        DR.addAlias(AppEng.makeId("mega_advanced_inscriber"), AppEng.makeId("advanced_inscriber"));
+        DR.addAlias(AppEng.makeId("parallel_inscriber"), AppEng.makeId("inscriber"));
+    }
+
     public static final DeferredBlockEntityType<InscriberBlockEntity> INSCRIBER = create("inscriber",
             InscriberBlockEntity.class,
-            InscriberBlockEntity::new, AEBlocks.INSCRIBER);
-    public static final DeferredBlockEntityType<MultiInscriberBlockEntity> ADVANCED_INSCRIBER = create(
-            "advanced_inscriber", MultiInscriberBlockEntity.class,
-            (type, pos, state) -> new MultiInscriberBlockEntity(type, pos, state, 1), AEBlocks.ADVANCED_INSCRIBER);
-    public static final DeferredBlockEntityType<MultiInscriberBlockEntity> MEGA_ADVANCED_INSCRIBER = create(
-            "mega_advanced_inscriber", MultiInscriberBlockEntity.class,
-            (type, pos, state) -> new MultiInscriberBlockEntity(type, pos, state, 4),
-            AEBlocks.MEGA_ADVANCED_INSCRIBER);
+            InscriberBlockEntity::new, AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16);
+    public static final DeferredBlockEntityType<AdvancedInscriberBlockEntity> ADVANCED_INSCRIBER = create(
+            "advanced_inscriber", AdvancedInscriberBlockEntity.class,
+            AdvancedInscriberBlockEntity::new, AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8,
+            AEBlocks.ADVANCED_INSCRIBER_X16);
     public static final DeferredBlockEntityType<CrystalGrowthChamberBlockEntity> CRYSTAL_GROWTH_CHAMBER = create(
             "crystal_growth_chamber", CrystalGrowthChamberBlockEntity.class,
             (type, pos, state) -> new CrystalGrowthChamberBlockEntity(type, pos, state, 3),

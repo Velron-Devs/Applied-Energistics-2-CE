@@ -19,7 +19,6 @@ seu conteúdo, configurações e cartões. Funciona em:
 
 *   <ItemLink id="interface" /> e <ItemLink id="pattern_provider" />, como blocos e em cabos
 *   <ItemLink id="molecular_assembler" />, que precisa estar vazio
-*   <ItemLink id="advanced_inscriber" />
 *   <ItemLink id="crystal_growth_chamber" />
 
 ## Receita

@@ -888,6 +888,50 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.spawner.CrystalInfo", "スポナーコントローラーに経験値変換カードを入れると、破棄される生成物が経験値クリスタルに変わります。");
         add("gui.ae2.spawner.UpgradeGroupLooting", "スポナーのドロップ増加カード");
 
+        add("block.ae2.ae_enchanting_table", "AEエンチャントテーブル");
+        add("block.ae2.ae_fish", "AE釣り機");
+        add("block.ae2.ae_brewing", "AE醸造機");
+        add("block.ae2.ae_container_protection", "AEコンテナ保護装置");
+        add("block.ae2.inscriber_x8", "刻印機 x8");
+        add("block.ae2.inscriber_x16", "刻印機 x16");
+        add("gui.ae2.machines.EnergyStored", "エネルギー: %s / %s AE");
+        add("gui.ae2.machines.Offline", "チャンネルまたは電力がありません");
+        add("gui.ae2.machines.FishingFilter", "釣果フィルター");
+        add("gui.ae2.machines.FishingFish", "魚のみ");
+        add("gui.ae2.machines.FishingTreasure", "宝物のみ");
+        add("gui.ae2.machines.FishingModded", "MODのアイテムのみ");
+        add("gui.ae2.machines.FishingSkipUnstackable", "スタックできないアイテムを除外");
+        add("gui.ae2.machines.ClickToTurnOn", "クリックで有効化");
+        add("gui.ae2.machines.ClickToTurnOff", "クリックで無効化");
+        add("gui.ae2.machines.BrewingWater", "水");
+        add("gui.ae2.machines.BrewingWaterHint", "ガラス瓶には無料で水が入ります");
+        add("gui.ae2.machines.EnchantStart", "エンチャント");
+        add("gui.ae2.machines.EnchantCost", "コスト: %s AE");
+        add("gui.ae2.machines.EnchantProgress", "%s / %s AE 支払い済み");
+        add("gui.ae2.machines.EnchantNothing", "先にエンチャントを選んでください");
+        add("gui.ae2.machines.EnchantConflict", "他のエンチャントと競合しています");
+        add("gui.ae2.machines.EnchantAtMaximum", "すでに最大レベルです");
+        add("gui.ae2.machines.EnchantClick",
+                "クリック: レベルを1上げる。右クリック: レベルを1下げる。Shift併用: 最大またはなし。");
+        add("gui.ae2.machines.ProtectionThreshold", "破壊を許可するアイテム数");
+        add("gui.ae2.machines.ProtectionThresholdHint", "接尾辞: k、M、G、T、P、E");
+        add("gui.ae2.machines.ProtectionProtect", "保護: %s");
+        add("gui.ae2.machines.ProtectionProtectHint",
+                "これより多くのアイテムが入ったコンテナは破壊できません。");
+        add("gui.ae2.machines.ProtectionCollect", "回収: %s");
+        add("gui.ae2.machines.ProtectionCollectHint",
+                "保護がオフの間、破壊したコンテナの中身とドロップはネットワークに入ります。");
+        add("gui.ae2.machines.ProtectionOn", "オン");
+        add("gui.ae2.machines.ProtectionOff", "オフ");
+        add("gui.ae2.machines.ProtectionActive", "稼働中");
+        add("gui.ae2.machines.ProtectionNotOwner", "変更できるのは所有者だけです");
+        add("gui.ae2.machines.ProtectionRefused",
+                "このコンテナは保護されています: アイテム数 %s(上限 %s)");
+        add("gui.ae2.machines.ProtectionNoRoom",
+                "ネットワークにこのコンテナの中身が入る空きがありません");
+        add("gui.ae2.machines.ProtectionPending",
+                "AEコンテナ保護装置に、ネットワークに入りきらないアイテムが残っています");
+
         // GUI: autocrafting
         add("gui.ae2.AutoCrafting", "自動クラフト");
         add("gui.ae2.CraftingPlan", "クラフト計画 - %s");

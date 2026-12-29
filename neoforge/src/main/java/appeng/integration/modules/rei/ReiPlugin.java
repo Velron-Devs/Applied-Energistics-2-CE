@@ -60,14 +60,15 @@ import appeng.api.features.P2PTunnelAttunementInternal;
 import appeng.api.integrations.rei.IngredientConverters;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.InscriberScreen;
-import appeng.client.gui.implementations.MultiInscriberScreen;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
 import appeng.core.FacadeCreativeTab;
+import appeng.core.MachinesConfig;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.machines.MachinesModule;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.ItemModText;
 import appeng.integration.abstraction.ItemListMod;
@@ -206,10 +207,6 @@ public class ReiPlugin implements REIClientPlugin {
                 new Rectangle(82, 39, 26, 16),
                 InscriberScreen.class,
                 InscriberRecipeCategory.ID);
-        registry.registerContainerClickArea(
-                new Rectangle(82, 45, 26, 16),
-                MultiInscriberScreen.class,
-                InscriberRecipeCategory.ID);
     }
 
     @Override
@@ -263,10 +260,14 @@ public class ReiPlugin implements REIClientPlugin {
             registry.addWorkstations(CondenserCategory.ID, EntryStacks.of(tier.stack()));
         }
 
-        var inscriber = AEBlocks.INSCRIBER.stack();
-        registry.addWorkstations(InscriberRecipeCategory.ID, EntryStacks.of(inscriber),
-                EntryStacks.of(AEBlocks.ADVANCED_INSCRIBER.stack()),
-                EntryStacks.of(AEBlocks.MEGA_ADVANCED_INSCRIBER.stack()));
+        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16,
+                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X16)) {
+            registry.addWorkstations(InscriberRecipeCategory.ID, EntryStacks.of(inscriber.stack()));
+        }
+        if (MachinesConfig.enabled()) {
+            registry.addWorkstations(BuiltinPlugin.BREWING,
+                    EntryStacks.of(MachinesModule.BREWING_MACHINE.stack()));
+        }
         registry.setPlusButtonArea(InscriberRecipeCategory.ID, ButtonArea.defaultArea());
 
         var craftingTerminal = AEParts.CRAFTING_TERMINAL.stack();

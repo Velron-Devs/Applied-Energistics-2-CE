@@ -20,11 +20,13 @@ package appeng.init;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 
+import appeng.core.MachinesConfig;
 import appeng.menu.implementations.CellDockMenu;
 import appeng.menu.implementations.CellWorkbenchMenu;
 import appeng.menu.implementations.CondenserMenu;
@@ -41,7 +43,6 @@ import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.MEChestMenu;
 import appeng.menu.implementations.MegaMolecularAssemblerMenu;
 import appeng.menu.implementations.MolecularAssemblerMenu;
-import appeng.menu.implementations.MultiInscriberMenu;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.menu.implementations.PatternProviderMenu;
 import appeng.menu.implementations.PriorityMenu;
@@ -57,6 +58,10 @@ import appeng.menu.implementations.StorageLevelEmitterMenu;
 import appeng.menu.implementations.VibrationChamberMenu;
 import appeng.menu.implementations.WirelessAccessPointMenu;
 import appeng.menu.implementations.WirelessTransceiverMenu;
+import appeng.menu.machines.BrewingMachineMenu;
+import appeng.menu.machines.ContainerProtectionMenu;
+import appeng.menu.machines.EnchantingMachineMenu;
+import appeng.menu.machines.FishingMachineMenu;
 import appeng.menu.me.common.MEStorageMenu;
 import appeng.menu.me.crafting.CraftAmountMenu;
 import appeng.menu.me.crafting.CraftConfirmMenu;
@@ -86,6 +91,13 @@ public final class InitMenuTypes {
     }
 
     public static void init(Registry<MenuType<?>> registry) {
+        if (MachinesConfig.enabled()) {
+            // Loading them puts them in the queue
+            Objects.requireNonNull(EnchantingMachineMenu.TYPE);
+            Objects.requireNonNull(FishingMachineMenu.TYPE);
+            Objects.requireNonNull(BrewingMachineMenu.TYPE);
+            Objects.requireNonNull(ContainerProtectionMenu.TYPE);
+        }
         registerAll(registry,
                 BasicCellChestMenu.TYPE,
                 CellWorkbenchMenu.TYPE,
@@ -107,8 +119,6 @@ public final class InitMenuTypes {
                 InscriberMenu.TYPE,
                 CrystalGrowthChamberMenu.TYPE,
                 CrystalGrowthChamberMenu.MEGA_TYPE,
-                MultiInscriberMenu.TYPE,
-                MultiInscriberMenu.MEGA_TYPE,
                 InterfaceMenu.TYPE,
                 InterfaceMenu.MEGA_TYPE,
                 ReplenisherMenu.TYPE,

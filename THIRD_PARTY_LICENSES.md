@@ -149,6 +149,16 @@ Both jars contain [GuideME Community Edition](https://github.com/Velron-Devs/Gui
 
 [LGPL-3.0](https://github.com/Velron-Devs/GuideME-Community-Edition/blob/Multi/1.21.1/LICENSE)
 
+## Applied More Machines
+
+The optional extra machines (AE Enchanting Table, AE Fishing Machine, AE Brewing Machine and AE Container Protection; code in the
+`machines` subpackages) and the Inscribers x8 and x16 are based on
+[Applied More Machines](https://github.com/XinXi1337/Applied_More_Machines), Copyright (c) 2026 XinXi, by way of the NeoForge branch
+of this project. Their block, screen and book textures (`textures/block/machines`, `textures/guis/machines` and
+`textures/entity/machines`) come from it. The art of Applied Energistics 2 that they build on stays under CC BY-NC-SA 3.0.
+
+MIT License: [AppliedMoreMachines.txt](common/src/main/resources/META-INF/licenses/AppliedMoreMachines.txt)
+
 ## Other thanks
 
 - [AE2 Tooltip Fix](https://github.com/SadBazooka/ae2tooltipfix) by SadBazooka

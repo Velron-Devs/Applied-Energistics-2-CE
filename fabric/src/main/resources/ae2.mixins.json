@@ -9,6 +9,8 @@
     "chunkloading.MinecraftServerMixin",
     "chunkloading.ServerLevelMixin",
     "spatial.MinecraftServerMixin",
+    "machines.CaptureDropsMixin",
+    "machines.ContainerProtectionMixin",
     "AnvilMenuMixin",
     "ArmorDyeRecipeMixin",
     "EnchantmentHelperMixin",

@@ -57,6 +57,7 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.infinity.InfinityCells;
+import appeng.core.definitions.machines.MachinesModule;
 import appeng.core.definitions.spawner.ExperienceFluids;
 import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
@@ -144,6 +145,9 @@ public abstract class AppEngBase implements AppEng {
         ExtraTiers.init();
         InfinityCells.init();
         SpawnerModule.init();
+        if (MachinesConfig.enabled()) {
+            MachinesModule.init();
+        }
 
         registerSounds(BuiltInRegistries.SOUND_EVENT);
         ExperienceFluids.DR.register();

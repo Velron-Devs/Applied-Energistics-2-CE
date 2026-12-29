@@ -8,8 +8,11 @@ categories:
 - machines
 item_ids:
 - ae2:inscriber
+- ae2:inscriber_x8
+- ae2:inscriber_x16
 - ae2:advanced_inscriber
-- ae2:mega_advanced_inscriber
+- ae2:advanced_inscriber_x8
+- ae2:advanced_inscriber_x16
 ---
 
 # 刻印機
@@ -41,6 +44,7 @@ item_ids:
 * 刻印機は、(以下で説明するように)側面に設定することや、内部フィルターによってどこに何が入るかが決定され、どの側面からでもどのスロットにも入力できるように設定することもできます。非側面モードでは、上部と下部のスロットからアイテムを取り出すことはできません。
 * 刻印機は、隣接するインベントリにアイテムを送信するように設定できます。
 * 入力バッファのサイズは調整可能で、大きいオプションは手動で入力するスタンドアロンの刻印機用で、小さいオプションは大規模な並列化セットアップをより実行可能にするためのものです。
+* 金型ごとにロックがあります。ロックした金型は自動化で取り出せません。通常の刻印機では最初はロックされておらず、Advanced Inscriberではロックされています。
 
 ## GUIと両面性
 
@@ -77,16 +81,31 @@ D.**出力** 刻印機の左側、右側、前面、背面から取得します(
 
 <RecipeFor id="inscriber" />
 
-# Advanced Inscriber
+# 大型の刻印機とAdvanced Inscriber
 
 <Row>
-  <BlockImage id="advanced_inscriber" scale="4" />
+  <BlockImage id="inscriber_x8" scale="3" />
 
-  <BlockImage id="mega_advanced_inscriber" scale="4" />
+  <BlockImage id="inscriber_x16" scale="3" />
+
+  <BlockImage id="advanced_inscriber" scale="3" />
+
+  <BlockImage id="advanced_inscriber_x8" scale="3" />
+
+  <BlockImage id="advanced_inscriber_x16" scale="3" />
 </Row>
 
-<ItemLink id="advanced_inscriber" />はより速く動作し、自動化で取り出されないように金型をロックできます。<ItemLink id="mega_advanced_inscriber" />は4つのジョブを同時に行い、左側のボタンで切り替えて表示します。1つのジョブに入れた材料は、同じ金型を持つ他のジョブと共有されます。
+一度に多く処理する刻印機と、より速く動作する刻印機があります:
+
+*   <ItemLink id="inscriber_x8" />と<ItemLink id="inscriber_x16" />は、1回分の時間と電力で、同じレシピを最大8回または16回分同時に処理します。すべてが出力スロットに収まる必要があります。
+*   <ItemLink id="advanced_inscriber" />はより速く動作し、<ItemLink id="speed_card" />を5枚まで入れられます。<ItemLink id="advanced_inscriber_x8" />と<ItemLink id="advanced_inscriber_x16" />は、さらに最大8回または16回分を同時に処理します。
+
+<RecipeFor id="inscriber_x8" />
+
+<RecipeFor id="inscriber_x16" />
 
 <RecipeFor id="advanced_inscriber" />
 
-<RecipeFor id="mega_advanced_inscriber" />
+<RecipeFor id="advanced_inscriber_x8" />
+
+<RecipeFor id="advanced_inscriber_x16" />

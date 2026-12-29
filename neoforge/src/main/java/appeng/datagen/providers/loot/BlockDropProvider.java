@@ -50,6 +50,7 @@ import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
+import appeng.block.OptionalBlock;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
@@ -94,6 +95,8 @@ public class BlockDropProvider extends BlockLootSubProvider {
         return BuiltInRegistries.BLOCK
                 .stream()
                 .filter(entry -> entry.getLootTable().location().getNamespace().equals(AppEng.MOD_ID))
+                // See MachinesLootTables
+                .filter(entry -> !(entry instanceof OptionalBlock))
                 .toList();
     }
 

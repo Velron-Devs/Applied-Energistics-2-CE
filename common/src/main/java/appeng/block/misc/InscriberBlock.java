@@ -50,9 +50,21 @@ public class InscriberBlock extends AEBaseEntityBlock<InscriberBlockEntity> impl
 
     private static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
+    private final int operations;
+
     public InscriberBlock(Properties props) {
+        this(props, 1);
+    }
+
+    public InscriberBlock(Properties props, int operations) {
         super(props);
+        this.operations = operations;
         this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false));
+    }
+
+    /** How many operations it finishes at once, for the time and energy of one. */
+    public int getOperations() {
+        return operations;
     }
 
     @Override

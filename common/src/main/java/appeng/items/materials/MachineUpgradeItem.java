@@ -56,7 +56,6 @@ public class MachineUpgradeItem extends AEBaseItem {
             map.put(AEBlocks.PATTERN_PROVIDER.asItem(), AEBlocks.MEGA_PATTERN_PROVIDER.asItem());
             map.put(AEBlocks.INTERFACE.asItem(), AEBlocks.MEGA_INTERFACE.asItem());
             map.put(AEBlocks.MOLECULAR_ASSEMBLER.asItem(), AEBlocks.MEGA_MOLECULAR_ASSEMBLER.asItem());
-            map.put(AEBlocks.ADVANCED_INSCRIBER.asItem(), AEBlocks.MEGA_ADVANCED_INSCRIBER.asItem());
             map.put(AEBlocks.CRYSTAL_GROWTH_CHAMBER.asItem(), AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER.asItem());
             blocks = map;
         }

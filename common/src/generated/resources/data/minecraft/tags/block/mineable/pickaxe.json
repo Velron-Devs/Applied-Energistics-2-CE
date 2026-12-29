@@ -33,8 +33,11 @@
     "ae2:mysterious_cube",
     "ae2:not_so_mysterious_cube",
     "ae2:inscriber",
+    "ae2:inscriber_x8",
+    "ae2:inscriber_x16",
     "ae2:advanced_inscriber",
-    "ae2:mega_advanced_inscriber",
+    "ae2:advanced_inscriber_x8",
+    "ae2:advanced_inscriber_x16",
     "ae2:crystal_growth_chamber",
     "ae2:mega_crystal_growth_chamber",
     "ae2:wireless_access_point",
@@ -189,6 +192,22 @@
     "ae2:me_spawner",
     "ae2:spawner_controller",
     "ae2:experience_liquefier",
+    {
+      "id": "ae2:ae_enchanting_table",
+      "required": false
+    },
+    {
+      "id": "ae2:ae_fish",
+      "required": false
+    },
+    {
+      "id": "ae2:ae_brewing",
+      "required": false
+    },
+    {
+      "id": "ae2:ae_container_protection",
+      "required": false
+    },
     {
       "id": "ae2:fluix_mana_pool",
       "required": false

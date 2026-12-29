@@ -67,6 +67,7 @@ import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
 import appeng.core.definitions.infinity.InfinityCells;
+import appeng.core.definitions.machines.MachinesModule;
 import appeng.core.definitions.spawner.ExperienceFluids;
 import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
@@ -139,6 +140,7 @@ public abstract class AppEngBase implements AppEng {
         INSTANCE = this;
 
         AEConfig.register(container);
+        MachinesConfig.register(container);
 
         InitGridServices.init();
         if (ResourceType.SOUL.isModLoaded()) {
@@ -150,6 +152,9 @@ public abstract class AppEngBase implements AppEng {
         ExtraTiers.init();
         InfinityCells.init();
         SpawnerModule.init();
+        if (MachinesConfig.enabled()) {
+            MachinesModule.init();
+        }
         ExperienceFluids.register(modEventBus);
         AEBlocks.DR.register(modEventBus);
         AEItems.DR.register(modEventBus);

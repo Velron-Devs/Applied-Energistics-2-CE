@@ -13,6 +13,8 @@
     "industrialforegoingsouls.SoulSurgeBlockEntityMixin",
     "chunkloading.ChunkMapMixin",
     "spatial.MinecraftServerMixin",
+    "machines.CaptureDropsMixin",
+    "machines.ContainerProtectionMixin",
     "AnvilMenuMixin",
     "ArmorDyeRecipeMixin",
     "EnchantmentHelperMixin",

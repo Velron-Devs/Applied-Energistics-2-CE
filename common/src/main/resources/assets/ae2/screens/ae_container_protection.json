@@ -1,0 +1,45 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json"],
+  "background": {
+    "texture": "guis/machines/container_protection.png",
+    "srcRect": [0, 0, 176, 184]
+  },
+  "slots": {
+    "PLAYER_INVENTORY": {
+      "left": 8,
+      "bottom": 84,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "PLAYER_HOTBAR": {
+      "left": 8,
+      "bottom": 26,
+      "grid": "HORIZONTAL"
+    }
+  },
+  "widgets": {
+    "threshold": { "left": 53, "top": 41, "width": 70, "height": 16 },
+    "protect": { "left": 8, "top": 64, "width": 78, "height": 20 },
+    "collect": { "left": 90, "top": 64, "width": 78, "height": 20 }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2.ae_container_protection"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "status": {
+      "position": { "left": 8, "top": 18 }
+    },
+    "threshold_label": {
+      "text": {
+        "translate": "gui.ae2.machines.ProtectionThreshold"
+      },
+      "position": { "left": 8, "top": 30 }
+    }
+  }
+}

@@ -19,6 +19,7 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.BlockDefinition;
 import appeng.datagen.providers.tags.ConventionTags;
 import appeng.recipes.handlers.CrystalGrowthRecipe;
 import appeng.recipes.handlers.InscriberProcessType;
@@ -73,8 +74,9 @@ public class MegaRecipes extends AE2RecipeProvider {
                 .define('i', AEBlocks.INSCRIBER)
                 .unlockedBy("has_inscriber", has(AEBlocks.INSCRIBER))
                 .save(consumer, AppEng.makeId("network/blocks/advanced_inscriber"));
-        combine(consumer, "network/blocks/mega_advanced_inscriber", AEBlocks.MEGA_ADVANCED_INSCRIBER,
-                AEBlocks.ADVANCED_INSCRIBER, AEItems.MILLION_PROCESSOR);
+        parallelInscriber(consumer, AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16);
+        parallelInscriber(consumer, AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8,
+                AEBlocks.ADVANCED_INSCRIBER_X16);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.CRYSTAL_GROWTH_CHAMBER)
                 .pattern("aha")
@@ -181,6 +183,23 @@ public class MegaRecipes extends AE2RecipeProvider {
                 .requires(addition)
                 .unlockedBy("has_addition", has(addition))
                 .save(consumer, AppEng.makeId(id));
+    }
+
+    private static void parallelInscriber(RecipeOutput consumer, BlockDefinition<?> base, BlockDefinition<?> x8,
+            BlockDefinition<?> x16) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, x8)
+                .pattern("iii")
+                .pattern("ici")
+                .pattern("iii")
+                .define('i', base)
+                .define('c', AEItems.CERTUS_QUARTZ_CRYSTAL)
+                .unlockedBy("has_inscriber", has(base))
+                .save(consumer, AppEng.makeId("network/blocks/" + x8.id().getPath()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, x16)
+                .requires(x8, 2)
+                .requires(AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED)
+                .unlockedBy("has_inscriber", has(x8))
+                .save(consumer, AppEng.makeId("network/blocks/" + x16.id().getPath()));
     }
 
     /**

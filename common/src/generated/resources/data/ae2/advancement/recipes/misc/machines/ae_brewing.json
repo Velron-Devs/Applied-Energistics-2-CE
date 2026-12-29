@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:ae_brewing"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_assembler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:molecular_assembler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2:machines/ae_brewing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_assembler"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:machines/ae_brewing"
+    ]
+  }
+}
