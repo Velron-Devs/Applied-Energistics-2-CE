@@ -14,6 +14,7 @@
     "chunkloading.ChunkMapMixin",
     "spatial.MinecraftServerMixin",
     "AnvilMenuMixin",
+    "ArmorDyeRecipeMixin",
     "EnchantmentHelperMixin",
     "ItemEntityMixin",
     "ManaPoolBlockEntityMixin",

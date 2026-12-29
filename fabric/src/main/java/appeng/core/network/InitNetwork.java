@@ -42,6 +42,7 @@ import appeng.core.network.serverbound.MouseWheelPacket;
 import appeng.core.network.serverbound.PartLeftClickPacket;
 import appeng.core.network.serverbound.PickBlockFromNetworkPacket;
 import appeng.core.network.serverbound.QuickMovePatternPacket;
+import appeng.core.network.serverbound.RenameTerminalPacket;
 import appeng.core.network.serverbound.RequestClosestMeteoritePacket;
 import appeng.core.network.serverbound.SelectKeyTypePacket;
 import appeng.core.network.serverbound.SwapSlotsPacket;
@@ -102,6 +103,7 @@ public class InitNetwork {
         serverbound(registrar, SwapSlotsPacket.TYPE, SwapSlotsPacket.STREAM_CODEC);
         serverbound(registrar, SwitchGuisPacket.TYPE, SwitchGuisPacket.STREAM_CODEC);
         serverbound(registrar, UpdateHoldingCtrlPacket.TYPE, UpdateHoldingCtrlPacket.STREAM_CODEC);
+        serverbound(registrar, RenameTerminalPacket.TYPE, RenameTerminalPacket.STREAM_CODEC);
         serverbound(registrar, WirelessTerminalActionPacket.TYPE, WirelessTerminalActionPacket.STREAM_CODEC);
 
         // Bidirectional

@@ -977,6 +977,11 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.Linked", "Conectado");
         add("gui.ae2.Unlinked", "Desconectado");
         add("gui.ae2.WirelessRange", "Alcance: %s m");
+        add("gui.ae2.WirelessTerminalName", "Nome");
+        add("gui.ae2.WirelessTerminalRename", "Renomear");
+        add("gui.ae2.WirelessTerminalRainbow", "Arco-íris");
+        add("gui.ae2.WirelessTerminalRainbowHint",
+                "Funciona quando o terminal já foi tingido com os 16 corantes, e enquanto tiver cor");
         add("gui.tooltips.ae2.LinkWirelessTerminal", "Vincule Terminais Sem Fio aqui");
         add("gui.tooltips.ae2.PlaceWirelessBooster", "Aumentar o alcance com Amplificadores Sem Fio");
         add("gui.ae2.InvalidSingularity", "Singularidade inválida");

@@ -3,6 +3,8 @@
  */
 package appeng.wireless;
 
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -31,8 +33,8 @@ public final class WirelessActions {
             return;
         }
 
-        if (player.containerMenu instanceof AEBaseMenu menu
-                && menu.getTarget() instanceof WirelessTerminalMenuHost<?> host && host.isValid()) {
+        var host = getOpenTerminal(player);
+        if (host != null) {
             var stack = host.getItemStack();
             var locator = host.getLocator();
             switch (packet.action()) {
@@ -47,11 +49,21 @@ public final class WirelessActions {
                 case OPEN_IMPORT_CARD -> openCard(player, host, TransferCards.Kind.IMPORT);
                 case OPEN_EXPORT_CARD -> openCard(player, host, TransferCards.Kind.EXPORT);
                 case OPEN_TRASH -> MenuOpener.open(WirelessTrashMenu.TYPE, player, locator);
+                case SET_RAINBOW -> TerminalColor.setRainbow(stack, packet.value() != 0);
             }
         } else if (packet.action() == WirelessTerminalActionPacket.Action.SWITCH_TERMINAL
                 && player.containerMenu == player.inventoryMenu) {
             cycleHeldTerminal(player, packet.value() != 0);
         }
+    }
+
+    /**
+     * @return The host of the wireless terminal whose menu the player has open.
+     */
+    @Nullable
+    public static WirelessTerminalMenuHost<?> getOpenTerminal(ServerPlayer player) {
+        return !player.isSpectator() && player.containerMenu instanceof AEBaseMenu menu
+                && menu.getTarget() instanceof WirelessTerminalMenuHost<?> host && host.isValid() ? host : null;
     }
 
     private static void openCard(ServerPlayer player, WirelessTerminalMenuHost<?> host, TransferCards.Kind kind) {

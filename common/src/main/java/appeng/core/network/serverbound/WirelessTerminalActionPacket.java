@@ -20,7 +20,9 @@ public record WirelessTerminalActionPacket(Action action, int arg, int value) im
         OPEN_MAGNET_FILTER,
         OPEN_IMPORT_CARD,
         OPEN_EXPORT_CARD,
-        OPEN_TRASH
+        OPEN_TRASH,
+        /** value is 0 or 1 */
+        SET_RAINBOW
     }
 
     public static final StreamCodec<RegistryFriendlyByteBuf, WirelessTerminalActionPacket> STREAM_CODEC = StreamCodec

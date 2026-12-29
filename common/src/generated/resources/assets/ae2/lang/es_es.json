@@ -1813,6 +1813,10 @@
   "gui.ae2.WirelessImportEnabled": "Tarjeta de importación",
   "gui.ae2.WirelessExportEnabled": "Tarjeta de exportación",
   "gui.ae2.WirelessFeedingEnabled": "Tarjeta de alimentación",
+  "gui.ae2.WirelessTerminalName": "Nombre",
+  "gui.ae2.WirelessTerminalRename": "Renombrar",
+  "gui.ae2.WirelessTerminalRainbow": "Arcoíris",
+  "gui.ae2.WirelessTerminalRainbowHint": "Funciona cuando la terminal ya se ha teñido con los 16 tintes, y mientras tenga color",
   "gui.ae2.TransferCardImportHint": "Haz clic en las ranuras de las que importar",
   "gui.ae2.TransferCardExportHint": "Haz clic en una ranura para elegir su número de filtro",
 

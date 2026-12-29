@@ -156,6 +156,17 @@ Empty bowls go back to the network. The wireless settings can turn it off.
 
 <RecipeFor id="feeding_card" />
 
+# Color and Name
+
+Craft a wireless terminal together with dyes to color its screen and the tip of its antenna. Colors mix like on leather armor, and
+a cauldron with water washes them off. Its screens get a lighter shade of the same color.
+
+At the bottom of the wireless settings you can rename the terminal, without an anvil. Leave the name empty to get the original one
+back.
+
+Once a terminal has been dyed with all 16 dyes, not necessarily at the same time, the Rainbow option of the wireless settings makes
+it go through all colors. So does naming it jeb_.
+
 # Hotkeys
 
 These are in the game's controls, under Applied Energistics 2. They have no key until you choose one:

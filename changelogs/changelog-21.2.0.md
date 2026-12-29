@@ -25,12 +25,14 @@
 - Pattern encoding terminals refill blank patterns by the stack, and have a button to turn a pattern back into a blank one. All of
   this can be turned off in the new Pattern Settings tab of the terminal settings.
 - Feeding Card for wireless terminals: when you are hungry, you eat from the network. It never uses food with effects.
+- Wireless terminals can be dyed like leather armor, which also colors their screens, and renamed from the wireless settings.
 - Press F over an item of JEI, REI or EMI to search for it in the open terminal.
 - The memory card copies the patterns and settings of pattern providers and interfaces on cables, also between a block and a cable.
 - The guide is complete in Japanese and Brazilian Portuguese. Part of it was machine translated and then reviewed.
 - The settings screen of terminals is wider, so that longer texts fit.
 - Updated the translations with those of Applied Energistics 2, mostly Hungarian, Traditional Chinese and Korean, and fixed texts that
   did not show their numbers.
+- Fixed portable cells and the memory card not being dyeable: only their color could be washed off.
 
 ### NeoForge
 

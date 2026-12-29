@@ -29,6 +29,7 @@ import java.util.concurrent.TimeUnit;
 
 import com.google.common.base.Stopwatch;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.systems.RenderSystem;
 
 import org.jetbrains.annotations.MustBeInvokedByOverriders;
 import org.jetbrains.annotations.Nullable;
@@ -107,6 +108,7 @@ import appeng.menu.slot.IOptionalSlot;
 import appeng.menu.slot.ResizableSlot;
 import appeng.platform.network.PacketDistributor;
 import appeng.util.ConfigMenuInventory;
+import appeng.wireless.TerminalColor;
 
 public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContainerScreen<T> {
     private static final Logger LOG = LoggerFactory.getLogger(AEBaseScreen.class);
@@ -581,6 +583,13 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     protected final void renderBg(GuiGraphics guiGraphics, float f, int x,
             int y) {
 
+        // The screens of a dyed wireless terminal have its color
+        var tint = TerminalColor.getScreenTint(menu);
+        if (tint != null) {
+            guiGraphics.flush();
+            RenderSystem.setShaderColor(tint[0], tint[1], tint[2], 1);
+        }
+
         this.drawBG(guiGraphics, leftPos, topPos, x, y, f);
 
         widgets.drawBackgroundLayer(guiGraphics, getBounds(true), new Point(x - leftPos, y - topPos));
@@ -589,6 +598,11 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             if (slot instanceof IOptionalSlot) {
                 drawOptionalSlotBackground(guiGraphics, (IOptionalSlot) slot, false);
             }
+        }
+
+        if (tint != null) {
+            guiGraphics.flush();
+            RenderSystem.setShaderColor(1, 1, 1, 1);
         }
     }
 

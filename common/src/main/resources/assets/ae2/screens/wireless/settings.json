@@ -3,7 +3,7 @@
   "includes": ["../common/common.json"],
   "generatedBackground": {
     "width": 200,
-    "height": 224
+    "height": 236
   },
   "text": {
     "dialog_title": {
@@ -28,6 +28,9 @@
     "IMPORT": { "left": 10, "top": 112, "width": 180 },
     "EXPORT": { "left": 10, "top": 128, "width": 180 },
     "FEEDING": { "left": 10, "top": 144, "width": 180 },
-    "magnet_filter": { "left": 10, "top": 166, "width": 180, "height": 20 }
+    "magnet_filter": { "left": 10, "top": 166, "width": 180, "height": 20 },
+    "name": { "left": 12, "top": 196, "width": 106, "height": 12 },
+    "rename": { "left": 124, "top": 192, "width": 66, "height": 20 },
+    "rainbow": { "left": 10, "top": 216, "width": 180 }
   }
 }

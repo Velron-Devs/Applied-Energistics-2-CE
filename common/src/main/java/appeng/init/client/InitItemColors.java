@@ -40,7 +40,9 @@ import appeng.items.storage.StorageTier;
 import appeng.items.tools.MemoryCardItem;
 import appeng.items.tools.powered.ColorApplicatorItem;
 import appeng.items.tools.powered.PortableCellItem;
+import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.resourcecells.ResourceType;
+import appeng.wireless.TerminalColor;
 
 public final class InitItemColors {
     private InitItemColors() {
@@ -54,6 +56,12 @@ public final class InitItemColors {
     public static void register(ItemColorRegistrar registrar) {
         // Automatically make all registered itemcolors create opaque colors
         init((itemColor, items) -> registrar.register(makeOpaque(itemColor), items));
+        // These are transparent without a color
+        for (var definition : AEItems.getItems()) {
+            if (definition.asItem() instanceof WirelessTerminalItem) {
+                registrar.register(TerminalColor::getItemColor, definition);
+            }
+        }
     }
 
     private static void init(ItemColorRegistrar registrar) {

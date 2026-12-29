@@ -1524,6 +1524,11 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.WirelessImportEnabled", "Tarjeta de importación");
         add("gui.ae2.WirelessExportEnabled", "Tarjeta de exportación");
         add("gui.ae2.WirelessFeedingEnabled", "Tarjeta de alimentación");
+        add("gui.ae2.WirelessTerminalName", "Nombre");
+        add("gui.ae2.WirelessTerminalRename", "Renombrar");
+        add("gui.ae2.WirelessTerminalRainbow", "Arcoíris");
+        add("gui.ae2.WirelessTerminalRainbowHint",
+                "Funciona cuando la terminal ya se ha teñido con los 16 tintes, y mientras tenga color");
         add("gui.ae2.TransferCardImportHint", "Haz clic en las ranuras de las que importar");
         add("gui.ae2.TransferCardExportHint", "Haz clic en una ranura para elegir su número de filtro");
 

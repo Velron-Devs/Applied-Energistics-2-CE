@@ -1853,6 +1853,10 @@
   "gui.ae2.WirelessImportEnabled": "Import card",
   "gui.ae2.WirelessExportEnabled": "Export card",
   "gui.ae2.WirelessFeedingEnabled": "Feeding card",
+  "gui.ae2.WirelessTerminalName": "Name",
+  "gui.ae2.WirelessTerminalRename": "Rename",
+  "gui.ae2.WirelessTerminalRainbow": "Rainbow",
+  "gui.ae2.WirelessTerminalRainbowHint": "Works once the terminal has been dyed with all 16 dyes, and while it has a color",
   "gui.ae2.TransferCardImportHint": "Click slots to import from them",
   "gui.ae2.TransferCardExportHint": "Click a slot to pick its filter number",
 

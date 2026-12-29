@@ -963,6 +963,11 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.Linked", "リンク済み");
         add("gui.ae2.Unlinked", "リンクされてない");
         add("gui.ae2.WirelessRange", "範囲: %sm");
+        add("gui.ae2.WirelessTerminalName", "名前");
+        add("gui.ae2.WirelessTerminalRename", "名前を変更");
+        add("gui.ae2.WirelessTerminalRainbow", "虹色");
+        add("gui.ae2.WirelessTerminalRainbowHint",
+                "16色すべての染料で染めたことがあり、色が付いているターミナルで使えます");
         add("gui.tooltips.ae2.LinkWirelessTerminal", "無線ターミナルをここにリンク");
         add("gui.tooltips.ae2.PlaceWirelessBooster", "無線ブースターで範囲を拡大");
         add("gui.ae2.InvalidSingularity", "無効なシンギュラリティ");

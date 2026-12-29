@@ -44,6 +44,7 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -59,8 +60,10 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
@@ -456,6 +459,18 @@ public class Ae2Playtest implements ClientModInitializer {
                     stack.set(AEComponents.WIRELESS_UNIVERSAL_TERMINALS, 0b11);
                 }
                 stack.set(AEComponents.WIRELESS_LINK_TARGET, accessPoint);
+                // The filter terminal stays without a color
+                var color = terminal == AEItems.WIRELESS_CRAFTING_TERMINAL ? DyeColor.RED
+                        : terminal == AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL ? DyeColor.BLACK
+                                : terminal == AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL ? DyeColor.YELLOW
+                                        : terminal == AEItems.WIRELESS_DRIVE_TERMINAL ? DyeColor.LIME
+                                                : terminal == AEItems.WIRELESS_UNIVERSAL_TERMINAL ? DyeColor.BLUE
+                                                        : null;
+                if (color != null) {
+                    stack.set(DataComponents.DYED_COLOR,
+                            new DyedItemColor(color.getTextureDiffuseColor() & 0xFFFFFF, true));
+                }
+                player(srv).getInventory().add(stack.copy());
                 terminal.asItem().injectAEPower(stack, Double.MAX_VALUE, Actionable.MODULATE);
                 player(srv).setItemInHand(InteractionHand.MAIN_HAND, stack);
                 return null;

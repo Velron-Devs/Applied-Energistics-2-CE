@@ -114,6 +114,15 @@ NeoForge branch of this project.
 
 LGPL-3.0-or-later: [AE2AutoPatternUpload.txt](common/src/main/resources/META-INF/licenses/AE2AutoPatternUpload.txt)
 
+## Wireless Terminal Color!
+
+Dyeing and renaming wireless terminals (`TerminalColor`, `ArmorDyeRecipeMixin`) and the textures of the dyed parts
+(`textures/item/terminal_dye`) come from
+[Wireless Terminal Color!](https://www.curseforge.com/minecraft/mc-mods/wireless-terminal-color) by Fooba, by way of the NeoForge
+branch of this project. Those of the filter terminal and the drive terminal were made here in the same way.
+
+LGPL-3.0-only: [WirelessTerminalColor.txt](common/src/main/resources/META-INF/licenses/WirelessTerminalColor.txt)
+
 ## GuideME Community Edition
 
 Both jars contain [GuideME Community Edition](https://github.com/Velron-Devs/GuideME-Community-Edition), a fork of

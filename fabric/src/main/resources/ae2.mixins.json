@@ -10,6 +10,7 @@
     "chunkloading.ServerLevelMixin",
     "spatial.MinecraftServerMixin",
     "AnvilMenuMixin",
+    "ArmorDyeRecipeMixin",
     "EnchantmentHelperMixin",
     "ItemEntityMixin",
     "tests.StructureUtilsMixin",

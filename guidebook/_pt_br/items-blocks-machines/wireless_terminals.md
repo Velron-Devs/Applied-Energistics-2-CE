@@ -160,6 +160,17 @@ coro. As tigelas vazias voltam para a rede. As configurações sem fio podem des
 
 <RecipeFor id="feeding_card" />
 
+# Cor e Nome
+
+Fabrique um terminal sem fio junto com corantes para colorir a tela e a ponta da antena. As cores se misturam como na armadura de
+couro, e um caldeirão com água as remove. As janelas do terminal ficam com um tom mais claro da mesma cor.
+
+No fim das configurações sem fio, você pode renomear o terminal sem usar uma bigorna. Deixe o nome vazio para recuperar o
+original.
+
+Quando um terminal já foi tingido com os 16 corantes, mesmo que não ao mesmo tempo, a opção Arco-íris das configurações sem fio faz
+com que ele passe por todas as cores. Dar a ele o nome jeb_ faz o mesmo.
+
 # Teclas de Atalho
 
 Elas ficam nos controles do jogo, em Applied Energistics 2. Não têm tecla até você escolher uma:

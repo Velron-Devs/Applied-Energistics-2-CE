@@ -141,15 +141,15 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         flatSingleLayer(AEItemIds.GUIDE, "item/guide");
         flatSingleLayer(AEItems.VIEW_CELL, "item/view_cell");
         flatSingleLayer(AEItems.WIRELESS_BOOSTER, "item/wireless_booster");
-        flatSingleLayer(AEItems.WIRELESS_CRAFTING_TERMINAL, "item/wireless_crafting_terminal");
+        dyeableTerminal(AEItems.WIRELESS_CRAFTING_TERMINAL, "wireless_crafting_terminal");
         flatSingleLayer(AEItems.WIRELESS_RECEIVER, "item/wireless_receiver");
-        flatSingleLayer(AEItems.WIRELESS_TERMINAL, "item/wireless_terminal");
-        flatSingleLayer(AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, "item/wireless_pattern_encoding_terminal");
-        flatSingleLayer(AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL, "item/wireless_pattern_access_terminal");
+        dyeableTerminal(AEItems.WIRELESS_TERMINAL, "wireless_terminal");
+        dyeableTerminal(AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, "wireless_pattern_encoding_terminal");
+        dyeableTerminal(AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL, "wireless_pattern_access_terminal");
         // Placeholders until these terminals get their own textures
-        flatSingleLayer(AEItems.WIRELESS_FILTER_TERMINAL, "item/wireless_filter_terminal");
-        flatSingleLayer(AEItems.WIRELESS_DRIVE_TERMINAL, "item/wireless_drive_terminal");
-        flatSingleLayer(AEItems.WIRELESS_UNIVERSAL_TERMINAL, "item/wireless_universal_terminal");
+        dyeableTerminal(AEItems.WIRELESS_FILTER_TERMINAL, "wireless_filter_terminal");
+        dyeableTerminal(AEItems.WIRELESS_DRIVE_TERMINAL, "wireless_drive_terminal");
+        dyeableTerminal(AEItems.WIRELESS_UNIVERSAL_TERMINAL, "wireless_universal_terminal");
         flatSingleLayer(AEItems.QUANTUM_BRIDGE_CARD, "item/quantum_bridge_card");
         flatSingleLayer(AEItems.MAGNET_CARD, "item/magnet_card");
         // Placeholders until the range cards get their own textures
@@ -309,6 +309,13 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
                 flatSingleLayer(id, "item/paint_ball_shimmer");
             }
         }
+    }
+
+    /**
+     * The second layer is only visible when the terminal is dyed, see {@link appeng.wireless.TerminalColor}.
+     */
+    private void dyeableTerminal(ItemDefinition<?> item, String texture) {
+        flatSingleLayer(item, "item/" + texture).texture("layer1", makeId("item/terminal_dye/" + texture));
     }
 
     private ItemModelBuilder flatSingleLayer(ItemDefinition<?> item, String texture) {

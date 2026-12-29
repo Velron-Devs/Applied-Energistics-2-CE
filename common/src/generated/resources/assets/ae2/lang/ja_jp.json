@@ -965,6 +965,11 @@
   "gui.ae2.SpatialAnchorAll": "スパニング中: %2$dつのワールドに%1$dつのチャンク",
   "gui.ae2.SpatialAnchorAllLoaded": "読み込み中: %2$dつのワールドに%1$dつのチャンク",
 
+  "gui.ae2.WirelessTerminalName": "名前",
+  "gui.ae2.WirelessTerminalRename": "名前を変更",
+  "gui.ae2.WirelessTerminalRainbow": "虹色",
+  "gui.ae2.WirelessTerminalRainbowHint": "16色すべての染料で染めたことがあり、色が付いているターミナルで使えます",
+
   "_comment.tooltips": "Item tooltips and recipe hints",
   "gui.ae2.MysteriousQuote": "「他者を通して自分自身になる。」",
   "gui.ae2.NotSoMysteriousQuote": "「ここまで、どんなに近くても。」",

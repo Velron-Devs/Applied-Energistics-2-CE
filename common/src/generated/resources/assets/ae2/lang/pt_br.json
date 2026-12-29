@@ -967,6 +967,11 @@
   "gui.ae2.SpatialAnchorAll": "Abrangendo: %d chunks em %d mundos",
   "gui.ae2.SpatialAnchorAllLoaded": "Carregando: %d chunks em %d mundos",
 
+  "gui.ae2.WirelessTerminalName": "Nome",
+  "gui.ae2.WirelessTerminalRename": "Renomear",
+  "gui.ae2.WirelessTerminalRainbow": "Arco-íris",
+  "gui.ae2.WirelessTerminalRainbowHint": "Funciona quando o terminal já foi tingido com os 16 corantes, e enquanto tiver cor",
+
   "_comment.tooltips": "Item tooltips and recipe hints",
   "gui.ae2.MysteriousQuote": "\"Através dos outros, nos tornamos a nós mesmos.\"",
   "gui.ae2.NotSoMysteriousQuote": "\"Até agora, não importa o quão próximo.\"",

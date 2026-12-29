@@ -41,6 +41,9 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.datagen.providers.IAE2DataProvider;
+import appeng.items.tools.MemoryCardItem;
+import appeng.items.tools.powered.AbstractPortableCell;
+import appeng.items.tools.powered.WirelessTerminalItem;
 
 public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider implements IAE2DataProvider {
 
@@ -158,6 +161,14 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         tag(ConventionTags.QUARTZ_KNIFE)
                 .add(AEItems.CERTUS_QUARTZ_KNIFE.asItem())
                 .add(AEItems.NETHER_QUARTZ_KNIFE.asItem());
+
+        for (var item : AEItems.getItems()) {
+            if (item.asItem() instanceof WirelessTerminalItem || item.asItem() instanceof AbstractPortableCell
+                    || item.asItem() instanceof MemoryCardItem) {
+                // Some portable cells only exist with another mod, and a missing item would empty the whole tag
+                tag(ItemTags.DYEABLE).addOptional(item.id());
+            }
+        }
 
         tag(ItemTags.AXES)
                 .add(AEItems.CERTUS_QUARTZ_AXE.asItem())

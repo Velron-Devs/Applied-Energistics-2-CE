@@ -1389,6 +1389,10 @@ public final class AE2LanguageOrder {
                 "gui.ae2.WirelessImportEnabled",
                 "gui.ae2.WirelessExportEnabled",
                 "gui.ae2.WirelessFeedingEnabled",
+                "gui.ae2.WirelessTerminalName",
+                "gui.ae2.WirelessTerminalRename",
+                "gui.ae2.WirelessTerminalRainbow",
+                "gui.ae2.WirelessTerminalRainbowHint",
                 "gui.ae2.TransferCardImportHint",
                 "gui.ae2.TransferCardExportHint");
 

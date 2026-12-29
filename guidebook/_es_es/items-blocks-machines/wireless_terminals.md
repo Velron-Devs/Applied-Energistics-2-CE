@@ -150,6 +150,17 @@ frutas chorus. Los cuencos vacíos vuelven a la red. Se puede desactivar en los 
 
 <RecipeFor id="feeding_card" />
 
+# Color y nombre
+
+Fabrica una terminal inalámbrica junto con tintes para colorear su pantalla y la punta de su antena. Los colores se mezclan como en
+la armadura de cuero, y un caldero con agua los quita. Sus ventanas toman un tono más claro del mismo color.
+
+Abajo del todo, en los ajustes inalámbricos, puedes renombrar la terminal sin usar un yunque. Deja el nombre vacío para
+recuperar el original.
+
+Cuando una terminal ya se ha teñido con los 16 tintes, aunque no sea a la vez, la opción Arcoíris de los ajustes inalámbricos hace
+que pase por todos los colores. También lo consigues si la llamas jeb_.
+
 # Teclas
 
 Están en los controles del juego, en Applied Energistics 2. No tienen tecla hasta que elijas una:
