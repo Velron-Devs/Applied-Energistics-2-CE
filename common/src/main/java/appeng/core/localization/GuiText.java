@@ -361,6 +361,7 @@ public enum GuiText implements LocalizationEnum {
     WirelessCraftIfMissing("Craft if missing"),
     WirelessCurrentTerminal("Current terminal: %s"),
     WirelessExportEnabled("Export card"),
+    WirelessFeedingEnabled("Feeding card"),
     WirelessFilterAllow("Mode: allow"),
     WirelessFilterDeny("Mode: deny"),
     TransferCardImportHint("Click slots to import from them"),

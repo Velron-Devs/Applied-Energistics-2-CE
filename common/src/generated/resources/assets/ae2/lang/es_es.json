@@ -887,6 +887,7 @@
   "item.ae2.magnet_card": "Tarjeta magnética",
   "item.ae2.import_card": "Tarjeta de importación",
   "item.ae2.export_card": "Tarjeta de exportación",
+  "item.ae2.feeding_card": "Tarjeta de alimentación",
 
   "_comment.patterns": "Patterns",
   "item.ae2.blank_pattern": "Patrón en blanco",
@@ -1811,6 +1812,7 @@
 
   "gui.ae2.WirelessImportEnabled": "Tarjeta de importación",
   "gui.ae2.WirelessExportEnabled": "Tarjeta de exportación",
+  "gui.ae2.WirelessFeedingEnabled": "Tarjeta de alimentación",
   "gui.ae2.TransferCardImportHint": "Haz clic en las ranuras de las que importar",
   "gui.ae2.TransferCardExportHint": "Haz clic en una ranura para elegir su número de filtro",
 

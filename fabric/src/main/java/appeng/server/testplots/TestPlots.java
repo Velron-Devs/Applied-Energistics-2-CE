@@ -181,6 +181,7 @@ public final class TestPlots {
                 CraftingTerminalTestPlots.class,
                 CrystalResonanceGeneratorTestPlots.class,
                 ExternalEnergyTestPlots.class,
+                FeedingCardTestPlots.class,
                 GuidebookPlot.class,
                 ImportBusTestPlots.class,
                 InscriberTestPlots.class,

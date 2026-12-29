@@ -92,7 +92,8 @@ The tiers of molecular assemblers, pattern providers and matter condensers come 
 
 The infinity cells (code in the `infinity` packages) come from it too. Their textures (`textures/item/infinity_*_cell.png` and
 `textures/block/drive/infinity`) use the casing of the 256k DISK drive of [AE2 Things](https://github.com/ProjectET/AE2Things) by
-ProjectET (MIT, see above), recolored for each material.
+ProjectET (MIT, see above), recolored for each material. The colors, the stars
+and the halo behind them in screens follow the look of Avaritia, without any of its files.
 
 MIT License: [AE2AdditionalSolutions.txt](common/src/main/resources/META-INF/licenses/AE2AdditionalSolutions.txt)
 

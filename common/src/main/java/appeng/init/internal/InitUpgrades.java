@@ -154,7 +154,7 @@ public final class InitUpgrades {
         Upgrades.add(AEItems.ENERGY_CARD, AEItems.WIRELESS_UNIVERSAL_TERMINAL, 4, wirelessTerminalGroup);
         Upgrades.add(AEItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_UNIVERSAL_TERMINAL, 4, wirelessTerminalGroup);
         for (var card : List.of(AEItems.QUANTUM_BRIDGE_CARD, AEItems.MAGNET_CARD, AEItems.IMPORT_CARD,
-                AEItems.EXPORT_CARD)) {
+                AEItems.EXPORT_CARD, AEItems.FEEDING_CARD)) {
             for (var terminal : List.of(AEItems.WIRELESS_TERMINAL, AEItems.WIRELESS_CRAFTING_TERMINAL,
                     AEItems.WIRELESS_PATTERN_ENCODING_TERMINAL, AEItems.WIRELESS_PATTERN_ACCESS_TERMINAL,
                     AEItems.WIRELESS_FILTER_TERMINAL, AEItems.WIRELESS_DRIVE_TERMINAL,

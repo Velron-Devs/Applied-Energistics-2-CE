@@ -16,6 +16,7 @@ item_ids:
 - ae2:wireless_universal_terminal
 - ae2:quantum_bridge_card
 - ae2:magnet_card
+- ae2:feeding_card
 ---
 
 # Terminais Sem Fio
@@ -119,6 +120,7 @@ Todos os terminais sem fio aceitam estes cartões:
     melhoria
 *   <ItemLink id="magnet_card" /> puxa itens próximos para o seu inventário ou para a rede
 *   [Cartões de importação e exportação](transfer_cards.md) movem coisas entre o seu inventário e a rede
+*   <ItemLink id="feeding_card" /> alimenta você com a comida da rede
 
 # Reabastecimento
 
@@ -145,6 +147,18 @@ Com um <ItemLink id="magnet_card" /> instalado, a tecla de atalho dele passa por
 | Ímã desligado, coleta para a rede | Ficam onde estão | Vão para a rede |
 
 O filtro do ímã, nas configurações sem fio, escolhe quais itens são puxados e quais vão para a rede.
+
+# Cartão de Alimentação
+
+<ItemImage id="feeding_card" scale="4" />
+
+Com um <ItemLink id="feeding_card" /> instalado, você come da rede quando está com fome, sem tocar no terminal. Ele escolhe
+a comida que mais sacia sem desperdício. Quando faltam 3 coxinhas, também usa comida que é desperdiçada em parte.
+
+Ele nunca usa comida com efeitos, bons ou ruins, como maçãs douradas ou carne podre, nem ensopados suspeitos e frutas do
+coro. As tigelas vazias voltam para a rede. As configurações sem fio podem desativá-lo.
+
+<RecipeFor id="feeding_card" />
 
 # Teclas de Atalho
 

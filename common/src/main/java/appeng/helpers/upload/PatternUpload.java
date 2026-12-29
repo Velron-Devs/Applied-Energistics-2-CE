@@ -47,7 +47,8 @@ public final class PatternUpload {
                 if (!PatternContainer.class.isAssignableFrom(machineClass)) {
                     continue;
                 }
-                for (var provider : grid.getActiveMachines(machineClass.asSubclass(PatternContainer.class))) {
+                Class<? extends PatternContainer> containerClass = machineClass.asSubclass(PatternContainer.class);
+                for (PatternContainer provider : grid.getActiveMachines(containerClass)) {
                     if (!provider.isVisibleInTerminal()) {
                         continue;
                     }

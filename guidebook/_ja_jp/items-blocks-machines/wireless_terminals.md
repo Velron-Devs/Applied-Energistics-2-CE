@@ -16,6 +16,7 @@ item_ids:
 - ae2:wireless_universal_terminal
 - ae2:quantum_bridge_card
 - ae2:magnet_card
+- ae2:feeding_card
 ---
 
 # 無線ターミナル
@@ -106,6 +107,7 @@ item_ids:
 *   <ItemLink id="quantum_bridge_card" />は、アップグレードスロットの隣に入れた量子もつれシンギュラリティを使い、[量子ブリッジ](../ae2-mechanics/quantum-bridge.md)を通じてどこでもターミナルの接続を保ちます
 *   <ItemLink id="magnet_card" />は、近くのアイテムをインベントリまたはネットワークに引き寄せます
 *   [Import CardとExport Card](transfer_cards.md)は、インベントリとネットワークの間でアイテムを移動します
+*   <ItemLink id="feeding_card" />は、ネットワークの食料を食べさせてくれます
 
 # 補充
 
@@ -129,6 +131,16 @@ item_ids:
 | マグネットオフ、ネットワークに回収 | その場に残る | ネットワークに入る |
 
 無線設定にあるマグネットのフィルターで、どのアイテムを引き寄せ、どのアイテムをネットワークに送るかを選びます。
+
+# Feeding Card
+
+<ItemImage id="feeding_card" scale="4" />
+
+<ItemLink id="feeding_card" />を入れると、空腹のときにターミナルに触れなくてもネットワークの食料を食べます。無駄にならない範囲で最も満腹度が回復する食料を選びます。満腹度が3目盛り分減ると、一部が無駄になる食料も使います。
+
+金のリンゴや腐った肉のように、良し悪しにかかわらず効果のある食料は使いません。怪しげなシチューとコーラスフルーツも使いません。空のボウルはネットワークに戻ります。無線設定で無効にできます。
+
+<RecipeFor id="feeding_card" />
 
 # ホットキー
 

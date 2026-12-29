@@ -158,6 +158,7 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         // Placeholders until the import and export cards get their own textures
         flatSingleLayer(AEItems.IMPORT_CARD, "item/import_card");
         flatSingleLayer(AEItems.EXPORT_CARD, "item/export_card");
+        flatSingleLayer(AEItems.FEEDING_CARD, "item/feeding_card");
         registerHighTiers();
         registerResourceCells();
         registerEmptyModel(AEItems.WRAPPED_GENERIC_STACK);

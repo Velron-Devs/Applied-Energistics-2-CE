@@ -576,6 +576,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.magnet_card", "Tarjeta magnética");
         add("item.ae2.import_card", "Tarjeta de importación");
         add("item.ae2.export_card", "Tarjeta de exportación");
+        add("item.ae2.feeding_card", "Tarjeta de alimentación");
 
         // Patterns
         add("item.ae2.blank_pattern", "Patrón en blanco");
@@ -1522,6 +1523,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 
         add("gui.ae2.WirelessImportEnabled", "Tarjeta de importación");
         add("gui.ae2.WirelessExportEnabled", "Tarjeta de exportación");
+        add("gui.ae2.WirelessFeedingEnabled", "Tarjeta de alimentación");
         add("gui.ae2.TransferCardImportHint", "Haz clic en las ranuras de las que importar");
         add("gui.ae2.TransferCardExportHint", "Haz clic en una ranura para elegir su número de filtro");
 

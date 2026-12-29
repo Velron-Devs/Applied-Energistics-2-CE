@@ -17,7 +17,8 @@ public enum WirelessFlag {
     MAGNET_PICKUP_ALLOW(false),
     MAGNET_INSERT_ALLOW(false),
     IMPORT(true),
-    EXPORT(true);
+    EXPORT(true),
+    FEEDING(true);
 
     private final boolean defaultValue;
 

@@ -1151,6 +1151,11 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .define('e', AEItems.ENGINEERING_PROCESSOR)
                 .unlockedBy("has_advanced_card", has(AEItems.ADVANCED_CARD))
                 .save(consumer, AppEng.makeId("materials/export_card"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.FEEDING_CARD)
+                .requires(AEItems.ADVANCED_CARD)
+                .requires(Items.GOLDEN_CARROT)
+                .unlockedBy("has_advanced_card", has(AEItems.ADVANCED_CARD))
+                .save(consumer, AppEng.makeId("materials/feeding_card"));
     }
 
     private void addSpatialCells(RecipeOutput consumer) {

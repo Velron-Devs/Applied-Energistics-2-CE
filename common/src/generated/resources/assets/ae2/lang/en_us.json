@@ -927,6 +927,7 @@
   "item.ae2.magnet_card": "Magnet Card",
   "item.ae2.import_card": "Import Card",
   "item.ae2.export_card": "Export Card",
+  "item.ae2.feeding_card": "Feeding Card",
 
   "_comment.patterns": "Patterns",
   "item.ae2.blank_pattern": "Blank Pattern",
@@ -1851,6 +1852,7 @@
 
   "gui.ae2.WirelessImportEnabled": "Import card",
   "gui.ae2.WirelessExportEnabled": "Export card",
+  "gui.ae2.WirelessFeedingEnabled": "Feeding card",
   "gui.ae2.TransferCardImportHint": "Click slots to import from them",
   "gui.ae2.TransferCardExportHint": "Click a slot to pick its filter number",
 

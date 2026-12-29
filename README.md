@@ -17,6 +17,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Filter terminal and drive terminal | No | Yes |
 | Range cards | Normal | Also infinite and dimensional |
 | Import and export cards | With an add-on | Included |
+| Eating from the network when hungry | No | Yes |
 | Favorites row in terminals | No | Yes |
 | Search history and autocomplete | No | Yes |
 | Tag selection when encoding patterns | Limited | In every recipe mode |

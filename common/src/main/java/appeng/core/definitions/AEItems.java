@@ -167,6 +167,7 @@ public final class AEItems {
     public static final ItemDefinition<Item> MAGNET_CARD = item("Magnet Card", AEItemIds.MAGNET_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<Item> IMPORT_CARD = item("Import Card", AEItemIds.IMPORT_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<Item> EXPORT_CARD = item("Export Card", AEItemIds.EXPORT_CARD, Upgrades::createUpgradeCardItem);
+    public static final ItemDefinition<Item> FEEDING_CARD = item("Feeding Card", AEItemIds.FEEDING_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<ChargedStaffItem> CHARGED_STAFF = item("Charged Staff", AEItemIds.CHARGED_STAFF, p -> new ChargedStaffItem(p.stacksTo(1)));
     public static final ItemDefinition<ColorApplicatorItem> COLOR_APPLICATOR = item("Color Applicator", AEItemIds.COLOR_APPLICATOR, p -> new ColorApplicatorItem(p.stacksTo(1)));
     public static final ItemDefinition<MatterCannonItem> MATTER_CANNON = item("Matter Cannon", AEItemIds.MATTER_CANNON, p -> new MatterCannonItem(p.stacksTo(1)));

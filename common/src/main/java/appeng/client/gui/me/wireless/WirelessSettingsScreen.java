@@ -32,6 +32,7 @@ public class WirelessSettingsScreen<C extends AEBaseMenu> extends AESubScreen<C,
         addFlag(checkboxes, WirelessFlag.PICKUP_TO_ME, GuiText.WirelessPickupToNetwork);
         addFlag(checkboxes, WirelessFlag.IMPORT, GuiText.WirelessImportEnabled);
         addFlag(checkboxes, WirelessFlag.EXPORT, GuiText.WirelessExportEnabled);
+        addFlag(checkboxes, WirelessFlag.FEEDING, GuiText.WirelessFeedingEnabled);
         var stack = host.getItemStack();
         checkboxes.forEach((flag, checkbox) -> checkbox.setSelected(flag.get(stack)));
 

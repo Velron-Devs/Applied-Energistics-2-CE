@@ -32,8 +32,8 @@ import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.me.helpers.PlayerSource;
 
 /**
- * The features of the wireless terminals that work while the terminal is closed: magnet, import and export cards,
- * restock and picking items up directly into the network.
+ * The features of the wireless terminals that work while the terminal is closed: magnet, import, export and feeding
+ * cards, restock and picking items up directly into the network.
  */
 public final class WirelessFeatures {
     private static final int MAGNET_INTERVAL = 5;
@@ -54,7 +54,8 @@ public final class WirelessFeatures {
         if (player.tickCount % RestockCounter.INTERVAL == 0) {
             RestockCounter.update(player);
         }
-        if (!magnet && !transfer) {
+        boolean feeding = FeedingCard.isDue(player);
+        if (!magnet && !transfer && !feeding) {
             return;
         }
 
@@ -70,6 +71,10 @@ public final class WirelessFeatures {
             if (host != null) {
                 pullItems(player, host.getItemStack());
             }
+        }
+
+        if (feeding) {
+            FeedingCard.feed(player, terminals, stack -> stack.getFoodProperties(player));
         }
 
         if (transfer) {

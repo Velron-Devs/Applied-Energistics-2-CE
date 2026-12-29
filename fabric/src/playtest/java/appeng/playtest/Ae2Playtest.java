@@ -96,6 +96,7 @@ import appeng.blockentity.tiers.TieredProviderBlockEntity;
 import appeng.client.config.ConfigScreen;
 import appeng.client.gui.me.common.MEStorageScreen;
 import appeng.client.gui.me.common.TerminalSettingsScreen;
+import appeng.client.gui.me.wireless.WirelessSettingsScreen;
 import appeng.client.gui.upload.RecipeSearchKey;
 import appeng.client.render.overlay.IOverlayDataSource;
 import appeng.client.render.overlay.OverlayManager;
@@ -110,6 +111,7 @@ import appeng.core.localization.GuiText;
 import appeng.core.localization.UploadText;
 import appeng.crafting.CraftingEvent;
 import appeng.entity.TinyTNTPrimedEntity;
+import appeng.helpers.WirelessTerminalMenuHost;
 import appeng.hotkeys.HotkeyActions;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.integration.modules.accessories.WornItems;
@@ -462,6 +464,16 @@ public class Ae2Playtest implements ClientModInitializer {
             onClient(mc -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
             waitTicks(40);
             screenshot("gui_" + terminal.id().getPath());
+            if (terminal == AEItems.WIRELESS_CRAFTING_TERMINAL) {
+                onClient(mc -> {
+                    var screen = (MEStorageScreen<?>) mc.screen;
+                    screen.switchToScreen(new WirelessSettingsScreen<>(screen,
+                            (WirelessTerminalMenuHost<?>) screen.getMenu().getHost()));
+                    return null;
+                });
+                waitTicks(10);
+                screenshot("gui_wireless_settings");
+            }
             closeScreen();
         }
     }

@@ -15,7 +15,7 @@
   They can be searched, and are an interface at the same time. When broken, many patterns come out in packages.
 - Matter Condensers from Mk1 to Mk8, where each item counts as 2 up to 256.
 - Infinity cells for 39 materials, such as water, lava, cobblestone, sand and dyes: they supply it without limit, and destroy what is
-  put in of it. Their power use is `infinityCellPowerDrain` in the config.
+  put in of it. Their power use is `infinityCellPowerDrain` in the config. They look like a night sky with a dark halo.
 - Terminals warn when they are opened and at most 10% of the storage of the network is free. Each player
   chooses which resources to be warned about, or none. The percentage is `storageWarningThreshold` in the config.
 - ME Wireless Transceiver: joins parts of a network without cables, also between dimensions. One sender and any number of receivers
@@ -24,6 +24,7 @@
   list is already searched for its category, and with a single match the pattern is uploaded without asking.
 - Pattern encoding terminals refill blank patterns by the stack, and have a button to turn a pattern back into a blank one. All of
   this can be turned off in the new Pattern Settings tab of the terminal settings.
+- Feeding Card for wireless terminals: when you are hungry, you eat from the network. It never uses food with effects.
 - Press F over an item of JEI, REI or EMI to search for it in the open terminal.
 - The memory card copies the patterns and settings of pattern providers and interfaces on cables, also between a block and a cable.
 - The guide is complete in Japanese and Brazilian Portuguese. Part of it was machine translated and then reviewed.

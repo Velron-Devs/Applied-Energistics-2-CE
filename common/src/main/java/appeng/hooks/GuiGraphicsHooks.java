@@ -17,11 +17,14 @@
  */
 package appeng.hooks;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -30,9 +33,15 @@ import appeng.api.client.AEKeyRendering;
 import appeng.api.stacks.AmountFormat;
 import appeng.api.stacks.GenericStack;
 import appeng.client.gui.me.common.StackSizeRenderer;
+import appeng.core.AppEng;
 import appeng.crafting.pattern.EncodedPatternItem;
+import appeng.items.storage.infinity.InfinityCellItem;
 
 public final class GuiGraphicsHooks {
+    private static final ResourceLocation HALO = AppEng.makeId("textures/gui/infinity_halo.png");
+    private static final int HALO_TEXTURE_SIZE = 32;
+    private static final int HALO_MARGIN = 4;
+
     // Prevents recursion in the hook below
     private static final ThreadLocal<ItemStack> OVERRIDING_FOR = new ThreadLocal<>();
 
@@ -79,7 +88,31 @@ public final class GuiGraphicsHooks {
             return true;
         }
 
+        if (stack.getItem() instanceof InfinityCellItem) {
+            renderHalo(guiGraphics, x, y, z);
+        }
+
         return false;
+    }
+
+    /**
+     * A dark glow behind the item, larger than its slot. It stays behind the items of the slots around it.
+     */
+    private static void renderHalo(GuiGraphics guiGraphics, int x, int y, int z) {
+        var pose = guiGraphics.pose();
+        pose.pushPose();
+        // Items are drawn at 150
+        pose.translate(x - HALO_MARGIN, y - HALO_MARGIN, 100 + z);
+        float scale = (16 + 2 * HALO_MARGIN) / (float) HALO_TEXTURE_SIZE;
+        pose.scale(scale, scale, 1);
+        RenderSystem.enableBlend();
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthMask(false);
+        guiGraphics.blit(HALO, 0, 0, 0, 0, HALO_TEXTURE_SIZE, HALO_TEXTURE_SIZE, HALO_TEXTURE_SIZE, HALO_TEXTURE_SIZE);
+        RenderSystem.depthMask(true);
+        RenderSystem.disableDepthTest();
+        RenderSystem.disableBlend();
+        pose.popPose();
     }
 
     private static void renderInstead(GuiGraphics guiGraphics, @Nullable LivingEntity livingEntity,

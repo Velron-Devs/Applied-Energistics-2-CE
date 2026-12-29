@@ -108,6 +108,7 @@ con Shift + rueda del ratón mientras la sostienes. Se pueden añadir más del m
   [puente cuántico](../ae2-mechanics/quantum-bridge.md), con una singularidad entrelazada junto a las ranuras de mejora
 * <ItemLink id="magnet_card" />: atrae los objetos cercanos, al inventario o a la red
 * [Tarjetas de importación y exportación](transfer_cards.md)
+* <ItemLink id="feeding_card" />: te alimenta desde la red
 
 # Reposición
 
@@ -136,6 +137,18 @@ Con una <ItemLink id="magnet_card" /> instalada, su tecla pasa por estos modos:
 | Imán apagado, recoger a la red | Se quedan en su sitio | Van a la red |
 
 El filtro del imán, en los ajustes inalámbricos, elige qué objetos atrae y cuáles van a la red.
+
+# Tarjeta de alimentación
+
+<ItemImage id="feeding_card" scale="4" />
+
+Con una <ItemLink id="feeding_card" /> instalada, comes de la red cuando tienes hambre, sin tocar la terminal. Elige la comida
+que más llena sin que se desperdicie nada. Cuando te faltan 3 muslos, también usa comida que se desperdicia en parte.
+
+Nunca usa comida con efectos, buenos o malos, como las manzanas doradas o la carne podrida, ni estofados sospechosos ni
+frutas chorus. Los cuencos vacíos vuelven a la red. Se puede desactivar en los ajustes inalámbricos.
+
+<RecipeFor id="feeding_card" />
 
 # Teclas
 

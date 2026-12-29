@@ -452,7 +452,8 @@ public final class AE2LanguageOrder {
                 "item.ae2.quantum_bridge_card",
                 "item.ae2.magnet_card",
                 "item.ae2.import_card",
-                "item.ae2.export_card");
+                "item.ae2.export_card",
+                "item.ae2.feeding_card");
 
         ORDER.section("patterns", "Patterns");
         ORDER.group(
@@ -1387,6 +1388,7 @@ public final class AE2LanguageOrder {
         ORDER.group(
                 "gui.ae2.WirelessImportEnabled",
                 "gui.ae2.WirelessExportEnabled",
+                "gui.ae2.WirelessFeedingEnabled",
                 "gui.ae2.TransferCardImportHint",
                 "gui.ae2.TransferCardExportHint");
 

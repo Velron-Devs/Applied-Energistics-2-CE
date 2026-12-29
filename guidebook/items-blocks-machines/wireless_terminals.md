@@ -16,6 +16,7 @@ item_ids:
 - ae2:wireless_universal_terminal
 - ae2:quantum_bridge_card
 - ae2:magnet_card
+- ae2:feeding_card
 ---
 
 # Wireless Terminals
@@ -114,6 +115,7 @@ All wireless terminals accept these cards:
     [quantum bridge](../ae2-mechanics/quantum-bridge.md), using an entangled singularity put next to the upgrade slots
 *   <ItemLink id="magnet_card" /> pulls in nearby items, to your inventory or to the network
 *   [Import and export cards](transfer_cards.md) move things between your inventory and the network
+*   <ItemLink id="feeding_card" /> feeds you from the network
 
 # Restock
 
@@ -140,6 +142,19 @@ With a <ItemLink id="magnet_card" /> installed, its hotkey goes through these mo
 | Magnet off, pickup to network | Stay where they are | Go to the network |
 
 The magnet filter, in the wireless settings, chooses which items are pulled in and which go to the network.
+
+# Feeding Card
+
+<ItemImage id="feeding_card" scale="4" />
+
+With a <ItemLink id="feeding_card" /> installed, you eat from the network when you are hungry, without touching the terminal.
+It picks the most filling food that is not wasted. Once you are missing 3 drumsticks, it also takes food that is partly
+wasted.
+
+It never uses food with effects, good or bad, such as golden apples or rotten flesh, nor suspicious stews and chorus fruits.
+Empty bowls go back to the network. The wireless settings can turn it off.
+
+<RecipeFor id="feeding_card" />
 
 # Hotkeys
 
