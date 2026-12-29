@@ -1,6 +1,7 @@
 package appeng.platform;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import com.mojang.authlib.GameProfile;
 
@@ -26,6 +27,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
@@ -200,5 +202,20 @@ public final class LoaderHooks {
 
     public static boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
         return stack.canBeEnchantedWith(enchantment, EnchantingContext.ACCEPTABLE);
+    }
+
+    /**
+     * Adds what a weapon gives in an ME Spawner besides the drops of the mobs, from other mods.
+     */
+    public static void addSpawnerWeaponDrops(ServerLevel level, ItemStack weapon, Consumer<ItemStack> output) {
+        // Apotheosis is not on Fabric
+    }
+
+    /**
+     * Whether an item only comes from {@link #addSpawnerWeaponDrops}, and not from the drops that the Probability Card
+     * lists.
+     */
+    public static boolean isSpawnerWeaponDrop(Item item) {
+        return false;
     }
 }

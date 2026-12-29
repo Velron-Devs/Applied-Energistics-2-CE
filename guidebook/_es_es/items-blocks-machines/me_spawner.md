@@ -41,6 +41,7 @@ item_ids:
 El <ItemLink id="me_spawner" /> produce el botín de una criatura sin hacerla aparecer. Pon un huevo generador o un
 <ItemLink id="monster_disk_1k" /> en la primera ranura. La espada o herramienta de la segunda ranura se usa para "matar" a
 la criatura, así que se aplican sus encantamientos y puede salir el botín que necesita un jugador. No se desgasta.
+Con Apotheosis, un arma con rareza añade además una gema y un material de fabricación de su nivel por ciclo, a veces mejores.
 
 *   Trabaja cada 10 segundos. Cada <ItemLink id="speed_card" /> reduce ese tiempo a la mitad, hasta 4 tarjetas.
 *   Cada criatura cuesta 100,000 AE por ciclo (`spawnerEnergyCost` en la configuración). Necesita un

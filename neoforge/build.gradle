@@ -201,6 +201,8 @@ dependencies {
     compileOnly "maven.modrinth:industrial-foregoing:${industrial_foregoing_version}"
     compileOnly "maven.modrinth:titanium:${titanium_version}"
     compileOnly "com.github.Modern-Mods:Modern-Mekanism:${modernmekanism_version}"
+    compileOnly "curse.maven:apotheosis-${apotheosis_id}:${apotheosis_file_id}"
+    compileOnly "curse.maven:placebo-${placebo_id}:${placebo_file_id}"
     compileOnly "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
 
     // The ones the dev runs load: see gradle.properties.

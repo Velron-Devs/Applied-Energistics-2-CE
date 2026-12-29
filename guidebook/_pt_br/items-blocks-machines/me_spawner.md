@@ -41,6 +41,7 @@ item_ids:
 O <ItemLink id="me_spawner" /> produz os itens de uma criatura sem fazê-la aparecer. Coloque um ovo gerador ou um
 <ItemLink id="monster_disk_1k" /> no primeiro espaço. A espada ou ferramenta do segundo espaço é usada para "matar" a
 criatura, então seus encantamentos são aplicados e podem sair os itens que precisam de um jogador. Ela não se desgasta.
+Com o Apotheosis, uma arma com raridade também adiciona uma gema e um material de fabricação do seu nível por ciclo, às vezes melhores.
 
 *   Trabalha a cada 10 segundos. Cada <ItemLink id="speed_card" /> reduz esse tempo pela metade, até 4 cartões.
 *   Cada criatura custa 100.000 AE por ciclo (`spawnerEnergyCost` na configuração). Precisa de um

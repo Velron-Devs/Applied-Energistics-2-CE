@@ -39,6 +39,7 @@ import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.helpers.spawner.LearnedDrops;
 import appeng.helpers.spawner.LootExpander;
 import appeng.items.spawner.MonsterDiskItem;
+import appeng.platform.LoaderHooks;
 import appeng.util.Platform;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.CombinedInternalInventory;
@@ -183,6 +184,14 @@ public class MESpawnerBlockEntity extends SpawnerMachineBlockEntity {
             for (var type : types) {
                 processType(level, type, killer, probability, multiplier);
             }
+            if (!weapon.isEmpty()) {
+                LoaderHooks.addSpawnerWeaponDrops(level, weapon, stack -> {
+                    var key = AEItemKey.of(stack);
+                    if (key != null) {
+                        produce(key, (long) stack.getCount() * fills);
+                    }
+                });
+            }
         } finally {
             if (killer != null) {
                 // Others use the same fake player
@@ -250,14 +259,17 @@ public class MESpawnerBlockEntity extends SpawnerMachineBlockEntity {
         // Probability card: everything the loot table can drop, plus drops learned from normal rolls
         var expanded = LootExpander.expand(level, table, params);
         expanded.forEach((key, count) -> {
-            produce(key, count * multiplier);
+            if (!LoaderHooks.isSpawnerWeaponDrop(key.getItem())) {
+                produce(key, count * multiplier);
+            }
         });
 
         var learned = LearnedDrops.get(level);
         var typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type);
         learned.of(typeId).forEach((item, count) -> produce(AEItemKey.of(item), count * multiplier));
         for (var drop : table.getRandomItems(params)) {
-            if (!drop.isEmpty() && expanded.keySet().stream().noneMatch(key -> key.getItem() == drop.getItem())) {
+            if (!drop.isEmpty() && !LoaderHooks.isSpawnerWeaponDrop(drop.getItem())
+                    && expanded.keySet().stream().noneMatch(key -> key.getItem() == drop.getItem())) {
                 learned.learn(typeId, drop.getItem(), drop.getCount());
             }
         }

@@ -41,6 +41,7 @@ item_ids:
 The <ItemLink id="me_spawner" /> produces the drops of a mob without spawning it. Put a spawn egg or a
 <ItemLink id="monster_disk_1k" /> in the first slot. A sword or tool in the second slot is used to "kill" the mob, so its
 enchantments apply, and drops that need a player are possible. It does not wear out.
+With Apotheosis, a weapon with a rarity also adds a gem and a crafting material of its level per cycle, sometimes better ones.
 
 *   It works every 10 seconds. Each <ItemLink id="speed_card" /> halves that, up to 4 cards.
 *   Each mob costs 100,000 AE per cycle (`spawnerEnergyCost` in the config). It needs a

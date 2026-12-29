@@ -1,6 +1,7 @@
 package appeng.platform;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import com.mojang.authlib.GameProfile;
 
@@ -15,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
@@ -100,6 +102,13 @@ public final class LoaderHooks {
     }
 
     public static boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+        throw new AssertionError();
+    }
+
+    public static void addSpawnerWeaponDrops(ServerLevel level, ItemStack weapon, Consumer<ItemStack> output) {
+    }
+
+    public static boolean isSpawnerWeaponDrop(Item item) {
         throw new AssertionError();
     }
 }

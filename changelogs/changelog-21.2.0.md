@@ -18,6 +18,7 @@
 - ME Spawner: puts the drops of a mob into the network without spawning it, from a spawn egg or a Monster Disk with up to 256 mobs.
   It uses `spawnerEnergyCost` per mob (100000 AE) every 10 seconds. The Spawner Controller filters the drops of all spawners, and the
   Experience Liquefier turns Experience Crystals into liquid experience.
+- NeoForge: with Apotheosis, a weapon with a rarity in the ME Spawner also gives a gem and a material of its level per cycle.
 - Inscribers x8 and x16, and Advanced Inscribers x8 and x16: they do up to 8 or 16 operations at once, for the time and energy of one.
 - All inscribers can lock their presses, so that automation does not take them out. The presses start unlocked in the normal ones and
   locked in the advanced ones.
