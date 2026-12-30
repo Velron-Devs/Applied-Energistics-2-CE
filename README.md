@@ -25,6 +25,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Search history and autocomplete | No | Yes |
 | Tag selection when encoding patterns | Limited | In every recipe mode |
 | Dark mode | No | Yes |
+| Textures from Minecraft 1.20.1 as an option | No | Yes |
 | Short amounts, factorial and scientific notation | Basic operations only | Yes |
 | Stock percentage in crafting confirmation | No | Yes |
 | Force a craft with missing ingredients | No | Yes |
@@ -35,7 +36,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Meteorite options (no press cube, certus, budding or crater) | No | Yes, 4 separate options |
 | EU energy unit and colored controllers | No | Yes |
 | Sky stone variants | No | Yes |
-| Sophisticated Storage and Backpacks Remote upgrades | No | On NeoForge |
+| Sophisticated Storage and Backpacks Remote upgrades | No | Yes |
 | Whole walls of Tom's, Sophisticated and Functional Storage through one block | With an add-on | Yes |
 | Compacting drawers counted once in autocrafting | With an add-on | Yes |
 | Molecular assemblers for the tables of Re:Avaritia and Extended Crafting | With an add-on | On NeoForge |
@@ -85,7 +86,7 @@ What NeoForge gives and Fabric does not is made again in `fabric/`:
 
 What it does not have yet, compared to NeoForge:
 
-- Source, mana, blood and soul cells and what comes with them, and the remote upgrades for Sophisticated Storage and Backpacks. Ars Nouveau and Neo Vitae have no Fabric version, and the unofficial Fabric ports of the Sophisticated mods are far behind the NeoForge ones (Core 1.2.9 against 1.5).
+- Source, mana, blood and soul cells and what comes with them. Ars Nouveau and Neo Vitae have no Fabric version.
 
 What stays different because of the loader:
 

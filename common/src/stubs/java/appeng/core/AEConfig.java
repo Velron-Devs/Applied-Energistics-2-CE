@@ -467,6 +467,13 @@ public final class AEConfig {
     public void setPatternUploadButton(boolean enabled) {
     }
 
+    public boolean isClassicTextures() {
+        throw new AssertionError();
+    }
+
+    public void setClassicTextures(boolean enabled) {
+    }
+
     public boolean isPatternUploadAuto() {
         throw new AssertionError();
     }

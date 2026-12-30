@@ -293,7 +293,7 @@ public abstract class AppEngBase implements AppEng {
 
         // Optional compat, the classes must not be loaded without the mod
         if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedcore")) {
-            appeng.integration.modules.sophisticated.SophisticatedCompat.init(modEventBus);
+            appeng.integration.modules.sophisticated.SophisticatedInit.init(modEventBus);
         }
 
         HotkeyActions.init();

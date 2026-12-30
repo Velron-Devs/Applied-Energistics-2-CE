@@ -1,20 +1,18 @@
 ---
 navigation:
   parent: items-blocks-machines/items-blocks-machines-index.md
-  title: Mejoras Remote
+  title: Mejoras remotas
   icon: wireless_access_point
   position: 415
 categories:
 - tools
 ---
 
-# Mejoras Remote
+# Mejoras remotas
 
 Con Sophisticated Storage o Sophisticated Backpacks instalados, estas mejoras conectan un cofre o una mochila con tu red
 ME. Pon una en el almacén y vincúlalo con Shift + clic derecho en un <ItemLink id="wireless_access_point" />. Funciona
 mientras haya alcance y energía.
-
-Solo están en la versión de NeoForge.
 
 | Mejora | Qué hace |
 | --- | --- |

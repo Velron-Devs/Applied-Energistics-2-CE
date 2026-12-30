@@ -34,6 +34,9 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -68,6 +71,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import guideme.Guide;
@@ -78,6 +82,7 @@ import guideme.scene.ImplicitAnnotationStrategy;
 
 import appeng.api.parts.CableRenderMode;
 import appeng.blockentity.networking.CableBusTESR;
+import appeng.client.ClassicTextures;
 import appeng.client.ClientWorldData;
 import appeng.client.EffectType;
 import appeng.client.Hotkeys;
@@ -152,6 +157,8 @@ import appeng.util.Platform;
  */
 @Mod(value = AppEng.MOD_ID, dist = Dist.CLIENT)
 public class AppEngClient extends AppEngBase {
+    private static final String CLASSIC_TEXTURES = "mod/" + AppEng.MOD_ID + ":resourcepacks/" + ClassicTextures.NAME;
+
     private static final Logger LOG = LoggerFactory.getLogger(AppEngClient.class);
 
     private static AppEngClient INSTANCE;
@@ -201,6 +208,10 @@ public class AppEngClient extends AppEngBase {
 
         modEventBus.addListener(this::registerClientTooltipComponents);
         modEventBus.addListener(this::registerParticleFactories);
+        modEventBus.addListener((AddPackFindersEvent event) -> event.addPackFinders(
+                AppEng.makeId("resourcepacks/" + ClassicTextures.NAME), PackType.CLIENT_RESOURCES,
+                ClassicTextures.TITLE,
+                PackSource.BUILT_IN, false, Pack.Position.TOP));
         modEventBus.addListener(this::modelRegistryEventAdditionalModels);
         modEventBus.addListener(appeng.client.render.SkyStoneModels::onModifyBakingResult);
         modEventBus.addListener(this::modelRegistryEvent);
@@ -247,6 +258,7 @@ public class AppEngClient extends AppEngBase {
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             tickPinnedKeys(Minecraft.getInstance());
             Hotkeys.checkHotkeys();
+            ClassicTextures.tick(CLASSIC_TEXTURES);
         });
 
         container.registerExtensionPoint(IConfigScreenFactory.class,
@@ -346,6 +358,9 @@ public class AppEngClient extends AppEngBase {
     }
 
     private void clientSetup(FMLClientSetupEvent event) {
+        // Only allowed here: the events of the models run again on every resource reload
+        ItemBlockRenderTypes.setRenderLayer(ExperienceFluids.SOURCE.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ExperienceFluids.FLOWING.get(), RenderType.translucent());
         event.enqueueWork(() -> {
             Minecraft minecraft = Minecraft.getInstance();
             try {
@@ -428,8 +443,6 @@ public class AppEngClient extends AppEngBase {
 
     public void modelRegistryEvent(RegisterGeometryLoaders event) {
         InitItemModelsProperties.init();
-        ItemBlockRenderTypes.setRenderLayer(ExperienceFluids.SOURCE.get(), RenderType.translucent());
-        ItemBlockRenderTypes.setRenderLayer(ExperienceFluids.FLOWING.get(), RenderType.translucent());
     }
 
     private void wheelEvent(final InputEvent.MouseScrollingEvent me) {

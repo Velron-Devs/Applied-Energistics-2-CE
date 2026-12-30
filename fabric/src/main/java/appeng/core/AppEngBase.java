@@ -90,9 +90,11 @@ import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.OccultismEvents;
 import appeng.integration.modules.oritech.OritechCompat;
 import appeng.integration.modules.oritech.OritechLookups;
+import appeng.integration.modules.sophisticated.SophisticatedInit;
 import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.storage.connector.ConnectorEvents;
 import appeng.me.transceiver.TransceiverRegistry;
+import appeng.platform.LoaderInfo;
 import appeng.platform.network.PacketDistributor;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
@@ -161,6 +163,9 @@ public abstract class AppEngBase implements AppEng {
         }
         if (OritechCompat.isActive()) {
             OritechCompat.init();
+        }
+        if (LoaderInfo.isModLoaded("sophisticatedcore")) {
+            SophisticatedInit.init();
         }
         if (ConnectorModule.init()) {
             ConnectorEvents.init();

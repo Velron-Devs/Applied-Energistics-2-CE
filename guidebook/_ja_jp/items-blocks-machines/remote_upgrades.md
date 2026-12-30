@@ -13,8 +13,6 @@ categories:
 Sophisticated StorageまたはSophisticated
 Backpacksが導入されている場合、これらのアップグレードでチェストやバックパックをMEネットワークに接続できます。ストレージに1つ入れてから、<ItemLink id="wireless_access_point" />にShift+右クリックしてリンクします。範囲内にあり、電力がある間だけ動作します。
 
-NeoForge版にのみあります。
-
 | アップグレード | 効果 |
 | --- | --- |
 | Remote Terminal / Crafting | ネットワークをターミナルまたはクラフトターミナルとして開く |

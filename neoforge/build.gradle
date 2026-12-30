@@ -8,6 +8,9 @@ def guidebook = rootProject.file('guidebook')
 
 // Tests with other mods installed, as a mod of their own. Not part of the jar.
 sourceSets {
+    // The remote upgrades for the Sophisticated mods, which Fabric has too. Not
+    // in common/src/main, as their classes are not the same on both loaders.
+    main.java.srcDir(new File(common, 'src/sophisticated/java'))
     compattest {
         // Those that Fabric runs too
         java.srcDir(new File(common, 'src/compattest/java'))

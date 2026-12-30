@@ -46,11 +46,14 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPickBlockGatherCallback;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -68,6 +71,7 @@ import guideme.scene.ImplicitAnnotationStrategy;
 
 import appeng.api.parts.CableRenderMode;
 import appeng.blockentity.networking.CableBusTESR;
+import appeng.client.ClassicTextures;
 import appeng.client.ClientWorldData;
 import appeng.client.EffectType;
 import appeng.client.Hotkeys;
@@ -129,8 +133,10 @@ import appeng.init.client.InitScreens;
 import appeng.init.client.InitStackRenderHandlers;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.client.OccultismClientEvents;
+import appeng.integration.modules.sophisticated.client.SophisticatedClientInit;
 import appeng.items.storage.StorageCellTooltipComponent;
 import appeng.platform.LoaderClientHooks;
+import appeng.platform.LoaderInfo;
 import appeng.platform.network.PacketDistributor;
 import appeng.siteexport.AESiteExporter;
 import appeng.spatial.SpatialStorageDimensionIds;
@@ -145,6 +151,8 @@ import appeng.util.Platform;
  */
 @Environment(EnvType.CLIENT)
 public class AppEngClient extends AppEngBase {
+    private static final ResourceLocation CLASSIC_TEXTURES = AppEng.makeId(ClassicTextures.NAME);
+
     private static final Logger LOG = LoggerFactory.getLogger(AppEngClient.class);
 
     private static AppEngClient INSTANCE;
@@ -210,6 +218,9 @@ public class AppEngClient extends AppEngBase {
         if (OccultismCompat.isActive()) {
             OccultismClientEvents.init();
         }
+        if (LoaderInfo.isModLoaded("sophisticatedcore")) {
+            SophisticatedClientInit.init();
+        }
         InitItemModelsProperties.init();
         HudRenderCallback.EVENT.register(RestockCounterOverlay::render);
 
@@ -239,7 +250,11 @@ public class AppEngClient extends AppEngBase {
             }
             Hotkeys.checkHotkeys();
             ctrlEvent();
+            ClassicTextures.tick(CLASSIC_TEXTURES.toString());
         });
+        ResourceManagerHelper.registerBuiltinResourcePack(CLASSIC_TEXTURES,
+                FabricLoader.getInstance().getModContainer(AppEng.MOD_ID).orElseThrow(), ClassicTextures.TITLE,
+                ResourcePackActivationType.NORMAL);
 
         ClientPickBlockGatherCallback.EVENT.register(this::onPickBlock);
     }

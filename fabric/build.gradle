@@ -11,6 +11,9 @@ def common = rootProject.file('common')
 def guidebook = rootProject.file('guidebook')
 
 sourceSets {
+    // The remote upgrades for the Sophisticated mods, which NeoForge has too. Not
+    // in common/src/main, as their classes are not the same on both loaders.
+    main.java.srcDir(new File(common, 'src/sophisticated/java'))
     // A mod that plays the game by itself and takes screenshots: see
     // runPlaytest below. Not part of the jar.
     playtest {
@@ -396,7 +399,7 @@ loom {
             server()
             displayName = 'Fabric Storage Mod Tests'
             source sourceSets.storagetest
-            property 'appeng.testPlots', 'appeng.compattest.StorageModTestPlots'
+            property 'appeng.testPlots', 'appeng.compattest.StorageModTestPlots,appeng.compattest.RemoteUpgradeTestPlots'
             runDirectory = file("../run/${minecraft_version}/fabric/storagetest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/storagetest/report.xml"

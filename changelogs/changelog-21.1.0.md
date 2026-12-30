@@ -78,6 +78,10 @@
 - ME connectors for Tom's Storage, Sophisticated Storage, Sophisticated Backpacks and Functional Storage: one block mounts all the
   inventories of that mod around it, up to 16 blocks away and with a single channel. Each needs its mod, and its options are the
   `connector` ones in the config.
+- The remote upgrades for Sophisticated Storage and Sophisticated Backpacks work on Fabric too, with the unofficial ports of those mods, and
+  are translated to Mexican Spanish, Japanese and Brazilian Portuguese.
+- Classic textures: a resource pack, off by default, with the look AE2 had in Minecraft 1.20.1. Turn it on in the resource pack screen
+  or with the `classicTextures` client option.
 - Autocrafting counts what is in a compacting drawer, of Storage Drawers or Functional Storage, only once. Before, it could plan with the
   same iron as nuggets, ingots and blocks, and then get stuck.
 - Fabric: storage buses on drawers and other blocks that announce each change no longer lose their contents for a moment.

@@ -26,7 +26,8 @@
       "appeng.core.AppEngClientStartup"
     ],
     "emi": [
-      "appeng.integration.modules.emi.AppEngEmiPlugin"
+      "appeng.integration.modules.emi.AppEngEmiPlugin",
+      "appeng.integration.modules.sophisticated.recipeviewers.SophisticatedEmiPlugin"
     ],
     "jei_mod_plugin": [
       "appeng.integration.modules.jei.AppEngJeiPlugin"

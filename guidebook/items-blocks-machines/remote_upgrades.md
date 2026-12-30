@@ -14,8 +14,6 @@ With Sophisticated Storage or Sophisticated Backpacks installed, these upgrades 
 network. Install one in the storage, then link it with Shift + right-click on a
 <ItemLink id="wireless_access_point" />. It works while in range and powered.
 
-They are only in the NeoForge version.
-
 | Upgrade | What it does |
 | --- | --- |
 | Remote Terminal / Crafting | Opens the network as a terminal or crafting terminal |

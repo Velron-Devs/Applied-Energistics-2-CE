@@ -14,8 +14,6 @@ Com o Sophisticated Storage ou o Sophisticated Backpacks instalado, estas melhor
 rede ME. Instale uma no armazenamento e depois vincule-o com Shift + botão direito em um
 <ItemLink id="wireless_access_point" />. Funciona enquanto estiver no alcance e com energia.
 
-Eles só existem na versão para NeoForge.
-
 | Melhoria | O que faz |
 | --- | --- |
 | Remote Terminal / Crafting | Abre a rede como terminal ou terminal de fabricação |

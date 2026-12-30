@@ -714,6 +714,17 @@ public final class AEConfig {
         }
     }
 
+    public boolean isClassicTextures() {
+        return client.classicTextures.get();
+    }
+
+    public void setClassicTextures(boolean enabled) {
+        if (enabled != client.classicTextures.getAsBoolean()) {
+            client.classicTextures.set(enabled);
+            client.spec.save();
+        }
+    }
+
     public boolean isPatternUploadAuto() {
         return client.patternUploadAuto.get();
     }
@@ -807,6 +818,7 @@ public final class AEConfig {
         public final BooleanValue restockBlankPatterns;
         public final BooleanValue returnPatternButton;
         public final BooleanValue patternUploadButton;
+        public final BooleanValue classicTextures;
         public final BooleanValue patternUploadAuto;
         public final BooleanValue darkMode;
         public final IntValue terminalMargin;
@@ -870,6 +882,8 @@ public final class AEConfig {
                     "Show the button that turns an encoded pattern back into a blank one");
             this.patternUploadButton = define(builder, "patternUploadButton", true,
                     "Show the button that uploads the encoded pattern to a pattern provider");
+            this.classicTextures = define(builder, "classicTextures", false,
+                    "Use the AE2 textures from Minecraft 1.20.1");
             this.patternUploadAuto = define(builder, "patternUploadAuto", true,
                     "Upload the pattern without asking when exactly one provider matches the recipe");
             this.darkMode = define(builder, "darkMode", false,

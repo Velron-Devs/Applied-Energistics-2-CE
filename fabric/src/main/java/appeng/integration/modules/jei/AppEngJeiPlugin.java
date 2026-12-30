@@ -52,10 +52,12 @@ import appeng.integration.modules.jei.transfer.JeiRecipeCategories;
 import appeng.integration.modules.jei.transfer.UseCraftingRecipeTransferHandler;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.viewers.OccultismJei;
+import appeng.integration.modules.sophisticated.recipeviewers.SophisticatedJei;
 import appeng.menu.me.items.CraftingTermMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.wireless.WirelessPatternEncodingTermMenu;
+import appeng.platform.LoaderInfo;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.condenser.CondenserRecipes;
 
@@ -181,6 +183,9 @@ public class AppEngJeiPlugin implements IModPlugin {
                 new UseCraftingRecipeTransferHandler<>(WirelessCraftingTermMenu.class, WirelessCraftingTermMenu.TYPE,
                         helper),
                 RecipeTypes.CRAFTING);
+        if (LoaderInfo.isModLoaded("sophisticatedcore")) {
+            SophisticatedJei.registerTransfer(registration);
+        }
         if (OccultismCompat.isActive()) {
             OccultismJei.registerTransfer(registration);
         }
