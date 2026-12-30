@@ -13,6 +13,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      mod_id: ${{ steps.gradle_props.outputs.mod_id }}
+      mod_name: ${{ steps.gradle_props.outputs.mod_name }}
+      mod_version: ${{ steps.gradle_props.outputs.mod_version }}
+      mc_version: ${{ steps.gradle_props.outputs.mc_version }}
+      group_path: ${{ steps.gradle_props.outputs.group_path }}
 
     permissions:
       contents: write
@@ -32,6 +38,11 @@ jobs:
           DAEMON_JAVA_VERSION=$(grep -E "^toolchainVersion=" gradle/gradle-daemon-jvm.properties | cut -d= -f2 | tr -d "[:space:]")
           MOD_NAME=$(grep -E "^mod_name=" gradle.properties | head -n1 | cut -d= -f2- | sed 's/[[:space:]]*$//')
           {
+            echo "mod_id=$(prop mod_id)"
+            echo "mod_name=$MOD_NAME"
+            echo "mod_version=$(prop mod_version)"
+            echo "mc_version=$(prop minecraft_version)"
+            echo "group_path=$(prop mod_group_id | tr . /)"
             echo "java_version=$JAVA_VERSION"
             echo "daemon_java_version=${DAEMON_JAVA_VERSION:-$JAVA_VERSION}"
           } >> "$GITHUB_OUTPUT"
@@ -94,6 +105,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Every loader module (fabric, neoforge) with its sources and javadoc
+      # jars, to the repository in the MAVEN_URL variable. MAVEN_USERNAME and
+      # MAVEN_PASSWORD are secrets, only for a repository that needs them.
+      # Gradle reads ORG_GRADLE_PROJECT_<name> as the property <name> (see
+      # publishing in build-logic/.../multiloader-common.gradle).
       - name: Publish to Maven
         if: ${{ vars.MAVEN_URL != '' }}
         env:
@@ -102,48 +118,18 @@ jobs:
           ORG_GRADLE_PROJECT_modMavenPassword: ${{ secrets.MAVEN_PASSWORD }}
         run: ./gradlew publish "$GRADLE_JDK"
 
-      # The maven branch is a Maven repository kept as plain files, served by GitHub Pages
-      - name: Publish to the maven branch
-        run: |
-          set -euo pipefail
-          ./gradlew publish "-PmodMavenUrl=file://$GITHUB_WORKSPACE/maven-new" "$GRADLE_JDK"
-          git fetch -q origin maven
-          git worktree add -q maven-branch FETCH_HEAD
-          cd maven-branch
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          version="$MOD_VERSION+mc$MC_VERSION"
+      # The same modules as plain files, for the maven job below.
+      - name: Publish to a folder
+        run: ./gradlew publish "-PmodMavenUrl=file://$GITHUB_WORKSPACE/maven-new" "$GRADLE_JDK"
 
-          for dir in "$GROUP_PATH/$MOD_ID"-*/"$version"; do
-            if [ -d "$dir" ]; then
-              echo "$version is already in the maven branch ($dir): left as it was"
-              exit 0
-            fi
-          done
-
-          for new in ../maven-new/"$GROUP_PATH/$MOD_ID"-*/; do
-            module="$GROUP_PATH/$(basename "$new")"
-            mkdir -p "$module"
-            cp -r "$new$version" "$module/"
-            metadata="$module/maven-metadata.xml"
-            if [ -f "$metadata" ]; then
-              sed -i \
-                -e "s|<latest>.*</latest>|<latest>$version</latest>|" \
-                -e "s|<release>.*</release>|<release>$version</release>|" \
-                -e "s|<lastUpdated>.*</lastUpdated>|<lastUpdated>$(date -u +%Y%m%d%H%M%S)</lastUpdated>|" \
-                -e "s|^\( *\)</versions>|\1  <version>$version</version>\n&|" \
-                "$metadata"
-            else
-              cp "$new/maven-metadata.xml" "$metadata"
-            fi
-            for sum in md5 sha1 sha256 sha512; do
-              printf '%s' "$("${sum}sum" < "$metadata" | cut -d' ' -f1)" > "$metadata.$sum"
-            done
-          done
-
-          git add -A
-          git commit -q -m "Publish $MOD_NAME $MOD_VERSION for Minecraft $MC_VERSION"
-          git push origin HEAD:maven
+      - name: Upload the Maven files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: maven
+          path: maven-new/
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: true
 
       # Publishes the jar of every loader to CurseForge only when the pushed commit message contains [curseforge],
       # optionally with a release type: [curseforge], [curseforge beta] or [curseforge alpha].
@@ -196,3 +182,110 @@ jobs:
             echo
             git push origin "HEAD:$marker"
           done
+
+  # Adds this version to the maven branch, a Maven repository kept as plain
+  # files that GitHub Pages serves (https://<owner>.github.io/<repo>/), for mods
+  # that compile against this one. Every Minecraft version goes in that one
+  # branch. Apart from the build, which must not run with a token that can write.
+  maven:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to push to the maven branch
+    env:
+      MOD_ID: ${{ needs.build.outputs.mod_id }}
+      MOD_NAME: ${{ needs.build.outputs.mod_name }}
+      MOD_VERSION: ${{ needs.build.outputs.mod_version }}
+      MC_VERSION: ${{ needs.build.outputs.mc_version }}
+      GROUP_PATH: ${{ needs.build.outputs.group_path }}
+    steps:
+      - name: Checkout the maven branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: maven
+          path: maven
+
+      - name: Download the Maven files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: maven
+          path: maven-new
+
+      # A version already there is left as it was, so a re-run skips it:
+      # Maven caches what it downloads, and a changed jar under an old
+      # version would reach some builds and not others.
+      #
+      # Releases of several Minecraft versions can push at once, and each push
+      # after the first is refused. Then this one starts again on top of what
+      # they published. No concurrency group instead: one keeps a single
+      # release waiting, and cancels any other.
+      - name: Push to the maven branch
+        working-directory: maven
+        run: |
+          set -euo pipefail
+          version="$MOD_VERSION+mc$MC_VERSION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5; do
+            for dir in "$GROUP_PATH/$MOD_ID"-*/"$version"; do
+              if [ -d "$dir" ]; then
+                echo "::warning::$version is already in the maven branch ($dir): left as it was."
+                exit 0
+              fi
+            done
+
+            for new in ../maven-new/"$GROUP_PATH/$MOD_ID"-*/; do
+              module="$GROUP_PATH/$(basename "$new")"
+              mkdir -p "$module"
+              cp -r "$new$version" "$module/"
+              # The list of versions: this one is added to those there, as
+              # maven-publish does.
+              metadata="$module/maven-metadata.xml"
+              if [ -f "$metadata" ]; then
+                sed -i \
+                  -e "s|<latest>.*</latest>|<latest>$version</latest>|" \
+                  -e "s|<release>.*</release>|<release>$version</release>|" \
+                  -e "s|<lastUpdated>.*</lastUpdated>|<lastUpdated>$(date -u +%Y%m%d%H%M%S)</lastUpdated>|" \
+                  -e "s|^\( *\)</versions>|\1  <version>$version</version>\n&|" \
+                  "$metadata"
+              else
+                cp "$new/maven-metadata.xml" "$metadata"
+              fi
+              grep -qF "<version>$version</version>" "$metadata" || { echo "::error::Could not add $version to $metadata"; exit 1; }
+              for sum in md5 sha1 sha256 sha512; do
+                printf '%s' "$("${sum}sum" < "$metadata" | cut -d' ' -f1)" > "$metadata.$sum"
+              done
+            done
+
+            git add -A
+            git commit -q -m "Publish $MOD_NAME $MOD_VERSION for Minecraft $MC_VERSION"
+            if git push origin HEAD:maven; then
+              exit 0
+            fi
+            echo "Push refused (attempt $attempt of 5): starting again on top of what was published meanwhile"
+            sleep $((attempt * 5))
+            git fetch -q origin maven
+            git reset -q --hard FETCH_HEAD
+          done
+          echo "::error::Could not push to the maven branch after 5 attempts."
+          exit 1
+
+      # GitHub's documentation says that a push from a workflow does not update
+      # Pages, although it usually does: so it is checked, not assumed.
+      - name: Check that GitHub Pages serves it
+        run: |
+          set -euo pipefail
+          version="$MOD_VERSION+mc$MC_VERSION"
+          pages="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          pom=$(cd maven && ls "$GROUP_PATH/$MOD_ID"-*/"$version"/*.pom | head -n1)
+          for _ in $(seq 40); do
+            if curl -fsS -o /dev/null "$pages/$pom" 2> /dev/null; then
+              echo "$version is at $pages/"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::$version is in the maven branch, but GitHub Pages does not serve it yet. Push any commit to that branch by hand, or save its settings again (Settings > Pages), and re-run this job."
+          exit 1
+
