@@ -1,0 +1,110 @@
+name: CurseForge
+
+# Uploads the jar of every loader to CurseForge. It runs for a commit on this branch whose message contains
+# [curseforge] (or [curseforge beta], [curseforge alpha]), and by hand. Needs the CURSEFORGE_TOKEN secret and the
+# CURSEFORGE_PROJECT_ID variable (or secret) of the repository.
+on:
+  push:
+    branches:
+      - "Multi/1.21.1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  curseforge:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[curseforge') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to push the ref that marks a version as uploaded
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read the version
+        id: props
+        run: |
+          set -euo pipefail
+          prop() { grep -E "^$1=" gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]'; }
+          JAVA_VERSION=$(prop java_version)
+          DAEMON_JAVA_VERSION=$(grep -E "^toolchainVersion=" gradle/gradle-daemon-jvm.properties | cut -d= -f2 | tr -d "[:space:]")
+          {
+            echo "java_version=$JAVA_VERSION"
+            echo "daemon_java_version=${DAEMON_JAVA_VERSION:-$JAVA_VERSION}"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "MOD_ID=$(prop mod_id)"
+            echo "MOD_VERSION=$(prop mod_version)"
+            echo "MC_VERSION=$(prop minecraft_version)"
+            echo "JAVA_VERSION=$JAVA_VERSION"
+            echo "GRADLE_JDK=-Porg.gradle.java.installations.fromEnv=JAVA_HOME_${JAVA_VERSION}_${RUNNER_ARCH}"
+          } >> "$GITHUB_ENV"
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: |
+            ${{ steps.props.outputs.java_version }}
+            ${{ steps.props.outputs.daemon_java_version }}
+          distribution: "temurin"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew assemble "$GRADLE_JDK"
+
+      - name: Publish to CurseForge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || secrets.CURSEFORGE_PROJECT_ID }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          : "${CURSEFORGE_TOKEN:?Add the CURSEFORGE_TOKEN secret to the repository}"
+          : "${CURSEFORGE_PROJECT_ID:?Add the CURSEFORGE_PROJECT_ID variable to the repository}"
+          RELEASE_TYPE=release
+          if [[ "$COMMIT_MESSAGE" =~ \[curseforge\ (alpha|beta|release)\] ]]; then RELEASE_TYPE="${BASH_REMATCH[1]}"; fi
+
+          notes="changelogs/changelog-${MOD_VERSION}.md"
+          [ -s "$notes" ] || { echo "::error::$notes is missing or empty"; exit 1; }
+          CHANGELOG=$(cat "$notes")
+
+          for loader in neoforge fabric; do
+            # A version already on CurseForge (marked with a ref once it was uploaded) is not uploaded again
+            marker="refs/curseforge/$MC_VERSION-$MOD_VERSION-$loader"
+            if git ls-remote --exit-code origin "$marker" > /dev/null; then
+              echo "$loader $MOD_VERSION is already on CurseForge ($marker), not uploading it again"
+              continue
+            fi
+
+            jar="$loader/build/libs/$MOD_ID-$loader-$MOD_VERSION+mc$MC_VERSION.jar"
+            [ -f "$jar" ] || { echo "::error::$jar was not built"; exit 1; }
+
+            if [ "$loader" = fabric ]; then
+              LOADER_NAME=Fabric
+              relations='{"projects":[{"slug":"fabric-api","type":"requiredDependency"}]}'
+            else
+              LOADER_NAME=NeoForge
+              relations=null
+            fi
+
+            metadata=$(jq -nc \
+              --arg changelog "$CHANGELOG" --arg type "$RELEASE_TYPE" --arg name "$(basename "$jar" .jar)" \
+              --arg mc "$MC_VERSION" --arg loader "$LOADER_NAME" --arg java "Java $JAVA_VERSION" \
+              --argjson relations "$relations" \
+              '{changelog: $changelog, changelogType: "markdown", releaseType: $type, displayName: $name,
+                gameVersionNames: [$mc, $loader, $java, "Client", "Server"]}
+               + (if $relations == null then {} else {relations: $relations} end)')
+
+            echo "Uploading $jar to CurseForge project $CURSEFORGE_PROJECT_ID as a $RELEASE_TYPE"
+            curl -sS --fail-with-body -X POST \
+              "https://minecraft.curseforge.com/api/projects/$CURSEFORGE_PROJECT_ID/upload-file" \
+              -H "X-Api-Token: $CURSEFORGE_TOKEN" \
+              --form-string "metadata=$metadata" -F "file=@$jar"
+            echo
+            git push origin "HEAD:$marker"
+          done
