@@ -26,6 +26,7 @@ public class CrystalCraftingScreen extends AEBaseScreen<CrystalCraftingMenu> {
     public CrystalCraftingScreen(CrystalCraftingMenu menu, Inventory playerInventory, Component title,
             ScreenStyle style) {
         super(menu, playerInventory, title, style);
+        setTextContent(TEXT_ID_DIALOG_TITLE, title);
 
         lock = new ToggleButton(Icon.LOCKED, Icon.UNLOCKED, state -> menu.toggleLock());
         lock.setTooltipOn(List.of(MultiplierText.RecipeLock.text(), MultiplierText.RecipeLocked.text()));

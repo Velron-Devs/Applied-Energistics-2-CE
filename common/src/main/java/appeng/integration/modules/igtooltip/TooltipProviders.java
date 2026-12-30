@@ -82,12 +82,14 @@ public final class TooltipProviders implements TooltipProvider {
      * Jade keeps only one provider per id, picked at random on each launch. Base classes registered by other mods would
      * therefore randomly replace AE2's own lines, so all but the main one get an id of their own. See
      * https://github.com/SadBazooka/ae2tooltipfix (MIT) for the original report of this problem.
+     *
+     * Jade refuses ids with more than one dot, and then drops everything AE2 shows, so the class name is used without.
      */
-    private static ResourceLocation uniqueId(ResourceLocation id, Class<?> blockEntityClass) {
+    static ResourceLocation uniqueId(ResourceLocation id, Class<?> blockEntityClass) {
         if (blockEntityClass == AEBaseBlockEntity.class) {
             return id;
         }
-        var suffix = blockEntityClass.getName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9._-]", ".");
+        var suffix = blockEntityClass.getName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_-]", "_");
         return id.withSuffix("/" + suffix);
     }
 

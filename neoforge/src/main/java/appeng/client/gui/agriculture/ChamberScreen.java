@@ -23,6 +23,7 @@ public class ChamberScreen<M extends ChamberMenu<?>> extends UpgradeableScreen<M
 
     public ChamberScreen(M menu, Inventory playerInventory, Component title, ScreenStyle style) {
         super(menu, playerInventory, title, style);
+        setTextContent(TEXT_ID_DIALOG_TITLE, title);
 
         this.storageMode = new ToggleButton(Icon.AUTO_EXPORT_ON, Icon.AUTO_EXPORT_OFF,
                 state -> menu.toggleStorageMode());

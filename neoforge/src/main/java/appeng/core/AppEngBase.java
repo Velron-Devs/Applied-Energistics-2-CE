@@ -97,6 +97,7 @@ import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitStructures;
 import appeng.integration.Integrations;
 import appeng.integration.modules.create.CreateTransitionalItems;
+import appeng.integration.modules.draconicevolution.DraconicContent;
 import appeng.integration.modules.mekanism.MekanismContent;
 import appeng.integration.modules.mekanism.MekanismIntegration;
 import appeng.integration.modules.mekanism.MekanismSupport;
@@ -198,6 +199,9 @@ public abstract class AppEngBase implements AppEng {
             MekanismIntegration.init(modEventBus);
         }
         MultiplierModule.init(modEventBus);
+        if (DraconicContent.isAvailable()) {
+            DraconicContent.init(modEventBus);
+        }
         if (OritechCompat.isActive()) {
             OritechCompat.init();
             OritechLookups.init(modEventBus);

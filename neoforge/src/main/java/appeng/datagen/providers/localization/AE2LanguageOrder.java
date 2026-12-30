@@ -1132,6 +1132,11 @@ public final class AE2LanguageOrder {
                 "gui.ae2.multiplier.PerLane",
                 "gui.ae2.multiplier.RecipeCost");
 
+        ORDER.section("draconic_evolution", "Draconic Evolution");
+        ORDER.group(
+                "block.ae2.draconic_pattern_provider",
+                "item.ae2.cable_draconic_pattern_provider");
+
         ORDER.section("spawner", "ME Spawner");
         ORDER.group(
                 "block.ae2.me_spawner",
@@ -2357,6 +2362,15 @@ public final class AE2LanguageOrder {
                 "config.jade.plugin_ae2.part_tooltip",
                 "config.jade.plugin_ae2.pattern_provider",
                 "config.jade.plugin_ae2.power_storage",
+                "config.jade.plugin_ae2.spawner",
+                "config.jade.plugin_ae2.spawner_controller",
+                "config.jade.plugin_ae2.occultism_soul_altar",
+                "config.jade.plugin_ae2.occultism_ritual_chamber",
+                "config.jade.plugin_ae2.occultism_summoner",
+                "config.jade.plugin_ae2.occultism_spirit_machine",
+                "config.jade.plugin_ae2.occultism_lamp_warden",
+                "config.jade.plugin_ae2.occultism_conclave_throne",
+                "config.jade.plugin_ae2.occultism_ethereal_cable",
                 "config.jade.plugin_ae2.oritech_addon_node",
                 "config.jade.plugin_ae2.oritech_addon_provider",
                 "config.jade.plugin_ae2.oritech_addon_status",

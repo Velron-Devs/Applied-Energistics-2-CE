@@ -93,6 +93,15 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         addJadeProviderDisplayName(TooltipIds.CRAFTING_MONITOR, "AE2 Crafting Monitor");
         addJadeProviderDisplayName(TooltipIds.PATTERN_PROVIDER, "AE2 Pattern Provider");
         addJadeProviderDisplayName(TooltipIds.CHARGER, "AE2 Charger");
+        addJadeProviderDisplayName(AppEng.makeId("spawner"), "AE2 ME Spawner");
+        addJadeProviderDisplayName(AppEng.makeId("spawner_controller"), "AE2 Spawner Controller");
+        addJadeProviderDisplayName(AppEng.makeId("occultism_soul_altar"), "AE2 Soul Altar");
+        addJadeProviderDisplayName(AppEng.makeId("occultism_ritual_chamber"), "AE2 Ritual Chamber");
+        addJadeProviderDisplayName(AppEng.makeId("occultism_summoner"), "AE2 Summoner");
+        addJadeProviderDisplayName(AppEng.makeId("occultism_spirit_machine"), "AE2 Spirit Machines");
+        addJadeProviderDisplayName(AppEng.makeId("occultism_lamp_warden"), "AE2 Lamp Warden");
+        addJadeProviderDisplayName(AppEng.makeId("occultism_conclave_throne"), "AE2 Conclave Throne");
+        addJadeProviderDisplayName(AppEng.makeId("occultism_ethereal_cable"), "AE2 Ethereal ME Cable");
         addJadeProviderDisplayName(AppEng.makeId("oritech_addon_node"), "AE2 Oritech Addon Network");
         addJadeProviderDisplayName(AppEng.makeId("oritech_addon_status"), "AE2 Oritech Addon Status");
         addJadeProviderDisplayName(AppEng.makeId("oritech_addon_provider"), "AE2 Oritech Pattern Addon");

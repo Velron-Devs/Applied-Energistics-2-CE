@@ -23,6 +23,7 @@ import appeng.util.inv.AppEngInternalInventory;
 public class CraftingAssemblerMenu extends UpgradeableMenu<CraftingAssemblerBlockEntity> implements IProgressProvider {
     public static final MenuType<CraftingAssemblerMenu> TYPE = MenuTypeBuilder
             .create(CraftingAssemblerMenu::new, CraftingAssemblerBlockEntity.class)
+            .withMenuTitle(CraftingAssemblerBlockEntity::getName)
             .build("crafting_assembler");
 
     private static final int OUTPUT_SLOT = 9;

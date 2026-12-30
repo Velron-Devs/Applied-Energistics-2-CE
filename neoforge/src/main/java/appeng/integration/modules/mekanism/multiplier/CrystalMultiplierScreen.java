@@ -16,6 +16,7 @@ public class CrystalMultiplierScreen extends PoweredMachineScreen<CrystalMultipl
     public CrystalMultiplierScreen(CrystalMultiplierMenu menu, Inventory playerInventory, Component title,
             ScreenStyle style) {
         super(menu, playerInventory, title, style);
+        setTextContent(TEXT_ID_DIALOG_TITLE, title);
     }
 
     @Override

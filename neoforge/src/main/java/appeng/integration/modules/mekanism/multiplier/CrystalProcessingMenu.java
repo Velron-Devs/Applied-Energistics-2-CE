@@ -17,6 +17,7 @@ import appeng.menu.slot.OutputSlot;
 public class CrystalProcessingMenu extends PoweredMachineMenu<CrystalProcessingBlockEntity> {
     public static final MenuType<CrystalProcessingMenu> TYPE = MenuTypeBuilder
             .create(CrystalProcessingMenu::new, CrystalProcessingBlockEntity.class)
+            .withMenuTitle(CrystalProcessingBlockEntity::getName)
             .build("crystal_processing_machine");
 
     @GuiSync(30)

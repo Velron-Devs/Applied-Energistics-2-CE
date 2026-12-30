@@ -209,6 +209,15 @@ textures, are based on [Crystal Multiplier](https://github.com/furina1013-love/c
 
 MIT License: [CrystalMultiplier.txt](common/src/main/resources/META-INF/licenses/CrystalMultiplier.txt)
 
+## AE2 Draconic Fusion Autocrafter
+
+The ME Draconic Pattern Provider (code in the `draconicevolution` subpackages and `FusionPatternProviderLogic`), with its recipes, is
+based on [AE2 Draconic Fusion Autocrafter](https://github.com/Franchino961-Mod/AE2-Draconic-Fusion-Autocrafter), Copyright (c) 2026
+Franchino961, by way of the NeoForge branch of this project. Its textures are not included: those here are recolors of the ones of
+Applied Energistics 2, licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+MIT License: [AE2DraconicFusionAutocrafter.txt](common/src/main/resources/META-INF/licenses/AE2DraconicFusionAutocrafter.txt)
+
 ## Wireless Terminal Color!
 
 Dyeing and renaming wireless terminals (`TerminalColor`, `ArmorDyeRecipeMixin`) and the textures of the dyed parts

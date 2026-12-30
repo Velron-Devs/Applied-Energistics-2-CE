@@ -9,6 +9,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -98,6 +99,11 @@ public class KeyTypeSelection {
     }
 
     public void readFromNBT(CompoundTag tag, HolderLookup.Provider registries) {
+        // Nothing was saved, for example in a structure made by hand: keep all types enabled, as in a new selection
+        if (!tag.contains("enabledKeyTypes", Tag.TAG_LIST)) {
+            return;
+        }
+
         for (var entry : keyTypes.entrySet()) {
             entry.setValue(false);
         }

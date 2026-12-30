@@ -18,6 +18,7 @@ import appeng.menu.slot.OutputSlot;
 public class CrystalCraftingMenu extends AEBaseMenu {
     public static final MenuType<CrystalCraftingMenu> TYPE = MenuTypeBuilder
             .create(CrystalCraftingMenu::new, CrystalCraftingBlockEntity.class)
+            .withMenuTitle(CrystalCraftingBlockEntity::getName)
             .build("crystal_crafting_machine");
 
     private static final String TOGGLE_LOCK = "toggleLock";

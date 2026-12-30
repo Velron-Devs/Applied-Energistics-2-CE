@@ -86,6 +86,8 @@
 - With Oritech, an ME Dock joins its machines to the network, with addons that are a pattern provider or an interface, all with one
   channel. Two machine cores do the same inside larger machines. They return the results by themselves, and their options are the
   `oritech` ones in the config.
+- Fixed Jade showing nothing of AE2 with Botania on NeoForge, or with an addon that registers its own kind of blocks.
+- Terminals and import buses without a saved choice of types, such as those in structures, show and take all of them, not only items.
 
 ### NeoForge
 
@@ -103,6 +105,7 @@
   that you choose. If Applied Mekanistics is installed, all of this is left to it.
 - With Mekanism, the Crystal Multiplier grows crystals from seeds that are not used up, the Crystal Processing Machine makes printed circuits
   without presses, and the Crystal Crafting Machine crafts without power. The first two have four tiers.
+- With Draconic Evolution, the ME Draconic Pattern Provider does fusion crafting through autocrafting.
 - Infinity cells for Kivi, with XyCraft World, and Ancient Stone, with Allthemodium.
 - Source, mana, blood and soul cells have a housing for each unit: k, M, B, T and Q. Each is made from the one before it, in
   the machines of its mod: the Enchanting Apparatus, the Terrestrial Agglomeration Plate, the altar of Neo Vitae and the

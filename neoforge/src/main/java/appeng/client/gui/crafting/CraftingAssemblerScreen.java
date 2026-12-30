@@ -15,6 +15,7 @@ public class CraftingAssemblerScreen extends UpgradeableScreen<CraftingAssembler
     public CraftingAssemblerScreen(CraftingAssemblerMenu menu, Inventory playerInventory, Component title,
             ScreenStyle style) {
         super(menu, playerInventory, title, style);
+        setTextContent(TEXT_ID_DIALOG_TITLE, title);
         this.progressBar = new ProgressBar(menu, style.getImage("progressBar"), ProgressBar.Direction.VERTICAL);
         widgets.add("progressBar", progressBar);
     }

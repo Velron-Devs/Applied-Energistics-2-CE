@@ -1565,6 +1565,11 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.multiplier.PerLane", "並列1つにつき結晶%s個");
         add("gui.ae2.multiplier.RecipeCost", "%s FE/t、%sティック");
 
+        // Draconic Evolution
+        add("block.ae2.draconic_pattern_provider", "MEドラコニックパターンプロバイダー");
+        add("item.ae2.cable_draconic_pattern_provider",
+                "MEドラコニックパターンプロバイダーパネル");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");
@@ -1972,6 +1977,15 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("config.jade.plugin_ae2.part_tooltip", "AE2パーツツールチップ");
         add("config.jade.plugin_ae2.pattern_provider", "AE2パターンプロバイダー");
         add("config.jade.plugin_ae2.power_storage", "AE2電力状態");
+        add("config.jade.plugin_ae2.spawner", "AE2 MEスポナー");
+        add("config.jade.plugin_ae2.spawner_controller", "AE2 スポナーコントローラー");
+        add("config.jade.plugin_ae2.occultism_soul_altar", "AE2 魂の祭壇");
+        add("config.jade.plugin_ae2.occultism_ritual_chamber", "AE2 儀式の間");
+        add("config.jade.plugin_ae2.occultism_summoner", "AE2 召喚機");
+        add("config.jade.plugin_ae2.occultism_spirit_machine", "AE2 妖霊の機械");
+        add("config.jade.plugin_ae2.occultism_lamp_warden", "AE2 ランプの番人");
+        add("config.jade.plugin_ae2.occultism_conclave_throne", "AE2 コンクラーベの玉座");
+        add("config.jade.plugin_ae2.occultism_ethereal_cable", "AE2 幽体MEケーブル");
         add("config.jade.plugin_ae2.oritech_addon_node", "AE2 Oritechアドオンのネットワーク");
         add("config.jade.plugin_ae2.oritech_addon_provider", "AE2 Oritechアドオンのパターン");
         add("config.jade.plugin_ae2.oritech_addon_status", "AE2 Oritechアドオンの状態");

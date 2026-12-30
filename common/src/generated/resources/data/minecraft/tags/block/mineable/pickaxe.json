@@ -309,6 +309,10 @@
       "required": false
     },
     {
+      "id": "ae2:draconic_pattern_provider",
+      "required": false
+    },
+    {
       "id": "ae2:fluix_mana_pool",
       "required": false
     },

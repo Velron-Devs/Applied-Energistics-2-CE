@@ -2077,6 +2077,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.multiplier.PerLane", "%s cristales por línea");
         add("gui.ae2.multiplier.RecipeCost", "%s FE/t, %s ticks");
 
+        // Draconic Evolution
+        add("block.ae2.draconic_pattern_provider", "Proveedor de patrones ME dracónico");
+        add("item.ae2.cable_draconic_pattern_provider", "Panel proveedor de patrones ME dracónico");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Generador de criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de generadores");
@@ -2618,6 +2622,15 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("config.jade.plugin_ae2.part_tooltip", "Información sobre parte de AE2");
         add("config.jade.plugin_ae2.pattern_provider", "Proveedor de patrones de AE2");
         add("config.jade.plugin_ae2.power_storage", "Estado de energía de AE2");
+        add("config.jade.plugin_ae2.spawner", "Generador de criaturas ME de AE2");
+        add("config.jade.plugin_ae2.spawner_controller", "Controlador de generadores de AE2");
+        add("config.jade.plugin_ae2.occultism_soul_altar", "Altar de almas de AE2");
+        add("config.jade.plugin_ae2.occultism_ritual_chamber", "Cámara de rituales de AE2");
+        add("config.jade.plugin_ae2.occultism_summoner", "Invocador de AE2");
+        add("config.jade.plugin_ae2.occultism_spirit_machine", "Máquinas de espíritus de AE2");
+        add("config.jade.plugin_ae2.occultism_lamp_warden", "Guardián de lámparas de AE2");
+        add("config.jade.plugin_ae2.occultism_conclave_throne", "Trono del cónclave de AE2");
+        add("config.jade.plugin_ae2.occultism_ethereal_cable", "Cable ME etéreo de AE2");
         add("config.jade.plugin_ae2.oritech_addon_node", "Red de complemento de Oritech de AE2");
         add("config.jade.plugin_ae2.oritech_addon_provider", "Patrones de complemento de Oritech de AE2");
         add("config.jade.plugin_ae2.oritech_addon_status", "Estado de complemento de Oritech de AE2");
