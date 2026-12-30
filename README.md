@@ -208,18 +208,13 @@ The API for Applied Energistics 2. It is open source to discuss changes, improve
 
 ### Maven
 
-The versions from 21.1.0 on are in [this project's own repository](https://velron-devs.github.io/Applied-Energistics-2-CE/), for both loaders:
+The versions from 21.1.1 on are in [the Maven repository of our mods](https://velron-devs.github.io/Maven/), for both loaders. GuideME Community Edition, which shows the guide and the whole mod needs, is there too:
 
 ```groovy
 repositories {
     maven {
-        name = 'AE2 Community Edition'
-        url = 'https://velron-devs.github.io/Applied-Energistics-2-CE/'
-        content { includeGroup 'io.github.velron-devs' }
-    }
-    maven {
-        name = 'GuideME Community Edition' // Shows the guide: the whole mod needs it
-        url = 'https://velron-devs.github.io/GuideME-Community-Edition/'
+        name = 'Velron Devs'
+        url = 'https://velron-devs.github.io/Maven/'
         content { includeGroup 'io.github.velron-devs' }
     }
 }

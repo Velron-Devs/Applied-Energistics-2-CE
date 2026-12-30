@@ -146,12 +146,12 @@ repositories {
         }
         filter { includeGroup('maven.modrinth') }
     }
-    // GuideME Community Edition, from the maven branch of its repository.
+    // GuideME Community Edition, from the Maven repository of our mods.
     exclusiveContent {
         forRepository {
             maven {
-                name = 'GuideME Community Edition'
-                url = 'https://velron-devs.github.io/GuideME-Community-Edition/'
+                name = 'Velron Devs'
+                url = 'https://velron-devs.github.io/Maven/'
             }
         }
         filter { includeVersionByRegex('io\\.github\\.velron-devs', 'guideme-(neoforge|fabric)', '.*') }
