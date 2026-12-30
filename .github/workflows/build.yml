@@ -1,16 +1,18 @@
 name: Build and release
 
-# Everything in one workflow. Every push is built and checked. Then, only on a
-# Multi/<minecraft_version> branch and only if all of that passed:
+# Everything in one workflow. Every push is built and checked, and nothing else.
+# To publish, on a Multi/<minecraft_version> branch, write one of these in the
+# message of the last commit pushed, or run it by hand. If all the checks pass:
 #
-#  - A mod_version that has no GitHub Release yet is released: the tag
+#  - [release] releases mod_version, if it has no GitHub Release yet: the tag
 #    v<mod_version>+mc<minecraft_version>, a GitHub Release with the jars and
 #    changelogs/changelog-<mod_version>.md as its text, and every module on
-#    Maven (the maven branch, which GitHub Pages serves). So to release, change
-#    mod_version, write its changelog and push both together.
-#  - [curseforge] in the message of the last commit pushed uploads that release
-#    to CurseForge, and [modrinth] to Modrinth. [curseforge beta] and
+#    Maven (the maven branch, which GitHub Pages serves).
+#  - [curseforge] does the same and uploads the jars of that release to
+#    CurseForge, and [modrinth] to Modrinth. [curseforge beta] and
 #    [curseforge alpha] set the release type.
+#
+# Anywhere in the message counts: do not write them to talk about them.
 #
 # What is already published is never published again, so any run can be
 # repeated.
@@ -22,8 +24,8 @@ on:
   push:
     branches:
       - "**"
-    # Everything but the documentation. A changelog does count: a release that
-    # stopped because it was missing goes on once it is pushed.
+    # Everything but the documentation. A changelog does count: it can be the
+    # last commit before a release.
     paths:
       - "**"
       - "!**.md"
@@ -32,7 +34,7 @@ on:
   pull_request:
   # Run by hand (Actions > Build and release > Run workflow) to publish what is
   # already pushed: an empty [curseforge] commit changes no files, so nothing
-  # runs for it.
+  # runs for it. With both on "none" it only releases, as [release] does.
   workflow_dispatch:
     inputs:
       curseforge:
@@ -114,6 +116,13 @@ jobs:
           MOD_VERSION: ${{ steps.gradle_props.outputs.mod_version }}
           MC: ${{ steps.gradle_props.outputs.minecraft_version }}
           GROUP_PATH: ${{ steps.gradle_props.outputs.group_path }}
+          # The publish-curseforge and publish-modrinth jobs look for theirs in
+          # the same way, so that what they upload is always released.
+          PUBLISH: >-
+            ${{ github.event_name == 'workflow_dispatch'
+            || contains(github.event.head_commit.message, '[release]')
+            || contains(github.event.head_commit.message, '[curseforge')
+            || contains(github.event.head_commit.message, '[modrinth') }}
         run: |
           set -euo pipefail
           version="$MOD_VERSION+mc$MC"
@@ -121,8 +130,8 @@ jobs:
           release=false
           maven=false
 
-          case "$GITHUB_EVENT_NAME:$GITHUB_REF" in
-            push:refs/heads/Multi/* | workflow_dispatch:refs/heads/Multi/*)
+          case "$PUBLISH:$GITHUB_EVENT_NAME:$GITHUB_REF" in
+            true:push:refs/heads/Multi/* | true:workflow_dispatch:refs/heads/Multi/*)
               # Only a 404 means that there is no release: any other error
               # stops here. A "+" in a URL has to be written as %2B.
               status=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \

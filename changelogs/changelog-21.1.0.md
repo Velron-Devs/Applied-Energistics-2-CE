@@ -97,6 +97,7 @@
   channel. Two machine cores do the same inside larger machines. They return the results by themselves, and their options are the
   `oritech` ones in the config.
 - Fixed Jade showing nothing of AE2 with Botania on NeoForge, or with an addon that registers its own kind of blocks.
+- Fixed a crash with Jade when the block that you look at is replaced by another one.
 - Terminals and import buses without a saved choice of types, such as those in structures, show and take all of them, not only items.
 
 ### NeoForge

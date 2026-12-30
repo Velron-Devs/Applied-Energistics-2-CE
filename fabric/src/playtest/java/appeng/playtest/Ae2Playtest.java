@@ -436,7 +436,9 @@ public class Ae2Playtest implements ClientModInitializer {
             waitTicks(20);
             rightClick(terminalPos);
             onClient(mc -> {
-                mc.setScreen(new TerminalSettingsScreen<>((MEStorageScreen<?>) mc.screen));
+                // As its button does: it also hides the slots of the terminal
+                var terminal = (MEStorageScreen<?>) mc.screen;
+                terminal.switchToScreen(new TerminalSettingsScreen<>(terminal));
                 return null;
             });
             waitTicks(10);

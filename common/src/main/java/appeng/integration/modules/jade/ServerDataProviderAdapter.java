@@ -28,6 +28,9 @@ class ServerDataProviderAdapter<T> implements IServerDataProvider<BlockAccessor>
 
     @Override
     public void appendServerData(CompoundTag compoundTag, BlockAccessor blockAccessor) {
+        if (!objectClass.isInstance(blockAccessor.getBlockEntity())) {
+            return;
+        }
         var obj = objectClass.cast(blockAccessor.getBlockEntity());
         var player = blockAccessor.getPlayer();
         provider.provideServerData(player, obj, compoundTag);

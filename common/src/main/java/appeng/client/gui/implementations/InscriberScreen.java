@@ -51,7 +51,8 @@ public class InscriberScreen extends UpgradeableScreen<InscriberMenu> {
         super(menu, playerInventory, title, style);
         // All inscribers share this screen
         setTextContent(TEXT_ID_DIALOG_TITLE,
-                title.getString().isEmpty() ? menu.getHost().getBlockState().getBlock().getName() : title);
+                title.getString().isEmpty() ? menu.getHost().asBlockEntity().getBlockState().getBlock().getName()
+                        : title);
 
         this.pb = new ProgressBar(this.menu, style.getImage("progressBar"), Direction.VERTICAL);
         widgets.add("progressBar", this.pb);

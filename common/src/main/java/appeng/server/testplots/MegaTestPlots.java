@@ -239,7 +239,8 @@ public final class MegaTestPlots {
                 // It is saved
                 var registries = helper.getLevel().registryAccess();
                 var saved = helper.getBlockEntity(pos).saveWithFullMetadata(registries);
-                var loaded = (InscriberHost) BlockEntity.loadStatic(pos, inscriber.getBlockState(), saved, registries);
+                var loaded = (InscriberHost) BlockEntity.loadStatic(pos, inscriber.asBlockEntity().getBlockState(),
+                        saved, registries);
                 helper.check(loaded.isTopLocked() != advanced && loaded.isBottomLocked() != advanced,
                         "locks were not saved");
             }

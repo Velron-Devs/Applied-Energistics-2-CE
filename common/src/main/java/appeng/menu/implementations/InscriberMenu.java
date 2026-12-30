@@ -152,7 +152,7 @@ public class InscriberMenu extends UpgradeableMenu<InscriberHost> implements IPr
                 return !press.is(is);
             }
 
-            return InscriberRecipes.findRecipe(getHost().getLevel(), is, top, bot, false) != null;
+            return InscriberRecipes.findRecipe(getHost().asBlockEntity().getLevel(), is, top, bot, false) != null;
         } else if (s == this.top && !bot.isEmpty() || s == this.bottom && !top.isEmpty()) {
             ItemStack otherSlot;
             if (s == this.top) {
@@ -169,7 +169,8 @@ public class InscriberMenu extends UpgradeableMenu<InscriberHost> implements IPr
 
             // everything else
             // test for a partial recipe match (ignoring the middle slot)
-            return InscriberRecipes.isValidOptionalIngredientCombination(getHost().getLevel(), is, otherSlot);
+            return InscriberRecipes.isValidOptionalIngredientCombination(getHost().asBlockEntity().getLevel(), is,
+                    otherSlot);
         }
         return true;
     }

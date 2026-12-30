@@ -29,6 +29,10 @@ class ModNameProviderAdapter<T> extends BaseProvider implements IBlockComponentP
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+        // Jade can still have the block entity of the block that was here a moment ago
+        if (!objectClass.isInstance(accessor.getBlockEntity())) {
+            return;
+        }
         var object = objectClass.cast(accessor.getBlockEntity());
         var context = ContextHelper.getContext(accessor);
 

@@ -31,6 +31,10 @@ class IconProviderAdapter<T extends BlockEntity> extends BaseProvider implements
 
     @Override
     public @Nullable IElement getIcon(BlockAccessor accessor, IPluginConfig config, IElement currentIcon) {
+        // Jade can still have the block entity of the block that was here a moment ago
+        if (!objectClass.isInstance(accessor.getBlockEntity())) {
+            return null;
+        }
         var object = objectClass.cast(accessor.getBlockEntity());
         var context = ContextHelper.getContext(accessor);
 

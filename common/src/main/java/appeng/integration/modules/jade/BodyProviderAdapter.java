@@ -28,6 +28,10 @@ class BodyProviderAdapter<T extends BlockEntity> extends BaseProvider implements
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+        // Jade can still have the block entity of the block that was here a moment ago
+        if (!objectClass.isInstance(accessor.getBlockEntity())) {
+            return;
+        }
         tooltip.remove(JadeIds.UNIVERSAL_ENERGY_STORAGE);
 
         var context = ContextHelper.getContext(accessor);
