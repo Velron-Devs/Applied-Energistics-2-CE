@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_11",
   "plugin": "appeng.mixins.ConfigPlugin",
   "mixins": [
+    "oritech.MachineAddonControllerMixin",
+    "oritech.ShrinkerBlockEntityMixin",
     "connector.BlockEntityChangedMixin",
     "connector.BlockStateChangedMixin",
     "arsnouveau.EffectNameMixin",
@@ -13,6 +15,8 @@
     "arsnouveau.ScribesTileMixin",
     "arsnouveau.WixieCauldronTileMixin",
     "industrialforegoingsouls.SoulSurgeBlockEntityMixin",
+    "schematicannon.SchematicannonBlockEntityMixin",
+    "schematicannon.SchematicannonInventoryMixin",
     "chunkloading.ChunkMapMixin",
     "spatial.MinecraftServerMixin",
     "machines.CaptureDropsMixin",

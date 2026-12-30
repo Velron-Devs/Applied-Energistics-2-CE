@@ -46,6 +46,8 @@ import appeng.integration.modules.igtooltip.parts.PartHostTooltips;
 import appeng.integration.modules.igtooltip.parts.StorageMonitorDataProvider;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.viewers.OccultismTooltips;
+import appeng.integration.modules.oritech.OritechCompat;
+import appeng.integration.modules.oritech.OritechTooltips;
 import appeng.parts.AEBasePart;
 import appeng.parts.automation.AnnihilationPlanePart;
 import appeng.parts.networking.IUsedChannelProvider;
@@ -188,6 +190,9 @@ public final class TooltipProviders implements TooltipProvider {
         if (OccultismCompat.isActive()) {
             OccultismTooltips.registerCommon(registration);
         }
+        if (OritechCompat.isActive()) {
+            OritechTooltips.registerCommon(registration);
+        }
     }
 
     @Override
@@ -224,6 +229,9 @@ public final class TooltipProviders implements TooltipProvider {
                 new SpawnerTooltips.Controller());
         if (OccultismCompat.isActive()) {
             OccultismTooltips.registerClient(registration);
+        }
+        if (OritechCompat.isActive()) {
+            OritechTooltips.registerClient(registration);
         }
     }
 

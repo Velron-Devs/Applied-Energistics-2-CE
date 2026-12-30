@@ -88,6 +88,8 @@ import appeng.init.worldgen.InitStructures;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.OccultismEvents;
+import appeng.integration.modules.oritech.OritechCompat;
+import appeng.integration.modules.oritech.OritechLookups;
 import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.storage.connector.ConnectorEvents;
 import appeng.me.transceiver.TransceiverRegistry;
@@ -157,6 +159,9 @@ public abstract class AppEngBase implements AppEng {
         if (OccultismCompat.isActive()) {
             OccultismContent.init();
         }
+        if (OritechCompat.isActive()) {
+            OritechCompat.init();
+        }
         if (ConnectorModule.init()) {
             ConnectorEvents.init();
         }
@@ -188,6 +193,9 @@ public abstract class AppEngBase implements AppEng {
         ItemGroupEvents.MODIFY_ENTRIES_ALL.register(MainCreativeTab::initExternal);
         InitNetwork.init();
         InitApiLookup.init();
+        if (OritechCompat.isActive()) {
+            OritechLookups.init();
+        }
 
         InitVillager.initTrades();
 
@@ -250,6 +258,9 @@ public abstract class AppEngBase implements AppEng {
         ResourceCellsSetup.init();
         if (OccultismCompat.isActive()) {
             OccultismCompat.setup();
+        }
+        if (OritechCompat.isActive()) {
+            OritechCompat.setup();
         }
     }
 

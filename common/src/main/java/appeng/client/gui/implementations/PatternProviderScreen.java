@@ -36,6 +36,7 @@ import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.ToggleButton;
 import appeng.client.gui.widgets.UpgradesPanel;
 import appeng.core.localization.GuiText;
+import appeng.core.localization.OritechText;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.ConfigButtonPacket;
 import appeng.menu.SlotSemantics;
@@ -48,6 +49,7 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
     private final SettingToggleButton<YesNo> blockingModeButton;
     private final SettingToggleButton<LockCraftingMode> lockCraftingModeButton;
     private final ToggleButton showInPatternAccessTerminalButton;
+    private final ToggleButton autoReturnButton;
     private final PatternProviderLockReason lockReason;
 
     public PatternProviderScreen(C menu, Inventory playerInventory, Component title,
@@ -68,6 +70,10 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
                 btn -> selectNextPatternProviderMode());
         this.addToLeftToolbar(this.showInPatternAccessTerminalButton);
 
+        this.autoReturnButton = new ToggleButton(Icon.AUTO_EXPORT_ON, Icon.AUTO_EXPORT_OFF,
+                OritechText.AutoReturn.text(), OritechText.AutoReturnHint.text(), state -> menu.toggleAutoReturn());
+        this.addToLeftToolbar(this.autoReturnButton);
+
         this.lockReason = new PatternProviderLockReason(this);
         widgets.add("lockReason", this.lockReason);
 
@@ -86,6 +92,8 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
         this.blockingModeButton.set(this.menu.getBlockingMode());
         this.lockCraftingModeButton.set(this.menu.getLockCraftingMode());
         this.showInPatternAccessTerminalButton.setState(this.menu.getShowInAccessTerminal() == YesNo.YES);
+        this.autoReturnButton.setVisibility(menu.autoReturn >= 0);
+        this.autoReturnButton.setState(menu.autoReturn == 1);
     }
 
     private List<Component> getCompatibleUpgrades() {

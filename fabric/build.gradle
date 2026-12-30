@@ -125,6 +125,10 @@ dependencies {
     modCompileOnly portingLib
     modCompileOnly("maven.modrinth:storagedrawers:${storagedrawers_fabric_version}") { transitive = false }
     modCompileOnly("maven.modrinth:functional-storage-fabric:${functionalstorage_fabric_version}") { transitive = false }
+    // ME blocks for its machines.
+    modCompileOnly("maven.modrinth:oritech:${oritech_fabric_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:architectury-api:${architectury_fabric_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:geckolib:${geckolib_fabric_version}") { transitive = false }
     // Opens the config screen.
     modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
 
@@ -174,6 +178,9 @@ dependencies {
     modCompattestImplementation("maven.modrinth:modonomicon:${modonomicon_fabric_version}") { transitive = false }
     modCompattestImplementation("maven.modrinth:geckolib:${geckolib_fabric_version}") { transitive = false }
     modCompattestImplementation("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
+    modCompattestImplementation("maven.modrinth:oritech:${oritech_fabric_version}") { transitive = false }
+    modCompattestImplementation("maven.modrinth:architectury-api:${architectury_fabric_version}") { transitive = false }
+    modCompattestImplementation("maven.modrinth:athena-ctm:${athena_fabric_version}") { transitive = false }
     // Inside that mod's jar, which dev runs do not look into.
     compattestRuntimeOnly "com.electronwill.night-config:toml:3.8.0"
     // What runStorageTest loads: storage mods, for the ME connectors and compacting
@@ -377,7 +384,7 @@ loom {
             displayName = 'Fabric Compat Tests'
             source sourceSets.compattest
             // They are not found by themselves on Fabric
-            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots'
+            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots,appeng.compattest.OritechTestPlots'
             runDirectory = file("../run/${minecraft_version}/fabric/compattest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"

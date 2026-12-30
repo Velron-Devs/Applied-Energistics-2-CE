@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "mekanism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "appmek" }
+    }
+  ],
+  "type": "mekanism:combining",
+  "main_input": { "count": 1, "item": "ae2:chemical_cell_housing_t" },
+  "extra_input": { "count": 1, "item": "mekanism:pellet_antimatter" },
+  "output": { "count": 1, "id": "ae2:chemical_cell_housing_q" }
+}

@@ -169,6 +169,46 @@ way of the NeoForge branch of this project. The textures are based on those of A
 
 MIT License: [AppliedAgriculture.txt](common/src/main/resources/META-INF/licenses/AppliedAgriculture.txt)
 
+## Schematicannon Processing Pattern
+
+The patterns that the schematicannon of Create writes (`SchematicannonPatterns`, `SchematicannonText` and `mixins/schematicannon`)
+come from [Schematicannon Processing Pattern](https://github.com/Myitian/SchematicannonProcessingPattern), Copyright (c) 2026
+Myitian, by way of the NeoForge branch of this project.
+
+MIT License: [SchematicannonProcessingPattern.txt](common/src/main/resources/META-INF/licenses/SchematicannonProcessingPattern.txt)
+
+## Create: AE2 recipes
+
+The recipes for the machines of Create (`data/ae2/recipe/create`) and their unfinished items come from
+[Create: AE2 recipes](https://github.com/kousuke1902/Create_AE2recipes), Copyright (c) 2025 kousuke1902, by way of the NeoForge
+branch of this project. The textures of those items (`textures/item/create`) are based on those of Applied Energistics 2, licensed
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+MIT License: [CreateAE2Recipes.txt](common/src/main/resources/META-INF/licenses/CreateAE2Recipes.txt)
+
+## Applied Oritech
+
+The ME Dock, the addons and the machine cores for Oritech (code in the `oritech` subpackages) are based on Applied Oritech by
+Jiu_Qianqi and beipuo, by way of the NeoForge branch of this project. Its textures are not included.
+
+MIT License: [AppliedOritech.txt](common/src/main/resources/META-INF/licenses/AppliedOritech.txt)
+
+## Applied Mekanistics
+
+The support for the chemicals and the QIO of Mekanism and the Mekanistic Pattern Provider (code in the `mekanism` subpackages,
+`PatternFaces` and `MekanisticPatternProviderLogic`) are based on [Applied Mekanistics](https://github.com/AppliedEnergistics/Applied-Mekanistics)
+by ramidzkh and contributors, by way of the NeoForge branch of this project. Its textures, and those based on them, are licensed under
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+LGPL-3.0: [AppliedMekanistics.txt](common/src/main/resources/META-INF/licenses/AppliedMekanistics.txt)
+
+## Crystal Multiplier
+
+The Crystal Multiplier, the Crystal Processing Machine and the Crystal Crafting Machine (code in `mekanism/multiplier`), with their
+textures, are based on [Crystal Multiplier](https://github.com/furina1013-love/crystal_multiplier) by furina1013-love, by way of the NeoForge branch of this project.
+
+MIT License: [CrystalMultiplier.txt](common/src/main/resources/META-INF/licenses/CrystalMultiplier.txt)
+
 ## Wireless Terminal Color!
 
 Dyeing and renaming wireless terminals (`TerminalColor`, `ArmorDyeRecipeMixin`) and the textures of the dyed parts

@@ -1360,6 +1360,211 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.agriculture.NotConsumed", "素材は消費されない");
         add("gui.ae2.agriculture.DropsAreExamples", "作物のドロップは一例");
 
+        // Create
+        add("item.ae2.incomplete_calculation_processor", "未完成の演算プロセッサ");
+        add("item.ae2.incomplete_engineering_processor", "未完成の情報処理プロセッサ");
+        add("item.ae2.incomplete_logic_processor", "未完成の論理プロセッサ");
+        add("item.ae2.incomplete_basic_card", "未完成の基本カード");
+        add("item.ae2.incomplete_advanced_card", "未完成の上級カード");
+        add("item.ae2.incomplete_cell_component_1k", "未完成の1k MEストレージコンポーネント");
+        add("item.ae2.incomplete_cell_component_4k", "未完成の4k MEストレージコンポーネント");
+        add("item.ae2.incomplete_cell_component_16k",
+                "未完成の16k MEストレージコンポーネント");
+        add("item.ae2.incomplete_cell_component_64k",
+                "未完成の64k MEストレージコンポーネント");
+        add("item.ae2.incomplete_cell_component_256k",
+                "未完成の256k MEストレージコンポーネント");
+        add("item.ae2.incomplete_spatial_cell_component_2", "未完成の2³空間コンポーネント");
+        add("item.ae2.incomplete_spatial_cell_component_16", "未完成の16³空間コンポーネント");
+        add("item.ae2.incomplete_spatial_cell_component_128", "未完成の128³空間コンポーネント");
+        add("item.ae2.incomplete_item_cell_housing", "未完成のMEアイテムセル筐体");
+        add("item.ae2.incomplete_fluid_cell_housing", "未完成のME流体セル筐体");
+        add("item.ae2.incomplete_blank_pattern", "未完成の空のパターン");
+        add("gui.ae2.schematicannon.TooManyMaterials",
+                "1つのパターンには材料が多すぎます: %s (最大 %s)");
+
+        // Oritech
+        add("block.ae2.me_dock", "MEドック");
+        add("block.ae2.me_pattern_provider_addon", "MEパターンプロバイダーアドオン");
+        add("block.ae2.me_interface_addon", "MEインターフェースアドオン");
+        add("block.ae2.me_pattern_core", "MEパターンコア");
+        add("block.ae2.me_interface_core", "MEインターフェースコア");
+        add("gui.ae2.oritech.NotAttached", "機械に接続されていません。");
+        add("gui.ae2.oritech.NoDock", "この機械にはMEドックがありません。");
+        add("gui.ae2.oritech.DockOnline",
+                "MEドックはオンラインです: アドオン%s個が接続されています。");
+        add("gui.ae2.oritech.DockOffline",
+                "MEドックはオフラインです: ネットワークの電力とチャンネルを確認してください。");
+        add("gui.ae2.oritech.AutoReturn", "成果物の自動返却");
+        add("gui.ae2.oritech.AutoReturnHint", "機械の成果物をネットワークに戻します。");
+        add("gui.ae2.oritech.AutoReturnState", "成果物をネットワークに戻す: %s");
+        add("gui.ae2.oritech.On", "オン");
+        add("gui.ae2.oritech.Off", "オフ");
+        add("gui.ae2.oritech.CoreMachine", "機械: %s (%s, %s, %s)");
+        add("gui.ae2.oritech.TooltipDock",
+                "Oritechの機械のMEアドオンをネットワークに接続します。");
+        add("gui.ae2.oritech.TooltipPatternAddon",
+                "Oritechの機械用のパターンプロバイダーです。");
+        add("gui.ae2.oritech.TooltipInterfaceAddon",
+                "Oritechの機械用のインターフェースです。");
+        add("gui.ae2.oritech.TooltipCore", "MEネットワークに接続する機械コアです。");
+
+        // Mekanism
+        add("block.ae2.mekanistic_pattern_provider",
+                "MEメカニスティックパターンプロバイダー");
+        add("item.ae2.cable_mekanistic_pattern_provider",
+                "MEメカニスティックパターンプロバイダーパネル");
+        add("item.ae2.chemical_p2p_tunnel", "化学物質P2Pトンネル");
+        add("tag.item.ae2.p2p_attunements.chemical_p2p_tunnel", "化学物質P2Pに同調");
+        add("key.ae2.portable_chemical_cell", "ポータブル化学物質セルを開く");
+        add("gui.ae2.chemical.Chemicals", "化学物質");
+        add("gui.ae2.chemical.QioFrequency", "QIO周波数 (%s)");
+        add("gui.ae2.chemical.PatternFacesTab", "メカニスティックパターン");
+        add("gui.ae2.chemical.PatternFacesTabHint",
+                "材料ごとに搬入する面を選べる処理パターンです。MEメカニスティックパターンプロバイダーで使います。");
+        add("gui.ae2.chemical.InsertionFace", "搬入面: %s");
+        add("gui.ae2.chemical.InsertionFaceHint", "クリック: 次の面。右クリック: 前の面。");
+        add("gui.ae2.chemical.FaceAny", "プロバイダー側の面");
+        add("gui.ae2.chemical.FaceDown", "下");
+        add("gui.ae2.chemical.FaceUp", "上");
+        add("gui.ae2.chemical.FaceNorth", "北");
+        add("gui.ae2.chemical.FaceSouth", "南");
+        add("gui.ae2.chemical.FaceWest", "西");
+        add("gui.ae2.chemical.FaceEast", "東");
+        add("item.ae2.chemical_cell_housing", "ME化学物質セル筐体 (1k-256k)");
+        add("item.ae2.chemical_cell_housing_m", "ME化学物質セル筐体 (1M-256M)");
+        add("item.ae2.chemical_cell_housing_b", "ME化学物質セル筐体 (1B-256B)");
+        add("item.ae2.chemical_cell_housing_t", "ME化学物質セル筐体 (1T-256T)");
+        add("item.ae2.chemical_cell_housing_q", "ME化学物質セル筐体 (1Q-256Q)");
+        add("item.ae2.chemical_storage_cell_1k", "1k ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_1k", "1k ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_1k", "1k ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_4k", "4k ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_4k", "4k ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_4k", "4k ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_16k", "16k ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_16k",
+                "16k ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_16k", "16k ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_64k", "64k ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_64k",
+                "64k ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_64k", "64k ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_256k", "256k ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_256k",
+                "256k ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_256k", "256k ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_1m", "1M ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_1m", "1M ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_1m", "1M ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_4m", "4M ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_4m", "4M ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_4m", "4M ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_16m", "16M ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_16m",
+                "16M ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_16m", "16M ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_64m", "64M ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_64m",
+                "64M ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_64m", "64M ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_256m", "256M ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_256m",
+                "256M ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_256m", "256M ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_1b", "1B ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_1b", "1B ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_1b", "1B ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_4b", "4B ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_4b", "4B ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_4b", "4B ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_16b", "16B ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_16b",
+                "16B ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_16b", "16B ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_64b", "64B ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_64b",
+                "64B ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_64b", "64B ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_256b", "256B ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_256b",
+                "256B ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_256b", "256B ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_1t", "1T ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_1t", "1T ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_1t", "1T ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_4t", "4T ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_4t", "4T ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_4t", "4T ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_16t", "16T ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_16t",
+                "16T ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_16t", "16T ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_64t", "64T ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_64t",
+                "64T ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_64t", "64T ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_256t", "256T ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_256t",
+                "256T ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_256t", "256T ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_1q", "1Q ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_1q", "1Q ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_1q", "1Q ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_4q", "4Q ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_4q", "4Q ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_4q", "4Q ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_16q", "16Q ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_16q",
+                "16Q ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_16q", "16Q ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_64q", "64Q ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_64q",
+                "64Q ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_64q", "64Q ポータブル化学物質セル");
+        add("item.ae2.chemical_storage_cell_256q", "256Q ME化学物質ストレージセル");
+        add("item.ae2.typeless_chemical_storage_cell_256q",
+                "256Q ME無種別化学物質ストレージセル");
+        add("item.ae2.portable_chemical_cell_256q", "256Q ポータブル化学物質セル");
+
+        // Crystal machines, with Mekanism
+        add("block.ae2.crystal_multiplier", "クリスタル増殖機");
+        add("block.ae2.crystal_multiplier_advanced", "発展クリスタル増殖機");
+        add("block.ae2.crystal_multiplier_elite", "精鋭クリスタル増殖機");
+        add("block.ae2.crystal_multiplier_ultimate", "究極クリスタル増殖機");
+        add("block.ae2.crystal_processing_machine", "クリスタル加工機");
+        add("block.ae2.crystal_processing_machine_advanced", "発展クリスタル加工機");
+        add("block.ae2.crystal_processing_machine_elite", "精鋭クリスタル加工機");
+        add("block.ae2.crystal_processing_machine_ultimate", "究極クリスタル加工機");
+        add("block.ae2.crystal_crafting_machine", "クリスタルクラフト機");
+        add("gui.ae2.multiplier.StatusIdle", "待機中");
+        add("gui.ae2.multiplier.StatusWorking", "稼働中");
+        add("gui.ae2.multiplier.StatusNoPower", "エネルギー不足");
+        add("gui.ae2.multiplier.StatusOutputFull", "出力が満杯");
+        add("gui.ae2.multiplier.StatusNeedSeeds", "結晶が%s個必要");
+        add("gui.ae2.multiplier.StatusRedstone", "レッドストーンで停止中");
+        add("gui.ae2.multiplier.Lanes", "並列数: %s");
+        add("gui.ae2.multiplier.PowerDraw", "エネルギー: %s AE/t");
+        add("gui.ae2.multiplier.Progress", "進行度: %s%%");
+        add("gui.ae2.multiplier.Seeds", "種結晶");
+        add("gui.ae2.multiplier.StorageMode", "保管モード");
+        add("gui.ae2.multiplier.StoreInNetwork", "生産物はMEネットワークに入る");
+        add("gui.ae2.multiplier.PushToSides", "生産物は隣接するインベントリに搬出される");
+        add("gui.ae2.multiplier.RecipeLock", "レシピ固定");
+        add("gui.ae2.multiplier.RecipeLocked", "固定したレシピだけをクラフトする");
+        add("gui.ae2.multiplier.RecipeUnlocked", "グリッドにあるものをクラフトする");
+        add("gui.ae2.multiplier.AutoInput", "自動搬入");
+        add("gui.ae2.multiplier.AutoInputOn", "隣接するインベントリから材料を取り出す");
+        add("gui.ae2.multiplier.AutoInputOff", "オフ");
+        add("gui.ae2.multiplier.SlotLimit", "スロットあたりの個数: %s");
+        add("gui.ae2.multiplier.UpgradeGroupMultiplier", "クリスタル増殖機");
+        add("gui.ae2.multiplier.UpgradeGroupProcessing", "クリスタル加工機");
+        add("gui.ae2.multiplier.MultiplicationCategory", "クリスタル増殖");
+        add("gui.ae2.multiplier.ProcessingCategory", "クリスタル加工");
+        add("gui.ae2.multiplier.SeedNotConsumed", "種結晶は消費されない");
+        add("gui.ae2.multiplier.PerLane", "並列1つにつき結晶%s個");
+        add("gui.ae2.multiplier.RecipeCost", "%s FE/t、%sティック");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");
@@ -1767,6 +1972,12 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("config.jade.plugin_ae2.part_tooltip", "AE2パーツツールチップ");
         add("config.jade.plugin_ae2.pattern_provider", "AE2パターンプロバイダー");
         add("config.jade.plugin_ae2.power_storage", "AE2電力状態");
+        add("config.jade.plugin_ae2.oritech_addon_node", "AE2 Oritechアドオンのネットワーク");
+        add("config.jade.plugin_ae2.oritech_addon_provider", "AE2 Oritechアドオンのパターン");
+        add("config.jade.plugin_ae2.oritech_addon_status", "AE2 Oritechアドオンの状態");
+        add("config.jade.plugin_ae2.oritech_core_node", "AE2 Oritechコアのネットワーク");
+        add("config.jade.plugin_ae2.oritech_core_provider", "AE2 Oritechコアのパターン");
+        add("config.jade.plugin_ae2.oritech_core_status", "AE2 Oritechコアの状態");
 
         // The One Probe (block information)
         add("theoneprobe.ae2.device_online", "デバイスオンライン");

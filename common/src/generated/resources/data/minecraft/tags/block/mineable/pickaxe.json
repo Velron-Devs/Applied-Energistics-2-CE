@@ -269,6 +269,46 @@
       "required": false
     },
     {
+      "id": "ae2:mekanistic_pattern_provider",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_multiplier",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_multiplier_advanced",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_multiplier_elite",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_multiplier_ultimate",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_processing_machine",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_processing_machine_advanced",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_processing_machine_elite",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_processing_machine_ultimate",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_crafting_machine",
+      "required": false
+    },
+    {
       "id": "ae2:fluix_mana_pool",
       "required": false
     },
@@ -394,6 +434,26 @@
     },
     {
       "id": "ae2:me_functional_storage_connector",
+      "required": false
+    },
+    {
+      "id": "ae2:me_dock",
+      "required": false
+    },
+    {
+      "id": "ae2:me_pattern_provider_addon",
+      "required": false
+    },
+    {
+      "id": "ae2:me_interface_addon",
+      "required": false
+    },
+    {
+      "id": "ae2:me_pattern_core",
+      "required": false
+    },
+    {
+      "id": "ae2:me_interface_core",
       "required": false
     }
   ]

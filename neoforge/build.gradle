@@ -123,6 +123,8 @@ neoForge {
             sourceSet = sourceSets.compattest
             loadedMods = [mods."${mod_id}", mods."${mod_id}_compattest"]
             gameDirectory = rootProject.file("run/${minecraft_version}/neoforge/compattest")
+            // Not the game tests that Create brings
+            systemProperty "neoforge.enabledGameTestNamespaces", mod_id
         }
 
         // The game with those same mods, to try them by hand:
@@ -187,6 +189,15 @@ dependencies {
     compattestImplementation "maven.modrinth:extended-crafting:${extendedcrafting_version}"
     compattestImplementation "maven.modrinth:cucumber:${cucumber_version}"
     compattestImplementation "maven.modrinth:mystical-agriculture:${mysticalagriculture_version}"
+    compattestImplementation "maven.modrinth:create:${create_version}"
+    if (compattest_modern_mekanism == "true") {
+        compattestImplementation "curse.maven:modern-mekanism-${modernmekanism_id}:${modernmekanism_file_id}"
+    } else {
+        compattestImplementation "maven.modrinth:mekanism:${mekanism_version}"
+    }
+    compattestImplementation "maven.modrinth:oritech:${oritech_version}"
+    compattestImplementation "maven.modrinth:architectury-api:${architectury_version}"
+    compattestRuntimeOnly "maven.modrinth:athena-ctm:${athena_version}"
     compattestImplementation "curse.maven:occultism-${occultism_id}:${occultism_file_id}"
     compattestRuntimeOnly "curse.maven:smartbrainlib-${smartbrainlib_id}:${smartbrainlib_file_id}"
     // What Ars Nouveau, Botania, Neo Vitae and Occultism need to run.
@@ -221,6 +232,9 @@ dependencies {
     compileOnly "maven.modrinth:re-avaritia:${re_avaritia_version}"
     compileOnly "maven.modrinth:extended-crafting:${extendedcrafting_version}"
     compileOnly "maven.modrinth:cucumber:${cucumber_version}"
+    compileOnly "maven.modrinth:create:${create_version}"
+    compileOnly "maven.modrinth:oritech:${oritech_version}"
+    compileOnly "maven.modrinth:architectury-api:${architectury_version}"
     compileOnly "curse.maven:occultism-${occultism_id}:${occultism_file_id}"
     // Its spirits extend a type of this
     compileOnly "curse.maven:smartbrainlib-${smartbrainlib_id}:${smartbrainlib_file_id}"

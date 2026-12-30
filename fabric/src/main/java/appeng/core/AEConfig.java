@@ -378,6 +378,25 @@ public final class AEConfig {
         return common.connectorOnlyThroughTrims.get();
     }
 
+    /** AE per tick of an ME Dock. */
+    public double getOritechDockPower() {
+        return common.oritechDockPower.get();
+    }
+
+    /** AE per tick of an ME addon or ME core for Oritech. */
+    public double getOritechAddonPower() {
+        return common.oritechAddonPower.get();
+    }
+
+    /** What the machine pays for each stack moved. */
+    public int getOritechEnergyPerTransfer() {
+        return common.oritechEnergyPerTransfer.get();
+    }
+
+    public boolean isOritechAutoReturn() {
+        return common.oritechAutoReturn.get();
+    }
+
     public double getConnectorIdlePower() {
         return common.connectorIdlePower.get();
     }
@@ -986,6 +1005,10 @@ public final class AEConfig {
         public final DoubleValue lampWardenWear;
         public final IntValue lampWardenSpares;
         public final ModConfigSpec.ConfigValue<List<? extends String>> lampWardenRanking;
+        public final DoubleValue oritechDockPower;
+        public final DoubleValue oritechAddonPower;
+        public final IntValue oritechEnergyPerTransfer;
+        public final BooleanValue oritechAutoReturn;
         public final IntValue connectorScanRange;
         public final IntValue connectorMaxScannedBlocks;
         public final BooleanValue connectorOnlyThroughTrims;
@@ -1187,6 +1210,14 @@ public final class AEConfig {
                     "Blocks that Glasya-Labolas adds to the radius of the Soul Altars");
             this.conclaveZaganCapacity = define(builder, "conclaveZaganCapacity", 4096, 64, 1_000_000,
                     "Smelted items that Zagan can hold before the network takes them. More ore is stored as it is");
+            this.oritechDockPower = define(builder, "oritechDockPower", 1.0, 0.0, 1024.0,
+                    "AE per tick that each ME Dock on an Oritech machine uses");
+            this.oritechAddonPower = define(builder, "oritechAddonPower", 2.0, 0.0, 1024.0,
+                    "AE per tick that each ME addon and ME core of an Oritech machine uses");
+            this.oritechEnergyPerTransfer = define(builder, "oritechEnergyPerTransfer", 20, 0, Integer.MAX_VALUE,
+                    "Energy taken from the Oritech machine for each stack moved in or out of it. 0 makes it free");
+            this.oritechAutoReturn = define(builder, "oritechAutoReturn", true,
+                    "Whether newly placed ME addons and cores put the results of the Oritech machine into the network. Each one can change it in its screen");
             this.connectorScanRange = define(builder, "connectorScanRange", 16, 1, 64,
                     "How many blocks away from an ME connector, such as the one for Tom's Storage, its inventories can be");
             this.connectorMaxScannedBlocks = define(builder, "connectorMaxScannedBlocks", 8192, 64, 1_000_000,

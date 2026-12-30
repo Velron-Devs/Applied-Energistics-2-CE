@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "ae2:block/me_dock_off"
+    },
+    "online=true": {
+      "model": "ae2:block/me_dock"
+    }
+  }
+}

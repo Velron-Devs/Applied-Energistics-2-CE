@@ -26,6 +26,7 @@ import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
 import appeng.api.stacks.GenericStack;
 import appeng.api.upgrades.IUpgradeInventory;
+import appeng.helpers.AutoReturnHost;
 import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
@@ -50,7 +51,14 @@ public class PatternProviderMenu extends AEBaseMenu {
             .create(PatternProviderMenu::new, PatternProviderLogicHost.class)
             .build("mega_pattern_provider");
 
+    public static final String ACTION_TOGGLE_AUTO_RETURN = "toggleAutoReturn";
+
+    /** 1 or 0 for a host that can return the results of its machine, -1 for all others. */
+    @GuiSync(902)
+    public int autoReturn = -1;
+
     protected final PatternProviderLogic logic;
+    private final PatternProviderLogicHost logicHost;
 
     @GuiSync(3)
     public YesNo blockingMode = YesNo.NO;
@@ -69,6 +77,8 @@ public class PatternProviderMenu extends AEBaseMenu {
         this.createPlayerInventorySlots(playerInventory);
 
         this.logic = host.getLogic();
+        this.logicHost = host;
+        registerClientAction(ACTION_TOGGLE_AUTO_RETURN, this::toggleAutoReturn);
 
         var patternInv = logic.getPatternInv();
         for (int x = 0; x < patternInv.size(); x++) {
@@ -96,9 +106,20 @@ public class PatternProviderMenu extends AEBaseMenu {
             lockCraftingMode = logic.getConfigManager().getSetting(Settings.LOCK_CRAFTING_MODE);
             craftingLockedReason = logic.getCraftingLockedReason();
             unlockStack = logic.getUnlockStack();
+            if (logicHost instanceof AutoReturnHost autoReturnHost) {
+                autoReturn = autoReturnHost.isAutoReturn() ? 1 : 0;
+            }
         }
 
         super.broadcastChanges();
+    }
+
+    public void toggleAutoReturn() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_TOGGLE_AUTO_RETURN);
+        } else if (logicHost instanceof AutoReturnHost autoReturnHost) {
+            autoReturnHost.toggleAutoReturn();
+        }
     }
 
     public IUpgradeInventory getProviderUpgrades() {

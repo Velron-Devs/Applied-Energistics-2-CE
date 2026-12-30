@@ -83,7 +83,7 @@ public class MEInventoryHandler extends DelegatingMEInventory {
         }
 
         final var inserted = super.insert(what, amount, mode, source);
-        return this.voidOverflow ? amount : inserted;
+        return this.voidOverflow && !what.isHazardous() ? amount : inserted;
     }
 
     @Override

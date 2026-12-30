@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appmek"
+      }
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chemical_cell_housing_b": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:chemical_cell_housing_b"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_energy_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:energy_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2:tools/portable_chemical_cell_1b"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chemical_cell_housing_b",
+      "has_energy_cell"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:tools/portable_chemical_cell_1b"
+    ]
+  }
+}

@@ -54,7 +54,9 @@ dependencies {
             "mcjty.theoneprobe:theoneprobe:${top_version}",
             "curse.maven:occultism-${occultism_id}:${occultism_file_id}",
             "maven.modrinth:modonomicon:${modonomicon_version}",
-            "maven.modrinth:storagedrawers:${storagedrawers_version}"
+            "maven.modrinth:storagedrawers:${storagedrawers_version}",
+            "maven.modrinth:oritech:${oritech_version}",
+            "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
     ].each {
         compileOnly(it) { transitive = false }
     }

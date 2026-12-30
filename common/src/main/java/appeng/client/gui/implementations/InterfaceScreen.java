@@ -32,14 +32,17 @@ import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.IconButton;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
+import appeng.client.gui.widgets.ToggleButton;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.ButtonToolTips;
+import appeng.core.localization.OritechText;
 import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.InterfaceMenu;
 
 public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<C> {
 
     private final SettingToggleButton<FuzzyMode> fuzzyMode;
+    private final ToggleButton autoReturn;
     private final List<Button> amountButtons = new ArrayList<>();
 
     public InterfaceScreen(C menu, Inventory playerInventory, Component title,
@@ -47,6 +50,9 @@ public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<
         super(menu, playerInventory, title, style);
 
         this.fuzzyMode = new ServerSettingToggleButton<>(Settings.FUZZY_MODE, FuzzyMode.IGNORE_ALL);
+        this.autoReturn = new ToggleButton(Icon.AUTO_EXPORT_ON, Icon.AUTO_EXPORT_OFF, OritechText.AutoReturn.text(),
+                OritechText.AutoReturnHint.text(), state -> menu.toggleAutoReturn());
+        addToLeftToolbar(this.autoReturn);
         addToLeftToolbar(this.fuzzyMode);
 
         widgets.addOpenPriorityButton();
@@ -71,6 +77,8 @@ public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<
 
         this.fuzzyMode.set(menu.getFuzzyMode());
         this.fuzzyMode.setVisibility(menu.hasUpgrade(AEItems.FUZZY_CARD));
+        this.autoReturn.setVisibility(menu.autoReturn >= 0);
+        this.autoReturn.setState(menu.autoReturn == 1);
 
         var configSlots = menu.getSlots(SlotSemantics.CONFIG);
         for (int i = 0; i < amountButtons.size(); i++) {

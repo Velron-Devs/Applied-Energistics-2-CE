@@ -303,7 +303,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
     /**
      * Apply round-robin to list.
      */
-    private <T> void rearrangeRoundRobin(List<T> list) {
+    <T> void rearrangeRoundRobin(List<T> list) {
         if (list.isEmpty()) {
             return;
         }
@@ -337,7 +337,9 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
             var adjPos = be.getBlockPos().relative(direction);
             var adjBeSide = direction.getOpposite();
 
-            var craftingMachine = ICraftingMachine.of(level, adjPos, adjBeSide);
+            // A machine next to a provider that is part of another one must not take its pushes
+            var craftingMachine = host instanceof DirectPatternTargetHost ? null
+                    : ICraftingMachine.of(level, adjPos, adjBeSide);
             if (craftingMachine != null && craftingMachine.acceptsPlans()) {
                 if (craftingMachine.pushPattern(patternDetails, inputHolder, adjBeSide)) {
                     onPushPatternSuccess(patternDetails);
@@ -382,7 +384,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
                 onPushPatternSuccess(patternDetails);
                 this.sendDirection = direction;
                 this.sendStacksOut();
-                roundRobinIndex += i + 1;
+                advanceRoundRobin(i + 1);
                 return true;
             }
         }
@@ -398,7 +400,19 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         }
     }
 
-    private void onPushPatternSuccess(IPatternDetails pattern) {
+    void advanceRoundRobin(int steps) {
+        roundRobinIndex += steps;
+    }
+
+    Set<AEKey> getPatternInputs() {
+        return patternInputs;
+    }
+
+    IActionSource getActionSource() {
+        return actionSource;
+    }
+
+    void onPushPatternSuccess(IPatternDetails pattern) {
         resetCraftingLock();
 
         var lockMode = configManager.getSetting(Settings.LOCK_CRAFTING_MODE);
@@ -456,7 +470,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         return unlockStack;
     }
 
-    private Set<Direction> getActiveSides() {
+    Set<Direction> getActiveSides() {
         var sides = host.getTargets();
 
         // Skip sides with grid connections to other pattern providers and to interfaces connected to the same network
@@ -481,6 +495,10 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
 
     @Nullable
     private PatternProviderTarget findAdapter(Direction side) {
+        if (host instanceof DirectPatternTargetHost direct) {
+            return direct.directPatternTarget();
+        }
+
         if (targetCaches[side.get3DDataValue()] == null) {
             var thisBe = host.getBlockEntity();
             targetCaches[side.get3DDataValue()] = new PatternProviderTargetCache(
@@ -555,11 +573,11 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         return !sendList.isEmpty();
     }
 
-    private boolean hasWorkToDo() {
+    boolean hasWorkToDo() {
         return !sendList.isEmpty() || !returnInv.isEmpty();
     }
 
-    private boolean doWork() {
+    boolean doWork() {
         // Note: bitwise OR to avoid short-circuiting.
         return returnInv.injectIntoNetwork(
                 mainNode.getGrid().getStorageService().getInventory(), actionSource, this::onStackReturnedToNetwork)

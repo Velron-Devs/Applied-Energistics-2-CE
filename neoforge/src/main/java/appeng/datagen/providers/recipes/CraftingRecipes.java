@@ -50,6 +50,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput consumer) {
         ResourceCellRecipes.addRecipes(consumer);
+        ChemicalCellRecipes.addRecipes(consumer);
 
         // ====================================================
         // Basic Cards

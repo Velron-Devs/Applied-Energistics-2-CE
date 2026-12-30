@@ -84,6 +84,17 @@ pequeña junto a un patrón codificado lo vuelve a dejar en blanco.
 
 Todo esto se puede desactivar en la pestaña *Ajustes de patrones* de la configuración de la terminal.
 
+## Patrones desde el cañón de esquemas
+
+Con Create instalado en NeoForge, el cañón de esquemas puede escribir un <ItemLink id="processing_pattern" /> con los
+materiales de un esquema. Pon un patrón en blanco, o uno ya codificado, en el hueco donde iría el libro.
+
+*   Las entradas son los materiales que aún faltan. La salida es el propio esquema, con el nombre de su archivo.
+*   Un patrón admite hasta 81 materiales distintos. Si hay más, el patrón se queda vacío y lo indica.
+*   Nunca se sobrescribe un patrón que esté en el hueco de salida: sácalo para imprimir el siguiente.
+
+La configuración permite incluir los materiales ya recogidos, cambiar el objeto de salida o no ponerle nombre.
+
 ## Receta
 
 <RecipeFor id="blank_pattern" />

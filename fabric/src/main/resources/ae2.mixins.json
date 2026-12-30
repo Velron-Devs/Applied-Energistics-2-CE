@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_11",
   "plugin": "appeng.mixins.ConfigPlugin",
   "mixins": [
+    "oritech.MachineAddonControllerMixin",
+    "oritech.ShrinkerBlockEntityMixin",
     "functionalstorage.CompactingInventoryHandlerMixin",
     "connector.BlockEntityChangedMixin",
     "connector.BlockStateChangedMixin",

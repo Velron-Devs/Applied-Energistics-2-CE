@@ -26,7 +26,8 @@ public class ConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if ("appeng.mixins.PonderWorldMixin".equals(mixinClassName)) {
+        if ("appeng.mixins.PonderWorldMixin".equals(mixinClassName)
+                || mixinClassName.startsWith("appeng.mixins.schematicannon.")) {
             return isModLoaded("create");
         }
         if ("appeng.mixins.ManaPoolBlockEntityMixin".equals(mixinClassName)) {
@@ -40,6 +41,9 @@ public class ConfigPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith("appeng.mixins.occultism.")) {
             return isModLoaded("occultism");
+        }
+        if (mixinClassName.startsWith("appeng.mixins.oritech.")) {
+            return isModLoaded("oritech");
         }
         return true;
     }

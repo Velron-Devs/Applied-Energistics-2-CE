@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "tag": "mekanism:alloys/reinforced"
+    },
+    "C": {
+      "tag": "c:circuits/elite"
+    },
+    "I": {
+      "tag": "c:ingots/osmium"
+    },
+    "X": {
+      "item": "ae2:crystal_multiplier_advanced"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "IXI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:crystal_multiplier_elite"
+  }
+}

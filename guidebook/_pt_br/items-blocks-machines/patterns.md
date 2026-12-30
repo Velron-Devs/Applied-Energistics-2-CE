@@ -85,6 +85,17 @@ lado de um padrão codificado faz com que ele volte a ficar em branco.
 
 Tudo isso pode ser desativado na aba *Configurações de padrões* das configurações do terminal.
 
+## Padrões do canhão de esquemas
+
+Com o Create instalado no NeoForge, o canhão de esquemas pode escrever um <ItemLink id="processing_pattern" /> com os
+materiais de um esquema. Coloque um padrão em branco, ou um já codificado, no slot onde iria o livro.
+
+*   As entradas são os materiais que ainda faltam. A saída é o próprio esquema, com o nome do seu arquivo.
+*   Um padrão aceita até 81 materiais diferentes. Se houver mais, o padrão fica vazio e avisa.
+*   Um padrão que está no slot de saída nunca é sobrescrito: retire-o para imprimir o próximo.
+
+A configuração permite incluir os materiais já reunidos, mudar o item de saída ou não dar nome a ele.
+
 ## Receita
 
 <RecipeFor id="blank_pattern" />

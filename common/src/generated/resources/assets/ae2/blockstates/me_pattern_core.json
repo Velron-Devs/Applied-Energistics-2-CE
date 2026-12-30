@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "core_used=false,online=false": {
+      "model": "ae2:block/me_pattern_core"
+    },
+    "core_used=false,online=true": {
+      "model": "ae2:block/me_pattern_core"
+    },
+    "core_used=true,online=false": {
+      "model": "ae2:block/me_pattern_core_formed_off"
+    },
+    "core_used=true,online=true": {
+      "model": "ae2:block/me_pattern_core_formed_on"
+    }
+  }
+}

@@ -96,8 +96,15 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitStructures;
 import appeng.integration.Integrations;
+import appeng.integration.modules.create.CreateTransitionalItems;
+import appeng.integration.modules.mekanism.MekanismContent;
+import appeng.integration.modules.mekanism.MekanismIntegration;
+import appeng.integration.modules.mekanism.MekanismSupport;
+import appeng.integration.modules.mekanism.multiplier.MultiplierModule;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.OccultismEvents;
+import appeng.integration.modules.oritech.OritechCompat;
+import appeng.integration.modules.oritech.OritechLookups;
 import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.storage.connector.ConnectorEvents;
 import appeng.me.transceiver.TransceiverRegistry;
@@ -183,6 +190,18 @@ public abstract class AppEngBase implements AppEng {
         }
         CraftingAssemblers.init(modEventBus);
         AgricultureModule.init(modEventBus);
+        CreateTransitionalItems.init();
+        if (MekanismSupport.isAvailable()) {
+            MekanismContent.init(modEventBus);
+        }
+        if (MekanismSupport.isModLoaded()) {
+            MekanismIntegration.init(modEventBus);
+        }
+        MultiplierModule.init(modEventBus);
+        if (OritechCompat.isActive()) {
+            OritechCompat.init();
+            OritechLookups.init(modEventBus);
+        }
 
         modEventBus.addListener(this::registerRegistries);
         modEventBus.addListener(MainCreativeTab::initExternal);
@@ -270,6 +289,7 @@ public abstract class AppEngBase implements AppEng {
         }
 
         HotkeyActions.init();
+        MekanismContent.registerHotkeys();
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -298,6 +318,12 @@ public abstract class AppEngBase implements AppEng {
         if (OccultismCompat.isActive()) {
             OccultismCompat.setup();
         }
+        if (OritechCompat.isActive()) {
+            OritechCompat.setup();
+        }
+        if (MekanismSupport.isModLoaded()) {
+            MekanismIntegration.setup();
+        }
     }
 
     public void registerKeyTypes(Registry<AEKeyType> registry) {
@@ -306,6 +332,9 @@ public abstract class AppEngBase implements AppEng {
         ResourceCellsSetup.registerKeyTypes(registry);
         if (OccultismCompat.isActive()) {
             OccultismCompat.registerKeyTypes(registry);
+        }
+        if (MekanismSupport.isModLoaded()) {
+            MekanismIntegration.registerKeyType(registry);
         }
     }
 

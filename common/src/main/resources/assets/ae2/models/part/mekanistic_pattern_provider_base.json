@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:part/pattern_provider_base",
+  "textures": {
+    "particle": "ae2:part/mekanistic_pattern_provider_back",
+    "sides": "ae2:part/mekanistic_pattern_provider_sides",
+    "back": "ae2:part/mekanistic_pattern_provider_back",
+    "front": "ae2:part/mekanistic_pattern_provider"
+  }
+}

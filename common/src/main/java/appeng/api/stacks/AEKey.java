@@ -207,6 +207,14 @@ public abstract class AEKey {
     public abstract AEKeyType getType();
 
     /**
+     * @return Whether this must not be put into storage cells nor destroyed, like the radioactive chemicals of
+     *         Mekanism.
+     */
+    public boolean isHazardous() {
+        return false;
+    }
+
+    /**
      * @return This object if it has no secondary component, otherwise a copy of this resource key with the secondary
      *         component removed.
      */

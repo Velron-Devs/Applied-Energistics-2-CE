@@ -76,6 +76,17 @@ next to an encoded pattern turns it back into a blank one.
 
 All of this can be turned off in the *Pattern Settings* tab of the terminal settings.
 
+## Patterns from the Schematicannon
+
+With Create installed on NeoForge, the Schematicannon can write a <ItemLink id="processing_pattern" /> with the materials of a
+schematic. Put a blank pattern, or an already encoded one, in the slot where the book would go.
+
+*   The inputs are the materials still missing. The output is the schematic itself, named after its file.
+*   A pattern holds up to 81 different materials. With more than that, the pattern is left empty and says so.
+*   A pattern waiting in the output slot is never overwritten: take it out to print the next one.
+
+The configuration can include the materials already gathered, change the output item, or stop naming it.
+
 ## Recipe
 
 <RecipeFor id="blank_pattern" />

@@ -18,6 +18,7 @@
 
 package appeng.datagen.providers.tags;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.core.HolderLookup;
@@ -41,6 +42,9 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.datagen.providers.IAE2DataProvider;
+import appeng.integration.modules.mekanism.ChemicalCells;
+import appeng.integration.modules.mekanism.MekanismContent;
+import appeng.integration.modules.mekanism.MekanismSupport;
 import appeng.items.tools.MemoryCardItem;
 import appeng.items.tools.powered.AbstractPortableCell;
 import appeng.items.tools.powered.WirelessTerminalItem;
@@ -297,6 +301,15 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         }
         for (var portable : ResourceCells.PORTABLES) {
             tag(ConventionTags.CURIOS).addOptional(portable.cell().id());
+        }
+        for (var cell : ChemicalCells.cells()) {
+            tag(ConventionTags.CURIOS).addOptional(cell.portableCell().id());
+        }
+
+        var chemicalAttunement = tag(P2PTunnelAttunement.getAttunementTag(MekanismContent.p2pTunnel()));
+        for (var tier : List.of("basic", "advanced", "elite", "ultimate", "creative")) {
+            chemicalAttunement.addOptional(
+                    ResourceLocation.fromNamespaceAndPath(MekanismSupport.MOD_ID, tier + "_chemical_tank"));
         }
 
         tag(ConventionTags.CAN_REMOVE_COLOR).add(Items.WATER_BUCKET, Items.SNOWBALL);

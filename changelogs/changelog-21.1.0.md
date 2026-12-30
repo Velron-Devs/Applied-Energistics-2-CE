@@ -83,6 +83,9 @@
 - Fabric: storage buses on drawers and other blocks that announce each change no longer lose their contents for a moment.
 - Fabric: with the unofficial port of Functional Storage, compacting drawers no longer lose their items when a network, or anything else,
   checks whether all of them can be taken out.
+- With Oritech, an ME Dock joins its machines to the network, with addons that are a pattern provider or an interface, all with one
+  channel. Two machine cores do the same inside larger machines. They return the results by themselves, and their options are the
+  `oritech` ones in the config.
 
 ### NeoForge
 
@@ -91,6 +94,15 @@
 - With Mystical Agriculture, the Crop Assembly Chamber harvests crops from a seed that is not used up, and the Biomaterial Synthesis
   Chamber does the same with spawn eggs, Monster Disks, saplings and mushrooms.
 - With Occultism, mobs made from a soul no longer drop what other mods add, such as the essence of Mystical Agriculture.
+- With Create, 81 recipes make processors, cards, cells, cables and more in its machines. One more, with Create Crafts & Additions,
+  charges the meteorite compass.
+- With Create, the schematicannon writes the materials of a schematic into a processing pattern, from a pattern in place of the book.
+  Its options are the `schematicannon` ones in the config.
+- With Mekanism or Modern Mekanism, the network handles chemicals: normal, typeless and portable cells from 1k to 256Q, buses, interfaces,
+  a P2P tunnel, and access to the QIO with a storage bus. The Mekanistic Pattern Provider inserts each input through the face of the machine
+  that you choose. If Applied Mekanistics is installed, all of this is left to it.
+- With Mekanism, the Crystal Multiplier grows crystals from seeds that are not used up, the Crystal Processing Machine makes printed circuits
+  without presses, and the Crystal Crafting Machine crafts without power. The first two have four tiers.
 - Infinity cells for Kivi, with XyCraft World, and Ancient Stone, with Allthemodium.
 - Source, mana, blood and soul cells have a housing for each unit: k, M, B, T and Q. Each is made from the one before it, in
   the machines of its mod: the Enchanting Apparatus, the Terrestrial Agglomeration Plate, the altar of Neo Vitae and the

@@ -26,6 +26,7 @@ import appeng.api.features.P2PTunnelAttunement;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceContent;
 import appeng.core.localization.GuiText;
+import appeng.integration.modules.mekanism.MekanismContent;
 
 public final class InitP2PAttunements {
 
@@ -40,7 +41,7 @@ public final class InitP2PAttunements {
         P2PTunnelAttunement.registerAttunementTag(AEParts.ITEM_P2P_TUNNEL);
         P2PTunnelAttunement.registerAttunementTag(AEParts.LIGHT_P2P_TUNNEL);
         for (var tunnel : Arrays.asList(ResourceContent.MANA_P2P_TUNNEL, ResourceContent.SOURCE_P2P_TUNNEL,
-                ResourceContent.SPELL_P2P_TUNNEL)) {
+                ResourceContent.SPELL_P2P_TUNNEL, MekanismContent.p2pTunnel())) {
             if (tunnel != null) {
                 P2PTunnelAttunement.registerAttunementTag(tunnel);
             }

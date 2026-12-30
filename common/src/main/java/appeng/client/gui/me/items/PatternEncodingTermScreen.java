@@ -21,6 +21,7 @@ package appeng.client.gui.me.items;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
@@ -29,6 +30,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -43,13 +45,16 @@ import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.upload.RecipeSearchKey;
 import appeng.client.gui.upload.UploadPatternButton;
 import appeng.client.gui.widgets.ActionButton;
+import appeng.client.gui.widgets.PatternFacesTabButton;
 import appeng.client.gui.widgets.TabButton;
 import appeng.core.AEConfig;
 import appeng.core.localization.ButtonToolTips;
+import appeng.core.localization.ChemicalText;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.InventoryActionPacket;
+import appeng.crafting.pattern.PatternFaces;
 import appeng.helpers.InventoryAction;
 import appeng.menu.SlotSemantics;
 import appeng.menu.me.items.PatternEncodingTermMenu;
@@ -65,6 +70,9 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
     private final UploadPatternButton uploadPatternButton;
     @Nullable
     private Boolean sentRestockBlanks;
+    // Only with Mekanism
+    @Nullable
+    private final PatternFacesTabButton facesTabButton;
 
     public PatternEncodingTermScreen(C menu, Inventory playerInventory,
             Component title, ScreenStyle style) {
@@ -91,6 +99,18 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
             widgets.add("modeTabButton" + modeIndex, tabButton);
             modeTabButtons.put(mode, tabButton);
             modePanels.put(mode, panel);
+        }
+
+        if (PatternFaces.isAvailable()) {
+            facesTabButton = new PatternFacesTabButton(btn -> {
+                // Turning it on also switches to processing mode, which the faces belong to
+                var enable = !menu.isFacesEnabled();
+                menu.setMode(EncodingMode.PROCESSING);
+                menu.setFacesEnabled(enable);
+            });
+            widgets.add("patternFacesTab", facesTabButton);
+        } else {
+            facesTabButton = null;
         }
 
         encodeButton = new ActionButton(ActionItems.ENCODE, act -> menu.encode());
@@ -126,6 +146,10 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
             var selected = menu.getMode() == mode;
             modeTabButtons.get(mode).setSelected(selected);
             modePanels.get(mode).setVisible(selected);
+        }
+
+        if (facesTabButton != null) {
+            facesTabButton.setSelected(menu.isFacesEnabled());
         }
     }
 
@@ -191,6 +215,20 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
         return super.mouseClicked(xCoord, yCoord, btn);
     }
 
+    // Left or right click with an empty cursor on a filled processing input changes its insertion face
+    @Override
+    protected void slotClicked(Slot slot, int slotIdx, int mouseButton, ClickType clickType) {
+        if (menu.isFacesEnabled() && clickType == ClickType.PICKUP && (mouseButton == 0 || mouseButton == 1)
+                && menu.getCarried().isEmpty() && slot != null && slot.hasItem()) {
+            var index = menu.getInputIndex(slot);
+            if (index != -1) {
+                menu.setInputFace(index, PatternFaces.cycle(menu.getInputFace(index), mouseButton == 1));
+                return;
+            }
+        }
+        super.slotClicked(slot, slotIdx, mouseButton, clickType);
+    }
+
     /**
      * When in processing mode, show a hint in the tooltip that middle-click will open the amount entry dialog.
      */
@@ -239,6 +277,17 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
             poseStack.popPose();
         }
 
+        if (inputIndex != -1 && s.hasItem() && menu.isFacesEnabled()
+                && menu.getInputFace(inputIndex) != PatternFaces.NONE) {
+            var direction = PatternFaces.direction(menu.getInputFace(inputIndex));
+            var letter = direction.getName().substring(0, 1).toUpperCase(Locale.ROOT);
+            var poseStack = guiGraphics.pose();
+            poseStack.pushPose();
+            poseStack.translate(0, 0, 200);
+            guiGraphics.drawString(this.font, letter, s.x, s.y, 0xFF7CE30B, true);
+            poseStack.popPose();
+        }
+
         if (shouldShowCraftableIndicatorForSlot(s)) {
             var poseStack = guiGraphics.pose();
             poseStack.pushPose();
@@ -278,6 +327,25 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
             lines.add(GuiText.PatternTooltipTag.text().append(": #" + tag).withStyle(ChatFormatting.GOLD));
         }
         lines.add(GuiText.InputTagHint.text().withStyle(ChatFormatting.DARK_GRAY));
+        if (menu.isFacesEnabled()) {
+            lines.add(ChemicalText.InsertionFace.text(faceName(menu.getInputFace(index)))
+                    .withStyle(ChatFormatting.GREEN));
+            lines.add(ChemicalText.InsertionFaceHint.text().withStyle(ChatFormatting.DARK_GRAY));
+        }
+    }
+
+    private static Component faceName(int face) {
+        if (face == PatternFaces.NONE) {
+            return ChemicalText.FaceAny.text();
+        }
+        return switch (PatternFaces.direction(face)) {
+            case DOWN -> ChemicalText.FaceDown.text();
+            case UP -> ChemicalText.FaceUp.text();
+            case NORTH -> ChemicalText.FaceNorth.text();
+            case SOUTH -> ChemicalText.FaceSouth.text();
+            case WEST -> ChemicalText.FaceWest.text();
+            case EAST -> ChemicalText.FaceEast.text();
+        };
     }
 
     private boolean shouldShowCraftableIndicatorForSlot(Slot s) {

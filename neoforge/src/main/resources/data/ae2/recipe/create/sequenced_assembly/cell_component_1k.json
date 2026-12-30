@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [{ "type": "neoforge:mod_loaded", "modid": "create" }],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ae2:logic_processor"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "id": "ae2:cell_component_1k"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_cell_component_1k"
+        },
+        [
+          {
+            "item": "ae2:certus_quartz_crystal"
+          },
+          {
+            "item": "ae2:charged_certus_quartz_crystal"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_cell_component_1k"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_cell_component_1k"
+        },
+        {
+          "item": "minecraft:redstone"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_cell_component_1k"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ae2:incomplete_cell_component_1k"
+  }
+}

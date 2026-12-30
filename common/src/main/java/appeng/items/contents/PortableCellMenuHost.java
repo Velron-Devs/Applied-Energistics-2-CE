@@ -45,6 +45,7 @@ import appeng.api.storage.StorageHelper;
 import appeng.api.storage.SupplierStorage;
 import appeng.api.storage.cells.IBasicCellItem;
 import appeng.api.util.IConfigManager;
+import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
 import appeng.items.tools.powered.AbstractPortableCell;
 import appeng.me.helpers.PlayerSource;
@@ -152,6 +153,8 @@ public class PortableCellMenuHost<T extends AbstractPortableCell> extends ItemMe
                 return HotkeyAction.PORTABLE_ITEM_CELL;
             } else if (cellItem.getKeyType().equals(AEKeyType.fluids())) {
                 return HotkeyAction.PORTABLE_FLUID_CELL;
+            } else if (cellItem.getKeyType().getId().equals(AppEng.makeId("chemical"))) {
+                return HotkeyAction.PORTABLE_CHEMICAL_CELL;
             }
         }
 

@@ -16,7 +16,8 @@ import net.minecraft.world.item.ItemStack;
  * that go housing, components, cells, typeless cells and portable cells, each from small to large.
  */
 final class CreativeTabOrder {
-    private static final List<String> KINDS = List.of("item", "fluid", "energy", "xp", "source", "mana", "blood",
+    private static final List<String> KINDS = List.of("item", "fluid", "chemical", "energy", "xp", "source", "mana",
+            "blood",
             "soul", "mob_soul",
             "bulk", "infinity", "spatial");
 

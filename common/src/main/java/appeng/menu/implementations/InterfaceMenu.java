@@ -25,8 +25,10 @@ import net.minecraft.world.inventory.MenuType;
 import appeng.api.config.Settings;
 import appeng.api.util.IConfigManager;
 import appeng.client.gui.implementations.InterfaceScreen;
+import appeng.helpers.AutoReturnHost;
 import appeng.helpers.InterfaceLogicHost;
 import appeng.menu.SlotSemantics;
+import appeng.menu.guisync.GuiSync;
 import appeng.menu.slot.AppEngSlot;
 import appeng.menu.slot.FakeSlot;
 
@@ -36,6 +38,7 @@ import appeng.menu.slot.FakeSlot;
 public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
 
     public static final String ACTION_OPEN_SET_AMOUNT = "setAmount";
+    public static final String ACTION_TOGGLE_AUTO_RETURN = "toggleAutoReturn";
 
     public static final MenuType<InterfaceMenu> TYPE = MenuTypeBuilder
             .create(InterfaceMenu::new, InterfaceLogicHost.class)
@@ -46,10 +49,15 @@ public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
             .create(InterfaceMenu::new, InterfaceLogicHost.class)
             .build("mega_interface");
 
+    /** 1 or 0 for a host that can return the results of its machine, -1 for all others. */
+    @GuiSync(902)
+    public int autoReturn = -1;
+
     public InterfaceMenu(MenuType<? extends InterfaceMenu> menuType, int id, Inventory ip, InterfaceLogicHost host) {
         super(menuType, id, ip, host);
 
         registerClientAction(ACTION_OPEN_SET_AMOUNT, Integer.class, this::openSetAmountMenu);
+        registerClientAction(ACTION_TOGGLE_AUTO_RETURN, this::toggleAutoReturn);
 
         var logic = host.getInterfaceLogic();
 
@@ -62,6 +70,22 @@ public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
         for (int x = 0; x < storage.size(); x++) {
             this.addSlot(new AppEngSlot(storage, x), SlotSemantics.STORAGE);
         }
+    }
+
+    public void toggleAutoReturn() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_TOGGLE_AUTO_RETURN);
+        } else if (getHost() instanceof AutoReturnHost autoReturnHost) {
+            autoReturnHost.toggleAutoReturn();
+        }
+    }
+
+    @Override
+    public void broadcastChanges() {
+        if (isServerSide() && getHost() instanceof AutoReturnHost autoReturnHost) {
+            autoReturn = autoReturnHost.isAutoReturn() ? 1 : 0;
+        }
+        super.broadcastChanges();
     }
 
     @Override

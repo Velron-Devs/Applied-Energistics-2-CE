@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "ae2:block/multiplier/side_crystal_c",
+    "east": "ae2:block/multiplier/side_crystal_a",
+    "north": "ae2:block/multiplier/elite_front_active",
+    "particle": "ae2:block/multiplier/side_crystal_a",
+    "south": "ae2:block/multiplier/side_crystal_a",
+    "up": "ae2:block/multiplier/side_crystal_b",
+    "west": "ae2:block/multiplier/side_crystal_a"
+  }
+}

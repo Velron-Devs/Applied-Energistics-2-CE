@@ -1439,6 +1439,230 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.agriculture.NotConsumed", "A entrada não é consumida");
         add("gui.ae2.agriculture.DropsAreExamples", "Os produtos da plantação são exemplos");
 
+        // Create
+        add("item.ae2.incomplete_calculation_processor", "Processador de Cálculo Incompleto");
+        add("item.ae2.incomplete_engineering_processor", "Processador de Engenharia Incompleto");
+        add("item.ae2.incomplete_logic_processor", "Processador Lógico Incompleto");
+        add("item.ae2.incomplete_basic_card", "Cartão Básico Incompleto");
+        add("item.ae2.incomplete_advanced_card", "Cartão Avançado Incompleto");
+        add("item.ae2.incomplete_cell_component_1k", "Componente de Armazenamento de 1k Incompleto");
+        add("item.ae2.incomplete_cell_component_4k", "Componente de Armazenamento de 4k Incompleto");
+        add("item.ae2.incomplete_cell_component_16k", "Componente de Armazenamento de 16k Incompleto");
+        add("item.ae2.incomplete_cell_component_64k", "Componente de Armazenamento de 64k Incompleto");
+        add("item.ae2.incomplete_cell_component_256k", "Componente de Armazenamento de 256k Incompleto");
+        add("item.ae2.incomplete_spatial_cell_component_2", "Componente Espacial de 2³ Incompleto");
+        add("item.ae2.incomplete_spatial_cell_component_16", "Componente Espacial de 16³ Incompleto");
+        add("item.ae2.incomplete_spatial_cell_component_128", "Componente Espacial de 128³ Incompleto");
+        add("item.ae2.incomplete_item_cell_housing", "Cápsula para Células de Armazenamento de Itens Incompleta");
+        add("item.ae2.incomplete_fluid_cell_housing", "Cápsula para Células de Armazenamento de Fluidos Incompleta");
+        add("item.ae2.incomplete_blank_pattern", "Padrão em Branco Incompleto");
+        add("gui.ae2.schematicannon.TooManyMaterials", "Materiais demais para um padrão: %s (máximo %s)");
+
+        // Oritech
+        add("block.ae2.me_dock", "Doca ME");
+        add("block.ae2.me_pattern_provider_addon", "Complemento Provedor de Padrões ME");
+        add("block.ae2.me_interface_addon", "Complemento de Interface ME");
+        add("block.ae2.me_pattern_core", "Núcleo de Padrões ME");
+        add("block.ae2.me_interface_core", "Núcleo de Interface ME");
+        add("gui.ae2.oritech.NotAttached", "Não está ligado a nenhuma máquina.");
+        add("gui.ae2.oritech.NoDock", "Esta máquina não tem nenhuma Doca ME.");
+        add("gui.ae2.oritech.DockOnline", "Doca ME online: %s complementos conectados.");
+        add("gui.ae2.oritech.DockOffline", "Doca ME offline: verifique a energia e os canais da rede.");
+        add("gui.ae2.oritech.AutoReturn", "Devolução Automática de Resultados");
+        add("gui.ae2.oritech.AutoReturnHint", "Leva os resultados da máquina de volta para a rede.");
+        add("gui.ae2.oritech.AutoReturnState", "Devolver os resultados à rede: %s");
+        add("gui.ae2.oritech.On", "sim");
+        add("gui.ae2.oritech.Off", "não");
+        add("gui.ae2.oritech.CoreMachine", "Máquina: %s (%s, %s, %s)");
+        add("gui.ae2.oritech.TooltipDock", "Conecta à rede os complementos ME de uma máquina do Oritech.");
+        add("gui.ae2.oritech.TooltipPatternAddon", "Um provedor de padrões para uma máquina do Oritech.");
+        add("gui.ae2.oritech.TooltipInterfaceAddon", "Uma interface para uma máquina do Oritech.");
+        add("gui.ae2.oritech.TooltipCore", "Um núcleo de máquina que se conecta a uma rede ME.");
+
+        // Mekanism
+        add("block.ae2.mekanistic_pattern_provider", "Provedor de Padrões Mekanístico");
+        add("item.ae2.cable_mekanistic_pattern_provider", "Painel Provedor de Padrões Mekanístico");
+        add("item.ae2.chemical_p2p_tunnel", "Túnel P2P de Químicos");
+        add("tag.item.ae2.p2p_attunements.chemical_p2p_tunnel", "Sintoniza com P2P de Químicos");
+        add("key.ae2.portable_chemical_cell", "Abrir Célula Portátil para Químicos");
+        add("gui.ae2.chemical.Chemicals", "Químicos");
+        add("gui.ae2.chemical.QioFrequency", "Frequência QIO (%s)");
+        add("gui.ae2.chemical.PatternFacesTab", "Padrão Mekanístico");
+        add("gui.ae2.chemical.PatternFacesTabHint",
+                "Padrão de processamento em que você escolhe por qual face entra cada ingrediente. É usado pelo Provedor de Padrões Mekanístico.");
+        add("gui.ae2.chemical.InsertionFace", "Face de entrada: %s");
+        add("gui.ae2.chemical.InsertionFaceHint", "Clique: próxima face. Clique direito: face anterior.");
+        add("gui.ae2.chemical.FaceAny", "A que dá para o provedor");
+        add("gui.ae2.chemical.FaceDown", "Baixo");
+        add("gui.ae2.chemical.FaceUp", "Cima");
+        add("gui.ae2.chemical.FaceNorth", "Norte");
+        add("gui.ae2.chemical.FaceSouth", "Sul");
+        add("gui.ae2.chemical.FaceWest", "Oeste");
+        add("gui.ae2.chemical.FaceEast", "Leste");
+        add("item.ae2.chemical_cell_housing",
+                "Cápsula para Células de Armazenamento de Químicos (1k-256k)");
+        add("item.ae2.chemical_cell_housing_m",
+                "Cápsula para Células de Armazenamento de Químicos (1M-256M)");
+        add("item.ae2.chemical_cell_housing_b",
+                "Cápsula para Células de Armazenamento de Químicos (1B-256B)");
+        add("item.ae2.chemical_cell_housing_t",
+                "Cápsula para Células de Armazenamento de Químicos (1T-256T)");
+        add("item.ae2.chemical_cell_housing_q",
+                "Cápsula para Células de Armazenamento de Químicos (1Q-256Q)");
+        add("item.ae2.chemical_storage_cell_1k", "Célula de Armazenamento de 1k para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_1k",
+                "Célula de Armazenamento Sem Tipos de 1k para Químicos");
+        add("item.ae2.portable_chemical_cell_1k", "Célula de Armazenamento Portátil de 1k para Químicos");
+        add("item.ae2.chemical_storage_cell_4k", "Célula de Armazenamento de 4k para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_4k",
+                "Célula de Armazenamento Sem Tipos de 4k para Químicos");
+        add("item.ae2.portable_chemical_cell_4k", "Célula de Armazenamento Portátil de 4k para Químicos");
+        add("item.ae2.chemical_storage_cell_16k", "Célula de Armazenamento de 16k para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_16k",
+                "Célula de Armazenamento Sem Tipos de 16k para Químicos");
+        add("item.ae2.portable_chemical_cell_16k",
+                "Célula de Armazenamento Portátil de 16k para Químicos");
+        add("item.ae2.chemical_storage_cell_64k", "Célula de Armazenamento de 64k para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_64k",
+                "Célula de Armazenamento Sem Tipos de 64k para Químicos");
+        add("item.ae2.portable_chemical_cell_64k",
+                "Célula de Armazenamento Portátil de 64k para Químicos");
+        add("item.ae2.chemical_storage_cell_256k", "Célula de Armazenamento de 256k para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_256k",
+                "Célula de Armazenamento Sem Tipos de 256k para Químicos");
+        add("item.ae2.portable_chemical_cell_256k",
+                "Célula de Armazenamento Portátil de 256k para Químicos");
+        add("item.ae2.chemical_storage_cell_1m", "Célula de Armazenamento de 1M para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_1m",
+                "Célula de Armazenamento Sem Tipos de 1M para Químicos");
+        add("item.ae2.portable_chemical_cell_1m", "Célula de Armazenamento Portátil de 1M para Químicos");
+        add("item.ae2.chemical_storage_cell_4m", "Célula de Armazenamento de 4M para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_4m",
+                "Célula de Armazenamento Sem Tipos de 4M para Químicos");
+        add("item.ae2.portable_chemical_cell_4m", "Célula de Armazenamento Portátil de 4M para Químicos");
+        add("item.ae2.chemical_storage_cell_16m", "Célula de Armazenamento de 16M para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_16m",
+                "Célula de Armazenamento Sem Tipos de 16M para Químicos");
+        add("item.ae2.portable_chemical_cell_16m",
+                "Célula de Armazenamento Portátil de 16M para Químicos");
+        add("item.ae2.chemical_storage_cell_64m", "Célula de Armazenamento de 64M para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_64m",
+                "Célula de Armazenamento Sem Tipos de 64M para Químicos");
+        add("item.ae2.portable_chemical_cell_64m",
+                "Célula de Armazenamento Portátil de 64M para Químicos");
+        add("item.ae2.chemical_storage_cell_256m", "Célula de Armazenamento de 256M para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_256m",
+                "Célula de Armazenamento Sem Tipos de 256M para Químicos");
+        add("item.ae2.portable_chemical_cell_256m",
+                "Célula de Armazenamento Portátil de 256M para Químicos");
+        add("item.ae2.chemical_storage_cell_1b", "Célula de Armazenamento de 1B para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_1b",
+                "Célula de Armazenamento Sem Tipos de 1B para Químicos");
+        add("item.ae2.portable_chemical_cell_1b", "Célula de Armazenamento Portátil de 1B para Químicos");
+        add("item.ae2.chemical_storage_cell_4b", "Célula de Armazenamento de 4B para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_4b",
+                "Célula de Armazenamento Sem Tipos de 4B para Químicos");
+        add("item.ae2.portable_chemical_cell_4b", "Célula de Armazenamento Portátil de 4B para Químicos");
+        add("item.ae2.chemical_storage_cell_16b", "Célula de Armazenamento de 16B para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_16b",
+                "Célula de Armazenamento Sem Tipos de 16B para Químicos");
+        add("item.ae2.portable_chemical_cell_16b",
+                "Célula de Armazenamento Portátil de 16B para Químicos");
+        add("item.ae2.chemical_storage_cell_64b", "Célula de Armazenamento de 64B para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_64b",
+                "Célula de Armazenamento Sem Tipos de 64B para Químicos");
+        add("item.ae2.portable_chemical_cell_64b",
+                "Célula de Armazenamento Portátil de 64B para Químicos");
+        add("item.ae2.chemical_storage_cell_256b", "Célula de Armazenamento de 256B para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_256b",
+                "Célula de Armazenamento Sem Tipos de 256B para Químicos");
+        add("item.ae2.portable_chemical_cell_256b",
+                "Célula de Armazenamento Portátil de 256B para Químicos");
+        add("item.ae2.chemical_storage_cell_1t", "Célula de Armazenamento de 1T para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_1t",
+                "Célula de Armazenamento Sem Tipos de 1T para Químicos");
+        add("item.ae2.portable_chemical_cell_1t", "Célula de Armazenamento Portátil de 1T para Químicos");
+        add("item.ae2.chemical_storage_cell_4t", "Célula de Armazenamento de 4T para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_4t",
+                "Célula de Armazenamento Sem Tipos de 4T para Químicos");
+        add("item.ae2.portable_chemical_cell_4t", "Célula de Armazenamento Portátil de 4T para Químicos");
+        add("item.ae2.chemical_storage_cell_16t", "Célula de Armazenamento de 16T para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_16t",
+                "Célula de Armazenamento Sem Tipos de 16T para Químicos");
+        add("item.ae2.portable_chemical_cell_16t",
+                "Célula de Armazenamento Portátil de 16T para Químicos");
+        add("item.ae2.chemical_storage_cell_64t", "Célula de Armazenamento de 64T para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_64t",
+                "Célula de Armazenamento Sem Tipos de 64T para Químicos");
+        add("item.ae2.portable_chemical_cell_64t",
+                "Célula de Armazenamento Portátil de 64T para Químicos");
+        add("item.ae2.chemical_storage_cell_256t", "Célula de Armazenamento de 256T para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_256t",
+                "Célula de Armazenamento Sem Tipos de 256T para Químicos");
+        add("item.ae2.portable_chemical_cell_256t",
+                "Célula de Armazenamento Portátil de 256T para Químicos");
+        add("item.ae2.chemical_storage_cell_1q", "Célula de Armazenamento de 1Q para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_1q",
+                "Célula de Armazenamento Sem Tipos de 1Q para Químicos");
+        add("item.ae2.portable_chemical_cell_1q", "Célula de Armazenamento Portátil de 1Q para Químicos");
+        add("item.ae2.chemical_storage_cell_4q", "Célula de Armazenamento de 4Q para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_4q",
+                "Célula de Armazenamento Sem Tipos de 4Q para Químicos");
+        add("item.ae2.portable_chemical_cell_4q", "Célula de Armazenamento Portátil de 4Q para Químicos");
+        add("item.ae2.chemical_storage_cell_16q", "Célula de Armazenamento de 16Q para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_16q",
+                "Célula de Armazenamento Sem Tipos de 16Q para Químicos");
+        add("item.ae2.portable_chemical_cell_16q",
+                "Célula de Armazenamento Portátil de 16Q para Químicos");
+        add("item.ae2.chemical_storage_cell_64q", "Célula de Armazenamento de 64Q para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_64q",
+                "Célula de Armazenamento Sem Tipos de 64Q para Químicos");
+        add("item.ae2.portable_chemical_cell_64q",
+                "Célula de Armazenamento Portátil de 64Q para Químicos");
+        add("item.ae2.chemical_storage_cell_256q", "Célula de Armazenamento de 256Q para Químicos");
+        add("item.ae2.typeless_chemical_storage_cell_256q",
+                "Célula de Armazenamento Sem Tipos de 256Q para Químicos");
+        add("item.ae2.portable_chemical_cell_256q",
+                "Célula de Armazenamento Portátil de 256Q para Químicos");
+
+        // Crystal machines, with Mekanism
+        add("block.ae2.crystal_multiplier", "Multiplicador de Cristais");
+        add("block.ae2.crystal_multiplier_advanced", "Multiplicador de Cristais Avançado");
+        add("block.ae2.crystal_multiplier_elite", "Multiplicador de Cristais de Elite");
+        add("block.ae2.crystal_multiplier_ultimate", "Multiplicador de Cristais Supremo");
+        add("block.ae2.crystal_processing_machine", "Processadora de Cristais");
+        add("block.ae2.crystal_processing_machine_advanced", "Processadora de Cristais Avançada");
+        add("block.ae2.crystal_processing_machine_elite", "Processadora de Cristais de Elite");
+        add("block.ae2.crystal_processing_machine_ultimate", "Processadora de Cristais Suprema");
+        add("block.ae2.crystal_crafting_machine", "Fabricadora de Cristais");
+        add("gui.ae2.multiplier.StatusIdle", "Inativa");
+        add("gui.ae2.multiplier.StatusWorking", "Trabalhando");
+        add("gui.ae2.multiplier.StatusNoPower", "Sem energia");
+        add("gui.ae2.multiplier.StatusOutputFull", "A saída está cheia");
+        add("gui.ae2.multiplier.StatusNeedSeeds", "Precisa de %s cristais");
+        add("gui.ae2.multiplier.StatusRedstone", "Parada pela redstone");
+        add("gui.ae2.multiplier.Lanes", "Linhas em paralelo: %s");
+        add("gui.ae2.multiplier.PowerDraw", "Energia: %s AE/t");
+        add("gui.ae2.multiplier.Progress", "Progresso: %s%%");
+        add("gui.ae2.multiplier.Seeds", "Sementes");
+        add("gui.ae2.multiplier.StorageMode", "Modo de armazenamento");
+        add("gui.ae2.multiplier.StoreInNetwork", "Os produtos vão para a rede ME");
+        add("gui.ae2.multiplier.PushToSides", "Os produtos vão para os inventários ao lado");
+        add("gui.ae2.multiplier.RecipeLock", "Bloqueio de receita");
+        add("gui.ae2.multiplier.RecipeLocked", "Só fabrica a receita bloqueada");
+        add("gui.ae2.multiplier.RecipeUnlocked", "Fabrica o que houver na grade");
+        add("gui.ae2.multiplier.AutoInput", "Entrada automática");
+        add("gui.ae2.multiplier.AutoInputOn", "Pega ingredientes dos inventários ao lado");
+        add("gui.ae2.multiplier.AutoInputOff", "Desativada");
+        add("gui.ae2.multiplier.SlotLimit", "Itens por slot: %s");
+        add("gui.ae2.multiplier.UpgradeGroupMultiplier", "Multiplicadores de Cristais");
+        add("gui.ae2.multiplier.UpgradeGroupProcessing", "Processadoras de Cristais");
+        add("gui.ae2.multiplier.MultiplicationCategory", "Multiplicação de Cristais");
+        add("gui.ae2.multiplier.ProcessingCategory", "Processamento de Cristais");
+        add("gui.ae2.multiplier.SeedNotConsumed", "A semente não é consumida");
+        add("gui.ae2.multiplier.PerLane", "%s cristais por linha");
+        add("gui.ae2.multiplier.RecipeCost", "%s FE/t, %s ticks");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Gerador de Criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de Geradores");
@@ -1855,6 +2079,12 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("config.jade.plugin_ae2.part_tooltip", "Descrição de Peça AE2");
         add("config.jade.plugin_ae2.pattern_provider", "Provedor de Padrões");
         add("config.jade.plugin_ae2.power_storage", "Estado de Carga AE2");
+        add("config.jade.plugin_ae2.oritech_addon_node", "Rede de Complemento do Oritech AE2");
+        add("config.jade.plugin_ae2.oritech_addon_provider", "Padrões de Complemento do Oritech AE2");
+        add("config.jade.plugin_ae2.oritech_addon_status", "Estado de Complemento do Oritech AE2");
+        add("config.jade.plugin_ae2.oritech_core_node", "Rede de Núcleo do Oritech AE2");
+        add("config.jade.plugin_ae2.oritech_core_provider", "Padrões de Núcleo do Oritech AE2");
+        add("config.jade.plugin_ae2.oritech_core_status", "Estado de Núcleo do Oritech AE2");
 
         // The One Probe (block information)
         add("theoneprobe.ae2.device_online", "Dispositivo Ligado");

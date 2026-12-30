@@ -486,7 +486,7 @@ public class BasicCellInventory implements StorageCell {
             return 0;
         }
 
-        if (this.cellType.isBlackListed(this.i, what)) {
+        if (what.isHazardous() || this.cellType.isBlackListed(this.i, what)) {
             return 0;
         }
 

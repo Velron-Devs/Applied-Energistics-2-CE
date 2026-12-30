@@ -11,15 +11,20 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
+import appeng.core.definitions.OritechBlockType;
 import appeng.core.localization.AgricultureText;
 import appeng.core.localization.ButtonToolTips;
+import appeng.core.localization.ChemicalText;
 import appeng.core.localization.ConnectorText;
 import appeng.core.localization.CraftingAssemblerText;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.InGameTooltip;
 import appeng.core.localization.ItemModText;
 import appeng.core.localization.LocalizationEnum;
+import appeng.core.localization.MultiplierText;
+import appeng.core.localization.OritechText;
 import appeng.core.localization.PlayerMessages;
+import appeng.core.localization.SchematicannonText;
 import appeng.integration.modules.emi.EmiText;
 import appeng.integration.modules.igtooltip.TooltipIds;
 
@@ -49,6 +54,13 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         addEnum(ConnectorText.class);
         addEnum(AgricultureText.class);
         addEnum(CraftingAssemblerText.class);
+        addEnum(SchematicannonText.class);
+        addEnum(OritechText.class);
+        addEnum(ChemicalText.class);
+        addEnum(MultiplierText.class);
+        for (var type : OritechBlockType.values()) {
+            add("block.ae2." + type.id(), type.englishName());
+        }
         addEnum(appeng.core.localization.TierText.class);
         addEnum(appeng.core.localization.InfinityText.class);
         addEnum(appeng.core.localization.UploadText.class);
@@ -81,6 +93,12 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         addJadeProviderDisplayName(TooltipIds.CRAFTING_MONITOR, "AE2 Crafting Monitor");
         addJadeProviderDisplayName(TooltipIds.PATTERN_PROVIDER, "AE2 Pattern Provider");
         addJadeProviderDisplayName(TooltipIds.CHARGER, "AE2 Charger");
+        addJadeProviderDisplayName(AppEng.makeId("oritech_addon_node"), "AE2 Oritech Addon Network");
+        addJadeProviderDisplayName(AppEng.makeId("oritech_addon_status"), "AE2 Oritech Addon Status");
+        addJadeProviderDisplayName(AppEng.makeId("oritech_addon_provider"), "AE2 Oritech Pattern Addon");
+        addJadeProviderDisplayName(AppEng.makeId("oritech_core_node"), "AE2 Oritech Core Network");
+        addJadeProviderDisplayName(AppEng.makeId("oritech_core_status"), "AE2 Oritech Core Status");
+        addJadeProviderDisplayName(AppEng.makeId("oritech_core_provider"), "AE2 Oritech Pattern Core");
         addJadeProviderDisplayName(TooltipIds.PART_NAME, "AE2 Part Name");
         addJadeProviderDisplayName(TooltipIds.PART_ICON, "AE2 Part Icon");
         addJadeProviderDisplayName(TooltipIds.PART_MOD_NAME, "AE2 Mod Name");
@@ -145,6 +163,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("tag.item.ae2.paint_balls", "Paint Balls");
         add("tag.item.ae2.metal_ingots", "Metal Ingots");
         add("tag.item.ae2.no_restock", "Never Restocked");
+        add("tag.item.ae2.p2p_attunements.chemical_p2p_tunnel", "Attunes to Chemical P2P");
         add("tag.item.ae2.p2p_attunements.fe_p2p_tunnel", "Attunes to FE P2P");
         add("tag.item.ae2.p2p_attunements.fluid_p2p_tunnel", "Attunes to Fluid P2P");
         add("tag.item.ae2.p2p_attunements.item_p2p_tunnel", "Attunes to Item P2P");
@@ -455,6 +474,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
                 "Can not be directly requested through the automated crafting system, but will be used before stored items in multi-step recipes.");
         add("gui.ae2.PatternEncoding.secondary_processing_result_tooltip", "Secondary Processing Result");
         add("key.ae2.category", "Applied Energistics 2");
+        add("key.ae2.portable_chemical_cell", "Open Portable Chemical Cell");
         add("key.ae2.portable_fluid_cell", "Open Portable Fluid Cell");
         add("key.ae2.portable_item_cell", "Open Portable Item Cell");
         add("key.ae2.wireless_terminal", "Open Wireless Terminal");

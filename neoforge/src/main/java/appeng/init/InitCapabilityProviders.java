@@ -32,6 +32,7 @@ import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.helpers.externalstorage.GenericStackFluidStorage;
 import appeng.helpers.externalstorage.GenericStackItemStorage;
+import appeng.integration.modules.mekanism.ChemicalCells;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
 import appeng.parts.crafting.MegaPatternProviderPart;
 import appeng.parts.crafting.PatternProviderPart;
@@ -282,6 +283,9 @@ public final class InitCapabilityProviders {
         }
         for (var portable : ResourceCells.PORTABLES) {
             registerPowerStorageItem(event, portable.cell());
+        }
+        for (var cell : ChemicalCells.cells()) {
+            registerPowerStorageItem(event, cell.portableCell());
         }
         if (ResourceType.MANA.isModLoaded()) {
             BotaniaCompat.registerCapabilities(event);

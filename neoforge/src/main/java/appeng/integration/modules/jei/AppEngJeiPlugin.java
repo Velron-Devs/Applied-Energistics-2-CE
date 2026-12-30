@@ -50,6 +50,8 @@ import appeng.integration.modules.itemlists.ItemPredicates;
 import appeng.integration.modules.jei.transfer.EncodePatternTransferHandler;
 import appeng.integration.modules.jei.transfer.JeiRecipeCategories;
 import appeng.integration.modules.jei.transfer.UseCraftingRecipeTransferHandler;
+import appeng.integration.modules.mekanism.ChemicalJeiConverter;
+import appeng.integration.modules.mekanism.MekanismSupport;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.viewers.OccultismJei;
 import appeng.menu.me.items.CraftingTermMenu;
@@ -67,6 +69,9 @@ public class AppEngJeiPlugin implements IModPlugin {
         IngredientConverters.register(new ItemIngredientConverter());
         IngredientConverters.register(new FluidIngredientConverter());
         IngredientConverters.register(new ResourceIngredient());
+        if (MekanismSupport.isModLoaded()) {
+            ChemicalJeiConverter.register();
+        }
     }
 
     @Override

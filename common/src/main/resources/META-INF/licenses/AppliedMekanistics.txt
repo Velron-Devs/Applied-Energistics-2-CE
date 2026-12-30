@@ -1,0 +1,10 @@
+Applied Mekanistics
+https://github.com/AppliedEnergistics/Applied-Mekanistics
+Copyright (c) ramidzkh and Applied Energistics contributors; port by VelronDevs.
+
+The code ported from Applied Mekanistics is free software: you can redistribute it and/or modify it under the terms of
+the GNU Lesser General Public License version 3, as published by the Free Software Foundation
+(https://www.gnu.org/licenses/lgpl-3.0.html). It is distributed without any warranty.
+
+The assets (textures) taken from Applied Mekanistics are licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/).

@@ -16,6 +16,7 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
 import appeng.core.definitions.ResourceCells;
 import appeng.datagen.providers.IAE2DataProvider;
+import appeng.integration.modules.mekanism.ChemicalCells;
 import appeng.items.storage.StorageTier;
 import appeng.resourcecells.ResourceType;
 
@@ -161,6 +162,7 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         flatSingleLayer(AEItems.FEEDING_CARD, "item/feeding_card");
         registerHighTiers();
         registerResourceCells();
+        registerChemicalCells();
         registerEmptyModel(AEItems.WRAPPED_GENERIC_STACK);
         registerEmptyModel(AEBlocks.CABLE_BUS.item());
         registerHandheld();
@@ -183,6 +185,23 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         }
         for (var portable : ResourceCells.PORTABLES) {
             portableCell(portable.cell(), portable.resource().id(), portable.tier());
+        }
+    }
+
+    private void registerChemicalCells() {
+        for (var housing : ChemicalCells.housings()) {
+            flatSingleLayer(housing, "item/" + housing.id().getPath());
+        }
+        for (var entry : ChemicalCells.cells()) {
+            var tier = entry.tier();
+            for (var cell : List.of(entry.cell(), entry.typelessCell())) {
+                if (!isHighTier(tier)) {
+                    storageCell(cell, "item/chemical_storage_cell_" + tier.idSuffix());
+                } else {
+                    highStorageCell(cell, ChemicalCells.housing(tier), tier);
+                }
+            }
+            portableCell(entry.portableCell(), "chemical", tier);
         }
     }
 

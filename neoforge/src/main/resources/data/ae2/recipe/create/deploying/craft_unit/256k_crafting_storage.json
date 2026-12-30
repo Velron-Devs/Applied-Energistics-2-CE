@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [{ "type": "neoforge:mod_loaded", "modid": "create" }],
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "ae2:crafting_unit"
+    },
+    {
+      "item": "ae2:cell_component_256k"
+    }
+  ],
+  "results": [
+    {
+      "id": "ae2:256k_crafting_storage"
+    }
+  ]
+}

@@ -409,7 +409,7 @@ public final class AEItems {
     /**
      * Registers a housing for each unit. The one for k has the given id, and the others have the unit after it.
      */
-    static Map<String, ItemDefinition<MaterialItem>> cellHousings(String name, ResourceLocation id) {
+    public static Map<String, ItemDefinition<MaterialItem>> cellHousings(String name, ResourceLocation id) {
         var housings = new LinkedHashMap<String, ItemDefinition<MaterialItem>>();
         for (var unit : List.of("k", "m", "b", "t", "q")) {
             var first = unit.equals("k");

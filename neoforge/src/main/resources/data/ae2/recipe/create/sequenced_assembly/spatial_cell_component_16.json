@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [{ "type": "neoforge:mod_loaded", "modid": "create" }],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ae2:engineering_processor"
+  },
+  "loops": 4,
+  "results": [
+    {
+      "id": "ae2:spatial_cell_component_16"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_spatial_cell_component_16"
+        },
+        {
+          "item": "ae2:spatial_cell_component_2"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_spatial_cell_component_16"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_spatial_cell_component_16"
+        },
+        {
+          "item": "minecraft:glowstone_dust"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_spatial_cell_component_16"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ae2:incomplete_spatial_cell_component_16"
+  }
+}

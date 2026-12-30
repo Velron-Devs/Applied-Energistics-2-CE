@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [{ "type": "neoforge:mod_loaded", "modid": "create" }],
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "ae2:advanced_card"
+    },
+    {
+      "item": "ae2:calculation_processor"
+    }
+  ],
+  "results": [
+    {
+      "id": "ae2:equal_distribution_card"
+    }
+  ]
+}

@@ -206,6 +206,22 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public double getOritechDockPower() {
+        throw new AssertionError();
+    }
+
+    public double getOritechAddonPower() {
+        throw new AssertionError();
+    }
+
+    public int getOritechEnergyPerTransfer() {
+        throw new AssertionError();
+    }
+
+    public boolean isOritechAutoReturn() {
+        throw new AssertionError();
+    }
+
     public double getConnectorIdlePower() {
         throw new AssertionError();
     }

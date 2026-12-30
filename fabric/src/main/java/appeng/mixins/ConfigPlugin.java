@@ -31,6 +31,9 @@ public class ConfigPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith("appeng.mixins.occultism.")) {
             return FabricLoader.getInstance().isModLoaded("occultism");
         }
+        if (mixinClassName.startsWith("appeng.mixins.oritech.")) {
+            return FabricLoader.getInstance().isModLoaded("oritech");
+        }
         if (mixinClassName.startsWith("appeng.mixins.functionalstorage.")) {
             return FabricLoader.getInstance().isModLoaded("functionalstorage");
         }

@@ -42,6 +42,7 @@ import appeng.crafting.pattern.EncodedCraftingPattern;
 import appeng.crafting.pattern.EncodedProcessingPattern;
 import appeng.crafting.pattern.EncodedSmithingTablePattern;
 import appeng.crafting.pattern.EncodedStonecuttingPattern;
+import appeng.crafting.pattern.PatternFaces;
 import appeng.crafting.pattern.PatternInputTags;
 import appeng.items.storage.SpatialPlotInfo;
 import appeng.me.cells.bulk.CompressionChain;
@@ -266,6 +267,12 @@ public final class AEComponents {
     public static final DataComponentType<PatternInputTags> PATTERN_INPUT_TAGS = register("pattern_input_tags",
             builder -> builder.persistent(PatternInputTags.CODEC)
                     .networkSynchronized(PatternInputTags.STREAM_CODEC));
+
+    /**
+     * Insertion faces of the inputs of a processing pattern, used by the Mekanistic Pattern Provider.
+     */
+    public static final DataComponentType<PatternFaces> PATTERN_FACES = register("pattern_faces",
+            builder -> builder.persistent(PatternFaces.CODEC).networkSynchronized(PatternFaces.STREAM_CODEC));
 
     /**
      * List of AE key types enabled in a terminal

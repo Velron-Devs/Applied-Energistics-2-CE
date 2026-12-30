@@ -346,7 +346,7 @@ public abstract class AEBasePart
         return true;
     }
 
-    private Component getMemoryCardSourceName() {
+    protected Component getMemoryCardSourceName() {
         // Sky stone variants share the settings of their base variant
         Item partItem = appeng.core.definitions.SkyStoneVariants.getBase(getPartItem());
 

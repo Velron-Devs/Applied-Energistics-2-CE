@@ -1,0 +1,63 @@
+{
+  "neoforge:conditions": [{ "type": "neoforge:mod_loaded", "modid": "create" }],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ae2:printed_engineering_processor"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ae2:engineering_processor"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_engineering_processor"
+        },
+        {
+          "item": "ae2:printed_silicon"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_engineering_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_engineering_processor"
+        },
+        {
+          "item": "minecraft:redstone"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_engineering_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ae2:incomplete_engineering_processor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:incomplete_engineering_processor"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ae2:incomplete_engineering_processor"
+  }
+}

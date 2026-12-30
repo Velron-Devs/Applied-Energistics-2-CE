@@ -36,6 +36,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import appeng.core.AppEng;
 import appeng.core.definitions.AEDamageTypes;
+import appeng.datagen.providers.OritechDataProvider;
 import appeng.datagen.providers.advancements.AdvancementGenerator;
 import appeng.datagen.providers.datamaps.RaidHeroGiftsProvider;
 import appeng.datagen.providers.localization.LocalizationProvider;
@@ -64,6 +65,7 @@ import appeng.datagen.providers.models.CableModelProvider;
 import appeng.datagen.providers.models.CraftingAssemblerModels;
 import appeng.datagen.providers.models.DecorationModelProvider;
 import appeng.datagen.providers.models.ItemModelProvider;
+import appeng.datagen.providers.models.MultiplierModels;
 import appeng.datagen.providers.models.PartModelProvider;
 import appeng.datagen.providers.recipes.AgricultureRecipes;
 import appeng.datagen.providers.recipes.ChargerRecipes;
@@ -76,6 +78,7 @@ import appeng.datagen.providers.recipes.EntropyRecipes;
 import appeng.datagen.providers.recipes.InscriberRecipes;
 import appeng.datagen.providers.recipes.MatterCannonAmmoProvider;
 import appeng.datagen.providers.recipes.MegaRecipes;
+import appeng.datagen.providers.recipes.MultiplierData;
 import appeng.datagen.providers.recipes.QuartzCuttingRecipesProvider;
 import appeng.datagen.providers.recipes.SmeltingRecipes;
 import appeng.datagen.providers.recipes.SmithingRecipes;
@@ -167,6 +170,9 @@ public class AE2DataGenerators {
         pack.addProvider(packOutput -> new AgricultureModels(packOutput, existingFileHelper));
         pack.addProvider(bindRegistries(AgricultureRecipes::new, registries));
         pack.addProvider(AgricultureLootTables::new);
+        pack.addProvider(OritechDataProvider::new);
+        pack.addProvider(packOutput -> new MultiplierModels(packOutput, existingFileHelper));
+        pack.addProvider(MultiplierData::new);
 
         // DataMaps
         pack.addProvider(bindRegistries(RaidHeroGiftsProvider::new, registries));

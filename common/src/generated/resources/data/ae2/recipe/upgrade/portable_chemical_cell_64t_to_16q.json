@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appmek"
+      }
+    }
+  ],
+  "type": "ae2:storage_cell_upgrade",
+  "input_cell": "ae2:portable_chemical_cell_64t",
+  "input_component": "ae2:cell_component_16q",
+  "input_housing": "ae2:chemical_cell_housing_q",
+  "result_cell": "ae2:portable_chemical_cell_16q",
+  "result_component": "ae2:cell_component_64t",
+  "result_housing": "ae2:chemical_cell_housing_t"
+}

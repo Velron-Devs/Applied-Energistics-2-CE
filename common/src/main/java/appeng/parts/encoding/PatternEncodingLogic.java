@@ -18,6 +18,8 @@
 
 package appeng.parts.encoding;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +33,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.ids.AEComponents;
 import appeng.api.inventories.InternalInventory;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
@@ -39,6 +42,7 @@ import appeng.crafting.pattern.AECraftingPattern;
 import appeng.crafting.pattern.AEProcessingPattern;
 import appeng.crafting.pattern.AESmithingTablePattern;
 import appeng.crafting.pattern.AEStonecuttingPattern;
+import appeng.crafting.pattern.PatternFaces;
 import appeng.crafting.pattern.PatternInputTags;
 import appeng.helpers.IPatternTerminalLogicHost;
 import appeng.util.ConfigInventory;
@@ -73,8 +77,13 @@ public class PatternEncodingLogic implements InternalInventoryHost {
      */
     private final Map<Integer, ResourceLocation> inputTags = new LinkedHashMap<>();
 
+    // Insertion faces of the processing inputs, by index in encodedInputInv
+    private final int[] inputFaces = new int[MAX_INPUT_SLOTS];
+    private boolean facesEnabled;
+
     public PatternEncodingLogic(IPatternTerminalLogicHost host) {
         this.host = host;
+        Arrays.fill(inputFaces, PatternFaces.NONE);
         this.blankPatternInv.setFilter(new AEItemDefinitionFilter(AEItems.BLANK_PATTERN));
     }
 
@@ -105,9 +114,68 @@ public class PatternEncodingLogic implements InternalInventoryHost {
         return host.getLevel().isClientSide();
     }
 
+    public boolean isFacesEnabled() {
+        return facesEnabled;
+    }
+
+    public void setFacesEnabled(boolean enabled) {
+        this.facesEnabled = enabled && mode == EncodingMode.PROCESSING;
+        saveChanges();
+    }
+
+    public int getInputFace(int slot) {
+        return slot >= 0 && slot < inputFaces.length ? inputFaces[slot] : PatternFaces.NONE;
+    }
+
+    public void setInputFace(int slot, int face) {
+        if (facesEnabled && PatternFaces.isValid(face) && slot >= 0 && slot < encodedInputInv.size()
+                && encodedInputInv.getStack(slot) != null) {
+            inputFaces[slot] = face;
+            saveChanges();
+        }
+    }
+
+    /**
+     * Writes the faces of the inputs into an encoded processing pattern.
+     */
+    public void applyInputFaces(ItemStack pattern) {
+        if (!facesEnabled) {
+            return;
+        }
+        var faces = new ArrayList<Integer>(encodedInputInv.size());
+        for (int slot = 0; slot < encodedInputInv.size(); slot++) {
+            faces.add(encodedInputInv.getStack(slot) == null ? PatternFaces.NONE : inputFaces[slot]);
+        }
+        var patternFaces = new PatternFaces(faces);
+        if (!patternFaces.isEmpty()) {
+            pattern.set(AEComponents.PATTERN_FACES, patternFaces);
+        }
+    }
+
+    private void loadInputFaces(ItemStack pattern) {
+        Arrays.fill(inputFaces, PatternFaces.NONE);
+        var stored = pattern.get(AEComponents.PATTERN_FACES);
+        if (stored == null || stored.isEmpty()) {
+            return;
+        }
+        for (int slot = 0; slot < inputFaces.length && slot < stored.faces().size(); slot++) {
+            var face = stored.faces().get(slot);
+            inputFaces[slot] = PatternFaces.isValid(face) ? face : PatternFaces.NONE;
+        }
+        facesEnabled = mode == EncodingMode.PROCESSING;
+    }
+
     private void onEncodedInputChanged() {
         fixCraftingRecipes();
         removeInvalidInputTags();
+        // An emptied slot forgets its face
+        if (!isLoading) {
+            for (int slot = 0; slot < encodedInputInv.size(); slot++) {
+                if (inputFaces[slot] != PatternFaces.NONE && encodedInputInv.getStack(slot) == null) {
+                    inputFaces[slot] = PatternFaces.NONE;
+                }
+            }
+        }
         saveChanges();
     }
 
@@ -135,6 +203,7 @@ public class PatternEncodingLogic implements InternalInventoryHost {
         if (details != null) {
             inputTags.clear();
             inputTags.putAll(PatternInputTags.get(details.getDefinition()));
+            loadInputFaces(pattern);
         }
 
         saveChanges();
@@ -230,6 +299,9 @@ public class PatternEncodingLogic implements InternalInventoryHost {
 
     public void setMode(EncodingMode mode) {
         this.mode = mode;
+        if (mode != EncodingMode.PROCESSING) {
+            this.facesEnabled = false;
+        }
         this.fixCraftingRecipes();
         this.saveChanges();
     }
@@ -329,6 +401,12 @@ public class PatternEncodingLogic implements InternalInventoryHost {
                 } catch (NumberFormatException ignored) {
                 }
             }
+            Arrays.fill(inputFaces, PatternFaces.NONE);
+            var faces = data.getIntArray("inputFaces");
+            for (int slot = 0; slot < inputFaces.length && slot < faces.length; slot++) {
+                inputFaces[slot] = PatternFaces.isValid(faces[slot]) ? faces[slot] : PatternFaces.NONE;
+            }
+            facesEnabled = data.getBoolean("facesEnabled") && mode == EncodingMode.PROCESSING;
         } finally {
             isLoading = false;
         }
@@ -338,6 +416,8 @@ public class PatternEncodingLogic implements InternalInventoryHost {
         data.putString("mode", this.mode.name());
         data.putBoolean("substitute", this.substitute);
         data.putBoolean("substituteFluids", this.substituteFluids);
+        data.putIntArray("inputFaces", this.inputFaces.clone());
+        data.putBoolean("facesEnabled", this.facesEnabled);
         if (this.stonecuttingRecipeId != null) {
             data.putString("stonecuttingRecipeId", this.stonecuttingRecipeId.toString());
         }

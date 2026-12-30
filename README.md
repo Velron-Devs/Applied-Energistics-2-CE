@@ -40,6 +40,9 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Compacting drawers counted once in autocrafting | With an add-on | Yes |
 | Molecular assemblers for the tables of Re:Avaritia and Extended Crafting | With an add-on | On NeoForge |
 | Crops and mob materials from Mystical Agriculture without a farm | With an add-on | On NeoForge |
+| Recipes for the machines of Create, and patterns from its schematicannon | With add-ons | On NeoForge |
+| Machines of Oritech as part of the network | With an add-on | Yes |
+| Chemicals of Mekanism in the network, and machines that multiply crystals | With add-ons | On NeoForge |
 | MEGA interface, pattern provider, molecular assembler and co-processing unit | With an add-on | Yes, and an upgrade that turns placed machines into them |
 | Advanced Inscriber and Crystal Growth Chamber | With an add-on | Yes, also in x8 and x16 or MEGA size |
 | Wireless transceiver (network without cables) | No | Yes |
