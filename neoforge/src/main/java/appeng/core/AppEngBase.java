@@ -68,6 +68,7 @@ import appeng.core.definitions.CraftingAssemblers;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
 import appeng.core.definitions.agriculture.AgricultureModule;
+import appeng.core.definitions.astral.AstralModule;
 import appeng.core.definitions.connector.ConnectorModule;
 import appeng.core.definitions.infinity.InfinityCells;
 import appeng.core.definitions.machines.MachinesModule;
@@ -199,6 +200,9 @@ public abstract class AppEngBase implements AppEng {
             MekanismIntegration.init(modEventBus);
         }
         MultiplierModule.init(modEventBus);
+        if (AstralModule.isActive()) {
+            AstralModule.init(modEventBus, container);
+        }
         if (DraconicContent.isAvailable()) {
             DraconicContent.init(modEventBus);
         }

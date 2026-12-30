@@ -42,6 +42,9 @@ public class ConfigPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith("appeng.mixins.occultism.")) {
             return isModLoaded("occultism");
         }
+        if (mixinClassName.startsWith("appeng.mixins.astral.")) {
+            return isModLoaded("astralsorcery") && !isModLoaded("appliedas");
+        }
         if (mixinClassName.startsWith("appeng.mixins.oritech.")) {
             return isModLoaded("oritech");
         }

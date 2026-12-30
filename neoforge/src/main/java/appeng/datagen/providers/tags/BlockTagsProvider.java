@@ -165,6 +165,15 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
         }
         var defaultTags = List.of(BlockTags.MINEABLE_WITH_PICKAXE);
 
+        // These blocks only exist with Astral Sorcery
+        for (var name : List.of("iridescent_attunement_altar", "constellation_relay", "me_celestial_gateway",
+                "auto_starmetal_chisel", "altar_automation_interface", "me_lumen_filament", "me_lumen_array",
+                "me_lumen_alchemy_array", "me_chalice", "me_tree_beacon", "me_starlight_infuser",
+                "me_lumen_crystallizer", "astral_fluix_cluster", "astral_fluix_block", "lumen_crystal_block",
+                "starlight_mysterious_cube", "starlight_transmutation_chamber")) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(AppEng.makeId(name));
+        }
+
         for (var block : AEBlocks.getBlocks()) {
             for (var desiredTag : specialTags.getOrDefault(block, defaultTags)) {
                 if (block.block() instanceof OptionalBlock) {

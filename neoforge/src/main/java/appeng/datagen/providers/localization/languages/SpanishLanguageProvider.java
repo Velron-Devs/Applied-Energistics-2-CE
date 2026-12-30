@@ -2081,6 +2081,362 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.draconic_pattern_provider", "Proveedor de patrones ME dracónico");
         add("item.ae2.cable_draconic_pattern_provider", "Panel proveedor de patrones ME dracónico");
 
+        // Astral Sorcery
+        add("item.ae2.starlight_acceleration_card", "Tarjeta de aceleración estelar");
+        add("tooltip.ae2.astral.acceleration.speed",
+                "Duplica la velocidad de la máquina. Hasta dos tarjetas por máquina.");
+        add("tooltip.ae2.astral.acceleration.use",
+                "Colócala en una ranura de mejora o úsala sobre una máquina.");
+        add("tooltip.ae2.astral.acceleration.layout", "Tarjetas de aceleración estelar %s/%s  ·  ×%s");
+        add("tooltip.ae2.astral.acceleration.clear",
+                "Ranuras vacías. Al pegar se quitan todas las tarjetas de aceleración estelar.");
+        add("gui.ae2.astral.upgrade.slot", "Ranura de mejora estelar");
+        add("gui.ae2.astral.upgrade.insert", "Inserta una tarjeta de aceleración estelar");
+        add("gui.ae2.astral.upgrade.speed", "Velocidad actual ×%s");
+        add("gui.ae2.astral.upgrade.title", "Aceleración estelar");
+        add("item.ae2.starlight_p2p_tunnel", "Túnel P2P de luz estelar");
+        add("block.ae2.me_tree_beacon", "Faro arbóreo ME");
+        add("block.ae2.me_starlight_infuser", "Infusor de luz estelar ME");
+        add("block.ae2.me_lumen_crystallizer", "Cristalizador de lumen ME");
+        add("item.ae2.me_lumen_crystallizer", "Cristalizador de lumen ME");
+        add("item.ae2.me_lumen_crystal_collector", "Plano recolector de cristales de lumen ME");
+        add("message.ae2.astral.crystallizer.supplied", "Se ha suministrado: %s (1).");
+        add("message.ae2.astral.crystallizer.supply_hint",
+                "Vuelve a hacer clic derecho para suministrar un catalizador.");
+        add("message.ae2.astral.crystallizer.marked", "Cristalización de %s marcada con el catalizador: %s");
+        add("message.ae2.astral.crystallizer.cleared",
+                "Marca de cristalización borrada. El cristal existente terminará de crecer.");
+        add("message.ae2.astral.crystallizer.catalyst",
+                "Catalizador marcado: %s. Clic derecho agachado y con la mano vacía para borrarlo.");
+        add("block.ae2.iridescent_attunement_altar", "Altar de sintonización iridiscente");
+        add("observer_provider.ae2.iridescent_attunement_altar", "Altar de sintonización iridiscente");
+        add("block.ae2.constellation_relay", "Relé de constelación");
+        add("ae2.astral.configuration.attunementTicks", "Duración del relé de constelación");
+        add("ae2.astral.configuration.attunementLumenPerCraft",
+                "Coste del altar de sintonización iridiscente (Lm)");
+        add("ae2.astral.configuration.attunementLumenPerCraft.tooltip",
+                "Lumen prismático consumido al completar una sintonización que usó lumen. Por defecto: 50 Lm. Se pausa si no hay suficiente; no cuesta nada si los requisitos de constelación y cielo se cumplen todo el tiempo.");
+        add("ae2.astral.configuration.lumenConsumption", "Consumo de lumen");
+        add("ae2.astral.configuration.lumenConsumption.button", "Editar costes");
+        add("ae2.astral.configuration.lumenConsumption.tooltip",
+                "Lumen consumido por cada operación o sintonización completada, en Lm.");
+        add("ae2.astral.configuration.autoChiselLumenPerCraft",
+                "Coste del cincel de metal estelar automático (Lm)");
+        add("ae2.astral.configuration.autoChiselLumenPerCraft.tooltip",
+                "Lumen Evorsio consumido al completar una operación, tanto en modo inventario como de objetos tirados. Por defecto: 25 Lm. Se pausa si no hay suficiente.");
+        add("ae2.astral.configuration.processing", "Tiempos de procesado de las máquinas");
+        add("ae2.astral.configuration.processing.button", "Editar tiempos");
+        add("ae2.astral.configuration.processing.tooltip",
+                "Tiempo de procesado en ticks. 20 ticks = 1 segundo. Los cambios se aplican a las operaciones en curso al guardar.");
+        add("ae2.astral.configuration.autoChiselTicks", "Tiempo del cincel automático (ticks)");
+        add("ae2.astral.configuration.autoChiselTicks.tooltip",
+                "Tiempo por operación en modo inventario y de objetos tirados. Por defecto: 40 ticks (2 segundos).");
+        add("ae2.astral.configuration.transmutationFocalTicks", "Tiempo con luz estelar focal (ticks)");
+        add("ae2.astral.configuration.transmutationFocalTicks.tooltip",
+                "Tiempo de transmutación con luz de punto focal sin enfocar, directa o por P2P. Por defecto: 1200 ticks (60 segundos).");
+        add("ae2.astral.configuration.transmutationStarlightTicks",
+                "Tiempo con luz estelar enfocada (ticks)");
+        add("ae2.astral.configuration.transmutationStarlightTicks.tooltip",
+                "Tiempo de transmutación con luz enfocada de cristal o lente, incluso por P2P. La luz enfocada que coincida tiene prioridad sobre la focal. Por defecto: 200 ticks (10 segundos).");
+        add("ae2.astral.configuration.transmutationOverclockTicks", "Tiempo con sobrecarga de lumen (ticks)");
+        add("ae2.astral.configuration.transmutationOverclockTicks.tooltip",
+                "Tiempo de transmutación tras pagar 5 Lm de Aion para sobrecargar. Por defecto: 20 ticks (1 segundo). Si falta lumen se usa el tiempo de la fuente de luz actual.");
+        add("block.ae2.me_lumen_alchemy_array", "Matriz de lumen alquímica ME");
+        add("gui.ae2.astral.alchemy_array.network_offline",
+                "ME desconectado. Las matrices cercanas pueden aportar lumen. Aporta luz estelar líquida y un catalizador en el sitio.");
+        add("block.ae2.me_celestial_gateway", "Traslador celestial ME");
+        add("block.ae2.spatial_return_portal", "Portal de regreso espacial");
+        add("gui.ae2.astral.gateway.use_star", "Usa las estrellas del traslador para viajar");
+        add("gui.ae2.astral.gateway.requirements",
+                "Inserta una celda de almacenamiento espacial. Cada dimensión debe superar los 5 bloques. Las celdas sin formatear se formatean solas.");
+        add("gui.ae2.astral.gateway.progress", "Formateando: %s%%");
+        add("gui.ae2.astral.gateway.ready", "Traslador activo");
+        add("gui.ae2.astral.gateway.inactive", "Falta estructura o cielo");
+        add("gui.ae2.astral.gateway.size", "Cada lado, más de 5 bloques");
+        add("message.ae2.astral.gateway.inactive",
+                "Completa la estructura del traslador y cumple primero sus requisitos de cielo.");
+        add("message.ae2.astral.gateway.size", "Cada dimensión espacial debe ser mayor de 5 bloques.");
+        add("message.ae2.astral.gateway.formatting", "La celda aún se está formateando.");
+        add("message.ae2.astral.gateway.invalid",
+                "Esta celda no tiene una parcela espacial válida. Inserta una celda sin formatear para formatearla.");
+        add("message.ae2.astral.gateway.blocked",
+                "No hay un punto de llegada seguro. Deja espacio libre sobre un suelo sólido.");
+        add("message.ae2.astral.gateway.no_return",
+                "Este portal de regreso no tiene ninguna entrada disponible.");
+        add("item.ae2.constellation_core", "Núcleo de constelaciones");
+        add("block.ae2.auto_starmetal_chisel", "Cincel de metal estelar automático");
+        add("gui.ae2.astral.chisel.configuration", "Ajustes");
+        add("gui.ae2.astral.chisel.inventory", "Volver a las ranuras de objetos");
+        add("gui.ae2.astral.chisel.faces", "Ajustes de caras");
+        add("gui.ae2.astral.chisel.face_controls", "Izquierdo: siguiente · Derecho: anterior");
+        add("gui.ae2.astral.chisel.mode.hint",
+                "Procesa los materiales de las ranuras o los objetos tirados cercanos.");
+        add("gui.ae2.astral.chisel.round_robin.hint",
+                "Activado: cambia de objeto tirado tras cada operación.\nDesactivado: sigue con la misma pila.");
+        add("gui.ae2.astral.chisel.auto_input.hint",
+                "Extrae materiales de los contenedores junto a las caras de entrada.\nTuberías y tolvas siguen pudiendo insertar si está desactivado.");
+        add("gui.ae2.astral.chisel.auto_output.hint",
+                "Envía los productos a los contenedores junto a las caras de salida.\nTuberías y tolvas siguen pudiendo extraer si está desactivado.");
+        add("gui.ae2.astral.chisel.lumen", "Evorsio: %s / %s Lm");
+        add("gui.ae2.astral.chisel.processing_cost", "Por operación: %s segundos, %s Lm de Evorsio");
+        add("gui.ae2.astral.chisel.face_short.up", "Ar");
+        add("gui.ae2.astral.chisel.face_short.down", "Ab");
+        add("gui.ae2.astral.chisel.face_short.north", "N");
+        add("gui.ae2.astral.chisel.face_short.south", "S");
+        add("gui.ae2.astral.chisel.face_short.east", "E");
+        add("gui.ae2.astral.chisel.face_short.west", "O");
+        add("gui.ae2.astral.chisel.side.input_output", "Entrada / Salida");
+        add("gui.ae2.astral.chisel.side.none", "Ninguna");
+        add("gui.ae2.astral.chisel.auto_input.on", "Entrada automática: Sí");
+        add("gui.ae2.astral.chisel.auto_input.off", "Entrada automática: No");
+        add("gui.ae2.astral.chisel.auto_output.on", "Salida automática: Sí");
+        add("gui.ae2.astral.chisel.auto_output.off", "Salida automática: No");
+        add("gui.ae2.astral.chisel.mode.inventory", "Modo: Ranuras de objetos");
+        add("gui.ae2.astral.chisel.mode.drops", "Modo: Objetos tirados");
+        add("gui.ae2.astral.chisel.round_robin.on", "Turnarse: Sí");
+        add("gui.ae2.astral.chisel.round_robin.off", "Turnarse: No");
+        add("gui.ae2.astral.chisel.status.no_output", "No hay cara de salida");
+        add("gui.ae2.astral.chisel.status.output_blocked", "Salida bloqueada");
+        add("gui.ae2.astral.chisel.input", "Pieza");
+        add("gui.ae2.astral.chisel.side_label", "%s: %s");
+        add("gui.ae2.astral.chisel.side.disabled", "No");
+        add("gui.ae2.astral.chisel.side.input", "Entrada");
+        add("gui.ae2.astral.chisel.side.output", "Salida");
+        add("gui.ae2.astral.chisel.direction.down", "Abajo");
+        add("gui.ae2.astral.chisel.direction.up", "Arriba");
+        add("gui.ae2.astral.chisel.direction.north", "Norte");
+        add("gui.ae2.astral.chisel.direction.south", "Sur");
+        add("gui.ae2.astral.chisel.direction.west", "Oeste");
+        add("gui.ae2.astral.chisel.direction.east", "Este");
+        add("gui.ae2.astral.chisel.status.idle", "Esperando objetos");
+        add("gui.ae2.astral.chisel.status.unsplittable", "No se puede dividir más");
+        add("gui.ae2.astral.chisel.status.output_full", "Hacen falta dos ranuras de salida vacías");
+        add("gui.ae2.astral.chisel.status.no_lumen", "No hay suficiente Evorsio");
+        add("gui.ae2.astral.chisel.status.working", "Procesando");
+        add("item.ae2.non_empty_annihilation_plane", "Plano de aniquilación selectivo");
+        add("tooltip.ae2.astral.non_empty_annihilation_plane",
+                "Deja intactos los bloques que no sueltan nada. Por lo demás funciona como un plano de aniquilación.");
+        add("block.ae2.altar_automation_interface", "Interfaz de automatización de altar");
+        add("message.ae2.astral.altar.working",
+                "Trabajo del altar en %s, %s, %s: esperando las condiciones de fabricación o a que termine");
+        add("message.ae2.astral.altar.return_blocked",
+                "Salida retenida: esperando espacio en el proveedor de patrones");
+        add("message.ae2.astral.altar.not_found", "No hay ningún altar cargado en un radio de %s bloques");
+        add("message.ae2.astral.altar.ready", "Altar más cercano: %s, %s, %s");
+        add("gui.ae2.astral.wand.title", "Varita resonante ME");
+        add("gui.ae2.astral.wand.linked", "Red ME vinculada");
+        add("gui.ae2.astral.wand.unlinked", "No hay ninguna red ME vinculada");
+        add("gui.ae2.astral.wand.items", "Usar objetos del ME");
+        add("gui.ae2.astral.wand.items_detail", "Desactivado: toma los bloques de tu inventario");
+        add("gui.ae2.astral.wand.items_hint",
+                "Activado: usa primero los bloques del ME y completa lo que falte con tu inventario. Desactivado: usa solo tu inventario. Los fluidos y los bloques recuperados siguen usando la red ME vinculada.");
+        add("gui.ae2.astral.wand.fluids", "Construir estanques de fluido");
+        add("gui.ae2.astral.wand.fluids_detail", "Fluido fijo: luz estelar líquida");
+        add("gui.ae2.astral.wand.fluids_hint",
+                "Rellena los estanques del infusor que falten con luz estelar líquida del ME (1000 mB por fuente). Desactivado: no toca los estanques.");
+        add("gui.ae2.astral.wand.replace", "Sustituir bloques existentes");
+        add("gui.ae2.astral.wand.replace_detail", "Devuelve al ME los bloques sustituidos");
+        add("gui.ae2.astral.wand.replace_hint",
+                "Recupera al ME, con toque de seda, los bloques de construcción sustituibles. Se detiene si el ME no puede aceptarlos. Se omiten los bloques protegidos o irrompibles, contenedores, máquinas y objetos de varios bloques.");
+        add("gui.ae2.astral.wand.on", "SÍ");
+        add("gui.ae2.astral.wand.off", "NO");
+        add("gui.ae2.astral.wand.toggle", "%s: %s");
+        add("gui.ae2.astral.wand.saved", "Se guarda solo · Esc para cerrar");
+        add("item.ae2.me_resonating_wand", "Varita resonante ME");
+        add("tooltip.ae2.astral.wand.unlinked", "No hay ninguna red ME vinculada");
+        add("tooltip.ae2.astral.wand.linked", "Red ME vinculada: %s en %s, %s, %s");
+        add("tooltip.ae2.astral.wand.bind",
+                "Vincúlala en un punto de acceso inalámbrico, o haz clic derecho sobre él agachado.");
+        add("tooltip.ae2.astral.wand.configure",
+                "Clic derecho al aire para abrir la pantalla de configuración.");
+        add("message.ae2.astral.wand.missing_inventory",
+                "Faltan materiales en el inventario: %s (hacen falta %s).");
+        add("message.ae2.astral.wand.missing_combined",
+                "Faltan materiales entre el ME y el inventario: %s (hacen falta %s en total).");
+        add("message.ae2.astral.wand.recovery_full",
+                "El ME no puede aceptar los bloques sustituidos. Construcción detenida.");
+        add("message.ae2.astral.wand.recovery_pending",
+                "Recuperación interrumpida. Los recursos restantes se guardan en la varita.");
+        add("message.ae2.astral.wand.linked", "Varita resonante ME vinculada a esta red.");
+        add("message.ae2.astral.wand.unlinked",
+                "Vincula primero la varita a un punto de acceso inalámbrico.");
+        add("message.ae2.astral.wand.unavailable",
+                "El punto de acceso vinculado no existe o no está cargado.");
+        add("message.ae2.astral.wand.out_of_range",
+                "Ningún punto de acceso inalámbrico activo de esta red está al alcance.");
+        add("message.ae2.astral.wand.no_power",
+                "La red ME no tiene energía suficiente para suministrar esta estructura.");
+        add("message.ae2.astral.wand.missing",
+                "Faltan materiales en el ME: %s (hacen falta %s; los fluidos van en mB).");
+        add("message.ae2.astral.wand.blocked",
+                "No se puede construir en %s, %s, %s. Quita los obstáculos y revisa los permisos de construcción.");
+        add("message.ae2.astral.wand.invalid_fluid", "Este fluido no puede formar aquí un bloque fuente.");
+        add("message.ae2.astral.wand.interrupted",
+                "Construcción interrumpida. Los materiales sin usar se devuelven o se guardan en la varita.");
+        add("message.ae2.astral.wand.complete", "Esta estructura ya está completa.");
+        add("message.ae2.astral.wand.built", "Se han colocado %s bloques.");
+        add("guide.ae2.astral.liquid_starlight.source",
+                "Tira los ingredientes en un bloque fuente de luz estelar líquida.");
+        add("guide.ae2.astral.liquid_starlight.form",
+                "Consume los ingredientes y el líquido para formar un nuevo cúmulo de cristales.");
+        add("guide.ae2.astral.liquid_starlight.grow",
+                "Consume el líquido con una probabilidad de aumentar en 1 el tamaño del cristal.");
+        add("guide.ae2.astral.liquid_starlight.merge",
+                "Consume el líquido para fusionar los cristales, conservando parte de sus atributos.");
+        add("guide.ae2.astral.altar.conditions", "%s · %s s");
+        add("guide.ae2.astral.altar.night", "Fabricar de noche");
+        add("guide.ae2.astral.altar.any_time", "Fabricar a cualquier hora");
+        add("guide.ae2.astral.altar.extra", "También hace falta tras empezar:");
+        add("item.ae2.lumen_cell_housing", "Carcasa de celda de lumen ME (1k-256k)");
+        add("item.ae2.lumen_storage_component_1k", "Componente de almacenamiento de lumen de 1k");
+        add("item.ae2.lumen_storage_cell_1k", "Celda de almacenamiento de lumen ME de 1k");
+        add("keytype.ae2.astral.lumen", "Lumen");
+        add("storage.ae2.astral.lumen", "Almacenamiento externo de lumen");
+        add("block.ae2.me_lumen_filament", "Filamento de lumen ME");
+        add("gui.ae2.astral.filament.current", "Pedido: %s");
+        add("gui.ae2.astral.filament.status", "Estado: %s");
+        add("gui.ae2.astral.filament.buffer", "Reserva interna: %s Lm");
+        add("gui.ae2.astral.filament.choose", "Elige un tipo de lumen");
+        add("gui.ae2.astral.filament.stop", "Detener pedidos");
+        add("gui.ae2.astral.filament.stop_hint", "Deja de pedir lumen.");
+        add("gui.ae2.astral.filament.previous", "Página anterior");
+        add("gui.ae2.astral.filament.next", "Página siguiente");
+        add("gui.ae2.astral.filament.page", "%s / %s");
+        add("message.ae2.astral.filament.none", "Ninguno");
+        add("message.ae2.astral.filament.unconfigured", "Elige un tipo de lumen");
+        add("message.ae2.astral.filament.offline", "ME desconectado. La reserva local admite 500 Lm");
+        add("message.ae2.astral.filament.full", "Esperando espacio de almacenamiento");
+        add("message.ae2.astral.filament.no_source", "No hay camino o fuente disponible");
+        add("message.ae2.astral.filament.receiving", "Recibiendo");
+        add("message.ae2.astral.filament.waiting", "Esperando para pedir");
+        add("item.ae2.lumen_storage_cell_4k", "Celda de almacenamiento de lumen ME de 4k");
+        add("item.ae2.lumen_storage_component_4k", "Componente de almacenamiento de lumen de 4k");
+        add("item.ae2.lumen_storage_cell_16k", "Celda de almacenamiento de lumen ME de 16k");
+        add("item.ae2.lumen_storage_component_16k", "Componente de almacenamiento de lumen de 16k");
+        add("item.ae2.lumen_storage_cell_64k", "Celda de almacenamiento de lumen ME de 64k");
+        add("item.ae2.lumen_storage_component_64k", "Componente de almacenamiento de lumen de 64k");
+        add("item.ae2.lumen_storage_cell_256k", "Celda de almacenamiento de lumen ME de 256k");
+        add("item.ae2.lumen_storage_component_256k", "Componente de almacenamiento de lumen de 256k");
+        add("tooltip.ae2.astral.lumen_cell.artifact_enhanced", "Mejora de artefacto: %s/%s");
+        add("guide.ae2.astral.altar.fluid", "Fluido: %s mB %s");
+        add("guide.ae2.astral.altar.lumen", "Lumen: %s Lm %s");
+        add("gui.ae2.astral.array.network", "Red ME");
+        add("gui.ae2.astral.array.reserve", "Reserva");
+        add("gui.ae2.astral.array.active", "En la cámara: %s");
+        add("gui.ae2.astral.array.network_online", "Red ME conectada");
+        add("gui.ae2.astral.array.network_offline",
+                "ME desconectado. La producción puede usar luz estelar líquida y catalizadores locales.");
+        add("gui.ae2.astral.array.catalyst_hint", "Inserta un catalizador.");
+        add("gui.ae2.astral.array.catalyst_for", "Catalizador para %s");
+        add("gui.ae2.astral.array.catalyst_marker_hint",
+                "Inserta el objeto indicado o activa el suministro automático.");
+        add("gui.ae2.astral.array.catalyst_missing", "No hay receta de catalizador para el lumen elegido.");
+        add("gui.ae2.astral.array.export_hint", "Devuelve el lumen sobrante al ME.");
+        add("gui.ae2.astral.array.lumen_hint", "%s / 4000 Lm. Marca dorada: reserva de %s Lm.");
+        add("gui.ae2.astral.array.off", "No");
+        add("gui.ae2.astral.array.apply", "Aplicar");
+        add("gui.ae2.astral.array.export", "Exportar");
+        add("gui.ae2.astral.array.online", "Activa");
+        add("gui.ae2.astral.array.choose", "Elegir lumen");
+        add("block.ae2.me_lumen_array", "Matriz de lumen ME");
+        add("gui.ae2.astral.array.offline", "Sin red");
+        add("gui.ae2.astral.array.filaments", "Filamentos");
+        add("gui.ae2.astral.array.starlight", "Luz estelar %s / 2000 mB");
+        add("gui.ae2.astral.array.target", "Meta");
+        add("gui.ae2.astral.array.stored", "Lumen %s / 4000");
+        add("gui.ae2.astral.array.on", "Sí");
+        add("gui.ae2.astral.array.filaments_hint", "Permite que los filamentos de lumen ME extraigan lumen.");
+        add("gui.ae2.astral.array.supply_hint", "Repone luz estelar líquida y catalizadores desde el ME.");
+        add("gui.ae2.astral.array.target_hint", "Fija la cantidad de reserva.");
+        add("gui.ae2.astral.array.marker_hint", "Arrastra para ajustar la reserva.");
+        add("gui.ae2.astral.array.next", "Lumen siguiente.");
+        add("gui.ae2.astral.array.previous", "Lumen anterior.");
+        add("gui.ae2.astral.array.apply_hint", "Aplicar la reserva.");
+        add("gui.ae2.astral.array.toggle", "%s: %s");
+        add("gui.ae2.astral.array.supply", "Reponer");
+        add("gui.ae2.astral.array.switching", "Esperando");
+        add("gui.ae2.astral.array.switch_hint",
+                "Esperando a que el lumen y el catalizador anteriores vuelvan al ME.");
+        add("block.ae2.me_chalice", "Cáliz ME");
+        add("gui.ae2.astral.chalice.network", "Red");
+        add("gui.ae2.astral.chalice.reserve", "Reserva");
+        add("gui.ae2.astral.chalice.active", "En el cáliz: %s");
+        add("gui.ae2.astral.chalice.network_online", "Red ME conectada.");
+        add("gui.ae2.astral.chalice.network_offline",
+                "ME desconectado. El tanque sigue abasteciendo a los aparatos cercanos y admite transferencias manuales.");
+        add("gui.ae2.astral.chalice.export_hint", "Devuelve el fluido sobrante al ME.");
+        add("gui.ae2.astral.chalice.pull_hint", "Rellena desde el ME hasta la cantidad de reserva.");
+        add("gui.ae2.astral.chalice.target_hint", "Fija la cantidad de reserva.");
+        add("gui.ae2.astral.chalice.marker_hint", "Arrastra para ajustar la reserva.");
+        add("gui.ae2.astral.chalice.apply_hint", "Aplicar la reserva.");
+        add("gui.ae2.astral.chalice.fluid_hint", "%s / 64000 mB. Marca dorada: reserva de %s mB.");
+        add("gui.ae2.astral.chalice.interaction_hint",
+                "Clic derecho con un recipiente de fluido para transferir; con la mano vacía para configurar.");
+        add("gui.ae2.astral.chalice.off", "No");
+        add("gui.ae2.astral.chalice.on", "Sí");
+        add("gui.ae2.astral.chalice.apply", "Aplicar");
+        add("gui.ae2.astral.chalice.export", "Exportar");
+        add("gui.ae2.astral.chalice.pull", "Traer del ME");
+        add("gui.ae2.astral.chalice.online", "Activa");
+        add("gui.ae2.astral.chalice.offline", "Sin red");
+        add("gui.ae2.astral.chalice.choose", "Elegir fluido");
+        add("gui.ae2.astral.chalice.filter_hint",
+                "Suelta un fluido; clic derecho con un recipiente para marcar; clic con la mano vacía para borrar.");
+        add("gui.ae2.astral.chalice.empty", "Vacío");
+        add("gui.ae2.astral.chalice.target", "Meta");
+        add("gui.ae2.astral.chalice.stored", "Fluido %s / 64000 mB");
+        add("gui.ae2.astral.chalice.toggle", "%s: %s");
+        add("gui.ae2.astral.chalice.switching", "Esperando");
+        add("gui.ae2.astral.chalice.switch_hint", "Esperando a que se vacíe el fluido anterior.");
+        add("gui.ae2.astral.chalice.previous", "Fluido anterior");
+        add("gui.ae2.astral.chalice.next", "Fluido siguiente");
+        add("gui.ae2.astral.chalice.clear", "Borrar el fluido elegido");
+        add("gui.ae2.astral.chalice.clear_hint", "Borra el fluido elegido.");
+        add("item.ae2.astral_fluix_crystal", "Cristal aberrante");
+        add("block.ae2.astral_fluix_block", "Bloque de cristal aberrante");
+        add("block.ae2.lumen_crystal_block", "Bloque de cristal de lumen");
+        add("block.ae2.astral_fluix_cluster", "Cúmulo de cristal aberrante");
+        add("item.ae2.astral_processor_press", "Prensa de inscripción aberrante");
+        add("item.ae2.printed_astral_processor", "Circuito aberrante impreso");
+        add("item.ae2.astral_processor", "Procesador aberrante");
+        add("item.ae2.lumen_processor_press", "Prensa de inscripción de lumen");
+        add("item.ae2.printed_lumen_processor", "Circuito de lumen impreso");
+        add("item.ae2.lumen_processor", "Procesador de lumen");
+        add("block.ae2.starlight_mysterious_cube", "Cubo misterioso estelar");
+        add("block.ae2.starlight_transmutation_chamber", "Cámara de transmutación estelar");
+        add("gui.ae2.astral.transmutation.status.output_blocked", "Ranuras de salida llenas");
+        add("gui.ae2.astral.transmutation.status.missing_inputs", "Receta incompleta");
+        add("gui.ae2.astral.transmutation.status.idle", "Esperando objetos");
+        add("gui.ae2.astral.transmutation.network_offline",
+                "ME desconectado. El procesado local sigue sin transferencias automáticas del ME.");
+        add("gui.ae2.astral.transmutation.status.offline", "Red ME desconectada");
+        add("gui.ae2.astral.transmutation.status.wrong_constellation", "Constelación equivocada");
+        add("gui.ae2.astral.transmutation.status.no_starlight", "Esperando luz estelar");
+        add("gui.ae2.astral.transmutation.progress", "%s / %s ticks");
+        add("gui.ae2.astral.transmutation.local_output", "Salida local");
+        add("gui.ae2.astral.transmutation.output", "Salida al ME");
+        add("gui.ae2.astral.transmutation.network_online", "Red ME conectada");
+        add("gui.ae2.astral.transmutation.status.running", "Transmutando");
+        add("gui.ae2.astral.transmutation.input", "Entradas");
+        add("gui.ae2.astral.transmutation.markers", "Existencias");
+        add("gui.ae2.astral.transmutation.auto_pull_on", "Traer del ME: Sí");
+        add("gui.ae2.astral.transmutation.auto_pull_off", "Traer del ME: No");
+        add("gui.ae2.astral.transmutation.auto_pull_hint", "Extrae objetos de la red ME");
+        add("gui.ae2.astral.transmutation.marker_empty", "Ningún objeto configurado");
+        add("gui.ae2.astral.transmutation.marker_stock", "Actual: %s / Fijado: %s");
+        add("gui.ae2.astral.transmutation.marker_hint",
+                "Clic izquierdo con un objeto para fijar o aumentar la cantidad; clic derecho para reducirla. Clic izquierdo con el cursor vacío para borrar.");
+        add("gui.ae2.astral.transmutation.marker_amount_hint",
+                "Clic central para fijar la cantidad; rueda ±1, Mayús + rueda ±10.");
+        add("gui.ae2.astral.transmutation.amount_title", "Fijar cantidad en existencias");
+        add("gui.ae2.astral.transmutation.amount_range", "0–%s (0 borra la configuración)");
+        add("gui.ae2.astral.transmutation.overclock_on", "Sobrecarga: Sí");
+        add("gui.ae2.astral.transmutation.overclock_off", "Sobrecarga: No");
+        add("gui.ae2.astral.transmutation.overclock_hint", "Usa lumen Aion para sobrecargar.");
+        add("gui.ae2.astral.array.redstone", "Redstone");
+        add("gui.ae2.astral.array.redstone_hint",
+                "Activado: la producción necesita señal de redstone; desactivado: se ignora la redstone.");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Generador de criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de generadores");

@@ -209,6 +209,16 @@ textures, are based on [Crystal Multiplier](https://github.com/furina1013-love/c
 
 MIT License: [CrystalMultiplier.txt](common/src/main/resources/META-INF/licenses/CrystalMultiplier.txt)
 
+## AppliedAstralsorcery
+
+The support for Astral Sorcery (code in the `astral` and `astralsorcery` subpackages), with its recipes and models, is ported from
+[AppliedAstralsorcery](https://github.com/Aquariverr/AppliedAstralsorcery) 0.5.6 by Aquariverr. Its block and item textures
+(`textures/block/astral` and `textures/item/astral`) come from it, except those of the resonating wand and of the constellation core,
+which are Applied Energistics 2 textures. The cells, components, processors, presses and the card build on Applied Energistics 2 art,
+which stays under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Astral Sorcery itself is not included.
+
+MIT License: [AppliedAstralsorcery.txt](common/src/main/resources/META-INF/licenses/AppliedAstralsorcery.txt)
+
 ## AE2 Draconic Fusion Autocrafter
 
 The ME Draconic Pattern Provider (code in the `draconicevolution` subpackages and `FusionPatternProviderLogic`), with its recipes, is

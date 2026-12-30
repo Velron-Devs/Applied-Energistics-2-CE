@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "ae2:block/astral/starlight_transmutation_chamber",
+    "glass": "ae2:block/astral/starlight_transmutation_chamber_glass"
+  },
+  "elements": [
+    {
+      "name": "north pane",
+      "from": [1.5, 3, 1.5],
+      "to": [14.5, 14, 1.5],
+      "faces": {
+        "north": {
+          "uv": [1, 2, 14, 13],
+          "texture": "#glass"
+        },
+        "south": {
+          "uv": [1, 2, 14, 13],
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "south pane",
+      "from": [1.5, 3, 14.5],
+      "to": [14.5, 14, 14.5],
+      "faces": {
+        "south": {
+          "uv": [1, 2, 14, 13],
+          "texture": "#glass"
+        },
+        "north": {
+          "uv": [1, 2, 14, 13],
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "west pane",
+      "from": [1.5, 3, 1.5],
+      "to": [1.5, 14, 14.5],
+      "faces": {
+        "west": {
+          "uv": [1, 2, 14, 13],
+          "texture": "#glass"
+        },
+        "east": {
+          "uv": [1, 2, 14, 13],
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "east pane",
+      "from": [14.5, 3, 1.5],
+      "to": [14.5, 14, 14.5],
+      "faces": {
+        "east": {
+          "uv": [1, 2, 14, 13],
+          "texture": "#glass"
+        },
+        "west": {
+          "uv": [1, 2, 14, 13],
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "oculus glass",
+      "from": [4, 14.5, 4],
+      "to": [12, 15, 12],
+      "faces": {
+        "up": {
+          "uv": [4, 4, 12, 12],
+          "texture": "#glass"
+        },
+        "down": {
+          "uv": [4, 4, 12, 12],
+          "texture": "#glass"
+        }
+      }
+    }
+  ]
+}

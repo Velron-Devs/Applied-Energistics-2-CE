@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astralsorcery"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appliedas"
+      }
+    }
+  ],
+  "type": "astralsorcery:liquid_starlight",
+  "color": -4810001,
+  "consumes_inputs": false,
+  "consumes_liquid": true,
+  "duration": 80,
+  "input": {
+    "count": 1,
+    "ingredient": {
+      "item": "ae2:astral_fluix_crystal"
+    }
+  },
+  "other_inputs": [],
+  "output_modifiers": [
+    {
+      "type": "astralsorcery:grow_size"
+    }
+  ],
+  "random_additional_duration": 40
+}

@@ -190,6 +190,7 @@ dependencies {
     compattestImplementation "maven.modrinth:cucumber:${cucumber_version}"
     compattestImplementation "maven.modrinth:mystical-agriculture:${mysticalagriculture_version}"
     compattestImplementation "maven.modrinth:create:${create_version}"
+    compattestRuntimeOnly "maven.modrinth:createaddition:${createaddition_version}"
     if (compattest_modern_mekanism == "true") {
         compattestImplementation "curse.maven:modern-mekanism-${modernmekanism_id}:${modernmekanism_file_id}"
     } else {
@@ -198,6 +199,8 @@ dependencies {
     compattestImplementation "maven.modrinth:draconic-evolution:${draconicevolution_version}"
     compattestImplementation "maven.modrinth:brandons-core:${brandonscore_version}"
     compattestImplementation "maven.modrinth:codechicken-lib:${codechickenlib_version}"
+    compattestImplementation "curse.maven:astral-sorcery-${astralsorcery_id}:${astralsorcery_file_id}"
+    compattestImplementation "curse.maven:observerlib-${observerlib_id}:${observerlib_file_id}"
     compattestImplementation "maven.modrinth:oritech:${oritech_version}"
     compattestImplementation "maven.modrinth:architectury-api:${architectury_version}"
     compattestRuntimeOnly "maven.modrinth:athena-ctm:${athena_version}"
@@ -233,6 +236,9 @@ dependencies {
     compileOnly "maven.modrinth:draconic-evolution:${draconicevolution_version}"
     compileOnly "maven.modrinth:brandons-core:${brandonscore_version}"
     compileOnly "maven.modrinth:codechicken-lib:${codechickenlib_version}"
+    compileOnly "curse.maven:astral-sorcery-${astralsorcery_id}:${astralsorcery_file_id}"
+    compileOnly "curse.maven:observerlib-${observerlib_id}:${observerlib_file_id}"
+    compileOnly "curse.maven:ae2-jei-integration-${ae2jeiintegration_id}:${ae2jeiintegration_file_id}"
     compileOnly "curse.maven:apotheosis-${apotheosis_id}:${apotheosis_file_id}"
     compileOnly "curse.maven:placebo-${placebo_id}:${placebo_file_id}"
     compileOnly "maven.modrinth:re-avaritia:${re_avaritia_version}"

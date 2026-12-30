@@ -44,6 +44,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Machines of Oritech as part of the network | With an add-on | Yes |
 | Chemicals of Mekanism in the network, and machines that multiply crystals | With add-ons | On NeoForge |
 | Fusion crafting of Draconic Evolution as autocrafting | With an add-on | On NeoForge |
+| Lumen of Astral Sorcery in the network, and ME versions of its machines | With an add-on | On NeoForge |
 | MEGA interface, pattern provider, molecular assembler and co-processing unit | With an add-on | Yes, and an upgrade that turns placed machines into them |
 | Advanced Inscriber and Crystal Growth Chamber | With an add-on | Yes, also in x8 and x16 or MEGA size |
 | Wireless transceiver (network without cables) | No | Yes |

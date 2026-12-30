@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astralsorcery"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appliedas"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": {
+      "item": "ae2:astral_fluix_crystal"
+    }
+  },
+  "pattern": ["CCC", "CCC", "CCC"],
+  "result": {
+    "count": 1,
+    "id": "ae2:astral_fluix_block"
+  }
+}

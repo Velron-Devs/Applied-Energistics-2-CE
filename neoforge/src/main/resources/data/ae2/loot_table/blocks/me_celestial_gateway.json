@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astralsorcery"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appliedas"
+      }
+    }
+  ],
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": ["minecraft:custom_name", "astralsorcery:color"],
+              "source": "block_entity"
+            }
+          ],
+          "name": "ae2:me_celestial_gateway"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "astralsorcery:lockable_tile_entity"
+            }
+          ],
+          "name": "astralsorcery:aquamarine"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ae2:blocks/me_celestial_gateway"
+}

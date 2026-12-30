@@ -1,0 +1,1096 @@
+{
+  "credit": "Original Astral Sorcery chalice designed by Wiiv; Applied Astral Sorcery ME fittings",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:solid",
+  "textures": {
+    "particle": "astralsorcery:block/chalice_base",
+    "chalice": "ae2:block/astral/me_chalice",
+    "glow": "ae2:block/astral/me_chalice_glow"
+  },
+  "elements": [
+    {
+      "__comment": "base",
+      "from": [2, 0, 2],
+      "to": [14, 2, 14],
+      "faces": {
+        "down": {
+          "uv": [6.5, 0, 9.5, 3],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [3.25, 0, 6.25, 3],
+          "texture": "#chalice"
+        },
+        "north": {
+          "uv": [7, 4.75, 10, 5.25],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 4.75, 10, 5.25],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7, 4.75, 10, 5.25],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7, 4.75, 10, 5.25],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "__comment": "stem",
+      "from": [6, 2, 6],
+      "to": [10, 8, 10],
+      "faces": {
+        "down": {
+          "uv": [13.75, 0.5, 14.75, 1.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [13.75, 0.5, 14.75, 1.5],
+          "texture": "#chalice"
+        },
+        "north": {
+          "uv": [13.25, 2.25, 14.25, 3.75],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [13.25, 2.25, 14.25, 3.75],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [13.25, 2.25, 14.25, 3.75],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [13.25, 2.25, 14.25, 3.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "__comment": "bowl_b",
+      "from": [4, 8, 4],
+      "to": [12, 10, 12],
+      "faces": {
+        "down": {
+          "uv": [13.25, 0, 15.25, 2],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [13.25, 0, 15.25, 2],
+          "texture": "#chalice"
+        },
+        "north": {
+          "uv": [7, 5.5, 9, 6],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 5.5, 9, 6],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7, 5.5, 9, 6],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7, 5.5, 9, 6],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "__comment": "bowl_t",
+      "from": [2, 10, 2],
+      "to": [14, 14, 14],
+      "faces": {
+        "down": {
+          "uv": [6.5, 0, 9.5, 3],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#chalice"
+        },
+        "north": {
+          "uv": [7, 3.5, 10, 4.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 3.5, 10, 4.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7, 3.5, 10, 4.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7, 3.5, 10, 4.5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "__comment": "detail_b",
+      "from": [7, 14, 7],
+      "to": [9, 16, 9],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "down": {
+          "uv": [0, 2, 2, 4],
+          "texture": "#glow"
+        },
+        "up": {
+          "uv": [3, 2, 5, 4],
+          "texture": "#glow"
+        },
+        "north": {
+          "uv": [0, 2, 2, 4],
+          "texture": "#glow"
+        },
+        "south": {
+          "uv": [0, 2, 2, 4],
+          "texture": "#glow"
+        },
+        "west": {
+          "uv": [0, 2, 2, 4],
+          "texture": "#glow"
+        },
+        "east": {
+          "uv": [0, 2, 2, 4],
+          "texture": "#glow"
+        }
+      }
+    },
+    {
+      "__comment": "detail_1",
+      "from": [3, 2, 11],
+      "to": [5, 4, 13],
+      "faces": {
+        "down": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [13, 4, 13.5, 4.5],
+          "texture": "#chalice"
+        },
+        "north": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "__comment": "detail_2",
+      "from": [11, 2, 11],
+      "to": [13, 4, 13],
+      "faces": {
+        "down": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [13, 4, 13.5, 4.5],
+          "texture": "#chalice"
+        },
+        "north": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "__comment": "detail_3",
+      "from": [11, 2, 3],
+      "to": [13, 4, 5],
+      "faces": {
+        "down": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [13, 4, 13.5, 4.5],
+          "texture": "#chalice"
+        },
+        "north": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "__comment": "detail_4",
+      "from": [3, 2, 3],
+      "to": [5, 4, 5],
+      "faces": {
+        "down": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [13, 4, 13.5, 4.5],
+          "texture": "#chalice"
+        },
+        "north": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [12.25, 4, 12.75, 4.5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Lower ME pedestal rim",
+      "from": [1.5, -0.015, 1.5],
+      "to": [14.5, 0.3, 14.5],
+      "faces": {
+        "north": {
+          "uv": [7, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [9.75, 0, 13, 3.25],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [0, 3.5, 3.25, 6.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Lower recessed Fluix chassis",
+      "from": [1.75, 0.3, 1.75],
+      "to": [14.25, 1, 14.25],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [0.25, 0, 12.75, 1],
+          "texture": "#glow"
+        },
+        "east": {
+          "uv": [0.25, 0, 12.75, 1],
+          "texture": "#glow"
+        },
+        "south": {
+          "uv": [0.25, 0, 12.75, 1],
+          "texture": "#glow"
+        },
+        "west": {
+          "uv": [0.25, 0, 12.75, 1],
+          "texture": "#glow"
+        },
+        "up": {
+          "uv": [0.25, 0, 12.75, 1],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [0.25, 0, 12.75, 1],
+          "texture": "#glow"
+        }
+      }
+    },
+    {
+      "name": "Lower ME pedestal lip",
+      "from": [1.5, 1, 1.5],
+      "to": [14.5, 1.3, 14.5],
+      "faces": {
+        "north": {
+          "uv": [7, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [3.5, 3.5, 6.75, 6.75],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [3.5, 3.5, 6.75, 6.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Bottom ME network socket",
+      "from": [5, -0.025, 5],
+      "to": [11, 0.03, 11],
+      "faces": {
+        "north": {
+          "uv": [7.875, 6.25, 9.375, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7.875, 6.25, 9.375, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7.875, 6.25, 9.375, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7.875, 6.25, 9.375, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [7.875, 6.25, 9.375, 6.5],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [10.5, 3.5, 12, 5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "North upper ME lower rim",
+      "from": [1.5, 14.3, 1.5],
+      "to": [14.5, 14.55, 3.75],
+      "faces": {
+        "north": {
+          "uv": [7, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [9.6875, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7, 6.75, 7.5625, 7],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [3.5, 3.5, 6.75, 4.0625],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [3.5, 6.1875, 6.75, 6.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "North upper ME top rim",
+      "from": [1.5, 15.7, 1.5],
+      "to": [14.5, 15.985, 3.75],
+      "faces": {
+        "north": {
+          "uv": [7, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [9.6875, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7, 6.25, 7.5625, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [9.75, 0, 13, 0.5625],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [0, 6.1875, 3.25, 6.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "South upper ME lower rim",
+      "from": [1.5, 14.3, 12.25],
+      "to": [14.5, 14.55, 14.5],
+      "faces": {
+        "north": {
+          "uv": [7, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7, 6.75, 7.5625, 7],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [9.6875, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [3.5, 6.1875, 6.75, 6.75],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [3.5, 3.5, 6.75, 4.0625],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "South upper ME top rim",
+      "from": [1.5, 15.7, 12.25],
+      "to": [14.5, 15.985, 14.5],
+      "faces": {
+        "north": {
+          "uv": [7, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7, 6.25, 7.5625, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [9.6875, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [9.75, 2.6875, 13, 3.25],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [0, 3.5, 3.25, 4.0625],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "West upper ME lower rim",
+      "from": [1.5, 14.3, 3.75],
+      "to": [3.75, 14.55, 12.25],
+      "faces": {
+        "north": {
+          "uv": [9.6875, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7.5625, 6.75, 9.6875, 7],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 6.75, 7.5625, 7],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7.5625, 6.75, 9.6875, 7],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [3.5, 4.0625, 4.0625, 6.1875],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [3.5, 4.0625, 4.0625, 6.1875],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "West upper ME top rim",
+      "from": [1.5, 15.7, 3.75],
+      "to": [3.75, 15.985, 12.25],
+      "faces": {
+        "north": {
+          "uv": [9.6875, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7.5625, 6.25, 9.6875, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7, 6.25, 7.5625, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7.5625, 6.25, 9.6875, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [9.75, 0.5625, 10.3125, 2.6875],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [0, 4.0625, 0.5625, 6.1875],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "East upper ME lower rim",
+      "from": [12.25, 14.3, 3.75],
+      "to": [14.5, 14.55, 12.25],
+      "faces": {
+        "north": {
+          "uv": [7, 6.75, 7.5625, 7],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7.5625, 6.75, 9.6875, 7],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [9.6875, 6.75, 10.25, 7],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7.5625, 6.75, 9.6875, 7],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [6.1875, 4.0625, 6.75, 6.1875],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [6.1875, 4.0625, 6.75, 6.1875],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "East upper ME top rim",
+      "from": [12.25, 15.7, 3.75],
+      "to": [14.5, 15.985, 12.25],
+      "faces": {
+        "north": {
+          "uv": [7, 6.25, 7.5625, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7.5625, 6.25, 9.6875, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [9.6875, 6.25, 10.25, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7.5625, 6.25, 9.6875, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [12.4375, 0.5625, 13, 2.6875],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [2.6875, 4.0625, 3.25, 6.1875],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "North upper ME Fluix chassis",
+      "from": [1.65, 14.55, 1.65],
+      "to": [14.35, 15.7, 3.6],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [0.15, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "east": {
+          "uv": [10.9, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "south": {
+          "uv": [0.15, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "west": {
+          "uv": [0.15, 0, 2.1, 1],
+          "texture": "#glow"
+        },
+        "up": {
+          "uv": [0.15, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [0.15, 0, 12.85, 1],
+          "texture": "#glow"
+        }
+      }
+    },
+    {
+      "name": "South upper ME Fluix chassis",
+      "from": [1.65, 14.55, 12.4],
+      "to": [14.35, 15.7, 14.35],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [0.15, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "east": {
+          "uv": [0.15, 0, 2.1, 1],
+          "texture": "#glow"
+        },
+        "south": {
+          "uv": [0.15, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "west": {
+          "uv": [10.9, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "up": {
+          "uv": [0.15, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [0.15, 0, 12.85, 1],
+          "texture": "#glow"
+        }
+      }
+    },
+    {
+      "name": "West upper ME Fluix chassis",
+      "from": [1.65, 14.55, 3.9],
+      "to": [3.6, 15.7, 12.1],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [10.9, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "east": {
+          "uv": [2.4, 0, 10.6, 1],
+          "texture": "#glow"
+        },
+        "south": {
+          "uv": [0.15, 0, 2.1, 1],
+          "texture": "#glow"
+        },
+        "west": {
+          "uv": [2.4, 0, 10.6, 1],
+          "texture": "#glow"
+        },
+        "up": {
+          "uv": [0.15, 0, 2.1, 1],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [0.15, 0, 2.1, 1],
+          "texture": "#glow"
+        }
+      }
+    },
+    {
+      "name": "East upper ME Fluix chassis",
+      "from": [12.4, 14.55, 3.9],
+      "to": [14.35, 15.7, 12.1],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [0.15, 0, 2.1, 1],
+          "texture": "#glow"
+        },
+        "east": {
+          "uv": [2.4, 0, 10.6, 1],
+          "texture": "#glow"
+        },
+        "south": {
+          "uv": [10.9, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "west": {
+          "uv": [2.4, 0, 10.6, 1],
+          "texture": "#glow"
+        },
+        "up": {
+          "uv": [10.9, 0, 12.85, 1],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [10.9, 0, 12.85, 1],
+          "texture": "#glow"
+        }
+      }
+    },
+    {
+      "name": "Upper ring support",
+      "from": [2.25, 14, 2.25],
+      "to": [3.5, 14.3, 3.5],
+      "faces": {
+        "north": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Upper ring support",
+      "from": [2.25, 14, 12.5],
+      "to": [3.5, 14.3, 13.75],
+      "faces": {
+        "north": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Upper ring support",
+      "from": [12.5, 14, 2.25],
+      "to": [13.75, 14.3, 3.5],
+      "faces": {
+        "north": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Upper ring support",
+      "from": [12.5, 14, 12.5],
+      "to": [13.75, 14.3, 13.75],
+      "faces": {
+        "north": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        },
+        "down": {
+          "uv": [14.5, 2.25, 15, 2.75],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Top ME network contact",
+      "from": [2.05, 15.75, 2.05],
+      "to": [3.65, 16, 3.65],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [6, 2, 8, 4],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Top ME network contact",
+      "from": [2.05, 15.75, 12.35],
+      "to": [3.65, 16, 13.95],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [6, 2, 8, 4],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Top ME network contact",
+      "from": [12.35, 15.75, 2.05],
+      "to": [13.95, 16, 3.65],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [6, 2, 8, 4],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        }
+      }
+    },
+    {
+      "name": "Top ME network contact",
+      "from": [12.35, 15.75, 12.35],
+      "to": [13.95, 16, 13.95],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        },
+        "east": {
+          "uv": [7.1375, 6.25, 7.5375, 6.5],
+          "texture": "#chalice"
+        },
+        "south": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        },
+        "west": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        },
+        "up": {
+          "uv": [6, 2, 8, 4],
+          "texture": "#glow"
+        },
+        "down": {
+          "uv": [9.7125, 6.25, 10.1125, 6.5],
+          "texture": "#chalice"
+        }
+      }
+    }
+  ]
+}

@@ -35,7 +35,7 @@ public final class CreateTestPlots {
     private CreateTestPlots() {
     }
 
-    /** Every recipe file loads, except the one that also needs Create Crafts & Additions. */
+    /** Every recipe file loads, also the one that needs Create Crafts & Additions. */
     @TestPlot("create_recipes")
     public static void recipes(PlotBuilder plot) {
         plot.block(BlockPos.ZERO, Blocks.STONE);
@@ -46,9 +46,6 @@ public final class CreateTestPlots {
             for (var file : resources.listResources("recipe/create", id -> id.getNamespace().equals(AppEng.MOD_ID))
                     .keySet()) {
                 var path = file.getPath();
-                if (path.contains("/charging/")) {
-                    continue;
-                }
                 files++;
                 var id = AppEng.makeId(path.substring("recipe/".length(), path.length() - ".json".length()));
                 var recipe = server.getRecipeManager().byKey(id);
@@ -57,7 +54,7 @@ public final class CreateTestPlots {
                         recipe.get().value().getIngredients().stream().noneMatch(i -> !i.isEmpty() && i.hasNoItems()),
                         "ingredient without items: " + id);
             }
-            helper.check(files == 81, "files: " + files);
+            helper.check(files == 82, "files: " + files);
             for (var item : BuiltInRegistries.ITEM.keySet()) {
                 if (item.getNamespace().equals(AppEng.MOD_ID) && item.getPath().startsWith("incomplete_")) {
                     var id = AppEng.makeId(

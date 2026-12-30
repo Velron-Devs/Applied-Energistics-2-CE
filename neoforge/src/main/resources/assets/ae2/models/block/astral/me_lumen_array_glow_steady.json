@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/astral/me_lumen_array_glow",
+  "textures": {
+    "glow": "ae2:block/astral/me_lumen_array_glow_steady"
+  }
+}

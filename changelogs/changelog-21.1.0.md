@@ -106,6 +106,9 @@
 - With Mekanism, the Crystal Multiplier grows crystals from seeds that are not used up, the Crystal Processing Machine makes printed circuits
   without presses, and the Crystal Crafting Machine crafts without power. The first two have four tiers.
 - With Draconic Evolution, the ME Draconic Pattern Provider does fusion crafting through autocrafting.
+- With Astral Sorcery, the network stores lumen in cells from 1k to 256k and makes it in ME Lumen Arrays. There are ME versions of the
+  chalice, the tree beacon, the infuser, the crystallizer and the celestial gateway, and pattern providers craft on altars. A chisel, a
+  transmutation chamber, a starlight tunnel, a wand that builds structures, an attunement altar and acceleration cards complete it.
 - Infinity cells for Kivi, with XyCraft World, and Ancient Stone, with Allthemodium.
 - Source, mana, blood and soul cells have a housing for each unit: k, M, B, T and Q. Each is made from the one before it, in
   the machines of its mod: the Enchanting Apparatus, the Terrestrial Agglomeration Plate, the altar of Neo Vitae and the

@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/astral/auto_starmetal_chisel_glow",
+  "textures": {
+    "glow": "ae2:block/astral/auto_starmetal_chisel_glow_steady"
+  }
+}

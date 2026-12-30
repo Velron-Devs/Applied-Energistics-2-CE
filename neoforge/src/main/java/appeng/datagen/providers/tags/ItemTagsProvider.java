@@ -135,6 +135,10 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
                 .add(AEItems.ENGINEERING_PROCESSOR_PRESS.asItem())
                 .add(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
                 .add(AEItems.SILICON_PRESS.asItem());
+        // These items only exist with Astral Sorcery
+        for (var press : List.of("astral_processor_press", "lumen_processor_press")) {
+            tag(ConventionTags.INSCRIBER_PRESSES).addOptional(AppEng.makeId(press));
+        }
 
         for (AEColor color : AEColor.VALID_COLORS) {
             tag(ConventionTags.PAINT_BALLS).add(AEItems.COLORED_PAINT_BALL.item(color));
@@ -320,6 +324,7 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
         tag(ConventionTags.WRENCH).addOptional(ResourceLocation.parse("immersiveengineering:hammer"));
 
         addP2pAttunementTags();
+        addAstralTags();
     }
 
     // Copy the entries AE2 added to certain block tags over to item tags of the same name
@@ -334,6 +339,16 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider i
 
     private void mirrorBlockTag(ResourceLocation tagName) {
         copy(TagKey.create(Registries.BLOCK, tagName), TagKey.create(Registries.ITEM, tagName));
+    }
+
+    // These items only exist with Astral Sorcery
+    private void addAstralTags() {
+        var plane = AppEng.makeId("non_empty_annihilation_plane");
+        tag(ItemTags.DURABILITY_ENCHANTABLE).addOptional(plane);
+        tag(ItemTags.MINING_ENCHANTABLE).addOptional(plane);
+        tag(ItemTags.MINING_LOOT_ENCHANTABLE).addOptional(plane);
+        tag(TagKey.create(Registries.ITEM, AppEng.makeId("p2p_attunements/starlight_p2p_tunnel")))
+                .addOptional(ResourceLocation.parse("astralsorcery:lens"));
     }
 
     private void addP2pAttunementTags() {

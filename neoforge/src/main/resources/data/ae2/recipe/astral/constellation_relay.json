@@ -1,0 +1,86 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astralsorcery"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appliedas"
+      }
+    }
+  ],
+  "type": "astralsorcery:altar_crafting",
+  "base_focus_shatter_chance": 0,
+  "duration": 100,
+  "effects": [
+    "astralsorcery:default_central_beam",
+    "astralsorcery:default_altar_sparkle",
+    "astralsorcery:default_lumen_input",
+    "astralsorcery:default_relay_input"
+  ],
+  "grid": {
+    "key": {
+      "F": {
+        "type": "item",
+        "ingredient": {
+          "item": "astralsorcery:focus_relay"
+        }
+      },
+      "G": {
+        "type": "item",
+        "ingredient": {
+          "tag": "c:ingots/gold"
+        }
+      },
+      "L": {
+        "type": "item",
+        "ingredient": {
+          "item": "astralsorcery:glass_lens"
+        }
+      },
+      "P": {
+        "type": "item",
+        "ingredient": {
+          "item": "ae2:astral_processor"
+        }
+      },
+      "Q": {
+        "type": "item",
+        "ingredient": {
+          "item": "ae2:astral_fluix_crystal"
+        }
+      },
+      "S": {
+        "type": "item",
+        "ingredient": {
+          "item": "astralsorcery:sooty_marble_runed"
+        }
+      },
+      "W": {
+        "type": "item",
+        "ingredient": {
+          "item": "astralsorcery:infused_wood_planks"
+        }
+      }
+    },
+    "pattern": ["GLG", "WFW", "SPS"],
+    "relay_pattern": ["  Q  ", "     ", "Q   Q", "     ", "  Q  "]
+  },
+  "may_chain": false,
+  "only_night": true,
+  "output_modifiers": [],
+  "outputs": [
+    {
+      "count": 1,
+      "id": "ae2:constellation_relay"
+    }
+  ],
+  "required_additional_inputs": [],
+  "required_fluid": [],
+  "required_lumen": [],
+  "required_starlight": [],
+  "required_type": "resonance"
+}

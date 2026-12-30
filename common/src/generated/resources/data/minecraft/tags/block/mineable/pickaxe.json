@@ -1,5 +1,73 @@
 {
   "values": [
+    {
+      "id": "ae2:iridescent_attunement_altar",
+      "required": false
+    },
+    {
+      "id": "ae2:constellation_relay",
+      "required": false
+    },
+    {
+      "id": "ae2:me_celestial_gateway",
+      "required": false
+    },
+    {
+      "id": "ae2:auto_starmetal_chisel",
+      "required": false
+    },
+    {
+      "id": "ae2:altar_automation_interface",
+      "required": false
+    },
+    {
+      "id": "ae2:me_lumen_filament",
+      "required": false
+    },
+    {
+      "id": "ae2:me_lumen_array",
+      "required": false
+    },
+    {
+      "id": "ae2:me_lumen_alchemy_array",
+      "required": false
+    },
+    {
+      "id": "ae2:me_chalice",
+      "required": false
+    },
+    {
+      "id": "ae2:me_tree_beacon",
+      "required": false
+    },
+    {
+      "id": "ae2:me_starlight_infuser",
+      "required": false
+    },
+    {
+      "id": "ae2:me_lumen_crystallizer",
+      "required": false
+    },
+    {
+      "id": "ae2:astral_fluix_cluster",
+      "required": false
+    },
+    {
+      "id": "ae2:astral_fluix_block",
+      "required": false
+    },
+    {
+      "id": "ae2:lumen_crystal_block",
+      "required": false
+    },
+    {
+      "id": "ae2:starlight_mysterious_cube",
+      "required": false
+    },
+    {
+      "id": "ae2:starlight_transmutation_chamber",
+      "required": false
+    },
     "ae2:flawless_budding_quartz",
     "ae2:flawed_budding_quartz",
     "ae2:chipped_budding_quartz",

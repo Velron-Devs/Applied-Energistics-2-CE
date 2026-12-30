@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "ae2:block/astral/me_celestial_gateway_inactive"
+    },
+    "active=true": { "model": "ae2:block/astral/me_celestial_gateway" }
+  }
+}

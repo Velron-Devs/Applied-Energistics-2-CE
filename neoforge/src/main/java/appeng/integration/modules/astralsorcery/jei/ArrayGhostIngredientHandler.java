@@ -1,0 +1,37 @@
+package appeng.integration.modules.astralsorcery.jei;
+
+import java.util.List;
+
+import net.minecraft.client.renderer.Rect2i;
+
+import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
+import mezz.jei.api.ingredients.ITypedIngredient;
+
+import appeng.client.gui.astral.MELumenArrayScreen;
+
+public final class ArrayGhostIngredientHandler implements IGhostIngredientHandler<MELumenArrayScreen> {
+    @Override
+    public <I> List<Target<I>> getTargetsTyped(MELumenArrayScreen gui, ITypedIngredient<I> ingredient,
+            boolean doStart) {
+        var lumen = GhostIngredientResolver.resolveLumen(ingredient.getIngredient());
+        if (lumen == null || !gui.getMenu().getTypes().contains(lumen))
+            return List.of();
+        return gui.getJeiDropAreas().stream().<Target<I>>map(area -> new Target<>() {
+            @Override
+            public Rect2i getArea() {
+                return area;
+            }
+
+            @Override
+            public void accept(I dropped) {
+                var selected = GhostIngredientResolver.resolveLumen(dropped);
+                if (selected != null)
+                    gui.acceptJeiLumen(selected);
+            }
+        }).toList();
+    }
+
+    @Override
+    public void onComplete() {
+    }
+}

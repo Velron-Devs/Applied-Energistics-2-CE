@@ -1,0 +1,40 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "ae2:block/astral/me_lumen_alchemy_array_frame"
+      }
+    },
+    {
+      "apply": {
+        "model": "ae2:block/astral/me_lumen_alchemy_array_glass"
+      }
+    },
+    {
+      "when": {
+        "working": "true"
+      },
+      "apply": {
+        "model": "ae2:block/astral/me_lumen_alchemy_array_starlight"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "working": "false"
+      },
+      "apply": {
+        "model": "ae2:block/astral/me_lumen_alchemy_array_starlight_steady"
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "working": "false"
+      },
+      "apply": {
+        "model": "ae2:block/astral/me_lumen_alchemy_array_starlight_off"
+      }
+    }
+  ]
+}

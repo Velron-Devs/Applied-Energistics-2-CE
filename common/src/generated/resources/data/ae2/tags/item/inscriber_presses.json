@@ -3,6 +3,14 @@
     "ae2:calculation_processor_press",
     "ae2:engineering_processor_press",
     "ae2:logic_processor_press",
-    "ae2:silicon_press"
+    "ae2:silicon_press",
+    {
+      "id": "ae2:astral_processor_press",
+      "required": false
+    },
+    {
+      "id": "ae2:lumen_processor_press",
+      "required": false
+    }
   ]
 }

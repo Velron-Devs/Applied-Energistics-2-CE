@@ -85,6 +85,22 @@ config="ae2.mixins.json"
     ordering="AFTER"
     side="BOTH"
 
+# Optional compat: chemicals. Modern Mekanism has the same id
+[[dependencies.ae2]]
+    modId="mekanism"
+    type="OPTIONAL"
+    versionRange="[10.7.15,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Optional compat: lumen and its machines
+[[dependencies.ae2]]
+    modId="astralsorcery"
+    type="OPTIONAL"
+    versionRange="[2.0.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Its features are part of this mod, loading both would register them twice
 [[dependencies.ae2]]
     modId="ae2wtlib"

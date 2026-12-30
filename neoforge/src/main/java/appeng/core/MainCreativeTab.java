@@ -42,6 +42,7 @@ public final class MainCreativeTab {
     private static final Multimap<ResourceKey<CreativeModeTab>, ItemDefinition<?>> externalItemDefs = LinkedHashMultimap
             .create();
     private static final List<ItemDefinition<?>> itemDefs = new ArrayList<>();
+    private static final List<CreativeModeTab.DisplayItemsGenerator> extraContents = new ArrayList<>();
 
     public static void init(Registry<CreativeModeTab> registry) {
         var tab = CreativeModeTab.builder()
@@ -66,6 +67,11 @@ public final class MainCreativeTab {
         externalItemDefs.put(tab, itemDef);
     }
 
+    /** Adds the items of an optional module, whose content is not made of item definitions. */
+    public static void addContents(CreativeModeTab.DisplayItemsGenerator contents) {
+        extraContents.add(contents);
+    }
+
     private static void buildDisplayItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters,
             CreativeModeTab.Output output) {
         CreativeTabOrder.accept(unsorted -> collectItems(itemDisplayParameters, unsorted), output);
@@ -86,5 +92,6 @@ public final class MainCreativeTab {
                 output.accept(itemDef);
             }
         }
+        extraContents.forEach(contents -> contents.accept(itemDisplayParameters, output));
     }
 }

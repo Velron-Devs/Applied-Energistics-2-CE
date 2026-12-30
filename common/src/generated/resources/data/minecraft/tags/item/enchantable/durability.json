@@ -1,5 +1,9 @@
 {
   "values": [
-    "ae2:annihilation_plane"
+    "ae2:annihilation_plane",
+    {
+      "id": "ae2:non_empty_annihilation_plane",
+      "required": false
+    }
   ]
 }

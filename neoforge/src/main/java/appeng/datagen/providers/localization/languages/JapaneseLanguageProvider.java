@@ -1570,6 +1570,371 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.cable_draconic_pattern_provider",
                 "MEドラコニックパターンプロバイダーパネル");
 
+        // Astral Sorcery
+        add("item.ae2.starlight_acceleration_card", "星光加速カード");
+        add("tooltip.ae2.astral.acceleration.speed",
+                "機械の速度を2倍にする。機械1台につき2枚まで。");
+        add("tooltip.ae2.astral.acceleration.use",
+                "アップグレードスロットに入れるか、機械に使用する。");
+        add("tooltip.ae2.astral.acceleration.layout", "星光加速カード %s/%s  ·  ×%s");
+        add("tooltip.ae2.astral.acceleration.clear",
+                "空のスロット。貼り付けると星光加速カードがすべて外れます。");
+        add("gui.ae2.astral.upgrade.slot", "星光アップグレードスロット");
+        add("gui.ae2.astral.upgrade.insert", "星光加速カードを入れてください");
+        add("gui.ae2.astral.upgrade.speed", "現在の速度 ×%s");
+        add("gui.ae2.astral.upgrade.title", "星光加速");
+        add("item.ae2.starlight_p2p_tunnel", "星光P2Pトンネル");
+        add("block.ae2.me_tree_beacon", "MEツリービーコン");
+        add("block.ae2.me_starlight_infuser", "ME星光注入器");
+        add("block.ae2.me_lumen_crystallizer", "MEルーメン結晶化装置");
+        add("item.ae2.me_lumen_crystallizer", "MEルーメン結晶化装置");
+        add("item.ae2.me_lumen_crystal_collector", "MEルーメンクリスタル回収プレーン");
+        add("message.ae2.astral.crystallizer.supplied", "%sを1個入れました。");
+        add("message.ae2.astral.crystallizer.supply_hint",
+                "もう一度右クリックすると触媒を1個入れます。");
+        add("message.ae2.astral.crystallizer.marked", "%sの結晶化を指定しました。触媒: %s");
+        add("message.ae2.astral.crystallizer.cleared",
+                "結晶化の指定を解除しました。すでにある結晶は成長を終えます。");
+        add("message.ae2.astral.crystallizer.catalyst",
+                "指定した触媒: %s。素手でスニーク右クリックすると解除します。");
+        add("block.ae2.iridescent_attunement_altar", "虹色の同調祭壇");
+        add("observer_provider.ae2.iridescent_attunement_altar", "虹色の同調祭壇");
+        add("block.ae2.constellation_relay", "星座の中継台");
+        add("ae2.astral.configuration.attunementTicks", "星座の中継台の所要時間");
+        add("ae2.astral.configuration.attunementLumenPerCraft", "虹色の同調祭壇の消費量 (Lm)");
+        add("ae2.astral.configuration.attunementLumenPerCraft.tooltip",
+                "ルーメンを使った同調が完了したときに消費するプリズムのルーメン。既定値: 50 Lm。足りないと一時停止します。星座と空の条件をずっと満たしていれば消費しません。");
+        add("ae2.astral.configuration.lumenConsumption", "ルーメンの消費量");
+        add("ae2.astral.configuration.lumenConsumption.button", "消費量を編集");
+        add("ae2.astral.configuration.lumenConsumption.tooltip",
+                "1回の処理または同調の完了ごとに消費するルーメン (Lm)。");
+        add("ae2.astral.configuration.autoChiselLumenPerCraft",
+                "自動スターメタルノミの消費量 (Lm)");
+        add("ae2.astral.configuration.autoChiselLumenPerCraft.tooltip",
+                "処理の完了時に消費するEvorsioのルーメン。インベントリモードと落ちているアイテムのモードに共通。既定値: 25 Lm。足りないと一時停止します。");
+        add("ae2.astral.configuration.processing", "機械の処理時間");
+        add("ae2.astral.configuration.processing.button", "時間を編集");
+        add("ae2.astral.configuration.processing.tooltip",
+                "処理時間 (tick)。20 tick = 1秒。保存すると進行中の処理にも反映されます。");
+        add("ae2.astral.configuration.autoChiselTicks", "自動ノミの時間 (tick)");
+        add("ae2.astral.configuration.autoChiselTicks.tooltip",
+                "インベントリモードと落ちているアイテムのモードでの1回の処理時間。既定値: 40 tick (2秒)。");
+        add("ae2.astral.configuration.transmutationFocalTicks", "焦点星光での時間 (tick)");
+        add("ae2.astral.configuration.transmutationFocalTicks.tooltip",
+                "集束していない焦点の光での変成時間。直接でもP2P経由でも同じ。既定値: 1200 tick (60秒)。");
+        add("ae2.astral.configuration.transmutationStarlightTicks", "集束星光での時間 (tick)");
+        add("ae2.astral.configuration.transmutationStarlightTicks.tooltip",
+                "クリスタルやレンズで集束した星光での変成時間。P2P経由も含みます。条件に合う集束光は焦点の光より優先されます。既定値: 200 tick (10秒)。");
+        add("ae2.astral.configuration.transmutationOverclockTicks",
+                "ルーメンでのオーバークロック時間 (tick)");
+        add("ae2.astral.configuration.transmutationOverclockTicks.tooltip",
+                "オーバークロックにAionを5 Lm支払ったときの変成時間。既定値: 20 tick (1秒)。ルーメンが足りないと、現在の星光の時間になります。");
+        add("block.ae2.me_lumen_alchemy_array", "MEルーメン錬金アレイ");
+        add("gui.ae2.astral.alchemy_array.network_offline",
+                "MEオフライン。近くのアレイがルーメンを供給できます。液体星光と触媒は直接入れてください。");
+        add("block.ae2.me_celestial_gateway", "ME天空の門");
+        add("block.ae2.spatial_return_portal", "空間帰還ポータル");
+        add("gui.ae2.astral.gateway.use_star", "門の星を使って移動してください");
+        add("gui.ae2.astral.gateway.requirements",
+                "空間ストレージセルを入れてください。各辺が5ブロックより大きい必要があります。未フォーマットのセルは自動でフォーマットされます。");
+        add("gui.ae2.astral.gateway.progress", "フォーマット中: %s%%");
+        add("gui.ae2.astral.gateway.ready", "門は稼働中");
+        add("gui.ae2.astral.gateway.inactive", "構造と空への通り道を確認してください");
+        add("gui.ae2.astral.gateway.size", "セルの大きさ: 各辺 > 5");
+        add("message.ae2.astral.gateway.inactive",
+                "先に門の構造を完成させ、空の条件を満たしてください。");
+        add("message.ae2.astral.gateway.size",
+                "空間の各辺は5ブロックより大きい必要があります。");
+        add("message.ae2.astral.gateway.formatting", "セルはまだフォーマット中です。");
+        add("message.ae2.astral.gateway.invalid",
+                "このセルには有効な空間区画がありません。未フォーマットのセルを入れるとフォーマットされます。");
+        add("message.ae2.astral.gateway.blocked",
+                "安全な到着地点がありません。固い床の上に空間を空けてください。");
+        add("message.ae2.astral.gateway.no_return",
+                "この帰還ポータルには使える入口がありません。");
+        add("item.ae2.constellation_core", "星座のコア");
+        add("block.ae2.auto_starmetal_chisel", "自動スターメタルノミ");
+        add("gui.ae2.astral.chisel.configuration", "設定");
+        add("gui.ae2.astral.chisel.inventory", "アイテムスロットに戻る");
+        add("gui.ae2.astral.chisel.faces", "面の設定");
+        add("gui.ae2.astral.chisel.face_controls", "左: 次へ · 右: 前へ");
+        add("gui.ae2.astral.chisel.mode.hint",
+                "スロット内の素材か、近くに落ちているアイテムを処理します。");
+        add("gui.ae2.astral.chisel.round_robin.hint",
+                "オン: 処理ごとに落ちているアイテムを切り替えます。\nオフ: 同じスタックを処理し続けます。");
+        add("gui.ae2.astral.chisel.auto_input.hint",
+                "入力面に隣接するコンテナから素材を取り出します。\nオフでもパイプやホッパーからは入れられます。");
+        add("gui.ae2.astral.chisel.auto_output.hint",
+                "出力面に隣接するコンテナに完成品を送ります。\nオフでもパイプやホッパーで取り出せます。");
+        add("gui.ae2.astral.chisel.lumen", "Evorsio: %s / %s Lm");
+        add("gui.ae2.astral.chisel.processing_cost", "1回の処理: %s秒、Evorsio %s Lm");
+        add("gui.ae2.astral.chisel.face_short.up", "上");
+        add("gui.ae2.astral.chisel.face_short.down", "下");
+        add("gui.ae2.astral.chisel.face_short.north", "北");
+        add("gui.ae2.astral.chisel.face_short.south", "南");
+        add("gui.ae2.astral.chisel.face_short.east", "東");
+        add("gui.ae2.astral.chisel.face_short.west", "西");
+        add("gui.ae2.astral.chisel.side.input_output", "入力 / 出力");
+        add("gui.ae2.astral.chisel.side.none", "なし");
+        add("gui.ae2.astral.chisel.auto_input.on", "自動入力: オン");
+        add("gui.ae2.astral.chisel.auto_input.off", "自動入力: オフ");
+        add("gui.ae2.astral.chisel.auto_output.on", "自動出力: オン");
+        add("gui.ae2.astral.chisel.auto_output.off", "自動出力: オフ");
+        add("gui.ae2.astral.chisel.mode.inventory", "モード: スロット");
+        add("gui.ae2.astral.chisel.mode.drops", "モード: 落ちているアイテム");
+        add("gui.ae2.astral.chisel.round_robin.on", "交互に処理: オン");
+        add("gui.ae2.astral.chisel.round_robin.off", "交互に処理: オフ");
+        add("gui.ae2.astral.chisel.status.no_output", "出力面が未設定です");
+        add("gui.ae2.astral.chisel.status.output_blocked", "出力が詰まっています");
+        add("gui.ae2.astral.chisel.input", "入力");
+        add("gui.ae2.astral.chisel.side_label", "%s: %s");
+        add("gui.ae2.astral.chisel.side.disabled", "オフ");
+        add("gui.ae2.astral.chisel.side.input", "入力");
+        add("gui.ae2.astral.chisel.side.output", "出力");
+        add("gui.ae2.astral.chisel.direction.down", "下");
+        add("gui.ae2.astral.chisel.direction.up", "上");
+        add("gui.ae2.astral.chisel.direction.north", "北");
+        add("gui.ae2.astral.chisel.direction.south", "南");
+        add("gui.ae2.astral.chisel.direction.west", "西");
+        add("gui.ae2.astral.chisel.direction.east", "東");
+        add("gui.ae2.astral.chisel.status.idle", "アイテム待ち");
+        add("gui.ae2.astral.chisel.status.unsplittable", "これ以上分割できません");
+        add("gui.ae2.astral.chisel.status.output_full", "空の出力スロットが2つ必要です");
+        add("gui.ae2.astral.chisel.status.no_lumen", "Evorsioが足りません");
+        add("gui.ae2.astral.chisel.status.working", "処理中");
+        add("item.ae2.non_empty_annihilation_plane", "ドロップ選別消滅プレーン");
+        add("tooltip.ae2.astral.non_empty_annihilation_plane",
+                "何も落とさないブロックは壊しません。それ以外は消滅プレーンと同じです。");
+        add("block.ae2.altar_automation_interface", "祭壇自動化インターフェース");
+        add("message.ae2.astral.altar.working",
+                "%s, %s, %s の祭壇で作業中: クラフト条件か完了を待っています");
+        add("message.ae2.astral.altar.return_blocked",
+                "完成品を保管中: パターンプロバイダーの空きを待っています");
+        add("message.ae2.astral.altar.not_found",
+                "%sブロック以内に読み込まれた祭壇がありません");
+        add("message.ae2.astral.altar.ready", "最も近い祭壇: %s, %s, %s");
+        add("gui.ae2.astral.wand.title", "ME共鳴の杖");
+        add("gui.ae2.astral.wand.linked", "MEネットワークに接続済み");
+        add("gui.ae2.astral.wand.unlinked", "MEネットワークに未接続");
+        add("gui.ae2.astral.wand.items", "MEのアイテムを使う");
+        add("gui.ae2.astral.wand.items_detail", "オフ: インベントリのブロックを使います");
+        add("gui.ae2.astral.wand.items_hint",
+                "オンのときは、まずMEの建築ブロックを使い、足りない分をインベントリから補います。オフのときはインベントリだけを使います。液体と回収したブロックは、常に接続先のMEネットワークを使います。");
+        add("gui.ae2.astral.wand.fluids", "液体のプールを作る");
+        add("gui.ae2.astral.wand.fluids_detail", "液体は固定: 液体星光");
+        add("gui.ae2.astral.wand.fluids_hint",
+                "注入器の足りないプールを、MEの液体星光で満たします (水源1つにつき1,000 mB)。オフのときはプールに触れません。");
+        add("gui.ae2.astral.wand.replace", "既存のブロックを置き換える");
+        add("gui.ae2.astral.wand.replace_detail", "置き換えたブロックをMEに戻します");
+        add("gui.ae2.astral.wand.replace_hint",
+                "置き換えられる建築ブロックを、シルクタッチのドロップとしてMEに回収します。MEに入らないと停止します。保護されたブロック、壊せないブロック、コンテナ、機械、複数ブロックのものは対象外です。");
+        add("gui.ae2.astral.wand.on", "オン");
+        add("gui.ae2.astral.wand.off", "オフ");
+        add("gui.ae2.astral.wand.toggle", "%s: %s");
+        add("gui.ae2.astral.wand.saved", "自動で保存 · Escで閉じる");
+        add("item.ae2.me_resonating_wand", "ME共鳴の杖");
+        add("tooltip.ae2.astral.wand.unlinked", "MEネットワークに未接続");
+        add("tooltip.ae2.astral.wand.linked", "接続先のMEネットワーク: %s の %s, %s, %s");
+        add("tooltip.ae2.astral.wand.bind",
+                "ME無線アクセスポイントの中で接続するか、スニーク右クリックしてください。");
+        add("tooltip.ae2.astral.wand.configure",
+                "空中で右クリックすると設定画面を開きます。");
+        add("message.ae2.astral.wand.missing_inventory",
+                "インベントリの素材が足りません: %s (必要数 %s)。");
+        add("message.ae2.astral.wand.missing_combined",
+                "MEとインベントリの素材が足りません: %s (合計 %s 必要)。");
+        add("message.ae2.astral.wand.recovery_full",
+                "置き換えたブロックがMEに入りません。建築を中止しました。");
+        add("message.ae2.astral.wand.recovery_pending",
+                "回収が中断されました。残りの資源は杖の中に保管されています。");
+        add("message.ae2.astral.wand.linked",
+                "ME共鳴の杖をこのネットワークに接続しました。");
+        add("message.ae2.astral.wand.unlinked",
+                "先に杖をME無線アクセスポイントに接続してください。");
+        add("message.ae2.astral.wand.unavailable",
+                "接続先のアクセスポイントがないか、読み込まれていません。");
+        add("message.ae2.astral.wand.out_of_range",
+                "このネットワークの稼働中のME無線アクセスポイントが範囲内にありません。");
+        add("message.ae2.astral.wand.no_power",
+                "MEネットワークのエネルギーが足りず、この構造を供給できません。");
+        add("message.ae2.astral.wand.missing",
+                "MEの素材が足りません: %s (必要数 %s、液体の量はmB)。");
+        add("message.ae2.astral.wand.blocked",
+                "%s, %s, %s に建築できません。障害物を取り除き、建築の権限を確認してください。");
+        add("message.ae2.astral.wand.invalid_fluid",
+                "この液体はここでは水源になりません。");
+        add("message.ae2.astral.wand.interrupted",
+                "建築が中断されました。使わなかった素材は返却されるか、杖の中に保管されます。");
+        add("message.ae2.astral.wand.complete", "この構造はすでに完成しています。");
+        add("message.ae2.astral.wand.built", "%s個のブロックを設置しました。");
+        add("guide.ae2.astral.liquid_starlight.source",
+                "液体星光の源に材料を投げ入れます。");
+        add("guide.ae2.astral.liquid_starlight.form",
+                "材料と液体を消費して、新しい結晶の塊を作ります。");
+        add("guide.ae2.astral.liquid_starlight.grow",
+                "液体を消費し、一定の確率で結晶の大きさが1増えます。");
+        add("guide.ae2.astral.liquid_starlight.merge",
+                "液体を消費して結晶を融合します。性質の一部は残ります。");
+        add("guide.ae2.astral.altar.conditions", "%s · %s秒");
+        add("guide.ae2.astral.altar.night", "夜にクラフト");
+        add("guide.ae2.astral.altar.any_time", "いつでもクラフト可能");
+        add("guide.ae2.astral.altar.extra", "開始後にさらに必要:");
+        add("item.ae2.lumen_cell_housing", "ルーメンセル筐体");
+        add("item.ae2.lumen_storage_component_1k", "1k ルーメンストレージコンポーネント");
+        add("item.ae2.lumen_storage_cell_1k", "1k MEルーメンストレージセル");
+        add("keytype.ae2.astral.lumen", "ルーメン");
+        add("storage.ae2.astral.lumen", "外部ルーメンストレージ");
+        add("block.ae2.me_lumen_filament", "MEルーメンフィラメント");
+        add("gui.ae2.astral.filament.current", "要求: %s");
+        add("gui.ae2.astral.filament.status", "状態: %s");
+        add("gui.ae2.astral.filament.buffer", "内部保管: %s Lm");
+        add("gui.ae2.astral.filament.choose", "ルーメンの種類を選択");
+        add("gui.ae2.astral.filament.stop", "要求を停止");
+        add("gui.ae2.astral.filament.stop_hint", "ルーメンの要求をやめます。");
+        add("gui.ae2.astral.filament.previous", "前のページ");
+        add("gui.ae2.astral.filament.next", "次のページ");
+        add("gui.ae2.astral.filament.page", "%s / %s");
+        add("message.ae2.astral.filament.none", "なし");
+        add("message.ae2.astral.filament.unconfigured", "ルーメンの種類を選択");
+        add("message.ae2.astral.filament.offline",
+                "MEオフライン。内部に500 Lmまで保管できます");
+        add("message.ae2.astral.filament.full", "ストレージの空き待ち");
+        add("message.ae2.astral.filament.no_source", "使える経路か供給元がありません");
+        add("message.ae2.astral.filament.receiving", "受け取り中");
+        add("message.ae2.astral.filament.waiting", "要求待ち");
+        add("item.ae2.lumen_storage_cell_4k", "4k MEルーメンストレージセル");
+        add("item.ae2.lumen_storage_component_4k", "4k ルーメンストレージコンポーネント");
+        add("item.ae2.lumen_storage_cell_16k", "16k MEルーメンストレージセル");
+        add("item.ae2.lumen_storage_component_16k", "16k ルーメンストレージコンポーネント");
+        add("item.ae2.lumen_storage_cell_64k", "64k MEルーメンストレージセル");
+        add("item.ae2.lumen_storage_component_64k", "64k ルーメンストレージコンポーネント");
+        add("item.ae2.lumen_storage_cell_256k", "256k MEルーメンストレージセル");
+        add("item.ae2.lumen_storage_component_256k", "256k ルーメンストレージコンポーネント");
+        add("tooltip.ae2.astral.lumen_cell.artifact_enhanced",
+                "アーティファクトによる強化: %s/%s");
+        add("guide.ae2.astral.altar.fluid", "液体: %s mB %s");
+        add("guide.ae2.astral.altar.lumen", "ルーメン: %s Lm %s");
+        add("gui.ae2.astral.array.network", "MEネットワーク");
+        add("gui.ae2.astral.array.reserve", "保有量");
+        add("gui.ae2.astral.array.active", "内部: %s");
+        add("gui.ae2.astral.array.network_online", "MEネットワークに接続中");
+        add("gui.ae2.astral.array.network_offline",
+                "MEオフライン。直接入れた液体星光と触媒で生産できます。");
+        add("gui.ae2.astral.array.catalyst_hint", "触媒を入れてください。");
+        add("gui.ae2.astral.array.catalyst_for", "%sの触媒");
+        add("gui.ae2.astral.array.catalyst_marker_hint",
+                "表示されたアイテムを入れるか、自動補給をオンにしてください。");
+        add("gui.ae2.astral.array.catalyst_missing",
+                "選択したルーメンの触媒レシピがありません。");
+        add("gui.ae2.astral.array.export_hint", "余ったルーメンをMEに戻します。");
+        add("gui.ae2.astral.array.lumen_hint", "%s / 4000 Lm。金色の印: %s Lmを保有。");
+        add("gui.ae2.astral.array.off", "オフ");
+        add("gui.ae2.astral.array.apply", "適用");
+        add("gui.ae2.astral.array.export", "搬出");
+        add("gui.ae2.astral.array.online", "オンライン");
+        add("gui.ae2.astral.array.choose", "ルーメンを選択");
+        add("block.ae2.me_lumen_array", "MEルーメンアレイ");
+        add("gui.ae2.astral.array.offline", "オフライン");
+        add("gui.ae2.astral.array.filaments", "フィラメント");
+        add("gui.ae2.astral.array.starlight", "星光 %s / 2000 mB");
+        add("gui.ae2.astral.array.target", "保有");
+        add("gui.ae2.astral.array.stored", "ルーメン %s / 4000");
+        add("gui.ae2.astral.array.on", "オン");
+        add("gui.ae2.astral.array.filaments_hint",
+                "MEルーメンフィラメントがルーメンを取り出せるようにします。");
+        add("gui.ae2.astral.array.supply_hint", "液体星光と触媒をMEから補給します。");
+        add("gui.ae2.astral.array.target_hint", "保有量を設定します。");
+        add("gui.ae2.astral.array.marker_hint", "ドラッグして保有量を調整します。");
+        add("gui.ae2.astral.array.next", "次のルーメン。");
+        add("gui.ae2.astral.array.previous", "前のルーメン。");
+        add("gui.ae2.astral.array.apply_hint", "保有量を適用します。");
+        add("gui.ae2.astral.array.toggle", "%s: %s");
+        add("gui.ae2.astral.array.supply", "補給");
+        add("gui.ae2.astral.array.switching", "待機中");
+        add("gui.ae2.astral.array.switch_hint",
+                "前のルーメンと触媒がMEに戻るのを待っています。");
+        add("block.ae2.me_chalice", "ME聖杯");
+        add("gui.ae2.astral.chalice.network", "ネットワーク");
+        add("gui.ae2.astral.chalice.reserve", "保有量");
+        add("gui.ae2.astral.chalice.active", "聖杯の中: %s");
+        add("gui.ae2.astral.chalice.network_online", "MEネットワークに接続中。");
+        add("gui.ae2.astral.chalice.network_offline",
+                "MEオフライン。タンクは近くの装置への供給と手動での出し入れを続けられます。");
+        add("gui.ae2.astral.chalice.export_hint", "余った液体をMEに戻します。");
+        add("gui.ae2.astral.chalice.pull_hint", "保有量までMEから補充します。");
+        add("gui.ae2.astral.chalice.target_hint", "保有量を設定します。");
+        add("gui.ae2.astral.chalice.marker_hint", "ドラッグして保有量を調整します。");
+        add("gui.ae2.astral.chalice.apply_hint", "保有量を適用します。");
+        add("gui.ae2.astral.chalice.fluid_hint", "%s / 64000 mB。金色の印: %s mBを保有。");
+        add("gui.ae2.astral.chalice.interaction_hint",
+                "液体容器で右クリックすると出し入れ、素手なら設定。");
+        add("gui.ae2.astral.chalice.off", "オフ");
+        add("gui.ae2.astral.chalice.on", "オン");
+        add("gui.ae2.astral.chalice.apply", "適用");
+        add("gui.ae2.astral.chalice.export", "搬出");
+        add("gui.ae2.astral.chalice.pull", "MEから補充");
+        add("gui.ae2.astral.chalice.online", "オンライン");
+        add("gui.ae2.astral.chalice.offline", "オフライン");
+        add("gui.ae2.astral.chalice.choose", "液体を選択");
+        add("gui.ae2.astral.chalice.filter_hint",
+                "液体をドロップ、容器で右クリックして指定、素手でクリックして解除。");
+        add("gui.ae2.astral.chalice.empty", "空");
+        add("gui.ae2.astral.chalice.target", "保有");
+        add("gui.ae2.astral.chalice.stored", "液体 %s / 64000 mB");
+        add("gui.ae2.astral.chalice.toggle", "%s: %s");
+        add("gui.ae2.astral.chalice.switching", "待機中");
+        add("gui.ae2.astral.chalice.switch_hint", "前の液体が空になるのを待っています。");
+        add("gui.ae2.astral.chalice.previous", "前の液体");
+        add("gui.ae2.astral.chalice.next", "次の液体");
+        add("gui.ae2.astral.chalice.clear", "液体の選択を解除");
+        add("gui.ae2.astral.chalice.clear_hint", "液体の選択を解除します。");
+        add("item.ae2.astral_fluix_crystal", "異質なクリスタル");
+        add("block.ae2.astral_fluix_block", "異質なクリスタルブロック");
+        add("block.ae2.lumen_crystal_block", "ルーメンクリスタルブロック");
+        add("block.ae2.astral_fluix_cluster", "異質なクリスタルの塊");
+        add("item.ae2.astral_processor_press", "異質な回路の金型");
+        add("item.ae2.printed_astral_processor", "異質な回路");
+        add("item.ae2.astral_processor", "異質なプロセッサ");
+        add("item.ae2.lumen_processor_press", "ルーメン回路の金型");
+        add("item.ae2.printed_lumen_processor", "ルーメン回路");
+        add("item.ae2.lumen_processor", "ルーメンプロセッサ");
+        add("block.ae2.starlight_mysterious_cube", "星光の謎の立方体");
+        add("block.ae2.starlight_transmutation_chamber", "星光変成室");
+        add("gui.ae2.astral.transmutation.status.output_blocked", "出力スロットが満杯です");
+        add("gui.ae2.astral.transmutation.status.missing_inputs", "レシピの材料が足りません");
+        add("gui.ae2.astral.transmutation.status.idle", "アイテム待ち");
+        add("gui.ae2.astral.transmutation.network_offline",
+                "MEオフライン。MEとの自動搬送なしで処理を続けます。");
+        add("gui.ae2.astral.transmutation.status.offline", "MEネットワークがオフラインです");
+        add("gui.ae2.astral.transmutation.status.wrong_constellation", "星座が違います");
+        add("gui.ae2.astral.transmutation.status.no_starlight", "星光待ち");
+        add("gui.ae2.astral.transmutation.progress", "%s / %s tick");
+        add("gui.ae2.astral.transmutation.local_output", "内部に出力");
+        add("gui.ae2.astral.transmutation.output", "MEに出力");
+        add("gui.ae2.astral.transmutation.network_online", "MEネットワークはオンラインです");
+        add("gui.ae2.astral.transmutation.status.running", "変成中");
+        add("gui.ae2.astral.transmutation.input", "入力");
+        add("gui.ae2.astral.transmutation.markers", "在庫の設定");
+        add("gui.ae2.astral.transmutation.auto_pull_on", "自動補充: オン");
+        add("gui.ae2.astral.transmutation.auto_pull_off", "自動補充: オフ");
+        add("gui.ae2.astral.transmutation.auto_pull_hint",
+                "MEネットワークからアイテムを取り出します");
+        add("gui.ae2.astral.transmutation.marker_empty", "アイテム未設定");
+        add("gui.ae2.astral.transmutation.marker_stock", "現在: %s / 設定: %s");
+        add("gui.ae2.astral.transmutation.marker_hint",
+                "アイテムを持って左クリックで設定または増加、右クリックで減少。何も持たずに左クリックで解除。");
+        add("gui.ae2.astral.transmutation.marker_amount_hint",
+                "中クリックで数を設定。スクロールで±1、Shift + スクロールで±10。");
+        add("gui.ae2.astral.transmutation.amount_title", "在庫数を設定");
+        add("gui.ae2.astral.transmutation.amount_range", "0–%s (0で設定を解除)");
+        add("gui.ae2.astral.transmutation.overclock_on", "オーバークロック: オン");
+        add("gui.ae2.astral.transmutation.overclock_off", "オーバークロック: オフ");
+        add("gui.ae2.astral.transmutation.overclock_hint",
+                "Aionのルーメンでオーバークロックします。");
+        add("gui.ae2.astral.array.redstone", "レッドストーン");
+        add("gui.ae2.astral.array.redstone_hint",
+                "オンのときは生産にレッドストーン信号が必要です。オフのときは無視します。");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");
