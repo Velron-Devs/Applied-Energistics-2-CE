@@ -25,7 +25,8 @@ item_ids:
 # Montadores para Outros Mods
 
 Com Re:Avaritia ou Extended Crafting instalados, suas mesas e compressores ganham uma versão de montador molecular que
-ocupa um só bloco e fabrica automaticamente com padrões. Eles só existem na versão de NeoForge.
+ocupa um só bloco e fabrica automaticamente com padrões. No Fabric, só existem os de Extended
+Crafting, com o port não oficial dele.
 
 | Re:Avaritia | Extended Crafting |
 | --- | --- |

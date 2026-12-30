@@ -39,7 +39,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Sophisticated Storage and Backpacks Remote upgrades | No | Yes |
 | Whole walls of Tom's, Sophisticated and Functional Storage through one block | With an add-on | Yes |
 | Compacting drawers counted once in autocrafting | With an add-on | Yes |
-| Molecular assemblers for the tables of Re:Avaritia and Extended Crafting | With an add-on | On NeoForge |
+| Molecular assemblers for the tables of Re:Avaritia and Extended Crafting | With an add-on | Yes, those of Re:Avaritia on NeoForge |
 | Crops and mob materials from Mystical Agriculture without a farm | With an add-on | Yes |
 | Recipes for the machines of Create, and patterns from its schematicannon | With add-ons | On NeoForge |
 | Machines of Oritech as part of the network | With an add-on | Yes |

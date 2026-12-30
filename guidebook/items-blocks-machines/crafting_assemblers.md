@@ -25,7 +25,8 @@ item_ids:
 # Assemblers for Other Mods
 
 With Re:Avaritia or Extended Crafting installed, their tables and compressors get a molecular assembler version that
-takes up a single block and autocrafts from patterns. They are only in the NeoForge version.
+takes up a single block and autocrafts from patterns. On Fabric there
+are only those of Extended Crafting, with its unofficial port.
 
 | Re:Avaritia | Extended Crafting |
 | --- | --- |

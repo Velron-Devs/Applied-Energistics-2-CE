@@ -15,10 +15,11 @@ import com.blakebr0.extendedcrafting.api.crafting.ITableRecipe;
 import com.blakebr0.extendedcrafting.crafting.recipe.ShapedEnderCrafterRecipe;
 import com.blakebr0.extendedcrafting.crafting.recipe.ShapedFluxCrafterRecipe;
 import com.blakebr0.extendedcrafting.crafting.recipe.ShapedTableRecipe;
-import com.blakebr0.extendedcrafting.init.ModRecipeTypes;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -54,24 +55,31 @@ public final class ExtendedRecipes {
     public static Optional<CraftResult> solve(Level level, CraftingAssemblerType machine, Map<AEItemKey, Long> inputs,
             ItemStack catalyst, AEItemKey output, long count) {
         return switch (machine) {
-            case ENDER_CRAFTER -> find(level, ModRecipeTypes.ENDER_CRAFTER.get(), output, count,
+            case ENDER_CRAFTER -> find(level, type("ender_crafter"), output, count,
                     (IEnderCrafterRecipe recipe) -> threeByThree(recipe.getIngredients(),
                             recipe instanceof ShapedEnderCrafterRecipe shaped ? shaped.getWidth() : 3, inputs),
                     recipe -> 0);
-            case FLUX_CRAFTER -> find(level, ModRecipeTypes.FLUX_CRAFTER.get(), output, count,
+            case FLUX_CRAFTER -> find(level, type("flux_crafter"), output, count,
                     (IFluxCrafterRecipe recipe) -> threeByThree(recipe.getIngredients(),
                             recipe instanceof ShapedFluxCrafterRecipe shaped ? shaped.getWidth() : 3, inputs),
                     IFluxCrafterRecipe::getPowerRequired);
-            case COMPRESSOR -> find(level, ModRecipeTypes.COMPRESSOR.get(), output, count,
+            case COMPRESSOR -> find(level, type("compressor"), output, count,
                     (ICompressorRecipe recipe) -> compressorInput(recipe, inputs, catalyst),
                     ICompressorRecipe::getPowerCost);
-            case COMBINATION -> find(level, ModRecipeTypes.COMBINATION.get(), output, count,
+            case COMBINATION -> find(level, type("combination"), output, count,
                     (ICombinationRecipe recipe) -> combinationInput(recipe, inputs),
                     ICombinationRecipe::getPowerCost);
-            default -> find(level, ModRecipeTypes.TABLE.get(), output, count,
+            default -> find(level, type("table"), output, count,
                     (ITableRecipe recipe) -> tableInput(recipe, machine, inputs),
                     recipe -> 0);
         };
+    }
+
+    /** By name, as the class that has them differs between the loaders. */
+    @SuppressWarnings("unchecked")
+    private static <R extends Recipe<?>> RecipeType<R> type(String name) {
+        return (RecipeType<R>) BuiltInRegistries.RECIPE_TYPE
+                .get(ResourceLocation.fromNamespaceAndPath("extendedcrafting", name));
     }
 
     private static <I extends RecipeInput, R extends Recipe<I>> Optional<CraftResult> find(Level level,

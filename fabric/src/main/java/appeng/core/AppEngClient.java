@@ -110,6 +110,7 @@ import appeng.core.definitions.AEAttachmentTypes;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
+import appeng.core.definitions.CraftingAssemblers;
 import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.machines.MachinesModule;
 import appeng.core.network.InitNetwork;
@@ -133,6 +134,7 @@ import appeng.init.client.InitRenderTypes;
 import appeng.init.client.InitScreens;
 import appeng.init.client.InitStackRenderHandlers;
 import appeng.init.client.agriculture.AgricultureClient;
+import appeng.init.client.crafting.CraftingAssemblerClient;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.client.OccultismClientEvents;
 import appeng.integration.modules.sophisticated.client.SophisticatedClientInit;
@@ -222,6 +224,9 @@ public class AppEngClient extends AppEngBase {
         }
         if (LoaderInfo.isModLoaded("sophisticatedcore")) {
             SophisticatedClientInit.init();
+        }
+        if (!CraftingAssemblers.blocks().isEmpty()) {
+            CraftingAssemblerClient.init();
         }
         if (AgricultureModule.isActive()) {
             AgricultureClient.init();

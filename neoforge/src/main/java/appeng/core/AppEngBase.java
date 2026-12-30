@@ -91,6 +91,7 @@ import appeng.init.InitStats;
 import appeng.init.InitVillager;
 import appeng.init.client.InitParticleTypes;
 import appeng.init.client.agriculture.AgricultureClient;
+import appeng.init.client.crafting.CraftingAssemblerClient;
 import appeng.init.internal.InitBlockEntityMoveStrategies;
 import appeng.init.internal.InitGridLinkables;
 import appeng.init.internal.InitGridServices;
@@ -99,6 +100,8 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitStructures;
 import appeng.integration.Integrations;
+import appeng.integration.modules.avaritia.AvaritiaRecipes;
+import appeng.integration.modules.avaritia.NeutronCompressorPatternInputs;
 import appeng.integration.modules.create.CreateTransitionalItems;
 import appeng.integration.modules.draconicevolution.DraconicContent;
 import appeng.integration.modules.mekanism.MekanismContent;
@@ -112,6 +115,7 @@ import appeng.integration.modules.oritech.OritechLookups;
 import appeng.items.spawner.MonsterDiskItem;
 import appeng.me.storage.connector.ConnectorEvents;
 import appeng.me.transceiver.TransceiverRegistry;
+import appeng.platform.LoaderInfo;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.transform.TransformLogic;
@@ -192,7 +196,13 @@ public abstract class AppEngBase implements AppEng {
         if (ConnectorModule.init()) {
             ConnectorEvents.init();
         }
-        CraftingAssemblers.init(modEventBus);
+        if (LoaderInfo.isModLoaded("avaritia")) {
+            CraftingAssemblers.addMod("avaritia", AvaritiaRecipes::solve, NeutronCompressorPatternInputs::replace);
+        }
+        CraftingAssemblers.init();
+        if (!CraftingAssemblers.blocks().isEmpty() && FMLEnvironment.dist.isClient()) {
+            CraftingAssemblerClient.register(modEventBus);
+        }
         AgricultureModule.init();
         if (AgricultureModule.isActive() && FMLEnvironment.dist.isClient()) {
             AgricultureClient.register(modEventBus);
@@ -334,6 +344,7 @@ public abstract class AppEngBase implements AppEng {
         if (OritechCompat.isActive()) {
             OritechCompat.setup();
         }
+        CraftingAssemblers.setup();
         if (AgricultureModule.isActive()) {
             AgricultureModule.setup();
         }

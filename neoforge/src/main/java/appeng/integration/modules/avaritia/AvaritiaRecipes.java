@@ -31,7 +31,7 @@ public final class AvaritiaRecipes {
     }
 
     public static Optional<CraftResult> solve(Level level, CraftingAssemblerType machine, Map<AEItemKey, Long> inputs,
-            AEItemKey output, long count) {
+            ItemStack catalyst, AEItemKey output, long count) {
         if (machine == CraftingAssemblerType.NEUTRON_COMPRESSOR) {
             return compressor(level, inputs, output, count);
         }

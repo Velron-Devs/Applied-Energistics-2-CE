@@ -55,6 +55,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.CraftingAssemblers;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.connector.ConnectorModule;
@@ -165,6 +166,7 @@ public abstract class AppEngBase implements AppEng {
         if (OritechCompat.isActive()) {
             OritechCompat.init();
         }
+        CraftingAssemblers.init();
         AgricultureModule.init();
         if (LoaderInfo.isModLoaded("sophisticatedcore")) {
             SophisticatedInit.init();
@@ -269,6 +271,7 @@ public abstract class AppEngBase implements AppEng {
         if (OritechCompat.isActive()) {
             OritechCompat.setup();
         }
+        CraftingAssemblers.setup();
         if (AgricultureModule.isActive()) {
             AgricultureModule.setup();
         }

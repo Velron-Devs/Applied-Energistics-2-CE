@@ -46,11 +46,10 @@ import appeng.block.crafting.CraftingAssemblerBlock;
 import appeng.block.crafting.CraftingAssemblerType;
 import appeng.blockentity.grid.AENetworkedBlockEntity;
 import appeng.core.definitions.AEItems;
+import appeng.core.definitions.CraftingAssemblers;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
 import appeng.helpers.crafting.CraftResult;
-import appeng.integration.modules.avaritia.AvaritiaRecipes;
-import appeng.integration.modules.extendedcrafting.ExtendedRecipes;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.InternalInventoryHost;
 
@@ -166,9 +165,8 @@ public class CraftingAssemblerBlockEntity extends AENetworkedBlockEntity
     }
 
     private Optional<CraftResult> solve(Map<AEItemKey, Long> given, AEItemKey output, long count) {
-        return machine.modId().equals("avaritia")
-                ? AvaritiaRecipes.solve(getLevel(), machine, given, output, count)
-                : ExtendedRecipes.solve(getLevel(), machine, given, catalyst.getStackInSlot(0), output, count);
+        return CraftingAssemblers.solver(machine).solve(getLevel(), machine, given, catalyst.getStackInSlot(0), output,
+                count);
     }
 
     private static boolean covers(List<GenericStack> produced, List<GenericStack> declared) {

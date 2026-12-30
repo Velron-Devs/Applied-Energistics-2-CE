@@ -25,6 +25,7 @@ sourceSets {
     // of the jar. The tests are in common/, as NeoForge runs them too.
     compattest {
         java.srcDir(new File(common, 'src/compattest/java'))
+        resources.srcDir(new File(common, 'src/compattest/resources'))
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.runtimeClasspath + main.output
     }
@@ -132,6 +133,8 @@ dependencies {
     modCompileOnly("maven.modrinth:oritech:${oritech_fabric_version}") { transitive = false }
     modCompileOnly("maven.modrinth:architectury-api:${architectury_fabric_version}") { transitive = false }
     modCompileOnly("maven.modrinth:geckolib:${geckolib_fabric_version}") { transitive = false }
+    // Molecular assemblers for its tables.
+    modCompileOnly("curse.maven:extended-crafting-fabric-${extendedcrafting_fabric_id}:${extendedcrafting_fabric_file_id}") { transitive = false }
     // Opens the config screen.
     modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
 
@@ -167,8 +170,13 @@ dependencies {
         modLocalRuntime("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
         localRuntime "com.electronwill.night-config:toml:3.8.0"
     }
+    if (runtime_extendedcrafting == 'true') {
+        modLocalRuntime("curse.maven:extended-crafting-fabric-${extendedcrafting_fabric_id}:${extendedcrafting_fabric_file_id}") { transitive = false }
+    }
     if (runtime_mysticalagriculture == 'true') {
         modLocalRuntime("curse.maven:mystical-agriculture-fabric-${mysticalagriculture_fabric_id}:${mysticalagriculture_fabric_file_id}") { transitive = false }
+    }
+    if (runtime_mysticalagriculture == 'true' || runtime_extendedcrafting == 'true') {
         modLocalRuntime("curse.maven:cucumber-library-fabric-${cucumber_fabric_id}:${cucumber_fabric_file_id}") { transitive = false }
         modLocalRuntime("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
         localRuntime "com.electronwill.night-config:toml:3.8.0"
@@ -187,6 +195,8 @@ dependencies {
     modCompattestImplementation("maven.modrinth:modonomicon:${modonomicon_fabric_version}") { transitive = false }
     modCompattestImplementation("maven.modrinth:geckolib:${geckolib_fabric_version}") { transitive = false }
     modCompattestImplementation("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
+    // The molecular assemblers for its tables.
+    modCompattestImplementation("curse.maven:extended-crafting-fabric-${extendedcrafting_fabric_id}:${extendedcrafting_fabric_file_id}") { transitive = false }
     // The chambers that grow its crops.
     modCompattestImplementation("curse.maven:mystical-agriculture-fabric-${mysticalagriculture_fabric_id}:${mysticalagriculture_fabric_file_id}") { transitive = false }
     modCompattestImplementation("curse.maven:cucumber-library-fabric-${cucumber_fabric_id}:${cucumber_fabric_file_id}") { transitive = false }
@@ -396,7 +406,7 @@ loom {
             displayName = 'Fabric Compat Tests'
             source sourceSets.compattest
             // They are not found by themselves on Fabric
-            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots,appeng.compattest.OritechTestPlots,appeng.compattest.AgricultureTestPlots'
+            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots,appeng.compattest.OritechTestPlots,appeng.compattest.AgricultureTestPlots,appeng.compattest.TableAssemblerTestPlots'
             runDirectory = file("../run/${minecraft_version}/fabric/compattest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"

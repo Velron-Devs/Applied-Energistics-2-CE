@@ -56,6 +56,7 @@ dependencies {
             "maven.modrinth:modonomicon:${modonomicon_version}",
             "maven.modrinth:storagedrawers:${storagedrawers_version}",
             "maven.modrinth:oritech:${oritech_version}",
+            "maven.modrinth:extended-crafting:${extendedcrafting_version}",
             "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
     ].each {
         compileOnly(it) { transitive = false }

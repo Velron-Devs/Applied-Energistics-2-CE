@@ -14,6 +14,7 @@ sourceSets {
     compattest {
         // Those that Fabric runs too
         java.srcDir(new File(common, 'src/compattest/java'))
+        resources.srcDir(new File(common, 'src/compattest/resources'))
         java.srcDir(new File(common, 'src/storagetest/java'))
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.output

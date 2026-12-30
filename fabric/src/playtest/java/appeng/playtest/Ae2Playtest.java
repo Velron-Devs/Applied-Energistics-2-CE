@@ -111,6 +111,7 @@ import appeng.api.util.AEColor;
 import appeng.api.util.DimensionalBlockPos;
 import appeng.blockentity.agriculture.BiomaterialChamberBlockEntity;
 import appeng.blockentity.agriculture.CropChamberBlockEntity;
+import appeng.blockentity.crafting.CraftingAssemblerBlockEntity;
 import appeng.blockentity.machines.BrewingMachineBlockEntity;
 import appeng.blockentity.machines.ContainerProtectionBlockEntity;
 import appeng.blockentity.machines.EnchantingMachineBlockEntity;
@@ -140,6 +141,7 @@ import appeng.core.AppEngClient;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.CraftingAssemblers;
 import appeng.core.definitions.SkyStoneVariants;
 import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.spawner.ExperienceFluids;
@@ -336,6 +338,9 @@ public class Ae2Playtest implements ClientModInitializer {
         }
         if (step("occultism") && OccultismCompat.isActive()) {
             occultism();
+        }
+        if (step("extended_crafting") && !CraftingAssemblers.blocks().isEmpty()) {
+            extendedCrafting();
         }
         if (step("agriculture") && AgricultureModule.isActive()) {
             agriculture();
@@ -1121,6 +1126,27 @@ public class Ae2Playtest implements ClientModInitializer {
     /**
      * Mob souls and the Soul Altar. Needs -Pruntime_occultism=true.
      */
+    private static void extendedCrafting() {
+        var origin = onServer(srv -> {
+            var level = srv.overworld();
+            var pos = new BlockPos(60, level.getMinBuildHeight() + 5, 80);
+            var x = 0;
+            for (var block : CraftingAssemblers.blocks().values()) {
+                level.setBlockAndUpdate(pos.offset(x, -1, 0), AEBlocks.CREATIVE_ENERGY_CELL.block()
+                        .defaultBlockState());
+                level.setBlockAndUpdate(pos.offset(x++, 0, 0), block.block().defaultBlockState());
+            }
+            player(srv).teleportTo(level, pos.getX() + 4.5, pos.getY() + 1, pos.getZ() - 4, Set.of(), 0, 25);
+            return pos;
+        });
+        waitTicks(60);
+        screenshot("extended_crafting_assemblers");
+        openGuiAt(origin, be -> be instanceof CraftingAssemblerBlockEntity assembler
+                && assembler.machine().hasCatalyst(), "gui_assembler_quantum_compressor");
+        openGuiAt(origin, be -> be instanceof CraftingAssemblerBlockEntity assembler
+                && !assembler.machine().hasCatalyst(), "gui_assembler_basic_table");
+    }
+
     private static void agriculture() {
         var origin = onServer(srv -> new BlockPos(60, srv.overworld().getMinBuildHeight() + 5, 40));
         onServer(srv -> {

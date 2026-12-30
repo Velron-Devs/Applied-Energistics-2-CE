@@ -32,6 +32,7 @@ import appeng.blockentity.storage.MEChestBlockEntity;
 import appeng.blockentity.tiers.TieredProviderBlockEntity;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEItems;
+import appeng.core.definitions.CraftingAssemblers;
 import appeng.core.definitions.ItemDefinition;
 import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.spawner.SpawnerModule;
@@ -69,6 +70,9 @@ public final class InitApiLookup {
         initInterface();
         initReplenisher();
         initSpawner();
+        if (!CraftingAssemblers.blocks().isEmpty()) {
+            initCraftingAssemblers();
+        }
         if (AgricultureModule.isActive()) {
             initAgriculture();
         }
@@ -122,6 +126,11 @@ public final class InitApiLookup {
     private static void initSpawner() {
         AECapabilities.GENERIC_INTERNAL_INV.registerForBlockEntity((be, context) -> be.getStorage(),
                 SpawnerModule.EXPERIENCE_LIQUEFIER_ENTITY.get());
+    }
+
+    private static void initCraftingAssemblers() {
+        AECapabilities.CRAFTING_MACHINE.registerForBlockEntity((be, context) -> be,
+                CraftingAssemblers.blockEntity().get());
     }
 
     private static void initAgriculture() {

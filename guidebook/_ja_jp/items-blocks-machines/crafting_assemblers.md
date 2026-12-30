@@ -24,7 +24,7 @@ item_ids:
 
 # 他のMod用の組立機
 
-Re:AvaritiaまたはExtended Craftingを導入すると、それらの作業台と圧縮機に、1ブロックに収まりパターンで自動クラフトする分子組立機版が加わります。NeoForge版にのみあります。
+Re:AvaritiaまたはExtended Craftingを導入すると、それらの作業台と圧縮機に、1ブロックに収まりパターンで自動クラフトする分子組立機版が加わります。FabricではExtended Craftingの分だけで、その非公式移植版が必要です。
 
 | Re:Avaritia | Extended Crafting |
 | --- | --- |

@@ -8,6 +8,9 @@ import java.util.TreeMap;
 import com.blakebr0.extendedcrafting.api.crafting.ICombinationRecipe;
 import com.blakebr0.extendedcrafting.api.crafting.ICompressorRecipe;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,10 +39,11 @@ import appeng.server.testworld.PlotTestHelper;
 import appeng.server.testworld.TestCraftingJob;
 
 /**
- * The molecular assemblers for the tables and compressors of Re:Avaritia and Extended Crafting.
+ * The molecular assemblers for the tables and compressors of Extended Crafting and, on NeoForge, Re:Avaritia.
  */
 @TestPlotClass
 public final class TableAssemblerTestPlots {
+    private static final Logger LOG = LoggerFactory.getLogger(TableAssemblerTestPlots.class);
     private static final BlockPos ORIGIN = BlockPos.ZERO;
 
     private TableAssemblerTestPlots() {
@@ -99,8 +103,8 @@ public final class TableAssemblerTestPlots {
     @TestPlot("table_assemblers_all_recipes")
     public static void allRecipes(PlotBuilder plot) {
         var machines = new TreeMap<CraftingAssemblerType, BlockPos>();
-        for (var type : CraftingAssemblerType.values()) {
-            var pos = new BlockPos(type.ordinal() * 2, 0, 0);
+        for (var type : CraftingAssemblers.blocks().keySet()) {
+            var pos = new BlockPos(machines.size() % 4 * 2, 0, machines.size() / 4 * 2);
             machines.put(type, pos);
             plot.block(pos, CraftingAssemblers.blocks().get(type));
         }
@@ -148,11 +152,13 @@ public final class TableAssemblerTestPlots {
                 }
             }
             helper.check(refused.isEmpty(), "refused: " + refused);
+            LOG.info("Recipes taken: {}", accepted);
             for (var type : List.of(CraftingAssemblerType.EXTREME_TABLE, CraftingAssemblerType.NEUTRON_COMPRESSOR,
                     CraftingAssemblerType.ULTIMATE_TABLE, CraftingAssemblerType.ENDER_CRAFTER,
                     CraftingAssemblerType.FLUX_CRAFTER, CraftingAssemblerType.COMPRESSOR,
                     CraftingAssemblerType.COMBINATION)) {
-                helper.check(accepted.containsKey(type), "no recipe tried in " + type);
+                helper.check(!machines.containsKey(type) || accepted.containsKey(type),
+                        "no recipe tried in " + type);
             }
         }).thenSucceed());
     }

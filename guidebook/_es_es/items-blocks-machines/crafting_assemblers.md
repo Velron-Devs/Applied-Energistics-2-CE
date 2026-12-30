@@ -25,7 +25,8 @@ item_ids:
 # Ensambladores de otros mods
 
 Con Re:Avaritia o Extended Crafting instalados, sus mesas y compresores tienen una versión de ensamblador molecular que
-ocupa un solo bloque y autofabrica con patrones. Solo están en la versión de NeoForge.
+ocupa un solo bloque y autofabrica con patrones. En Fabric solo están los de
+Extended Crafting, con su port no oficial.
 
 | Re:Avaritia | Extended Crafting |
 | --- | --- |
