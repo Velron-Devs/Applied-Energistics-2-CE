@@ -996,6 +996,58 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.occultism.TerminalEmpty", "ネットワークに儀式の間も召喚機もありません");
         add("gui.ae2.occultism.TerminalStop", "停止");
 
+        // Ritual infusions of Occultism
+        add("item.ae2.iesnium_alloy_ingot", "ソロモンの真鍮");
+        add("ritual.ae2.sacrifice.conclave_offerings", "エヴォーカー、ヴィンディケーター、ラヴェジャー、またはピグリンブルート");
+        add("ritual.ae2.craft_iesnium_alloy.started", "儀式が開始されました：ソロモンの真鍮のクラフト。");
+        add("ritual.ae2.craft_iesnium_alloy.finished", "儀式が完了しました：ソロモンの真鍮のクラフト。");
+        add("ritual.ae2.craft_iesnium_alloy.interrupted", "儀式が中断されました：ソロモンの真鍮のクラフト。");
+        add("ritual.ae2.craft_iesnium_alloy.conditions", "儀式に必要な条件が満たされていません。");
+        add("ritual.ae2.infuse.started", "注入の儀式が開始されました。");
+        add("ritual.ae2.infuse.finished", "注入の儀式が完了しました。");
+        add("ritual.ae2.infuse.interrupted", "注入の儀式が中断されました。");
+        add("ritual.ae2.infuse.conditions", "必要な条件が満たされていないか、アイテムがすでに注入されています。");
+        add("multiblock.ae2.anima_foliot", "小さなアニマの円");
+        add("multiblock.ae2.anima_afrit", "大きなアニマの円");
+        add("multiblock.ae2.anima_marid", "ソロモンの大円");
+        add("book.ae2.anima_foliot.page0.text",
+                "**目的：** ヘルメットとブーツへの注入。\n\n装備を金の鉢に、材料を近くの供物の鉢に入れます。エンチャントと耐久値はそのまま戻り、注入は1つだけ付けられます。");
+        add("book.ae2.anima_foliot.page2.text",
+                "- 中央に金の儀式の鉢 1個\n- アニマのチョークのグリフ 8個\n- 任意の色の基礎グリフ 4個\n- 紫色のグリフ 4個\n- ろうそく 4本");
+        add("book.ae2.anima_afrit.page0.text",
+                "**目的：** アフリートの力による剣、斧、道具への注入。\n\nアニマの円に輪を1つ加えたものです。装備は金の鉢に、材料は近くの供物の鉢に入れます。");
+        add("book.ae2.anima_afrit.page2.text",
+                "- 中央に金の儀式の鉢 1個\n- アニマのチョークのグリフ 32個\n- 任意の色の基礎グリフ 4個\n- 白色以外の基礎グリフ 4個\n- 紫色のグリフ 4個\n- 黄緑色のグリフ 16個\n- 橙色のグリフ 20個\n- 赤色のグリフ 4個\n- ろうそく 8本\n- スケルトンの頭蓋骨 4個\n- 妖霊同調クリスタル 4個");
+        add("book.ae2.anima_marid.page0.text",
+                "**目的：** ソロモンの真鍮のクラフトと、マリッドの力によるチェストプレートとレギンスへの注入。\n\n大きなアニマの円に輪を1つ加えたものです。装備は金の鉢に、材料は近くの供物の鉢に入れます。");
+        add("book.ae2.anima_marid.page2.text",
+                "- 中央に金の儀式の鉢 1個\n- アニマのチョークのグリフ 56個\n- 任意の色の基礎グリフ 4個\n- 白色以外の基礎グリフ 4個\n- 紫色のグリフ 4個\n- 黄緑色のグリフ 16個\n- 橙色のグリフ 20個\n- 赤色のグリフ 4個\n- 青色のグリフ 24個\n- 黒色のグリフ 4個\n- ろうそく 8本\n- スケルトンの頭蓋骨 4個\n- 妖霊同調クリスタル 8個\n- ウィザースケルトンの頭蓋骨 4個");
+        add("gui.ae2.occultism.GreaterAnimaCircle", "大きなアニマの円");
+        add("gui.ae2.occultism.SolomonCircle", "ソロモンの大円");
+        add("gui.ae2.occultism.InfusionResult", "注入：%s");
+        add("gui.ae2.occultism.InfusionResultHint", "金の鉢のアイテムは、エンチャントと耐久値を保ちます。注入は1つだけです。");
+        add("gui.ae2.occultism.InfusionThirdEyeHelm", "第三の眼の兜");
+        add("gui.ae2.occultism.InfusionThirdEyeHelmHint", "装備中、紫のフィルターなしで異界が見えます");
+        add("gui.ae2.occultism.InfusionEtherealBoots", "エーテルのブーツ");
+        add("gui.ae2.occultism.InfusionEtherealBootsHint", "装備中、落下ダメージを受けません");
+        add("gui.ae2.occultism.InfusionBoundTool", "束縛の道具");
+        add("gui.ae2.occultism.InfusionBoundToolHint", "採掘したものがネットワークに入ります");
+        add("gui.ae2.occultism.InfusionAnimaBow", "アニマの弓");
+        add("gui.ae2.occultism.InfusionAnimaBowHint", "矢を持っていないとき、ネットワークの矢を放ちます");
+        add("gui.ae2.occultism.InfusionReapingBlade", "魂刈りの刃");
+        add("gui.ae2.occultism.InfusionReapingBladeHint", "倒したモブの魂がネットワークに入ります");
+        add("gui.ae2.occultism.InfusionSmeltingTool", "業火の道具");
+        add("gui.ae2.occultism.InfusionSmeltingToolHint", "採掘したものが製錬されて出てきます");
+        add("gui.ae2.occultism.InfusionSoulAegis", "魂の盾");
+        add("gui.ae2.occultism.InfusionSoulAegisHint", "ネットワークの魂%s個で死から救い、その後休息します");
+        add("gui.ae2.occultism.InfusionGatheringGreaves", "収集のレギンス");
+        add("gui.ae2.occultism.InfusionGatheringGreavesHint", "拾ったものがネットワークに入ります（スニーク中を除く）");
+        add("gui.ae2.occultism.InfusionNotLinked", "ネットワークの機械をスニーク＋右クリックでリンク");
+        add("gui.ae2.occultism.InfusionTarget", "リンク先：%s, %s, %s");
+        add("gui.ae2.occultism.InfusionLinked", "%s（%s, %s, %s）のネットワークにリンクしました");
+        add("gui.ae2.occultism.InfusionSaved", "魂の盾が魂を%s個使い、あなたを救いました");
+        add("gui.ae2.occultism.InfusionResting", "休息中：%s秒");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");

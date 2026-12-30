@@ -263,6 +263,9 @@ public final class WirelessFeatures {
     public static void onArrowLoose(ArrowLooseEvent event) {
         if (event.hasAmmo() && event.getEntity() instanceof ServerPlayer player) {
             var projectile = player.getProjectile(event.getBow());
+            if (!player.getInventory().contains(stack -> stack == projectile)) {
+                return;
+            }
             restock(player, projectile, projectile, refilled -> projectile.setCount(refilled.getCount()));
         }
     }

@@ -1455,6 +1455,65 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.occultism.TerminalEmpty", "No hay cámaras ni invocadores en la red");
         add("gui.ae2.occultism.TerminalStop", "Detener");
 
+        // Ritual infusions of Occultism
+        add("item.ae2.iesnium_alloy_ingot", "Latón salomónico");
+        add("ritual.ae2.sacrifice.conclave_offerings", "un invocador, vindicador, devastador o piglin bruto");
+        add("ritual.ae2.craft_iesnium_alloy.started", "Empieza el ritual: crear latón salomónico.");
+        add("ritual.ae2.craft_iesnium_alloy.finished", "Ritual completado: crear latón salomónico.");
+        add("ritual.ae2.craft_iesnium_alloy.interrupted", "Ritual interrumpido: crear latón salomónico.");
+        add("ritual.ae2.craft_iesnium_alloy.conditions",
+                "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.infuse.started", "Empieza la infusión.");
+        add("ritual.ae2.infuse.finished", "Infusión completada.");
+        add("ritual.ae2.infuse.interrupted", "La infusión se interrumpió.");
+        add("ritual.ae2.infuse.conditions",
+                "No se cumplen todos los requisitos, o el objeto ya tiene una infusión.");
+        add("multiblock.ae2.anima_foliot", "Círculo menor de ánima");
+        add("multiblock.ae2.anima_afrit", "Círculo mayor de ánima");
+        add("multiblock.ae2.anima_marid", "Gran círculo de Salomón");
+        add("book.ae2.anima_foliot.page0.text",
+                "**Propósito:** infundir cascos y botas.\n\nPon la pieza en el cuenco dorado y los ingredientes en cuencos de sacrificio cercanos. Vuelve con sus encantamientos y su desgaste, y solo admite una infusión.");
+        add("book.ae2.anima_foliot.page2.text",
+                "- 1 cuenco ritual dorado, en el centro\n- 8 glifos de tiza de ánima\n- 4 glifos base de cualquier color\n- 4 glifos morados\n- 4 velas");
+        add("book.ae2.anima_afrit.page0.text",
+                "**Propósito:** infundir espadas, hachas y herramientas con ayuda de un afrit.\n\nAñade un anillo al círculo de ánima. La pieza va en el cuenco dorado, y los ingredientes en cuencos de sacrificio cercanos.");
+        add("book.ae2.anima_afrit.page2.text",
+                "- 1 cuenco ritual dorado, en el centro\n- 32 glifos de tiza de ánima\n- 4 glifos base de cualquier color\n- 4 glifos base que no sean blancos\n- 4 glifos morados\n- 16 glifos verde lima\n- 20 glifos naranjas\n- 4 glifos rojos\n- 8 velas\n- 4 calaveras de esqueleto\n- 4 cristales espirituales armonizados");
+        add("book.ae2.anima_marid.page0.text",
+                "**Propósito:** crear latón salomónico, e infundir petos y grebas con ayuda de un marid.\n\nAñade un anillo al círculo mayor de ánima. La pieza va en el cuenco dorado, y los ingredientes en cuencos de sacrificio cercanos.");
+        add("book.ae2.anima_marid.page2.text",
+                "- 1 cuenco ritual dorado, en el centro\n- 56 glifos de tiza de ánima\n- 4 glifos base de cualquier color\n- 4 glifos base que no sean blancos\n- 4 glifos morados\n- 16 glifos verde lima\n- 20 glifos naranjas\n- 4 glifos rojos\n- 24 glifos azules\n- 4 glifos negros\n- 8 velas\n- 4 calaveras de esqueleto\n- 8 cristales espirituales armonizados\n- 4 calaveras de esqueleto del Wither");
+        add("gui.ae2.occultism.GreaterAnimaCircle", "Círculo mayor de ánima");
+        add("gui.ae2.occultism.SolomonCircle", "Gran círculo de Salomón");
+        add("gui.ae2.occultism.InfusionResult", "Infusión: %s");
+        add("gui.ae2.occultism.InfusionResultHint",
+                "El objeto del cuenco dorado conserva sus encantamientos y su desgaste. Solo admite una infusión.");
+        add("gui.ae2.occultism.InfusionThirdEyeHelm", "Yelmo del Tercer Ojo");
+        add("gui.ae2.occultism.InfusionThirdEyeHelmHint",
+                "Al llevarlo, ves el Otro Mundo sin el filtro morado");
+        add("gui.ae2.occultism.InfusionEtherealBoots", "Botas etéreas");
+        add("gui.ae2.occultism.InfusionEtherealBootsHint", "Al llevarlas, las caídas no hacen daño");
+        add("gui.ae2.occultism.InfusionBoundTool", "Herramienta vinculada");
+        add("gui.ae2.occultism.InfusionBoundToolHint", "Lo que mina va a la red");
+        add("gui.ae2.occultism.InfusionAnimaBow", "Arco de ánima");
+        add("gui.ae2.occultism.InfusionAnimaBowHint", "Si no llevas flechas, dispara las de la red");
+        add("gui.ae2.occultism.InfusionReapingBlade", "Hoja segadora");
+        add("gui.ae2.occultism.InfusionReapingBladeHint", "Las almas de las criaturas que mata van a la red");
+        add("gui.ae2.occultism.InfusionSmeltingTool", "Herramienta ígnea");
+        add("gui.ae2.occultism.InfusionSmeltingToolHint", "Lo que mina sale ya fundido");
+        add("gui.ae2.occultism.InfusionSoulAegis", "Égida de almas");
+        add("gui.ae2.occultism.InfusionSoulAegisHint",
+                "Te salva de la muerte con %s almas de la red, y luego descansa");
+        add("gui.ae2.occultism.InfusionGatheringGreaves", "Grebas recolectoras");
+        add("gui.ae2.occultism.InfusionGatheringGreavesHint",
+                "Lo que recoges va a la red, salvo si te agachas");
+        add("gui.ae2.occultism.InfusionNotLinked",
+                "Shift + clic derecho en cualquier máquina de una red para vincularlo");
+        add("gui.ae2.occultism.InfusionTarget", "Vinculado: %s, %s, %s");
+        add("gui.ae2.occultism.InfusionLinked", "Vinculado a la red de %s en %s, %s, %s");
+        add("gui.ae2.occultism.InfusionSaved", "La égida gastó %s almas y te salvó");
+        add("gui.ae2.occultism.InfusionResting", "Descansando: %s s");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Generador de criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de generadores");

@@ -6,6 +6,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import appeng.init.client.InitScreens;
 import appeng.integration.modules.occultism.OccultismContent;
@@ -44,6 +45,8 @@ public final class OccultismClientEvents {
                 event.register(OccultismClient::getCellColor, cell);
             }
         });
+        NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) -> OccultismClient
+                .addInfusionTooltip(event.getItemStack(), event.getToolTip()));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> AltarRangeView.tick());
     }
 }

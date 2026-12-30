@@ -1,0 +1,46 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["occultism"] },
+    {
+      "condition": "fabric:not",
+      "value": { "condition": "fabric:all_mods_loaded", "values": ["occultae"] }
+    }
+  ],
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "occultae" }
+    }
+  ],
+  "type": "occultism:ritual",
+  "activation_item": { "tag": "ae2:infusable/blades" },
+  "duration": 60,
+  "entity_to_sacrifice": {
+    "display_name": "ritual.ae2.sacrifice.anima_donors",
+    "tag": "ae2:anima_donors"
+  },
+  "ingredients": [
+    { "item": "occultism:afrit_essence" },
+    { "item": "occultism:soul_gem" },
+    { "item": "ae2:anima_alloy_ingot" },
+    { "item": "ae2:anima_alloy_ingot" }
+  ],
+  "pentacle_id": "ae2:anima_afrit",
+  "result": {
+    "components": {
+      "ae2:ritual_infusion": "reaping_blade",
+      "minecraft:item_name": "{\"translate\":\"gui.ae2.occultism.InfusionResult\",\"with\":[{\"translate\":\"gui.ae2.occultism.InfusionReapingBlade\"}]}",
+      "minecraft:lore": [
+        "{\"translate\":\"gui.ae2.occultism.InfusionResultHint\"}"
+      ]
+    },
+    "count": 1,
+    "id": "occultism:repair_icon"
+  },
+  "ritual_dummy": {
+    "count": 1,
+    "id": "occultism:ritual_dummy/custom_ritual_misc"
+  },
+  "ritual_type": "ae2:infuse"
+}

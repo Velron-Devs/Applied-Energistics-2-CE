@@ -37,7 +37,7 @@ The arrows change between its six lines:
 - **Possession**: rituals that would summon a possessed mob give what the mob drops instead.
 - **Contact**: rituals of the wild and eldritch spirits.
 - **Resurrection**: also for the Summoner.
-- **Anima**: rituals of the [anima circle](mob_souls.md).
+- **Anima**: rituals of the [anima circles](ritual_infusions.md), but not infusions. The Greater Anima Circle is only a step to the last one.
 
 The levels of the others need a chamber with a spirit strong enough.
 

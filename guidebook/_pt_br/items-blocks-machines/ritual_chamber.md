@@ -37,7 +37,7 @@ As setas alternam entre suas seis linhas:
 - **Possessão**: os rituais que invocariam uma criatura possuída dão, em vez disso, o que ela solta.
 - **Contato**: os rituais dos espíritos selvagens e ancestrais.
 - **Ressurreição**: também para o Invocador.
-- **Anima**: os rituais do [círculo de anima](mob_souls.md).
+- **Anima**: os rituais dos [círculos de anima](ritual_infusions.md), menos as infusões. O Círculo Maior é só um passo até o último.
 
 Os níveis das outras precisam de uma câmara com um espírito forte o bastante.
 

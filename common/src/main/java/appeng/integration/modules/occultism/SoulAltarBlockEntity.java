@@ -135,9 +135,8 @@ public class SoulAltarBlockEntity extends AENetworkedBlockEntity
     }
 
     public double getEnergyCost(EntityType<?> type) {
-        var config = AEConfig.instance();
-        return (config.getSoulAltarEnergyPerMob() + config.getSoulAltarEnergyPerHealth() * MobSouls.getMaxHealth(type))
-                * Math.pow(config.getSoulAltarAmplifierEnergyFactor(),
+        return MobSouls.getHarvestCost(type)
+                * Math.pow(AEConfig.instance().getSoulAltarAmplifierEnergyFactor(),
                         upgrades.getInstalledUpgrades(OccultismContent.AMPLIFIER_CARD));
     }
 

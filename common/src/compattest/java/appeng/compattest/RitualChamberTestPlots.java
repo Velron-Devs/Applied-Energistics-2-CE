@@ -27,6 +27,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.OccultismContent;
+import appeng.integration.modules.occultism.OccultismText;
 import appeng.integration.modules.occultism.chamber.ChamberLine;
 import appeng.integration.modules.occultism.chamber.ChamberRituals;
 import appeng.integration.modules.occultism.chamber.ChamberTier;
@@ -182,7 +183,9 @@ public final class RitualChamberTestPlots {
                                         step.pentacle() + " doesn't take " + material.icon(), CHAMBER);
                             }
                             var summons = rituals.getSummons(step.pentacle());
-                            helper.check(line == ChamberLine.POSSESS || !summons.isEmpty()
+                            // Only infusions, which are not for a chamber
+                            helper.check(step.text() == OccultismText.GreaterAnimaCircle
+                                    || line == ChamberLine.POSSESS || !summons.isEmpty()
                                     || !rituals.getRituals(step.pentacle()).isEmpty(),
                                     "no rituals: "
                                             + step.pentacle(),

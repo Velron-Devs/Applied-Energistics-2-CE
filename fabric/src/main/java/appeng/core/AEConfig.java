@@ -337,6 +337,14 @@ public final class AEConfig {
         return common.summonerKeepRadius.get();
     }
 
+    public int getInfusionAegisSouls() {
+        return common.infusionAegisSouls.get();
+    }
+
+    public int getInfusionAegisCooldown() {
+        return common.infusionAegisCooldown.get();
+    }
+
     public int getSpawnerEnergyCost() {
         return common.spawnerEnergyCost.get();
     }
@@ -901,6 +909,8 @@ public final class AEConfig {
         public final DoubleValue summonerEnergyPerHealth;
         public final DoubleValue summonerEnergyPerRitual;
         public final IntValue summonerKeepRadius;
+        public final IntValue infusionAegisSouls;
+        public final IntValue infusionAegisCooldown;
 
         public final IntValue spawnerEnergyCost;
         public final DoubleValue wirelessTransceiverPowerDrain;
@@ -1061,6 +1071,10 @@ public final class AEConfig {
                     "AE used by the Summoner per ritual of a foliot. It doubles with each stronger spirit");
             this.summonerKeepRadius = define(builder, "summonerKeepRadius", 16, 1, 64,
                     "How far from the Summoner or its anchor the mobs that it keeps are counted");
+            this.infusionAegisSouls = define(builder, "infusionAegisSouls", 16, 1, 100_000,
+                    "Mob souls that a Soul Aegis takes from its network to save its owner from death");
+            this.infusionAegisCooldown = define(builder, "infusionAegisCooldown", 300, 0, 86_400,
+                    "Seconds until a Soul Aegis can save its owner again");
             this.spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
                     "AE used by the ME Spawner per mob and work cycle");
             this.wirelessTransceiverPowerDrain = define(builder, "wirelessTransceiverPowerDrain", 10.0, 0.0, 100_000.0,

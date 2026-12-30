@@ -2,6 +2,7 @@ package appeng.integration.modules.occultism.client;
 
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
@@ -49,6 +50,8 @@ public final class OccultismClientEvents {
         for (var cell : OccultismContent.CELLS.values()) {
             ColorProviderRegistry.ITEM.register(OccultismClient::getCellColor, cell);
         }
+        ItemTooltipCallback.EVENT
+                .register((stack, context, flag, lines) -> OccultismClient.addInfusionTooltip(stack, lines));
         ClientTickEvents.END_CLIENT_TICK.register(client -> AltarRangeView.tick());
     }
 }

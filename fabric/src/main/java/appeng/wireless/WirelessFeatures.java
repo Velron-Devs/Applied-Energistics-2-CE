@@ -268,6 +268,9 @@ public final class WirelessFeatures {
 
     public static void onArrowLoose(ServerPlayer player, ItemStack bow) {
         var projectile = player.getProjectile(bow);
+        if (!player.getInventory().contains(stack -> stack == projectile)) {
+            return;
+        }
         restock(player, projectile, projectile, refilled -> projectile.setCount(refilled.getCount()));
     }
 

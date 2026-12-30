@@ -37,7 +37,7 @@ Las flechas cambian entre sus seis líneas:
 - **Posesión**: los rituales que invocarían una criatura poseída dan en su lugar lo que esta suelta.
 - **Contacto**: los rituales de los espíritus salvajes y ancestrales.
 - **Resurrección**: también para el Invocador.
-- **Ánima**: los rituales del [círculo de ánima](mob_souls.md).
+- **Ánima**: los rituales de los [círculos de ánima](ritual_infusions.md), menos las infusiones. El círculo mayor solo es un paso hacia el último.
 
 Los niveles de las demás requieren una cámara con un espíritu lo bastante fuerte.
 

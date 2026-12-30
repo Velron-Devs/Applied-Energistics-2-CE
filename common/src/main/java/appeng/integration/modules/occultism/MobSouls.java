@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 
+import appeng.core.AEConfig;
 import appeng.core.AppEng;
 
 /**
@@ -85,6 +86,14 @@ public final class MobSouls {
             }
         }
         return DEFAULT_HEALTH;
+    }
+
+    /**
+     * The energy for one soul of a mob that dies.
+     */
+    public static double getHarvestCost(EntityType<?> type) {
+        var config = AEConfig.instance();
+        return config.getSoulAltarEnergyPerMob() + config.getSoulAltarEnergyPerHealth() * getMaxHealth(type);
     }
 
     /**

@@ -16,6 +16,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+import com.klikli_dev.modonomicon.api.ModonomiconAPI;
 import com.klikli_dev.occultism.common.block.ChalkGlyphBlock;
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -33,11 +34,13 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -58,7 +61,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
@@ -77,6 +82,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.WorldOptions;
@@ -151,6 +157,7 @@ import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.client.AltarRangeView;
 import appeng.integration.modules.occultism.client.SummonerScreen;
+import appeng.integration.modules.occultism.infusion.RitualInfusion;
 import appeng.integration.modules.occultism.summoner.RitualTerminalBlockEntity;
 import appeng.integration.modules.occultism.summoner.SoulEmitterBlockEntity;
 import appeng.integration.modules.occultism.summoner.SummonTarget;
@@ -1135,7 +1142,7 @@ public class Ae2Playtest implements ClientModInitializer {
                 var id = BuiltInRegistries.ITEM.getKey(item);
                 if (id.getNamespace().equals(AppEng.MOD_ID) && id.getPath()
                         .matches(
-                                ".*(anima|soul_reliquary|reliquary_card|soul_designator|ritual_chamber|thaumaturgic_card|mob_soul|spirit_quartz|summoner|summon_anchor|soul_emitter|ritual_terminal).*")) {
+                                ".*(anima|soul_reliquary|reliquary_card|soul_designator|ritual_chamber|thaumaturgic_card|mob_soul|spirit_quartz|summoner|summon_anchor|soul_emitter|ritual_terminal|iesnium_alloy).*")) {
                     inventory.setItem(slot++, new ItemStack(item));
                 }
             }
@@ -1262,6 +1269,83 @@ public class Ae2Playtest implements ClientModInitializer {
         });
         waitTicks(20);
         screenshot("summoner");
+        infusions(origin);
+    }
+
+    /**
+     * The tooltips of all infusions, and the Otherworld with and without the filter of the Third Eye.
+     */
+    private static void infusions(BlockPos origin) {
+        var gear = Map.of(RitualInfusion.THIRD_EYE_HELM, Items.IRON_HELMET, RitualInfusion.ETHEREAL_BOOTS,
+                Items.IRON_BOOTS, RitualInfusion.BOUND_TOOL, Items.IRON_PICKAXE, RitualInfusion.ANIMA_BOW, Items.BOW,
+                RitualInfusion.REAPING_BLADE, Items.IRON_SWORD, RitualInfusion.SMELTING_TOOL, Items.IRON_SHOVEL,
+                RitualInfusion.SOUL_AEGIS, Items.IRON_CHESTPLATE, RitualInfusion.GATHERING_GREAVES,
+                Items.IRON_LEGGINGS);
+        for (var column : List.of(0, 1)) {
+            onClient(mc -> {
+                mc.setScreen(new Screen(Component.empty()) {
+                    @Override
+                    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+                        super.render(graphics, mouseX, mouseY, partialTick);
+                        for (var infusion : RitualInfusion.values()) {
+                            if (infusion.ordinal() % 2 != column) {
+                                continue;
+                            }
+                            var stack = infusion.applyTo(new ItemStack(gear.get(infusion)));
+                            if (infusion.ordinal() % 2 == 1) {
+                                stack.set(RitualInfusion.LINK, GlobalPos.of(mc.level.dimension(), origin));
+                            }
+                            var y = 20 + infusion.ordinal() / 2 * 55;
+                            graphics.renderComponentTooltip(font,
+                                    getTooltipFromItem(mc, stack).stream().limit(5).toList(),
+                                    0, y);
+                        }
+                        graphics.renderItem(OccultismContent.SOLOMONIC_BRASS.stack(), width - 20, 2);
+                    }
+                });
+                return null;
+            });
+            waitTicks(10);
+            screenshot("infusion_tooltips_" + column);
+            closeScreen();
+        }
+        command("gamemode survival @a");
+
+        for (var helm : List.of(true, false)) {
+            onServer(srv -> {
+                var player = player(srv);
+                player.removeAllEffects();
+                player.setNoGravity(true);
+                if (helm) {
+                    ModonomiconAPI.get().getMultiblock(AppEng.makeId("anima_marid")).place(srv.overworld(),
+                            origin.offset(7, 0, -18), Rotation.NONE);
+                    player.setItemSlot(EquipmentSlot.HEAD,
+                            RitualInfusion.THIRD_EYE_HELM.applyTo(new ItemStack(Items.IRON_HELMET)));
+                } else {
+                    player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+                    player.addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT
+                            .getHolder(ResourceLocation.fromNamespaceAndPath("occultism", "third_eye")).orElseThrow(),
+                            600));
+                }
+                player.teleportTo(srv.overworld(), origin.getX() + 7.5, origin.getY() + 12, origin.getZ() - 31,
+                        Set.of(), 0, 45);
+                return null;
+            });
+            waitTicks(50);
+            screenshot(helm ? "third_eye_helm" : "third_eye_datura");
+            onClient(mc -> {
+                mc.setScreen(new InventoryScreen(mc.player));
+                return null;
+            });
+            waitTicks(10);
+            screenshot(helm ? "third_eye_helm_inventory" : "third_eye_datura_inventory");
+            closeScreen();
+        }
+        onServer(srv -> {
+            player(srv).removeAllEffects();
+            player(srv).setNoGravity(false);
+            return null;
+        });
     }
 
     private static boolean step(String name) {

@@ -1,0 +1,127 @@
+{
+  "type": "modonomicon:dense",
+  "mapping": {
+    "*": {
+      "type": "modonomicon:display",
+      "display": "occultism:otherstone"
+    },
+    "+": {
+      "type": "modonomicon:display",
+      "display": "occultism:otherrock"
+    },
+    "0": {
+      "type": "modonomicon:tag",
+      "display": "occultism:golden_sacrificial_bowl",
+      "tag": "#occultism:center_sacrificial_bowl"
+    },
+    "A": {
+      "type": "modonomicon:tag",
+      "display": "ae2:chalk_glyph_anima",
+      "tag": "#ae2:glyphs_anima"
+    },
+    "W": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_white",
+      "tag": "#occultism:foundation_glyphs_any"
+    },
+    "S": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_light_gray",
+      "tag": "#occultism:foundation_glyphs_no_white"
+    },
+    "X": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_purple",
+      "tag": "#occultism:glyphs_purple"
+    },
+    "L": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_lime",
+      "tag": "#occultism:glyphs_lime"
+    },
+    "O": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_orange",
+      "tag": "#occultism:glyphs_orange"
+    },
+    "R": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_red",
+      "tag": "#occultism:glyphs_red"
+    },
+    "U": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_blue",
+      "tag": "#occultism:glyphs_blue"
+    },
+    "K": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_black",
+      "tag": "#occultism:glyphs_black"
+    },
+    "1": {
+      "type": "modonomicon:tag",
+      "tag": "#minecraft:candles"
+    },
+    "2": {
+      "type": "modonomicon:block",
+      "block": "minecraft:skeleton_skull"
+    },
+    "3": {
+      "type": "modonomicon:block",
+      "block": "occultism:spirit_attuned_crystal"
+    },
+    "4": {
+      "type": "modonomicon:block",
+      "block": "minecraft:wither_skeleton_skull"
+    }
+  },
+  "pattern": [
+    [
+      "_____________________",
+      "________UAKAU________",
+      "______UA__4__AU______",
+      "____UA__OARAO__AU____",
+      "___U3_OA__1__AO_3U___",
+      "___A_O__LASAL__O_A___",
+      "__U_O_3L__2__L3_O_U__",
+      "__A_A_L__AWA__L_A_A__",
+      "_U_O_L__X___X__L_O_U_",
+      "_A_A_A_A_1_1_A_A_A_A_",
+      "_K4R1S2W__0__W2S1R4K_",
+      "_A_A_A_A_1_1_A_A_A_A_",
+      "_U_O_L__X___X__L_O_U_",
+      "__A_A_L__AWA__L_A_A__",
+      "__U_O_3L__2__L3_O_U__",
+      "___A_O__LASAL__O_A___",
+      "___U3_OA__1__AO_3U___",
+      "____UA__OARAO__AU____",
+      "______UA__4__AU______",
+      "________UAKAU________",
+      "_____________________"
+    ],
+    [
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*+*+*"
+    ]
+  ]
+}

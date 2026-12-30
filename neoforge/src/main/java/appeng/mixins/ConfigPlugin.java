@@ -38,6 +38,9 @@ public class ConfigPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith("appeng.mixins.industrialforegoingsouls.")) {
             return isModLoaded("industrialforegoingsouls");
         }
+        if (mixinClassName.startsWith("appeng.mixins.occultism.")) {
+            return isModLoaded("occultism");
+        }
         return true;
     }
 

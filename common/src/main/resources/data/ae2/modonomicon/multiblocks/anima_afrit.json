@@ -1,0 +1,105 @@
+{
+  "type": "modonomicon:dense",
+  "mapping": {
+    "*": {
+      "type": "modonomicon:display",
+      "display": "occultism:otherstone"
+    },
+    "+": {
+      "type": "modonomicon:display",
+      "display": "occultism:otherrock"
+    },
+    "0": {
+      "type": "modonomicon:tag",
+      "display": "occultism:golden_sacrificial_bowl",
+      "tag": "#occultism:center_sacrificial_bowl"
+    },
+    "A": {
+      "type": "modonomicon:tag",
+      "display": "ae2:chalk_glyph_anima",
+      "tag": "#ae2:glyphs_anima"
+    },
+    "W": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_white",
+      "tag": "#occultism:foundation_glyphs_any"
+    },
+    "S": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_light_gray",
+      "tag": "#occultism:foundation_glyphs_no_white"
+    },
+    "X": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_purple",
+      "tag": "#occultism:glyphs_purple"
+    },
+    "L": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_lime",
+      "tag": "#occultism:glyphs_lime"
+    },
+    "O": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_orange",
+      "tag": "#occultism:glyphs_orange"
+    },
+    "R": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_red",
+      "tag": "#occultism:glyphs_red"
+    },
+    "1": {
+      "type": "modonomicon:tag",
+      "tag": "#minecraft:candles"
+    },
+    "2": {
+      "type": "modonomicon:block",
+      "block": "minecraft:skeleton_skull"
+    },
+    "3": {
+      "type": "modonomicon:block",
+      "block": "occultism:spirit_attuned_crystal"
+    }
+  },
+  "pattern": [
+    [
+      "_________________",
+      "______OARAO______",
+      "____OA__1__AO____",
+      "___O__LASAL__O___",
+      "__O_3L__2__L3_O__",
+      "__A_L__AWA__L_A__",
+      "_O_L__X___X__L_O_",
+      "_A_A_A_1_1_A_A_A_",
+      "_R1S2W__0__W2S1R_",
+      "_A_A_A_1_1_A_A_A_",
+      "_O_L__X___X__L_O_",
+      "__A_L__AWA__L_A__",
+      "__O_3L__2__L3_O__",
+      "___O__LASAL__O___",
+      "____OA__1__AO____",
+      "______OARAO______",
+      "_________________"
+    ],
+    [
+      "*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*",
+      "+*+*+*+*+*+*+*+*+",
+      "*+*+*+*+*+*+*+*+*"
+    ]
+  ]
+}

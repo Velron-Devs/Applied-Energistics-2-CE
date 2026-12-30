@@ -202,6 +202,34 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("block.ae2.summon_anchor", "Summoning Anchor");
         add("block.ae2.soul_emitter", "Soul Emitter");
         add("block.ae2.ritual_terminal", "Ritual Terminal");
+        add("item.ae2.iesnium_alloy_ingot", "Solomonic Brass");
+        add("ritual.ae2.sacrifice.conclave_offerings", "an evoker, vindicator, ravager or piglin brute");
+        add("ritual.ae2.craft_iesnium_alloy.started", "Starting the ritual: Craft Solomonic Brass.");
+        add("ritual.ae2.craft_iesnium_alloy.finished",
+                "Ritual completed successfully: Craft Solomonic Brass.");
+        add("ritual.ae2.craft_iesnium_alloy.interrupted",
+                "Interruption in the ritual: Craft Solomonic Brass.");
+        add("ritual.ae2.craft_iesnium_alloy.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.infuse.started", "The infusion begins.");
+        add("ritual.ae2.infuse.finished", "The infusion is complete.");
+        add("ritual.ae2.infuse.interrupted", "The infusion was interrupted.");
+        add("ritual.ae2.infuse.conditions",
+                "Not all requirements are met, or the item already has an infusion.");
+        add("multiblock.ae2.anima_foliot", "Lesser Anima Circle");
+        add("multiblock.ae2.anima_afrit", "Greater Anima Circle");
+        add("multiblock.ae2.anima_marid", "Solomon's Great Circle");
+        add("book.ae2.anima_foliot.page0.text",
+                "**Purpose:** infusing helmets and boots.\n\nPut the piece in the golden bowl and the ingredients in sacrificial bowls nearby. It comes back with its enchantments and wear, and takes only one infusion.");
+        add("book.ae2.anima_foliot.page2.text",
+                "- 1 Golden Ritual Bowl, in the center\n- 8 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 purple glyphs\n- 4 candles");
+        add("book.ae2.anima_afrit.page0.text",
+                "**Purpose:** infusing swords, axes and tools with the help of an Afrit.\n\nIt adds a ring to the Anima Circle. The piece goes in the golden bowl, and the ingredients in sacrificial bowls nearby.");
+        add("book.ae2.anima_afrit.page2.text",
+                "- 1 Golden Ritual Bowl, in the center\n- 32 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 foundation glyphs that are not white\n- 4 purple glyphs\n- 16 lime glyphs\n- 20 orange glyphs\n- 4 red glyphs\n- 8 candles\n- 4 skeleton skulls\n- 4 Spirit Attuned Crystals");
+        add("book.ae2.anima_marid.page0.text",
+                "**Purpose:** crafting Solomonic Brass, and infusing chestplates and leggings with the help of a Marid.\n\nIt adds a ring to the Greater Anima Circle. The piece goes in the golden bowl, and the ingredients in sacrificial bowls nearby.");
+        add("book.ae2.anima_marid.page2.text",
+                "- 1 Golden Ritual Bowl, in the center\n- 56 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 foundation glyphs that are not white\n- 4 purple glyphs\n- 16 lime glyphs\n- 20 orange glyphs\n- 4 red glyphs\n- 24 blue glyphs\n- 4 black glyphs\n- 8 candles\n- 4 skeleton skulls\n- 8 Spirit Attuned Crystals\n- 4 wither skeleton skulls");
         for (var type : java.util.List.of("Mana", "Source", "Spell")) {
             var tunnel = type.toLowerCase(java.util.Locale.ROOT) + "_p2p_tunnel";
             add("item.ae2." + tunnel, type + " P2P Tunnel");

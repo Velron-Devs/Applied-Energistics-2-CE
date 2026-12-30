@@ -35,6 +35,7 @@ import appeng.integration.modules.occultism.chamber.RitualChamberBlock;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
 import appeng.integration.modules.occultism.chamber.RitualPattern;
+import appeng.integration.modules.occultism.infusion.RitualInfusion;
 import appeng.integration.modules.occultism.summoner.RitualTerminalBlock;
 import appeng.integration.modules.occultism.summoner.RitualTerminalBlockEntity;
 import appeng.integration.modules.occultism.summoner.RitualTerminalMenu;
@@ -117,11 +118,19 @@ public final class OccultismContent {
             DataComponentType.<GlobalPos>builder().persistent(GlobalPos.CODEC)
                     .networkSynchronized(GlobalPos.STREAM_CODEC));
 
+    static {
+        component("ritual_infusion", RitualInfusion.COMPONENT);
+        component("infusion_link", RitualInfusion.LINK);
+        component("infusion_ready_at", RitualInfusion.READY_AT);
+    }
+
     /** By size. */
     public static final Map<String, ItemDefinition<BasicStorageCell>> CELLS = cells();
 
     public static final ItemDefinition<MaterialItem> SPIRIT_QUARTZ = material("Spirit Quartz", "spirit_quartz");
     public static final ItemDefinition<MaterialItem> ANIMA_ALLOY = material("Anima Alloy", "anima_alloy_ingot");
+    public static final ItemDefinition<MaterialItem> SOLOMONIC_BRASS = material("Solomonic Brass",
+            "iesnium_alloy_ingot");
     public static final ItemDefinition<MaterialItem> ANIMA_PRESS = material("Inscriber Anima Press", "anima_press");
     public static final ItemDefinition<MaterialItem> PRINTED_ANIMA_CIRCUIT = material("Printed Anima Circuit",
             "printed_anima_circuit");
@@ -159,7 +168,10 @@ public final class OccultismContent {
     }
 
     private static <T> DataComponentType<T> component(String id, DataComponentType.Builder<T> builder) {
-        var type = builder.build();
+        return component(id, builder.build());
+    }
+
+    private static <T> DataComponentType<T> component(String id, DataComponentType<T> type) {
         AEComponents.DR.register(id, () -> type);
         return type;
     }

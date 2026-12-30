@@ -56,6 +56,10 @@
   It can be ordered from terminals, repeat its last request with redstone, or keep a number of mobs alive, above it or above a Summoning
   Anchor. The Soul Emitter gives a signal by the souls in the network, and the Ritual Terminal shows all chambers and summoners. Their
   options are the `summoner` ones in the config, and `ritualChamberSoulGems` lets the chamber fill Soul Gems.
+- With Occultism, rituals add one of eight infusions to gear of any mod. Tools send what they mine to the network or smelt it, blades send souls,
+  bows shoot the arrows of the network, and armor collects items, softens falls, shows the Otherworld or saves its owner with souls. The Ritual
+  Chamber learns two more anima circles and crafts Solomonic Brass. The options are the `infusionAegis` ones in the config.
+- Fixed wireless restock wasting arrows of the network when the bow uses arrows that are not in the inventory, such as those of a quiver.
 
 ### NeoForge
 

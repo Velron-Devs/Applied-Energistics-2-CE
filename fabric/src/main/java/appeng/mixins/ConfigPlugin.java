@@ -28,6 +28,9 @@ public class ConfigPlugin implements IMixinConfigPlugin {
             var instance = FabricLoader.getInstance();
             return instance.isModLoaded("create");
         }
+        if (mixinClassName.startsWith("appeng.mixins.occultism.")) {
+            return FabricLoader.getInstance().isModLoaded("occultism");
+        }
         return true;
     }
 

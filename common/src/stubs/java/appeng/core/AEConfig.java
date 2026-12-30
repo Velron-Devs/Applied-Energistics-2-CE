@@ -166,6 +166,14 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public int getInfusionAegisSouls() {
+        throw new AssertionError();
+    }
+
+    public int getInfusionAegisCooldown() {
+        throw new AssertionError();
+    }
+
     public int getSpawnerEnergyCost() {
         throw new AssertionError();
     }

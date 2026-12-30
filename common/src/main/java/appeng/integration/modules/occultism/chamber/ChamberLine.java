@@ -36,7 +36,9 @@ public enum ChamberLine {
     RESURRECT(OccultismText.LineResurrect,
             occultism("resurrect_spirit", ChamberTier.FOLIOT, OccultismText.SpiritResurrected)),
     ANIMA(OccultismText.LineAnima,
-            new Level(AppEng.makeId("anima_djinni"), ChamberTier.DJINNI, OccultismText.AnimaCircle));
+            new Level(AppEng.makeId("anima_djinni"), ChamberTier.DJINNI, OccultismText.AnimaCircle),
+            new Level(AppEng.makeId("anima_afrit"), ChamberTier.AFRIT, OccultismText.GreaterAnimaCircle),
+            new Level(AppEng.makeId("anima_marid"), ChamberTier.MARID, OccultismText.SolomonCircle));
 
     /**
      * @param minTier The tier that the chamber needs before it can learn this

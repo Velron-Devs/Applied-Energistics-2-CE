@@ -1,0 +1,61 @@
+{
+  "type": "modonomicon:dense",
+  "mapping": {
+    "*": {
+      "type": "modonomicon:display",
+      "display": "occultism:otherstone"
+    },
+    "+": {
+      "type": "modonomicon:display",
+      "display": "occultism:otherrock"
+    },
+    "0": {
+      "type": "modonomicon:tag",
+      "display": "occultism:golden_sacrificial_bowl",
+      "tag": "#occultism:center_sacrificial_bowl"
+    },
+    "A": {
+      "type": "modonomicon:tag",
+      "display": "ae2:chalk_glyph_anima",
+      "tag": "#ae2:glyphs_anima"
+    },
+    "W": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_white",
+      "tag": "#occultism:foundation_glyphs_any"
+    },
+    "X": {
+      "type": "modonomicon:tag",
+      "display": "occultism:chalk_glyph_purple",
+      "tag": "#occultism:glyphs_purple"
+    },
+    "1": {
+      "type": "modonomicon:tag",
+      "tag": "#minecraft:candles"
+    }
+  },
+  "pattern": [
+    [
+      "_________",
+      "___AWA___",
+      "__X___X__",
+      "_A_1_1_A_",
+      "_W__0__W_",
+      "_A_1_1_A_",
+      "__X___X__",
+      "___AWA___",
+      "_________"
+    ],
+    [
+      "*+*+*+*+*",
+      "+*+*+*+*+",
+      "*+*+*+*+*",
+      "+*+*+*+*+",
+      "*+*+*+*+*",
+      "+*+*+*+*+",
+      "*+*+*+*+*",
+      "+*+*+*+*+",
+      "*+*+*+*+*"
+    ]
+  ]
+}

@@ -1,11 +1,20 @@
 package appeng.integration.modules.occultism.client;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.ItemStack;
 
 import appeng.api.client.AEKeyRendering;
+import appeng.core.AEConfig;
 import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.MobSoulKeyType;
+import appeng.integration.modules.occultism.OccultismText;
+import appeng.integration.modules.occultism.infusion.RitualInfusion;
 import appeng.integration.modules.occultism.summoner.SummonKey;
 import appeng.integration.modules.occultism.summoner.SummonKeyType;
 import appeng.items.storage.BasicStorageCell;
@@ -20,6 +29,31 @@ public final class OccultismClient {
     /** The LED of the cell. Without an alpha of its own, the item would be invisible. */
     public static int getCellColor(ItemStack stack, int tintIndex) {
         return FastColor.ARGB32.opaque(BasicStorageCell.getColor(stack, tintIndex));
+    }
+
+    public static void addInfusionTooltip(ItemStack stack, List<Component> lines) {
+        var infusion = RitualInfusion.get(stack);
+        if (infusion == null) {
+            return;
+        }
+        var added = new ArrayList<Component>();
+        added.add(infusion.getName().text().withColor(infusion.getColor()));
+        added.add(infusion.getHint().text(AEConfig.instance().getInfusionAegisSouls())
+                .withStyle(ChatFormatting.GRAY));
+        var link = stack.get(RitualInfusion.LINK);
+        if (link != null) {
+            var pos = link.pos();
+            added.add(OccultismText.InfusionTarget.text(pos.getX(), pos.getY(), pos.getZ())
+                    .withStyle(ChatFormatting.DARK_AQUA));
+        } else if (infusion.needsLink()) {
+            added.add(OccultismText.InfusionNotLinked.text().withStyle(ChatFormatting.RED));
+        }
+        var level = Minecraft.getInstance().level;
+        var rest = level == null ? 0 : stack.getOrDefault(RitualInfusion.READY_AT, 0L) - level.getGameTime();
+        if (rest > 0) {
+            added.add(OccultismText.InfusionResting.text(rest / 20 + 1).withStyle(ChatFormatting.GOLD));
+        }
+        lines.addAll(Math.min(1, lines.size()), added);
     }
 
     public static void registerKeyRendering() {

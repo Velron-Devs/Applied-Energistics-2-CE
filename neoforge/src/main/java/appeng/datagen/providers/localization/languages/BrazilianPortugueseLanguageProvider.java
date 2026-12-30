@@ -1020,6 +1020,68 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.occultism.TerminalEmpty", "Não há câmaras nem invocadores na rede");
         add("gui.ae2.occultism.TerminalStop", "Parar");
 
+        // Ritual infusions of Occultism
+        add("item.ae2.iesnium_alloy_ingot", "Latão Salomônico");
+        add("ritual.ae2.sacrifice.conclave_offerings",
+                "um invocador, vingador, devastador ou piglin bárbaro");
+        add("ritual.ae2.craft_iesnium_alloy.started", "Iniciando o ritual: Criar Latão Salomônico.");
+        add("ritual.ae2.craft_iesnium_alloy.finished",
+                "Ritual concluído com sucesso: Criar Latão Salomônico.");
+        add("ritual.ae2.craft_iesnium_alloy.interrupted", "Interrupção no ritual: Criar Latão Salomônico.");
+        add("ritual.ae2.craft_iesnium_alloy.conditions",
+                "Nem todos os requisitos deste ritual foram atendidos.");
+        add("ritual.ae2.infuse.started", "A infusão começou.");
+        add("ritual.ae2.infuse.finished", "A infusão foi concluída.");
+        add("ritual.ae2.infuse.interrupted", "A infusão foi interrompida.");
+        add("ritual.ae2.infuse.conditions",
+                "Nem todos os requisitos foram atendidos, ou o item já tem uma infusão.");
+        add("multiblock.ae2.anima_foliot", "Círculo Menor de Anima");
+        add("multiblock.ae2.anima_afrit", "Círculo Maior de Anima");
+        add("multiblock.ae2.anima_marid", "Grande Círculo de Salomão");
+        add("book.ae2.anima_foliot.page0.text",
+                "**Propósito:** infundir capacetes e botas.\n\nColoque a peça na tigela dourada e os ingredientes em tigelas de sacrifício próximas. Ela volta com seus encantamentos e desgaste, e aceita apenas uma infusão.");
+        add("book.ae2.anima_foliot.page2.text",
+                "- 1 Tigela Ritualística Dourada, no centro\n- 8 glifos de Giz de Anima\n- 4 glifos de base de qualquer cor\n- 4 glifos roxos\n- 4 velas");
+        add("book.ae2.anima_afrit.page0.text",
+                "**Propósito:** infundir espadas, machados e ferramentas com a ajuda de um Afrit.\n\nAdiciona um anel ao Círculo de Anima. A peça vai na tigela dourada, e os ingredientes em tigelas de sacrifício próximas.");
+        add("book.ae2.anima_afrit.page2.text",
+                "- 1 Tigela Ritualística Dourada, no centro\n- 32 glifos de Giz de Anima\n- 4 glifos de base de qualquer cor\n- 4 glifos de base que não sejam brancos\n- 4 glifos roxos\n- 16 glifos verde-limão\n- 20 glifos laranja\n- 4 glifos vermelhos\n- 8 velas\n- 4 crânios de esqueleto\n- 4 Cristais Sintonizados com Espírito");
+        add("book.ae2.anima_marid.page0.text",
+                "**Propósito:** criar Latão Salomônico, e infundir peitorais e calças com a ajuda de um Marid.\n\nAdiciona um anel ao Círculo Maior de Anima. A peça vai na tigela dourada, e os ingredientes em tigelas de sacrifício próximas.");
+        add("book.ae2.anima_marid.page2.text",
+                "- 1 Tigela Ritualística Dourada, no centro\n- 56 glifos de Giz de Anima\n- 4 glifos de base de qualquer cor\n- 4 glifos de base que não sejam brancos\n- 4 glifos roxos\n- 16 glifos verde-limão\n- 20 glifos laranja\n- 4 glifos vermelhos\n- 24 glifos azuis\n- 4 glifos pretos\n- 8 velas\n- 4 crânios de esqueleto\n- 8 Cristais Sintonizados com Espírito\n- 4 crânios de esqueleto wither");
+        add("gui.ae2.occultism.GreaterAnimaCircle", "Círculo Maior de Anima");
+        add("gui.ae2.occultism.SolomonCircle", "Grande Círculo de Salomão");
+        add("gui.ae2.occultism.InfusionResult", "Infusão: %s");
+        add("gui.ae2.occultism.InfusionResultHint",
+                "O item da tigela dourada mantém seus encantamentos e desgaste. Aceita apenas uma infusão.");
+        add("gui.ae2.occultism.InfusionThirdEyeHelm", "Elmo do Terceiro Olho");
+        add("gui.ae2.occultism.InfusionThirdEyeHelmHint",
+                "Ao usá-lo, você vê o Outro Mundo sem o filtro roxo");
+        add("gui.ae2.occultism.InfusionEtherealBoots", "Botas Etéreas");
+        add("gui.ae2.occultism.InfusionEtherealBootsHint", "Ao usá-las, quedas não causam dano");
+        add("gui.ae2.occultism.InfusionBoundTool", "Ferramenta Vinculada");
+        add("gui.ae2.occultism.InfusionBoundToolHint", "O que ela minera vai para a rede");
+        add("gui.ae2.occultism.InfusionAnimaBow", "Arco de Anima");
+        add("gui.ae2.occultism.InfusionAnimaBowHint", "Sem flechas suas, dispara as da rede");
+        add("gui.ae2.occultism.InfusionReapingBlade", "Lâmina Ceifadora");
+        add("gui.ae2.occultism.InfusionReapingBladeHint",
+                "As almas das criaturas que ela mata vão para a rede");
+        add("gui.ae2.occultism.InfusionSmeltingTool", "Ferramenta Ígnea");
+        add("gui.ae2.occultism.InfusionSmeltingToolHint", "O que ela minera já sai fundido");
+        add("gui.ae2.occultism.InfusionSoulAegis", "Égide de Almas");
+        add("gui.ae2.occultism.InfusionSoulAegisHint",
+                "Salva você da morte com %s almas da rede, e depois descansa");
+        add("gui.ae2.occultism.InfusionGatheringGreaves", "Grevas Coletoras");
+        add("gui.ae2.occultism.InfusionGatheringGreavesHint",
+                "O que você coleta vai para a rede, a menos que se agache");
+        add("gui.ae2.occultism.InfusionNotLinked",
+                "Shift + clique direito em qualquer máquina de uma rede para vincular");
+        add("gui.ae2.occultism.InfusionTarget", "Vinculado: %s, %s, %s");
+        add("gui.ae2.occultism.InfusionLinked", "Vinculado à rede de %s em %s, %s, %s");
+        add("gui.ae2.occultism.InfusionSaved", "A Égide gastou %s almas e salvou você");
+        add("gui.ae2.occultism.InfusionResting", "Descansando: %s s");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Gerador de Criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de Geradores");
