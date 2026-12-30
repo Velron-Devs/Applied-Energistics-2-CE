@@ -74,6 +74,8 @@ import appeng.core.localization.ItemModText;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.integration.modules.itemlists.CompatLayerHelper;
 import appeng.integration.modules.itemlists.ItemPredicates;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.viewers.OccultismRei;
 import appeng.integration.modules.rei.transfer.EncodePatternTransferHandler;
 import appeng.integration.modules.rei.transfer.UseCraftingRecipeTransfer;
 import appeng.items.parts.FacadeItem;
@@ -133,6 +135,9 @@ public class ReiPlugin implements REIClientPlugin {
         registry.add(new EntropyRecipeCategory());
 
         registerWorkingStations(registry);
+        if (OccultismCompat.isActive()) {
+            OccultismRei.registerCategories(registry);
+        }
     }
 
     @Override
@@ -158,6 +163,9 @@ public class ReiPlugin implements REIClientPlugin {
                 .forEach(holder -> registry.add(new CondenserOutputDisplay(holder)));
 
         registerDescriptions(registry);
+        if (OccultismCompat.isActive()) {
+            OccultismRei.registerDisplays(registry);
+        }
     }
 
     private Display convertStorageCellUpgradeRecipe(RecipeHolder<StorageCellUpgradeRecipe> holder) {

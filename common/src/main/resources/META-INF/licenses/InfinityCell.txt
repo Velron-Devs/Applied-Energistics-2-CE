@@ -1,0 +1,9 @@
+InfinityCell by DrLlzardov
+https://github.com/DrLlzardov/InfinityCell
+
+Licensed under the GNU Lesser General Public License, version 3 (LGPL v3), as declared in the metadata of the
+released mod. License text: https://www.gnu.org/licenses/lgpl-3.0.txt
+
+The textures of the infinity cells (assets/ae2/textures/item/infinity_*_cell.png and
+assets/ae2/textures/block/drive/infinity) were adapted from its infinity_cell.png for Applied Energistics CE: one
+of the two pieces has the colors of the material.

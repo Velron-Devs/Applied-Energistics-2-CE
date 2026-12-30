@@ -16,6 +16,11 @@ item_ids:
 - ae2:mob_soul_storage_cell_16k
 - ae2:mob_soul_storage_cell_64k
 - ae2:spirit_quartz
+- ae2:spirit_geode
+- ae2:small_spirit_quartz_bud
+- ae2:medium_spirit_quartz_bud
+- ae2:large_spirit_quartz_bud
+- ae2:spirit_quartz_cluster
 - ae2:chalk_anima
 - ae2:chalk_anima_impure
 - ae2:anima_alloy_ingot
@@ -92,6 +97,8 @@ Ele também vincula [Âncoras de Invocação](summoner.md) a um Invocador.
 ## Materiais
 
 - **Quartzo Espiritual**: jogue <ItemLink id="charged_certus_quartz_crystal" /> no Fogo Espiritual.
+- **Geodo Espiritual**: enquanto houver fogo espiritual a até 3 blocos, Quartzo Espiritual cresce nos lados livres, como
+  na ametista germinante.
 - **Giz de Anima**: jogue Giz de Anima Impuro no Fogo Espiritual. Ele desenha os glifos do Círculo de Anima, um pentáculo do
   Dicionário dos Espíritos.
 - **Liga de Anima**: um ritual no Círculo de Anima com o Livro de Vínculo: Djinni vinculado, 2 lingotes de ferro e 2 Quartzos

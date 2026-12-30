@@ -3,6 +3,7 @@ package appeng.integration.modules.occultism.client;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -12,6 +13,7 @@ import appeng.init.client.InitScreens;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarMenu;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
+import appeng.integration.modules.occultism.conclave.ConclaveMenu;
 import appeng.integration.modules.occultism.machine.LampWardenMenu;
 import appeng.integration.modules.occultism.machine.SpiritMachineMenu;
 import appeng.integration.modules.occultism.summoner.RitualTerminalMenu;
@@ -40,6 +42,14 @@ public final class OccultismClientEvents {
                 SpiritMachineScreen::new, "/screens/spirit_machine.json"));
         modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, LampWardenMenu.TYPE,
                 LampWardenScreen::new, "/screens/lamp_warden.json"));
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, ConclaveMenu.TYPE,
+                ConclaveScreen::new, "/screens/conclave.json"));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
+                OccultismContent.CONCLAVE_THRONE_ENTITY.get(), ConclaveThroneRenderer::new));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
+                OccultismContent.ETHEREAL_CABLE_ENTITY.get(), EtherealCableRenderer::new));
+        modEventBus.addListener(
+                (ModelEvent.RegisterAdditional event) -> EtherealCableRenderer.MODELS.forEach(event::register));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
                 OccultismContent.SPIRIT_MACHINE_ENTITY.get(), SpiritMachineRenderer::new));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
@@ -54,7 +64,7 @@ public final class OccultismClientEvents {
             }
         });
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) -> OccultismClient
-                .addInfusionTooltip(event.getItemStack(), event.getToolTip()));
+                .addTooltip(event.getItemStack(), event.getToolTip()));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> AltarRangeView.tick());
     }
 }

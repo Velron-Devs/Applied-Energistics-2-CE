@@ -24,6 +24,8 @@ import appeng.client.gui.widgets.AETextField;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.core.localization.GuiText;
 import appeng.integration.modules.occultism.OccultismText;
+import appeng.integration.modules.occultism.ascension.Ascension;
+import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.summoner.SummonPattern;
 import appeng.integration.modules.occultism.summoner.SummonTarget;
 import appeng.integration.modules.occultism.summoner.SummonerBlockEntity;
@@ -82,7 +84,7 @@ public class SummonerScreen extends UpgradeableScreen<SummonerMenu> {
     private int getCount(boolean keep) {
         var text = count.getValue();
         return Mth.clamp(text.isEmpty() ? 1 : Integer.parseInt(text), 1,
-                keep ? SummonerBlockEntity.MAX_KEPT : SummonerBlockEntity.MAX_COUNT);
+                keep ? menu.getHost().getLimit() : SummonerBlockEntity.MAX_COUNT);
     }
 
     private void request(boolean keep) {
@@ -91,7 +93,7 @@ public class SummonerScreen extends UpgradeableScreen<SummonerMenu> {
         }
     }
 
-    private void select(SummonTarget target) {
+    public void select(SummonTarget target) {
         selected = target;
         pattern = SummonPattern.of(target, menu.getPlayer().level());
     }
@@ -106,6 +108,7 @@ public class SummonerScreen extends UpgradeableScreen<SummonerMenu> {
     @Override
     protected void updateBeforeRender() {
         super.updateBeforeRender();
+        setTextContent(TEXT_ID_DIALOG_TITLE, Ascension.getTitle(menu.getBlockEntity()));
         var rows = Mth.positiveCeilDiv(getEntries().size(), COLUMNS);
         scrollbar.setRange(0, Math.max(0, rows - ROWS), 1);
 
@@ -113,7 +116,10 @@ public class SummonerScreen extends UpgradeableScreen<SummonerMenu> {
         summon.active = entry != null && menu.online;
         keep.active = summon.active;
         stop.active = menu.status.current().isPresent() || menu.queued > 0 || menu.status.kept().isPresent();
-        place.active = menu.anchors > 0;
+        var anchorsAllowed = menu.getHost().canUseAnchors();
+        place.active = menu.anchors > 0 && anchorsAllowed;
+        place.setTooltip(anchorsAllowed ? null
+                : Tooltip.create(OccultismText.SummonerAnchorSeal.text(Ascension.getName(ChamberTier.AFRIT))));
         place.setMessage(menu.anchor == 0 ? OccultismText.SummonerPlaceHere.text()
                 : OccultismText.SummonerPlaceAnchor.text(menu.anchor, menu.anchors));
 

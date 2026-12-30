@@ -29,6 +29,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.OccultismHooks;
+import appeng.integration.modules.occultism.ascension.Ascension;
 import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.machine.CapturedSpirit;
@@ -335,7 +336,8 @@ public final class SpiritMachineTestPlots {
 
     @TestPlot("occultism_lamp_warden")
     public static void lampWarden(PlotBuilder plot) {
-        plot.block(WARDEN, OccultismContent.LAMP_WARDEN);
+        plot.blockState(WARDEN, OccultismContent.LAMP_WARDEN.block().defaultBlockState()
+                .setValue(Ascension.PROPERTY, ChamberTier.AFRIT));
         plot.block(MINESHAFT, BuiltInRegistries.BLOCK.get(occultism("dimensional_mineshaft")));
         plot.creativeEnergyCell(WARDEN.below());
         drive(plot);

@@ -67,8 +67,10 @@ import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.MobSouls;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.OccultismText;
+import appeng.integration.modules.occultism.ascension.Ascension;
 import appeng.integration.modules.occultism.chamber.ChamberLine;
 import appeng.integration.modules.occultism.chamber.ChamberRituals;
+import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.me.service.CraftingService;
 
@@ -80,8 +82,7 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
         implements IUpgradeableObject, IGridTickable, ICraftingProvider {
     public static final int UPGRADE_SLOTS = 2;
     public static final int MAX_COUNT = 64;
-    public static final int MAX_KEPT = 32;
-    public static final int MAX_REQUESTS = 8;
+    private static final int BASE_LIMIT = 4;
     public static final int MAX_ANCHORS = 16;
     private static final int CELERITY_FACTOR = 4;
     private static final int PATTERN_INTERVAL = 100;
@@ -182,12 +183,17 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
 
     // Requests
 
+    /** How many requests it queues, and how many mobs it keeps. */
+    public int getLimit() {
+        return BASE_LIMIT << Ascension.getSeals(this);
+    }
+
     /**
      * @return Whether it was added to the queue. Otherwise, {@link #getProblem()} tells why.
      */
     public boolean request(SummonTarget target, int count, @Nullable UUID player) {
         problem = checkTarget(target);
-        if (problem == null && queue.size() >= MAX_REQUESTS) {
+        if (problem == null && queue.size() >= getLimit()) {
             problem = OccultismText.SummonerProblemQueue.text();
         }
         if (problem != null) {
@@ -210,7 +216,7 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
             return false;
         }
         queue.removeIf(Request::keep);
-        kept = new Request(target, Mth.clamp(count, 1, MAX_KEPT), player, true);
+        kept = new Request(target, Mth.clamp(count, 1, getLimit()), player, true);
         ticksUntilKeep = 0;
         saveChanges();
         wake();
@@ -262,7 +268,17 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
                 && (grid == null || !getPentacles(grid).contains(pattern.getRitual().getPentacleId()))) {
             return OccultismText.SummonerProblemPentacle.text();
         }
+        if (pattern.getRitual() != null && !canCall(pattern)) {
+            return OccultismText.SummonerProblemSeal
+                    .text(Ascension.getName(ChamberLine.getSpirit(pattern.getRitual().getPentacleId())));
+        }
         return null;
+    }
+
+    /** Its own spirit has to be as great as the one of the ritual. */
+    private boolean canCall(SummonPattern pattern) {
+        return pattern.getRitual() == null
+                || Ascension.isAtLeast(this, ChamberLine.getSpirit(pattern.getRitual().getPentacleId()));
     }
 
     @Nullable
@@ -334,7 +350,7 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
 
     private void addSummon(List<SummonPattern> found, SummonTarget target) {
         var pattern = SummonPattern.of(target, level);
-        if (pattern != null) {
+        if (pattern != null && canCall(pattern)) {
             found.add(pattern);
         }
     }
@@ -380,7 +396,7 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
         var target = pattern.getTarget();
         problem = checkTarget(target);
         if (problem == null) {
-            problem = checkPlace(pattern, anchor);
+            problem = checkPlace(pattern, getAnchor());
         }
         var grid = getMainNode().getGrid();
         if (problem != null || !useEnergy(grid, target, Actionable.SIMULATE)) {
@@ -401,7 +417,7 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
 
     private void start(SummonPattern pattern, List<AEKey> inputs, @Nullable UUID player, boolean reported) {
         var ticks = getTicks(pattern);
-        running = new Running(pattern.getTarget(), inputs, player, anchor, ticks, ticks, reported);
+        running = new Running(pattern.getTarget(), inputs, player, getAnchor(), ticks, ticks, reported);
         saveChanges();
         wake();
     }
@@ -413,6 +429,9 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
         var config = AEConfig.instance();
         var ticks = pattern.getRitual() == null ? config.getSummonerSoulTicks()
                 : pattern.getRitual().getDuration() * 20 * config.getSummonerDurationFactor();
+        if (Ascension.isAtLeast(this, ChamberTier.MARID)) {
+            ticks /= 2;
+        }
         if (upgrades.isInstalled(OccultismContent.CELERITY_CARD)) {
             ticks /= CELERITY_FACTOR;
         }
@@ -431,7 +450,7 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
             if (pattern.needsPlayer() && getPlayer(next.player()) == null) {
                 problem = OccultismText.SummonerProblemPlayer.text();
             } else {
-                problem = checkPlace(pattern, anchor);
+                problem = checkPlace(pattern, getAnchor());
             }
             if (problem == null) {
                 if (!useEnergy(grid, next.target(), Actionable.SIMULATE)) {
@@ -572,7 +591,7 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
     public int countKept() {
         return level == null ? 0
                 : level.getEntitiesOfClass(LivingEntity.class,
-                        new AABB(getPlace(anchor)).inflate(AEConfig.instance().getSummonerKeepRadius()),
+                        new AABB(getPlace(getAnchor())).inflate(AEConfig.instance().getSummonerKeepRadius()),
                         mob -> mob.isAlive() && SummonedMobs.isOwnedBy(mob, worldPosition)).size();
     }
 
@@ -588,13 +607,17 @@ public class SummonerBlockEntity extends AENetworkedBlockEntity
 
     // Anchors
 
+    public boolean canUseAnchors() {
+        return Ascension.isAtLeast(this, ChamberTier.AFRIT);
+    }
+
     public List<BlockPos> getAnchors() {
         return List.copyOf(anchors);
     }
 
     @Nullable
     public BlockPos getAnchor() {
-        return anchor;
+        return canUseAnchors() ? anchor : null;
     }
 
     /**

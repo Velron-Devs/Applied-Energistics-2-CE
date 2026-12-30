@@ -1,4 +1,4 @@
-## 21.2.0
+## 21.1.0
 
 ### Both loaders
 
@@ -27,7 +27,8 @@
 - Extra machines, off by default: AE Enchanting Table, AE Fishing Machine, AE Brewing Machine and AE Container Protection.
   Turn them on with `enableExtraMachines` in `config/ae2-machines-startup.toml`, on the server and on its players.
 - Infinity cells for 39 materials, such as water, lava, cobblestone, sand and dyes: they supply it without limit, and destroy what is
-  put in of it. Their power use is `infinityCellPowerDrain` in the config. They look like a night sky with a dark halo.
+  put in of it. Their power use is `infinityCellPowerDrain` in the config. They look like the cell of InfinityCell, with the
+  colors of their material.
 - Terminals warn when they are opened and at most 10% of the storage of the network is free. Each player
   chooses which resources to be warned about, or none. The percentage is `storageWarningThreshold` in the config.
 - ME Wireless Transceiver: joins parts of a network without cables, also between dimensions. One sender and any number of receivers
@@ -62,6 +63,16 @@
 - With Occultism, four machines have a tame spirit do its job for the network, much faster: the Spirit Mill, Furnace, Crystallizer and Trader. Right-click
   the spirit with one to catch it. They pass on what they make to each other. The Lamp Warden swaps the lamps of Dimensional Mineshafts before
   they break and has them repaired. Their options are the `spiritMachine` and `lampWarden` ones in the config.
+- With Occultism, Ascension Seals raise the Soul Altar, the Summoner and the Lamp Warden from a Foliot to a Djinni, an Afrit and a Marid.
+  Each step gives them more range, larger limits, greater rituals or new abilities.
+- With Occultism, the Conclave calls one of six demons, which serves the network for a sacrifice and a tribute of souls: Paimon crafts any recipe of
+  the crafting table without patterns, Belial gives infinite channels, Zagan doubles ores, Bune has a vault without limits, Glasya-Labolas
+  improves the Soul Altars, and Marbas makes the machines next to Pattern Providers faster. The options are the `conclave` ones in the config.
+- With Occultism, Ethereal ME Cables, normal and dense, that can only be seen and touched with the Third Eye.
+- With Occultism, the Spirit Geode grows Spirit Quartz while spirit fire burns near it.
+- With Occultism, JEI, EMI and REI show the levels of the Ritual Chamber, with what each one needs and unlocks. The plus button of a summoning
+  ritual asks an open Summoner for it, in JEI and EMI. Jade, WTHIT and The One Probe show what the machines are doing.
+- With Occultism, a chapter in its Dictionary of Spirits and 15 advancements lead through all of this.
 - Fixed wireless restock wasting arrows of the network when the bow uses arrows that are not in the inventory, such as those of a quiver.
 - The guide uses GuideME Community Edition 22.0.1. On Fabric, its key no longer keeps other mods or Minecraft from using the same key.
 

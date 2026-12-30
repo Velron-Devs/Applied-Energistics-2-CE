@@ -16,6 +16,11 @@ item_ids:
 - ae2:mob_soul_storage_cell_16k
 - ae2:mob_soul_storage_cell_64k
 - ae2:spirit_quartz
+- ae2:spirit_geode
+- ae2:small_spirit_quartz_bud
+- ae2:medium_spirit_quartz_bud
+- ae2:large_spirit_quartz_bud
+- ae2:spirit_quartz_cluster
 - ae2:chalk_anima
 - ae2:chalk_anima_impure
 - ae2:anima_alloy_ingot
@@ -91,6 +96,8 @@ It also links [Summoning Anchors](summoner.md) to a Summoner.
 ## Materials
 
 - **Spirit Quartz**: throw <ItemLink id="charged_certus_quartz_crystal" /> into Spiritfire.
+- **Spirit Geode**: while spirit fire burns within 3 blocks, Spirit Quartz grows on its free sides, as on budding
+  amethyst.
 - **Anima Chalk**: throw Impure Anima Chalk into Spiritfire. It draws the glyphs of the Anima Circle, a pentacle in the
   Dictionary of Spirits.
 - **Anima Alloy**: a ritual in the Anima Circle with a bound Book of Binding: Djinni, 2 iron ingots and 2 Spirit Quartz, in

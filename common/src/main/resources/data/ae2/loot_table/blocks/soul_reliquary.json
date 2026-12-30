@@ -18,7 +18,29 @@
     {
       "rolls": 1.0,
       "conditions": [{ "condition": "minecraft:survives_explosion" }],
-      "entries": [{ "type": "minecraft:item", "name": "ae2:soul_reliquary" }]
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ae2:soul_reliquary",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "ae2:soul_reliquary",
+              "properties": ["ascension"],
+              "conditions": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:block_state_property",
+                    "block": "ae2:soul_reliquary",
+                    "properties": { "ascension": "foliot" }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "ae2:blocks/soul_reliquary"

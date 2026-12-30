@@ -50,6 +50,8 @@ import appeng.integration.modules.itemlists.ItemPredicates;
 import appeng.integration.modules.jei.transfer.EncodePatternTransferHandler;
 import appeng.integration.modules.jei.transfer.JeiRecipeCategories;
 import appeng.integration.modules.jei.transfer.UseCraftingRecipeTransferHandler;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.viewers.OccultismJei;
 import appeng.menu.me.items.CraftingTermMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
@@ -92,6 +94,9 @@ public class AppEngJeiPlugin implements IModPlugin {
                 return data != null ? data.toString() : "";
             }
         });
+        if (OccultismCompat.isActive()) {
+            OccultismJei.registerSubtypes(registration);
+        }
     }
 
     @Override
@@ -105,6 +110,9 @@ public class AppEngJeiPlugin implements IModPlugin {
                 new ChargerCategory(helper),
                 new CrystalGrowthCategory(helper),
                 new EntropyCategory(helper));
+        if (OccultismCompat.isActive()) {
+            OccultismJei.registerCategories(registration);
+        }
     }
 
     @Override
@@ -132,6 +140,9 @@ public class AppEngJeiPlugin implements IModPlugin {
         }
 
         registerDescriptions(registration);
+        if (OccultismCompat.isActive()) {
+            OccultismJei.registerRecipes(registration);
+        }
     }
 
     @Override
@@ -155,6 +166,9 @@ public class AppEngJeiPlugin implements IModPlugin {
             registration.addRecipeCatalyst(condenser.stack(), CondenserCategory.TYPE);
         }
         registration.addRecipeCatalyst(AEItems.ENTROPY_MANIPULATOR.stack(), EntropyCategory.TYPE);
+        if (OccultismCompat.isActive()) {
+            OccultismJei.registerCatalysts(registration);
+        }
     }
 
     @Override
@@ -167,6 +181,9 @@ public class AppEngJeiPlugin implements IModPlugin {
                 new UseCraftingRecipeTransferHandler<>(WirelessCraftingTermMenu.class, WirelessCraftingTermMenu.TYPE,
                         helper),
                 RecipeTypes.CRAFTING);
+        if (OccultismCompat.isActive()) {
+            OccultismJei.registerTransfer(registration);
+        }
         registration.addUniversalRecipeTransferHandler(new EncodePatternTransferHandler<>(
                 PatternEncodingTermMenu.class, PatternEncodingTermMenu.TYPE, registration.getJeiHelpers()));
         registration.addUniversalRecipeTransferHandler(new EncodePatternTransferHandler<>(

@@ -1,0 +1,29 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "ae2",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "ae2/anima_chalk"
+  },
+  "description": "",
+  "entry_to_open": "pentacles/anima_foliot",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "ae2:chalk_anima"
+  },
+  "name": "multiblock.ae2.anima_foliot",
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "ae2/anima_chalk",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 10,
+  "type": "modonomicon:entry_link",
+  "x": -5,
+  "y": 2
+}

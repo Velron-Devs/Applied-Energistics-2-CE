@@ -50,12 +50,14 @@ import appeng.core.AEConfig;
 import appeng.helpers.MultiCraftingTracker;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.OccultismHooks;
+import appeng.integration.modules.occultism.ascension.Ascension;
+import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.chamber.RitualPattern;
 import appeng.util.SettingsFrom;
 
 /**
  * Takes care of the lamps in the Dimensional Mineshafts that it touches: takes them out before they break, puts others
- * in, and has them repaired.
+ * in, and has them repaired. Some of that needs seals.
  */
 public class LampWardenBlockEntity extends AENetworkedBlockEntity implements IGridTickable, ICraftingRequester {
     private static final int CHECK_INTERVAL = 20;
@@ -81,12 +83,16 @@ public class LampWardenBlockEntity extends AENetworkedBlockEntity implements IGr
 
     /** Otherwise, each mineshaft always gets the same kind of lamp. */
     public boolean isUsingBest() {
-        return usingBest;
+        return usingBest && Ascension.isAtLeast(this, ChamberTier.DJINNI);
     }
 
     public void setUsingBest(boolean usingBest) {
         this.usingBest = usingBest;
         saveChanges();
+    }
+
+    private boolean isOrderingRepairs() {
+        return Ascension.isAtLeast(this, ChamberTier.AFRIT);
     }
 
     public long getSwaps() {
@@ -168,9 +174,9 @@ public class LampWardenBlockEntity extends AENetworkedBlockEntity implements IGr
     private AEItemKey findLamp(IGrid grid, Direction side, ItemStack current) {
         var last = lastLamps.get(side);
         var kind = current.isEmpty() ? last == null ? null : last.getItem() : current.getItem();
-        var kinds = usingBest || kind == null ? getRankedLamps() : List.of(kind);
+        var kinds = isUsingBest() || kind == null ? getRankedLamps() : List.of(kind);
         return kinds.stream().flatMap(lamp -> getUsableLamps(grid, lamp).stream())
-                .min(Comparator.<AEItemKey>comparingInt(lamp -> usingBest ? getRank(lamp.getItem()) : 0)
+                .min(Comparator.<AEItemKey>comparingInt(lamp -> isUsingBest() ? getRank(lamp.getItem()) : 0)
                         // Its own one, which was repaired
                         .thenComparing(lamp -> !RitualPattern.withDamage(lamp, 0).equals(last))
                         .thenComparingInt(lamp -> -countEnchantments(lamp))
@@ -191,7 +197,7 @@ public class LampWardenBlockEntity extends AENetworkedBlockEntity implements IGr
         }
         var other = findLamp(grid, side, current);
         if (!current.isEmpty()) {
-            var better = usingBest && other != null && getRank(other.getItem()) < getRank(current.getItem());
+            var better = isUsingBest() && other != null && getRank(other.getItem()) < getRank(current.getItem());
             if (!worn && !better) {
                 return;
             }
@@ -204,7 +210,7 @@ public class LampWardenBlockEntity extends AENetworkedBlockEntity implements IGr
             saveChanges();
         }
         var last = lastLamps.get(side);
-        if (last != null && (worn || current.isEmpty() && other == null)
+        if (last != null && isOrderingRepairs() && (worn || current.isEmpty() && other == null)
                 && !grid.getCraftingService().isRequesting(last)) {
             wanted.put(side, last);
         }
@@ -224,14 +230,15 @@ public class LampWardenBlockEntity extends AENetworkedBlockEntity implements IGr
      * Whether there are too few of that kind left in the network. One with enchantments or a name of its own is always
      * repaired.
      */
-    private static boolean isNeeded(IGrid grid, AEItemKey lamp) {
+    private boolean isNeeded(IGrid grid, AEItemKey lamp) {
         var ready = getUsableLamps(grid, lamp.getItem());
         var special = countEnchantments(lamp) > 0 || lamp.getReadOnlyStack().has(DataComponents.CUSTOM_NAME);
         if (special) {
             return !ready.contains(lamp);
         }
         var stored = grid.getStorageService().getCachedInventory();
-        return ready.stream().mapToLong(stored::get).sum() < AEConfig.instance().getLampWardenSpares();
+        return ready.stream().mapToLong(stored::get).sum() < AEConfig.instance().getLampWardenSpares()
+                * (Ascension.isAtLeast(this, ChamberTier.MARID) ? 2 : 1);
     }
 
     private void order(IGrid grid) {

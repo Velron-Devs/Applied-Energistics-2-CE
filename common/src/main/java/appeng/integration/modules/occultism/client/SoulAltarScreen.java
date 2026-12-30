@@ -15,6 +15,7 @@ import appeng.client.gui.widgets.ToggleButton;
 import appeng.core.localization.GuiText;
 import appeng.integration.modules.occultism.OccultismText;
 import appeng.integration.modules.occultism.SoulAltarMenu;
+import appeng.integration.modules.occultism.ascension.Ascension;
 import appeng.util.TagExpression;
 
 public class SoulAltarScreen extends UpgradeableScreen<SoulAltarMenu> {
@@ -54,6 +55,7 @@ public class SoulAltarScreen extends UpgradeableScreen<SoulAltarMenu> {
     @Override
     protected void updateBeforeRender() {
         super.updateBeforeRender();
+        setTextContent(TEXT_ID_DIALOG_TITLE, Ascension.getTitle(menu.getBlockEntity()));
 
         if (!tagFilter.isFocused() && !tagFilter.getValue().equals(menu.tagFilter)) {
             tagFilter.setValue(menu.tagFilter);

@@ -1,0 +1,52 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "band": "ae2:block/ascension_marid",
+    "particle": "ae2:block/ascension_marid"
+  },
+  "elements": [
+    {
+      "from": [-0.02, 0, -0.02],
+      "to": [16.02, 4, 16.02],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#band",
+          "uv": [0, 12, 16, 16],
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "south": {
+          "texture": "#band",
+          "uv": [0, 12, 16, 16],
+          "cullface": "south",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "texture": "#band",
+          "uv": [0, 12, 16, 16],
+          "cullface": "west",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "texture": "#band",
+          "uv": [0, 12, 16, 16],
+          "cullface": "east",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        }
+      }
+    }
+  ]
+}

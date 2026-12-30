@@ -44,6 +44,8 @@ import appeng.integration.modules.igtooltip.parts.GridNodeStateProvider;
 import appeng.integration.modules.igtooltip.parts.P2PStateDataProvider;
 import appeng.integration.modules.igtooltip.parts.PartHostTooltips;
 import appeng.integration.modules.igtooltip.parts.StorageMonitorDataProvider;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.viewers.OccultismTooltips;
 import appeng.parts.AEBasePart;
 import appeng.parts.automation.AnnihilationPlanePart;
 import appeng.parts.networking.IUsedChannelProvider;
@@ -183,6 +185,9 @@ public final class TooltipProviders implements TooltipProvider {
                 AppEng.makeId("spawner_controller"),
                 SpawnerControllerBlockEntity.class,
                 new SpawnerTooltips.Controller());
+        if (OccultismCompat.isActive()) {
+            OccultismTooltips.registerCommon(registration);
+        }
     }
 
     @Override
@@ -217,6 +222,9 @@ public final class TooltipProviders implements TooltipProvider {
                 SpawnerMachineBlock.class,
                 AppEng.makeId("spawner_controller"),
                 new SpawnerTooltips.Controller());
+        if (OccultismCompat.isActive()) {
+            OccultismTooltips.registerClient(registration);
+        }
     }
 
     @Override

@@ -12,6 +12,7 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.integration.modules.occultism.chamber.RitualPattern;
+import appeng.integration.modules.occultism.conclave.PaimonPattern;
 import appeng.integration.modules.occultism.summoner.SummonKeyType;
 import appeng.integration.modules.occultism.summoner.SummonPattern;
 import appeng.platform.LoaderInfo;
@@ -65,5 +66,6 @@ public final class OccultismCompat {
         }
         PatternDetailsHelper.registerDecoder(new RitualPattern.Decoder());
         PatternDetailsHelper.registerDecoder(new SummonPattern.Decoder());
+        PatternDetailsHelper.registerDecoder(new PaimonPattern.Decoder());
     }
 }

@@ -62,8 +62,8 @@ Takes care of the miner lamps in the Dimensional Mineshafts that touch it, with 
 - It orders the same lamp again when the network has none left. With an Afrit or Marid [Ritual Chamber](ritual_chamber.md) in the network, that
   repairs the worn one, which keeps its name and enchantments.
 
-It uses the best lamp of the network, and swaps the current one when there is a better one. Its screen can also have it keep the kind
-of lamp of each mineshaft.
+It keeps the kind of lamp of each mineshaft. It does more with [Ascension Seals](ascension_seals.md): that of the Djinni lets it use the best lamp of the network, and
+swap the current one when there is a better one, that of the Afrit lets it order lamps, and that of the Marid keeps twice as many spares.
 
 <OptionalSection modId="occultism">
   <RecipeFor id="lamp_warden" />

@@ -83,6 +83,8 @@ public class PathingService implements IPathingService, IGridServiceProvider {
      */
     private boolean channelModeLocked;
     private ChannelMode channelMode = AEConfig.instance().getChannelMode();
+    /** For how many more ticks the network has infinite channels, whatever its mode is. */
+    private int infiniteChannelTicks;
 
     public PathingService(IGrid g) {
         this.grid = (Grid) g;
@@ -90,6 +92,10 @@ public class PathingService implements IPathingService, IGridServiceProvider {
 
     @Override
     public void onServerEndTick() {
+        if (this.infiniteChannelTicks > 0 && --this.infiniteChannelTicks == 0) {
+            this.repath();
+        }
+
         if (this.recalculateControllerNextTick) {
             this.updateControllerState();
         }
@@ -254,7 +260,7 @@ public class PathingService implements IPathingService, IGridServiceProvider {
             }
         }
 
-        if (channels > channelMode.getAdHocNetworkChannels()) {
+        if (channels > getChannelMode().getAdHocNetworkChannels()) {
             this.adHocNetworkError = AdHocNetworkError.TOO_MANY_CHANNELS;
             return 0;
         }
@@ -337,7 +343,19 @@ public class PathingService implements IPathingService, IGridServiceProvider {
     }
 
     public ChannelMode getChannelMode() {
-        return channelMode;
+        return infiniteChannelTicks > 0 ? ChannelMode.INFINITE : channelMode;
+    }
+
+    /**
+     * Ignores the limits of channels for this long. Unlike a forced channel mode, this is not saved, so whatever grants
+     * them has to do it again and again.
+     */
+    public void grantInfiniteChannels(int ticks) {
+        var changed = getChannelMode() != ChannelMode.INFINITE;
+        this.infiniteChannelTicks = Math.max(this.infiniteChannelTicks, ticks);
+        if (changed) {
+            this.repath();
+        }
     }
 
     public void setForcedChannelMode(@Nullable ChannelMode forcedChannelMode) {

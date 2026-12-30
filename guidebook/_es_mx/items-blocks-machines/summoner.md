@@ -36,7 +36,7 @@ Los rituales del Afrit y el Marid desatados los invocan como en el mundo: no est
 
 Elige a la izquierda qué invocar, y a la derecha un número:
 - **Invocar**: esa cantidad, hasta 64, uno tras otro. Un pulso de redstone repite lo último que se pidió.
-- **Mantener**: invoca otra criatura cada vez que haya menos de las suyas que este número a menos de 16 bloques. Hasta 32.
+- **Mantener**: invoca otra criatura cada vez que haya menos de las suyas que este número a menos de 16 bloques. Hasta 4.
 - **Detener**: devuelve los ingredientes de la invocación en curso, y olvida todo lo demás. La energía se pierde.
 
 Si falta algo, la petición se descarta y se muestra el motivo. Si falta energía, la espera.
@@ -46,9 +46,11 @@ fabrica los ingredientes que falten. Los rituales que invocan una criatura domad
 
 Admite las tarjetas taumatúrgicas de la cámara: Celeridad lo hace 4 veces más rápido, y Epifanía, instantáneo.
 
+Los [sellos de ascensión](ascension_seals.md) suben de 4 a 32 lo que puede mantener y poner en cola. Cada ritual necesita el sello de su espíritu; solo los de Foliot no necesitan ninguno.
+
 ## Ancla de invocación
 
-Las criaturas pueden aparecer encima de un ancla. No necesita cable. Haz Shift + clic derecho en el Invocador con el
+Con el sello del Afrit, las criaturas pueden aparecer encima de un ancla. No necesita cable. Haz Shift + clic derecho en el Invocador con el
 [designador de almas](mob_souls.md), y después en el ancla. Hazlo otra vez para dejar de usarla. Un Invocador puede tener 16 anclas en su
 dimensión, y un botón de su pantalla elige entre ellas. El ancla tiene que estar cargada.
 

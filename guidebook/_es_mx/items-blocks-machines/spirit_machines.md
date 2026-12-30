@@ -62,8 +62,8 @@ Cuida las lámparas mineras de las minas dimensionales que toca, con las de la r
 - Pide otra vez la misma lámpara cuando ya no quedan en la red. Con una [Cámara de rituales](ritual_chamber.md) de Afrit o Marid en la red, eso
   repara la gastada, que conserva su nombre y sus encantamientos.
 
-Usa la mejor lámpara de la red, y cambia la actual cuando hay una mejor. En su pantalla también puedes hacer que conserve el tipo de
-lámpara de cada mina.
+Conserva el tipo de lámpara de cada mina. Con los [sellos de ascensión](ascension_seals.md) hace más: el del Djinni le permite usar la mejor lámpara de la red, y
+cambiar la actual cuando hay una mejor; el del Afrit, pedir lámparas; y el del Marid guarda el doble de repuestos.
 
 <OptionalSection modId="occultism">
   <RecipeFor id="lamp_warden" />

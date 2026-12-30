@@ -1,0 +1,29 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "ae2",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "ae2/djinni"
+  },
+  "description": "",
+  "entry_to_open": "pentacles/anima_djinni",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "ae2:chalk_anima"
+  },
+  "name": "multiblock.ae2.anima_djinni",
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "ae2/djinni",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 18,
+  "type": "modonomicon:entry_link",
+  "x": -1,
+  "y": 0
+}

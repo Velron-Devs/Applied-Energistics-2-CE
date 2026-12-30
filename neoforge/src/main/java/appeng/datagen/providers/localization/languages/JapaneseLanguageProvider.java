@@ -872,7 +872,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("book.ae2.anima_djinni.description", "Applied Energistics 2の儀式用");
         add("book.ae2.anima_djinni.page0.title", "アニマの円");
         add("book.ae2.anima_djinni.page0.text",
-                "**目的：** アニマ合金とアニマ回路の金型のクラフト。\n\nアニマのチョークは、不純な白色のチョーク、妖霊クォーツ2個、ソウルサンドまたはソウルソイルから作り、妖霊の炎で浄化します。妖霊クォーツは、チャージ済みケルタスクォーツの水晶を妖霊の炎に投げ込むと得られます。\n\n材料は、他の儀式と同じように近くの供物の鉢に入れます。");
+                "**目的：** アニマ合金とアニマ回路の金型のクラフト。\\\n\\\nアニマのチョークは、不純な白色のチョーク、妖霊クォーツ2個、ソウルサンドまたはソウルソイルから作り、妖霊の炎で浄化します。妖霊クォーツは、チャージ済みケルタスクォーツの水晶を妖霊の炎に投げ込むと得られます。\\\n\\\n材料は、他の儀式と同じように近くの供物の鉢に入れます。");
         add("book.ae2.anima_djinni.page2.title", "材料");
         add("book.ae2.anima_djinni.page2.text",
                 "- 中央に金の儀式の鉢 1個\n- アニマのチョークのグリフ 16個\n- 任意の色の基礎グリフ 4個\n- 白色以外の基礎グリフ 4個\n- 紫色のグリフ 4個\n- 黄緑色のグリフ 16個\n- ろうそく 4本\n- スケルトンの頭蓋骨 4個");
@@ -1011,15 +1011,15 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("multiblock.ae2.anima_afrit", "大きなアニマの円");
         add("multiblock.ae2.anima_marid", "ソロモンの大円");
         add("book.ae2.anima_foliot.page0.text",
-                "**目的：** ヘルメットとブーツへの注入。\n\n装備を金の鉢に、材料を近くの供物の鉢に入れます。エンチャントと耐久値はそのまま戻り、注入は1つだけ付けられます。");
+                "**目的：** ヘルメットとブーツへの注入。\\\n\\\n装備を金の鉢に、材料を近くの供物の鉢に入れます。エンチャントと耐久値はそのまま戻り、注入は1つだけ付けられます。");
         add("book.ae2.anima_foliot.page2.text",
                 "- 中央に金の儀式の鉢 1個\n- アニマのチョークのグリフ 8個\n- 任意の色の基礎グリフ 4個\n- 紫色のグリフ 4個\n- ろうそく 4本");
         add("book.ae2.anima_afrit.page0.text",
-                "**目的：** アフリートの力による剣、斧、道具への注入。\n\nアニマの円に輪を1つ加えたものです。装備は金の鉢に、材料は近くの供物の鉢に入れます。");
+                "**目的：** アフリートの力による剣、斧、道具への注入。\\\n\\\nアニマの円に輪を1つ加えたものです。装備は金の鉢に、材料は近くの供物の鉢に入れます。");
         add("book.ae2.anima_afrit.page2.text",
                 "- 中央に金の儀式の鉢 1個\n- アニマのチョークのグリフ 32個\n- 任意の色の基礎グリフ 4個\n- 白色以外の基礎グリフ 4個\n- 紫色のグリフ 4個\n- 黄緑色のグリフ 16個\n- 橙色のグリフ 20個\n- 赤色のグリフ 4個\n- ろうそく 8本\n- スケルトンの頭蓋骨 4個\n- 妖霊同調クリスタル 4個");
         add("book.ae2.anima_marid.page0.text",
-                "**目的：** ソロモンの真鍮のクラフトと、マリッドの力によるチェストプレートとレギンスへの注入。\n\n大きなアニマの円に輪を1つ加えたものです。装備は金の鉢に、材料は近くの供物の鉢に入れます。");
+                "**目的：** ソロモンの真鍮のクラフトと、マリッドの力によるチェストプレートとレギンスへの注入。\\\n\\\n大きなアニマの円に輪を1つ加えたものです。装備は金の鉢に、材料は近くの供物の鉢に入れます。");
         add("book.ae2.anima_marid.page2.text",
                 "- 中央に金の儀式の鉢 1個\n- アニマのチョークのグリフ 56個\n- 任意の色の基礎グリフ 4個\n- 白色以外の基礎グリフ 4個\n- 紫色のグリフ 4個\n- 黄緑色のグリフ 16個\n- 橙色のグリフ 20個\n- 赤色のグリフ 4個\n- 青色のグリフ 24個\n- 黒色のグリフ 4個\n- ろうそく 8本\n- スケルトンの頭蓋骨 4個\n- 妖霊同調クリスタル 8個\n- ウィザースケルトンの頭蓋骨 4個");
         add("gui.ae2.occultism.GreaterAnimaCircle", "大きなアニマの円");
@@ -1083,6 +1083,217 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.occultism.WardenNoLamp", "ランプなし");
         add("gui.ae2.occultism.WardenWear", "消耗: %s%%");
         add("gui.ae2.occultism.WardenStats", "交換: %s、注文中: %s");
+
+        // Conclave of Occultism
+        add("item.ae2.ascension_seal_djinni", "昇格の印章：ジン");
+        add("item.ae2.ascension_seal_afrit", "昇格の印章：アフリート");
+        add("item.ae2.ascension_seal_marid", "昇格の印章：マリッド");
+        add("block.ae2.conclave_throne", "コンクラーベの玉座");
+        add("block.ae2.conclave_stone", "コンクラーベの石");
+        add("block.ae2.conclave_pillar", "コンクラーベの柱");
+        add("item.ae2.sigil_paimon", "パイモンの印");
+        add("item.ae2.sigil_belial", "ベリアルの印");
+        add("item.ae2.sigil_zagan", "ザガンの印");
+        add("item.ae2.sigil_bune", "ブネの印");
+        add("item.ae2.sigil_glasya_labolas", "グラシャ＝ラボラスの印");
+        add("item.ae2.sigil_marbas", "マルバスの印");
+        add("block.ae2.ethereal_cable", "幽体MEケーブル");
+        add("block.ae2.ethereal_cable_dense", "高密度幽体MEケーブル");
+        add("ritual.ae2.craft_ascension_seal_djinni.started", "儀式が開始されました：昇格の印章：ジンのクラフト");
+        add("ritual.ae2.craft_ascension_seal_djinni.finished", "儀式が完了しました：昇格の印章：ジンのクラフト");
+        add("ritual.ae2.craft_ascension_seal_djinni.interrupted", "儀式が中断されました：昇格の印章：ジンのクラフト");
+        add("ritual.ae2.craft_ascension_seal_djinni.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_ascension_seal_afrit.started", "儀式が開始されました：昇格の印章：アフリートのクラフト");
+        add("ritual.ae2.craft_ascension_seal_afrit.finished", "儀式が完了しました：昇格の印章：アフリートのクラフト");
+        add("ritual.ae2.craft_ascension_seal_afrit.interrupted", "儀式が中断されました：昇格の印章：アフリートのクラフト");
+        add("ritual.ae2.craft_ascension_seal_afrit.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_ascension_seal_marid.started", "儀式が開始されました：昇格の印章：マリッドのクラフト");
+        add("ritual.ae2.craft_ascension_seal_marid.finished", "儀式が完了しました：昇格の印章：マリッドのクラフト");
+        add("ritual.ae2.craft_ascension_seal_marid.interrupted", "儀式が中断されました：昇格の印章：マリッドのクラフト");
+        add("ritual.ae2.craft_ascension_seal_marid.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_conclave_throne.started", "儀式が開始されました：コンクラーベの玉座のクラフト");
+        add("ritual.ae2.craft_conclave_throne.finished", "儀式が完了しました：コンクラーベの玉座のクラフト");
+        add("ritual.ae2.craft_conclave_throne.interrupted", "儀式が中断されました：コンクラーベの玉座のクラフト");
+        add("ritual.ae2.craft_conclave_throne.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_sigil_paimon.started", "儀式が開始されました：パイモンの印のクラフト");
+        add("ritual.ae2.craft_sigil_paimon.finished", "儀式が完了しました：パイモンの印のクラフト");
+        add("ritual.ae2.craft_sigil_paimon.interrupted", "儀式が中断されました：パイモンの印のクラフト");
+        add("ritual.ae2.craft_sigil_paimon.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_sigil_belial.started", "儀式が開始されました：ベリアルの印のクラフト");
+        add("ritual.ae2.craft_sigil_belial.finished", "儀式が完了しました：ベリアルの印のクラフト");
+        add("ritual.ae2.craft_sigil_belial.interrupted", "儀式が中断されました：ベリアルの印のクラフト");
+        add("ritual.ae2.craft_sigil_belial.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_sigil_zagan.started", "儀式が開始されました：ザガンの印のクラフト");
+        add("ritual.ae2.craft_sigil_zagan.finished", "儀式が完了しました：ザガンの印のクラフト");
+        add("ritual.ae2.craft_sigil_zagan.interrupted", "儀式が中断されました：ザガンの印のクラフト");
+        add("ritual.ae2.craft_sigil_zagan.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_sigil_bune.started", "儀式が開始されました：ブネの印のクラフト");
+        add("ritual.ae2.craft_sigil_bune.finished", "儀式が完了しました：ブネの印のクラフト");
+        add("ritual.ae2.craft_sigil_bune.interrupted", "儀式が中断されました：ブネの印のクラフト");
+        add("ritual.ae2.craft_sigil_bune.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_sigil_glasya_labolas.started", "儀式が開始されました：グラシャ＝ラボラスの印のクラフト");
+        add("ritual.ae2.craft_sigil_glasya_labolas.finished", "儀式が完了しました：グラシャ＝ラボラスの印のクラフト");
+        add("ritual.ae2.craft_sigil_glasya_labolas.interrupted", "儀式が中断されました：グラシャ＝ラボラスの印のクラフト");
+        add("ritual.ae2.craft_sigil_glasya_labolas.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_sigil_marbas.started", "儀式が開始されました：マルバスの印のクラフト");
+        add("ritual.ae2.craft_sigil_marbas.finished", "儀式が完了しました：マルバスの印のクラフト");
+        add("ritual.ae2.craft_sigil_marbas.interrupted", "儀式が中断されました：マルバスの印のクラフト");
+        add("ritual.ae2.craft_sigil_marbas.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_ethereal_cable.started", "儀式が開始されました：幽体MEケーブルのクラフト");
+        add("ritual.ae2.craft_ethereal_cable.finished", "儀式が完了しました：幽体MEケーブルのクラフト");
+        add("ritual.ae2.craft_ethereal_cable.interrupted", "儀式が中断されました：幽体MEケーブルのクラフト");
+        add("ritual.ae2.craft_ethereal_cable.conditions", "この儀式の条件がすべて満たされていません。");
+        add("ritual.ae2.craft_ethereal_cable_dense.started", "儀式が開始されました：高密度幽体MEケーブルのクラフト");
+        add("ritual.ae2.craft_ethereal_cable_dense.finished", "儀式が完了しました：高密度幽体MEケーブルのクラフト");
+        add("ritual.ae2.craft_ethereal_cable_dense.interrupted", "儀式が中断されました：高密度幽体MEケーブルのクラフト");
+        add("ritual.ae2.craft_ethereal_cable_dense.conditions", "この儀式の条件がすべて満たされていません。");
+        add("gui.ae2.occultism.AscensionTitle", "%s（%s）");
+        add("gui.ae2.occultism.AscensionTier", "宿る妖霊：%s");
+        add("gui.ae2.occultism.AscensionDone", "%sが%sの力を得ました");
+        add("gui.ae2.occultism.AscensionAlready", "すでに%sの力を持っています");
+        add("gui.ae2.occultism.AscensionNeedsPrevious", "先に%sの印章が必要です");
+        add("gui.ae2.occultism.SealEffect", "機械を%sから%sに昇格させる");
+        add("gui.ae2.occultism.SealHint", "魂の祭壇、召喚機、ランプの番人を右クリック");
+        add("gui.ae2.occultism.SummonerProblemSeal", "これには%sの印章が必要です");
+        add("gui.ae2.occultism.SummonerAnchorSeal", "アンカーには%sの印章が必要です");
+        add("gui.ae2.occultism.WardenModeSeal", "最良のランプを選ぶには%sの印章が必要です");
+        add("gui.ae2.occultism.DemonPaimon", "パイモン");
+        add("gui.ae2.occultism.DemonBelial", "ベリアル");
+        add("gui.ae2.occultism.DemonZagan", "ザガン");
+        add("gui.ae2.occultism.DemonBune", "ブネ");
+        add("gui.ae2.occultism.DemonGlasya", "グラシャ＝ラボラス");
+        add("gui.ae2.occultism.DemonMarbas", "マルバス");
+        add("gui.ae2.occultism.DemonPaimonBoon", "作業台のレシピをすべてパターンなしで作る");
+        add("gui.ae2.occultism.DemonBelialBoon", "ネットワークのチャンネルが無限になる");
+        add("gui.ae2.occultism.DemonZaganBoon", "ネットワークに入る原石を精錬して2倍にする");
+        add("gui.ae2.occultism.DemonBuneBoon", "何でもいくらでも入る宝物庫");
+        add("gui.ae2.occultism.DemonGlasyaBoon", "魂の祭壇の範囲が広がり、魂が2倍になり、エネルギーを使わない");
+        add("gui.ae2.occultism.DemonMarbasBoon", "パターンプロバイダーに隣接する機械が2倍速で動く");
+        add("gui.ae2.occultism.RankPresident", "地獄の総裁");
+        add("gui.ae2.occultism.RankDuke", "地獄の公爵");
+        add("gui.ae2.occultism.RankKing", "地獄の王");
+        add("gui.ae2.occultism.ConclaveSummon", "召喚する");
+        add("gui.ae2.occultism.ConclaveDismiss", "帰らせる");
+        add("gui.ae2.occultism.ConclaveTakeSigil", "印を取る");
+        add("gui.ae2.occultism.ConclaveNoSigil", "印を持って玉座を右クリック");
+        add("gui.ae2.occultism.ConclaveProblemFloor", "%s×%sブロックの床にコンクラーベの石が%s個足りません");
+        add("gui.ae2.occultism.ConclaveProblemColumns", "柱が%s/%s本足りません（コンクラーベの柱%s個の上にろうそく）");
+        add("gui.ae2.occultism.ConclaveProblemDuplicate", "%sはすでにこのネットワークに仕えています");
+        add("gui.ae2.occultism.ConclaveProblemKings", "このネットワークにはこれ以上王を呼べません");
+        add("gui.ae2.occultism.ConclaveProblemLesser", "このネットワークにはこれ以上公爵や総裁を呼べません");
+        add("gui.ae2.occultism.ConclaveProblemSacrifice", "生贄がネットワークに揃っていません");
+        add("gui.ae2.occultism.ConclaveEndedSigil", "契約終了：印が取られました");
+        add("gui.ae2.occultism.ConclaveEndedAltar", "契約終了：祭壇が壊れました");
+        add("gui.ae2.occultism.ConclaveEndedTribute", "%sは貢ぎ物がなく去りました：%s個の%sの魂、または他の対象の魂%s個");
+        add("gui.ae2.occultism.ConclaveTribute", "%s秒後に魂を%s個取ります：%s");
+        add("gui.ae2.occultism.ConclaveTributeTheme", "足りなければ魂を%s個：%s");
+        add("gui.ae2.occultism.ConclaveWorkshop", "加速中の機械：%s");
+        add("gui.ae2.occultism.ConclaveVaultTypes", "宝物庫の種類：%s");
+        add("gui.ae2.occultism.ConclaveVault", "ブネの宝物庫");
+        add("gui.ae2.occultism.ConclaveCrucible", "ザガンのるつぼ");
+        add("gui.ae2.occultism.ConclaveKeepsVault", "ブネの宝物庫を保持");
+
+        // Geode, recipe viewers, book and advancements of Occultism
+        add("block.ae2.spirit_geode", "妖霊のジオード");
+        add("block.ae2.small_spirit_quartz_bud", "小さな妖霊クォーツの芽");
+        add("block.ae2.medium_spirit_quartz_bud", "中くらいの妖霊クォーツの芽");
+        add("block.ae2.large_spirit_quartz_bud", "大きな妖霊クォーツの芽");
+        add("block.ae2.spirit_quartz_cluster", "妖霊クォーツの塊");
+        add("gui.ae2.occultism.GeodeHint", "%sブロック以内で妖霊の炎が燃えていると、妖霊クォーツが育ちます");
+        add("gui.ae2.occultism.ViewerCategory", "儀式の間の系統");
+        add("gui.ae2.occultism.ViewerTitle", "%s %s/%s：%s");
+        add("gui.ae2.occultism.ViewerMinTier", "必要な儀式の間：%s以上");
+        add("gui.ae2.occultism.ViewerAnyChamber", "どの儀式の間でも習得できます");
+        add("gui.ae2.occultism.ViewerRituals", "%s個の儀式を解放：");
+        add("gui.ae2.occultism.ViewerRitualsMore", "儀式%s個（%s個は非表示）：");
+        add("gui.ae2.occultism.ViewerNoRituals", "解放される儀式なし");
+        add("gui.ae2.occultism.ViewerGlyphs", "グリフ%s個");
+        add("gui.ae2.occultism.ViewerItems", "アイテム%s個");
+        add("gui.ae2.occultism.ViewerAtChamber", "儀式の間で行います");
+        add("gui.ae2.occultism.ViewerAtSummoner", "召喚機で行います");
+        add("gui.ae2.occultism.ViewerNotListed", "この儀式を知る儀式の間がネットワークにありません");
+        add("gui.ae2.occultism.ViewerNotReady", "ネットワークに材料が足りません");
+        add("book.ae2.spirits.name", "Applied Energistics 2");
+        add("book.ae2.spirits.intro.page0.text",
+                "OccultismとApplied Energistics 2のMEネットワークが力を合わせます。儀式はパターンに、魂はネットワークの資源になり、妖霊がネットワークのために働きます。\\\n\\\n段階はOccultismと同じ、[#](AA00AA)フォリオット[#]()、[#](AA00AA)ジン[#]()、[#](AA00AA)アフリート[#]()、[#](AA00AA)マリッド[#]()です。各項目は、前の項目を読むと開きます。");
+        add("book.ae2.spirits.intro.page1.title", "詳しくは");
+        add("book.ae2.spirits.intro.page1.text",
+                "この本は道筋と儀式を示します。機械の使い方はAE2のガイドにあります。アイテムの上で**G**を長押ししてください。\\\n\\\n儀式には、**アニマのチョーク**とOccultismのチョークで描く専用の円を使います。アニマの系統を習得した**儀式の間**でも作成できますが、注入は必ず手で行います。");
+        add("book.ae2.spirits.foliot.text",
+                "すべては[妖霊クォーツ](entry://ae2/spirit_quartz)から始まります。\n\n- **儀式の間**：儀式をパターンとして行う小さな五芒星。できる儀式は宿る妖霊によります。\n- 1kと4kの**モブの魂ストレージセル**。\n- **儀式ターミナル**：ネットワークの儀式の間と召喚機を表示します。\n\nクォーツからは[アニマのチョーク](entry://ae2/anima_chalk)も作れます。");
+        add("book.ae2.spirits.djinni.text",
+                "ここから魂がネットワークに入ります。\n\n- **魂の祭壇**：近くで死んだモブの魂を収穫します。\n- **魂の指定器**と**召喚機**。\n\nこの段階では、アニマプロセッサのために[アニマ合金](entry://ae2/anima_alloy)が必要です。次は[ジンの印章](entry://ae2/ascension_seal_djinni)と最初の注入です。");
+        add("book.ae2.spirits.afrit.text",
+                "アフリートのエッセンスから作れるもの：\n\n- **召喚アンカー**と**ランプの番人**。\n- **迅速**のカード。\n\n[アフリートの印章](entry://ae2/ascension_seal_afrit)は、機械をもう一段階引き上げます。");
+        add("book.ae2.spirits.marid.text",
+                "最後の段階にはマリッドのエッセンスが必要です。儀式を一瞬で終える**顕現**のカードと、[ソロモンの真鍮](entry://ae2/solomonic_brass)が手に入ります。\\\n\\\n真鍮は[マリッドの印章](entry://ae2/ascension_seal_marid)と[コンクラーベ](entry://ae2/conclave)に使います。");
+        add("book.ae2.spirits.spirit_quartz.text",
+                "チャージ済みケルタスクォーツを[妖霊の炎](entry://getting_started/spirit_fire)に投げ入れます。チャージされていないものは使えません。");
+        add("book.ae2.spirits.spirit_geode.text",
+                "3ブロック以内で妖霊の炎が燃えている間、芽生えたアメジストのように空いた面に結晶が育ちます。育ちきった塊は妖霊クォーツを落とします。");
+        add("book.ae2.spirits.anima_chalk.text",
+                "不純なチョークを作り、妖霊の炎に投げ入れます。これらの儀式の円を描くチョークで、他のチョークと同じように消耗します。");
+        add("book.ae2.spirits.anima_alloy.text", "この儀式ではモブを1体捧げます。儀式の間では、代わりにネットワークの魂を使います。");
+        add("book.ae2.spirits.anima_press.text",
+                "刻印機で使います。他の金型と同じく、鉄ブロックで複製できます。\\\n\\\nここから先は、ほとんどのものに**アニマプロセッサ**を使います。");
+        add("book.ae2.spirits.seals.text",
+                "魂の祭壇、召喚機、ランプの番人はフォリオットから始まります。ジン、アフリート、マリッドの印章の順に右クリックすると強化されます。壊しても力は残ります。");
+        add("book.ae2.spirits.solomonic_brass.text",
+                "エヴォーカー、ヴィンディケーター、ラヴェジャー、ピグリンブルートのいずれかを捧げます。儀式の間では、代わりにネットワークの魂を使います。");
+        add("book.ae2.spirits.soul_aegis.text",
+                "死にそうになると、リンクしたネットワークの魂を使ってあなたを救い、その後休息します。\\\n\\\nネットワークの機械をスニーク＋右クリックするとリンクします。");
+        add("book.ae2.spirits.spirit_mill.page0.text",
+                "Occultismのレシピで、妖霊だけよりずっと速く粉砕します。フィルターのものをネットワークから取り出し、できたものを戻します。");
+        add("book.ae2.spirits.spirit_mill.page1.title", "宿る妖霊");
+        add("book.ae2.spirits.spirit_mill.page1.text",
+                "4種類の妖霊の機械は、最初は空です。手に持って手なずけた妖霊を右クリックすると捕まえられ、上位の妖霊ほど速く働きます。\\\n\\\n設置した機械をスニーク＋右クリックすると解放します。\\\n\\\n隣り合う機械は、できたものを受け渡します。");
+        add("book.ae2.spirits.spirit_furnace.text",
+                "燃料なしで製錬します。[妖霊の粉砕機](entry://ae2/spirit_mill)の隣に置くと、できた粉を受け取ります。");
+        add("book.ae2.spirits.spirit_crystallizer.text", "Occultismの結晶化の妖霊のレシピで、粉を宝石に変えます。");
+        add("book.ae2.spirits.spirit_trader.text", "中の妖霊の取引を行います。商人の仕事を持つ妖霊だけが働きます。");
+        add("book.ae2.spirits.ethereal_cable.text",
+                "第三の眼を持つ者だけが見て触れるケーブルです。色でネットワークの状態（オンライン、満杯、オフライン）がわかります。");
+        add("book.ae2.spirits.conclave.name", "コンクラーベ");
+        add("book.ae2.spirits.conclave.page0.text",
+                "コンクラーベの石と柱でできた祭壇の玉座は、生贄と魂の貢ぎ物と引き換えに悪魔を呼びます。\\\n\\\n3柱は王で、大きな祭壇が必要です。\n\n- **パイモン**はパターンなしでクラフトします。\n- **ベリアル**は無限のチャンネルを与えます。\n- **ザガン**は原石を2倍にします。");
+        add("book.ae2.spirits.conclave.page1.title", "公爵と総裁");
+        add("book.ae2.spirits.conclave.page1.text",
+                "小さな祭壇で足ります。\n\n- **ブネ**は限りのない宝物庫を持ちます。\n- **グラシャ＝ラボラス**は魂の祭壇を強化します。\n- **マルバス**はパターンプロバイダーの隣の機械を加速します。");
+        add("book.ae2.spirits.conclave.page2.title", "貢ぎ物");
+        add("book.ae2.spirits.conclave.page2.text",
+                "悪魔は時々、ネットワークから魂を取ります。次に求めるモブは玉座に表示されます。足りないときは他のモブの魂を多めに取り、それもなければ去ります。");
+        add("book.ae2.spirits.sigils.name", "悪魔の印");
+        add("book.ae2.spirits.sigils.text", "玉座の印で、どの悪魔が来るかが決まります。ソロモンの真鍮と同じく、それぞれ生贄が必要です。");
+        add("advancements.ae2.occultism.root", "ネットワークの妖霊");
+        add("advancements.ae2.occultism.root.desc", "Applied Energistics 2とOccultismの出会い");
+        add("advancements.ae2.occultism.spirit_quartz", "冷たい残り火");
+        add("advancements.ae2.occultism.spirit_quartz.desc", "チャージ済みケルタスクォーツを妖霊の炎に投げ入れる");
+        add("advancements.ae2.occultism.soul_reliquary", "収穫の始まり");
+        add("advancements.ae2.occultism.soul_reliquary.desc", "魂の祭壇を作る");
+        add("advancements.ae2.occultism.anima_alloy", "魂を持つ金属");
+        add("advancements.ae2.occultism.anima_alloy.desc", "儀式でアニマ合金を作る");
+        add("advancements.ae2.occultism.anima_processor", "自らの意思");
+        add("advancements.ae2.occultism.anima_processor.desc", "アニマプロセッサを作る");
+        add("advancements.ae2.occultism.summoner", "呼べば応える");
+        add("advancements.ae2.occultism.summoner.desc", "召喚機を作る");
+        add("advancements.ae2.occultism.ascension", "昇格");
+        add("advancements.ae2.occultism.ascension.desc", "昇格の印章を作る");
+        add("advancements.ae2.occultism.afrit", "飼いならされた炎");
+        add("advancements.ae2.occultism.afrit.desc", "アフリートのエッセンスを手に入れる");
+        add("advancements.ae2.occultism.summon_anchor", "どこにでも扉を");
+        add("advancements.ae2.occultism.summon_anchor.desc", "召喚アンカーを作る");
+        add("advancements.ae2.occultism.marid", "深淵より");
+        add("advancements.ae2.occultism.marid.desc", "マリッドのエッセンスを手に入れる");
+        add("advancements.ae2.occultism.mob_soul_cell", "魂の海");
+        add("advancements.ae2.occultism.mob_soul_cell.desc", "64k MEモブの魂ストレージセルを作る");
+        add("advancements.ae2.occultism.epiphany", "瞬く間に");
+        add("advancements.ae2.occultism.epiphany.desc", "魔術カード: 顕現を作る");
+        add("advancements.ae2.occultism.solomonic_brass", "王の金属");
+        add("advancements.ae2.occultism.solomonic_brass.desc", "ソロモンの真鍮を作る");
+        add("advancements.ae2.occultism.ascension_marid", "海の封印");
+        add("advancements.ae2.occultism.ascension_marid.desc", "マリッドの印章を作る");
+        add("advancements.ae2.occultism.conclave", "空の玉座");
+        add("advancements.ae2.occultism.conclave.desc", "コンクラーベの玉座を作る");
 
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");

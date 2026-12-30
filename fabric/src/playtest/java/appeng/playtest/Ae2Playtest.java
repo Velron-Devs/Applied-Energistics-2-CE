@@ -42,6 +42,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -82,6 +83,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -153,11 +155,16 @@ import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarBlockEntity;
+import appeng.integration.modules.occultism.SpiritGeodeBlock;
+import appeng.integration.modules.occultism.ascension.Ascension;
 import appeng.integration.modules.occultism.chamber.ChamberLine;
 import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.client.AltarRangeView;
 import appeng.integration.modules.occultism.client.SummonerScreen;
+import appeng.integration.modules.occultism.conclave.ConclaveAltar;
+import appeng.integration.modules.occultism.conclave.ConclaveThroneBlockEntity;
+import appeng.integration.modules.occultism.conclave.Demon;
 import appeng.integration.modules.occultism.infusion.RitualInfusion;
 import appeng.integration.modules.occultism.machine.CapturedSpirit;
 import appeng.integration.modules.occultism.machine.LampWardenBlockEntity;
@@ -1276,6 +1283,101 @@ public class Ae2Playtest implements ClientModInitializer {
         screenshot("summoner");
         infusions(origin);
         spiritMachines(origin.offset(0, 0, 60));
+        conclave(origin.offset(0, 0, 120));
+        spiritViewers(origin.offset(0, 0, 120));
+    }
+
+    /**
+     * What the tooltip mod, JEI, the Dictionary of Spirits and the advancements show, and the Spirit Geode.
+     */
+    private static void spiritViewers(BlockPos origin) {
+        for (var machine : List.of("altar", "summoner", "warden")) {
+            var x = 50 + 2 * List.of("altar", "summoner", "warden").indexOf(machine);
+            onServer(srv -> {
+                player(srv).teleportTo(srv.overworld(), origin.getX() + x + 0.5, origin.getY(), origin.getZ() - 2,
+                        Set.of(), 0, 5);
+                return null;
+            });
+            waitTicks(30);
+            screenshot("tooltip_" + machine);
+        }
+
+        var geode = origin.offset(60, 0, 0);
+        onServer(srv -> {
+            var level = srv.overworld();
+            level.setBlockAndUpdate(geode.below(), Blocks.SOUL_SAND.defaultBlockState());
+            level.setBlockAndUpdate(geode, OccultismContent.SPIRIT_GEODE.block().defaultBlockState());
+            var stage = 0;
+            for (var side : List.of(Direction.UP, Direction.NORTH, Direction.WEST, Direction.EAST)) {
+                for (var i = stage++; i < OccultismContent.SPIRIT_QUARTZ_STAGES.size(); i++) {
+                    SpiritGeodeBlock.grow(level, geode, side);
+                }
+            }
+            player(srv).teleportTo(level, geode.getX() + 2, geode.getY() + 1, geode.getZ() - 1.5, Set.of(), 50, 40);
+            return null;
+        });
+        waitTicks(40);
+        screenshot("spirit_geode");
+
+        if (FabricLoader.getInstance().isModLoaded("jei")) {
+            for (var stack : List.of(OccultismContent.ANIMA_ALLOY.stack(), OccultismContent.SPIRIT_QUARTZ.stack())) {
+                onClient(mc -> {
+                    mc.setScreen(new InventoryScreen(mc.player));
+                    JeiPlaytestPlugin.openRecipesFor(stack);
+                    return null;
+                });
+                waitTicks(20);
+                screenshot("recipes_" + BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
+                closeScreen();
+            }
+            onClient(mc -> {
+                mc.setScreen(new InventoryScreen(mc.player));
+                JeiPlaytestPlugin.getTypes().stream().filter(type -> type.getUid().getPath().equals("chamber_levels"))
+                        .forEach(JeiPlaytestPlugin::open);
+                return null;
+            });
+            waitTicks(20);
+            screenshot("recipes_chamber_levels");
+            closeScreen();
+        }
+
+        onServer(srv -> {
+            BookPlaytest.unlockAll(player(srv));
+            return null;
+        });
+        waitTicks(20);
+        onClient(mc -> {
+            BookPlaytest.openCategory();
+            return null;
+        });
+        waitTicks(20);
+        screenshot("book_category");
+        closeScreen();
+        for (var entry : List.of("intro", "foliot", "conclave", "spirit_mill", "ascension_seal_djinni", "anima_alloy",
+                "spirit_quartz")) {
+            onClient(mc -> {
+                BookPlaytest.openEntry(entry, 0);
+                return null;
+            });
+            waitTicks(10);
+            screenshot("book_" + entry);
+            onClient(mc -> {
+                mc.setScreen(null);
+                return null;
+            });
+        }
+
+        command("advancement grant @a from ae2:occultism/root");
+        waitTicks(10);
+        onClient(mc -> {
+            var advancements = mc.getConnection().getAdvancements();
+            advancements.setSelectedTab(advancements.get(AppEng.makeId("occultism/root")), true);
+            mc.setScreen(new AdvancementsScreen(advancements));
+            return null;
+        });
+        waitTicks(10);
+        screenshot("advancements");
+        closeScreen();
     }
 
     private static void spiritMachines(BlockPos origin) {
@@ -1322,6 +1424,99 @@ public class Ae2Playtest implements ClientModInitializer {
         openGuiAt(origin, be -> be instanceof SpiritMachineBlockEntity machine
                 && machine.getKind() == SpiritMachineKind.TRADER, "gui_spirit_trader");
         openGuiAt(origin, LampWardenBlockEntity.class::isInstance, "gui_lamp_warden");
+    }
+
+    /**
+     * The six demons, the seals on the machines, and the ethereal cables with the Third Eye.
+     */
+    private static void conclave(BlockPos origin) {
+        onServer(srv -> {
+            var level = srv.overworld();
+            var plot = new Plot(AppEng.makeId("playtest_conclave"));
+            for (var demon : Demon.values()) {
+                var throne = new BlockPos(demon.ordinal() * 8, 0, 0);
+                var altar = ConclaveAltar.of(demon);
+                for (var pos : BlockPos.betweenClosed(throne.offset(-altar.getRadius(), -1, -altar.getRadius()),
+                        throne.offset(altar.getRadius(), -1, altar.getRadius()))) {
+                    plot.block(pos.immutable(), OccultismContent.CONCLAVE_STONE);
+                }
+                for (var column : altar.getColumns()) {
+                    for (var y = 0; y < altar.getColumnHeight(); y++) {
+                        plot.block(throne.offset(column).above(y), OccultismContent.CONCLAVE_PILLAR);
+                    }
+                    plot.blockState(throne.offset(column).above(altar.getColumnHeight()),
+                            Blocks.PURPLE_CANDLE.defaultBlockState().setValue(CandleBlock.LIT, true));
+                }
+                plot.block(throne, OccultismContent.CONCLAVE_THRONE);
+                plot.creativeEnergyCell(throne.south());
+            }
+            var x = 50;
+            for (var tier : List.of(ChamberTier.FOLIOT, ChamberTier.DJINNI, ChamberTier.AFRIT, ChamberTier.MARID)) {
+                var y = tier.ordinal() - 1;
+                plot.blockState(new BlockPos(x, y, 0), OccultismContent.SOUL_ALTAR.block().defaultBlockState()
+                        .setValue(Ascension.PROPERTY, tier));
+                plot.blockState(new BlockPos(x + 2, y, 0), OccultismContent.SUMMONER.block().defaultBlockState()
+                        .setValue(Ascension.PROPERTY, tier));
+                plot.blockState(new BlockPos(x + 4, y, 0), OccultismContent.LAMP_WARDEN.block().defaultBlockState()
+                        .setValue(Ascension.PROPERTY, tier));
+            }
+            for (var i = 0; i < 4; i++) {
+                plot.block(new BlockPos(x + 6 + i, 0, 0), OccultismContent.ETHEREAL_CABLE);
+                plot.block(new BlockPos(x + 6 + i, 2, 0), OccultismContent.DENSE_ETHEREAL_CABLE);
+            }
+            plot.block(new BlockPos(x + 7, 1, 0), AEBlocks.INTERFACE);
+            plot.creativeEnergyCell(new BlockPos(x + 9, 1, 0));
+            plot.build(level, player(srv), origin);
+            for (var demon : Demon.values()) {
+                if (level.getBlockEntity(
+                        origin.offset(demon.ordinal() * 8, 0, 0)) instanceof ConclaveThroneBlockEntity throne) {
+                    var data = throne.saveWithoutMetadata(level.registryAccess());
+                    data.put("sigil", OccultismContent.SIGILS.get(demon).stack().save(level.registryAccess()));
+                    data.putString("pact", demon.getId());
+                    data.putLong("nextTribute", level.getGameTime() + 100000);
+                    data.putString("whim", EntityType.getKey(demon.getTheme().getFirst()).toString());
+                    throne.loadTag(data, level.registryAccess());
+                    throne.markForUpdate();
+                }
+            }
+            return null;
+        });
+        for (var demon : Demon.values()) {
+            onServer(srv -> {
+                player(srv).teleportTo(srv.overworld(), origin.getX() + demon.ordinal() * 8 + 3, origin.getY() + 1.5,
+                        origin.getZ() - 4.5, Set.of(), 27, 5);
+                return null;
+            });
+            waitTicks(45);
+            screenshot("conclave_" + demon.getId());
+        }
+        var bune = origin.offset(Demon.BUNE.ordinal() * 8, 0, 0);
+        openGuiAt(origin, be -> be instanceof ConclaveThroneBlockEntity && be.getBlockPos().equals(bune),
+                "gui_conclave_pact");
+        onServer(srv -> {
+            if (srv.overworld().getBlockEntity(bune) instanceof ConclaveThroneBlockEntity throne) {
+                throne.dismiss();
+            }
+            return null;
+        });
+        waitTicks(5);
+        openGuiAt(origin, be -> be instanceof ConclaveThroneBlockEntity && be.getBlockPos().equals(bune),
+                "gui_conclave_sigil");
+        onServer(srv -> {
+            player(srv).addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT
+                    .getHolder(ResourceLocation.fromNamespaceAndPath("occultism", "third_eye")).orElseThrow(), 2000));
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 55, origin.getY() + 1, origin.getZ() - 5, Set.of(),
+                    0, 5);
+            return null;
+        });
+        waitTicks(60);
+        screenshot("ascension_and_cables");
+        onServer(srv -> {
+            player(srv).removeAllEffects();
+            return null;
+        });
+        waitTicks(40);
+        screenshot("cables_without_eye");
     }
 
     /**

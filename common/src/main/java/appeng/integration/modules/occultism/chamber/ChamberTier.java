@@ -1,15 +1,18 @@
 package appeng.integration.modules.occultism.chamber;
 
+import java.util.Locale;
+
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.StringRepresentable;
 
 import appeng.integration.modules.occultism.OccultismText;
 
 /**
  * The spirit that a Ritual Chamber holds. Each is a block of its own.
  */
-public enum ChamberTier {
+public enum ChamberTier implements StringRepresentable {
     EMPTY("ritual_chamber", OccultismText.SpiritNone, ""),
     FOLIOT("ritual_chamber_foliot", OccultismText.SpiritFoliot, "Aziel"),
     DJINNI("ritual_chamber_djinni", OccultismText.SpiritDjinni, "Orobas"),
@@ -24,6 +27,11 @@ public enum ChamberTier {
         this.blockId = blockId;
         this.text = text;
         this.spiritName = spiritName;
+    }
+
+    @Override
+    public String getSerializedName() {
+        return name().toLowerCase(Locale.ROOT);
     }
 
     public String getBlockId() {

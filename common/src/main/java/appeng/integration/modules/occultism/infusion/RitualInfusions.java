@@ -276,6 +276,10 @@ public final class RitualInfusions {
         return effect.getEffect().is(THIRD_EYE) && effect.isAmbient() && !effect.isVisible() && !effect.showIcon();
     }
 
+    public static boolean hasThirdEye(LivingEntity entity) {
+        return entity.getActiveEffects().stream().anyMatch(effect -> effect.getEffect().is(THIRD_EYE));
+    }
+
     public static boolean seesThroughHelm(Player player) {
         return player.getActiveEffects().stream().anyMatch(RitualInfusions::isFromHelm);
     }

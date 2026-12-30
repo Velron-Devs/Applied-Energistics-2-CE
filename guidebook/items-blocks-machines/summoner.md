@@ -36,7 +36,7 @@ The rituals of the unbound Afrit and Marid summon them as in the world: they are
 
 Choose what to summon on the left, and a number on the right:
 - **Summon**: that many, up to 64, one after the other. A redstone pulse repeats the last request.
-- **Keep**: summons another whenever fewer of its own mobs than this are within 16 blocks. Up to 32.
+- **Keep**: summons another whenever fewer of its own mobs than this are within 16 blocks. Up to 4.
 - **Stop**: gives back the ingredients of the current summon, and forgets everything else. The energy is lost.
 
 If something is missing, the request is dropped and the reason is shown. If there is no energy, it waits for it.
@@ -46,9 +46,11 @@ missing ingredients. Rituals that summon a tamed mob are only on the Summoner's 
 
 It takes the Thaumaturgic Cards of the chamber: Celerity makes it 4 times faster, and Epiphany instant.
 
+[Ascension Seals](ascension_seals.md) raise what it can keep and queue from 4 to 32. Each ritual needs the seal of its spirit, and only one of a Foliot needs none.
+
 ## Summoning Anchor
 
-Mobs can appear above an anchor instead. It needs no cable. Sneak + right-click the Summoner with the
+With the seal of the Afrit, mobs can appear above an anchor instead. It needs no cable. Sneak + right-click the Summoner with the
 [Soul Designator](mob_souls.md), and then the anchor. Do the same again to stop using it. A Summoner can have 16 anchors in its
 dimension, and a button on its screen chooses among them. The anchor has to be loaded.
 

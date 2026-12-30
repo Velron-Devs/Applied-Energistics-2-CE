@@ -7,11 +7,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-import appeng.block.AEBaseEntityBlock;
+import appeng.integration.modules.occultism.ascension.AscendableBlock;
 import appeng.menu.MenuOpener;
 import appeng.menu.locator.MenuLocators;
 
-public class LampWardenBlock extends AEBaseEntityBlock<LampWardenBlockEntity> {
+public class LampWardenBlock extends AscendableBlock<LampWardenBlockEntity> {
     public LampWardenBlock() {
         super(metalProps());
     }

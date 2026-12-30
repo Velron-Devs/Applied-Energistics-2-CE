@@ -187,7 +187,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("book.ae2.anima_djinni.description", "For rituals of Applied Energistics 2");
         add("book.ae2.anima_djinni.page0.title", "Anima Circle");
         add("book.ae2.anima_djinni.page0.text",
-                "**Purpose:** crafting Anima Alloy and the Anima Press.\n\nThe Anima Chalk is made from impure white chalk, two Spirit Quartz and soul sand or soul soil, and purified in Spiritfire. Spirit Quartz is Charged Certus Quartz thrown into Spiritfire.\n\nThe ingredients go in sacrificial bowls nearby, as in any other ritual.");
+                "**Purpose:** crafting Anima Alloy and the Anima Press.\\\n\\\nThe Anima Chalk is made from impure white chalk, two Spirit Quartz and soul sand or soul soil, and purified in Spiritfire. Spirit Quartz is Charged Certus Quartz thrown into Spiritfire.\\\n\\\nThe ingredients go in sacrificial bowls nearby, as in any other ritual.");
         add("book.ae2.anima_djinni.page2.title", "Materials");
         add("book.ae2.anima_djinni.page2.text",
                 "- 1 Golden Ritual Bowl, in the center\n- 16 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 foundation glyphs that are not white\n- 4 purple glyphs\n- 16 lime glyphs\n- 4 candles\n- 4 skeleton skulls");
@@ -219,15 +219,15 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("multiblock.ae2.anima_afrit", "Greater Anima Circle");
         add("multiblock.ae2.anima_marid", "Solomon's Great Circle");
         add("book.ae2.anima_foliot.page0.text",
-                "**Purpose:** infusing helmets and boots.\n\nPut the piece in the golden bowl and the ingredients in sacrificial bowls nearby. It comes back with its enchantments and wear, and takes only one infusion.");
+                "**Purpose:** infusing helmets and boots.\\\n\\\nPut the piece in the golden bowl and the ingredients in sacrificial bowls nearby. It comes back with its enchantments and wear, and takes only one infusion.");
         add("book.ae2.anima_foliot.page2.text",
                 "- 1 Golden Ritual Bowl, in the center\n- 8 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 purple glyphs\n- 4 candles");
         add("book.ae2.anima_afrit.page0.text",
-                "**Purpose:** infusing swords, axes and tools with the help of an Afrit.\n\nIt adds a ring to the Anima Circle. The piece goes in the golden bowl, and the ingredients in sacrificial bowls nearby.");
+                "**Purpose:** infusing swords, axes and tools with the help of an Afrit.\\\n\\\nIt adds a ring to the Anima Circle. The piece goes in the golden bowl, and the ingredients in sacrificial bowls nearby.");
         add("book.ae2.anima_afrit.page2.text",
                 "- 1 Golden Ritual Bowl, in the center\n- 32 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 foundation glyphs that are not white\n- 4 purple glyphs\n- 16 lime glyphs\n- 20 orange glyphs\n- 4 red glyphs\n- 8 candles\n- 4 skeleton skulls\n- 4 Spirit Attuned Crystals");
         add("book.ae2.anima_marid.page0.text",
-                "**Purpose:** crafting Solomonic Brass, and infusing chestplates and leggings with the help of a Marid.\n\nIt adds a ring to the Greater Anima Circle. The piece goes in the golden bowl, and the ingredients in sacrificial bowls nearby.");
+                "**Purpose:** crafting Solomonic Brass, and infusing chestplates and leggings with the help of a Marid.\\\n\\\nIt adds a ring to the Greater Anima Circle. The piece goes in the golden bowl, and the ingredients in sacrificial bowls nearby.");
         add("book.ae2.anima_marid.page2.text",
                 "- 1 Golden Ritual Bowl, in the center\n- 56 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 foundation glyphs that are not white\n- 4 purple glyphs\n- 16 lime glyphs\n- 20 orange glyphs\n- 4 red glyphs\n- 24 blue glyphs\n- 4 black glyphs\n- 8 candles\n- 4 skeleton skulls\n- 8 Spirit Attuned Crystals\n- 4 wither skeleton skulls");
         add("block.ae2.spirit_mill", "Spirit Mill");
@@ -235,6 +235,173 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("block.ae2.spirit_crystallizer", "Spirit Crystallizer");
         add("block.ae2.spirit_trader", "Spirit Trader");
         add("block.ae2.lamp_warden", "Lamp Warden");
+        add("item.ae2.ascension_seal_djinni", "Ascension Seal: Djinni");
+        add("item.ae2.ascension_seal_afrit", "Ascension Seal: Afrit");
+        add("item.ae2.ascension_seal_marid", "Ascension Seal: Marid");
+        add("block.ae2.conclave_throne", "Conclave Throne");
+        add("block.ae2.conclave_stone", "Conclave Stone");
+        add("block.ae2.conclave_pillar", "Conclave Pillar");
+        add("item.ae2.sigil_paimon", "Sigil of Paimon");
+        add("item.ae2.sigil_belial", "Sigil of Belial");
+        add("item.ae2.sigil_zagan", "Sigil of Zagan");
+        add("item.ae2.sigil_bune", "Sigil of Bune");
+        add("item.ae2.sigil_glasya_labolas", "Sigil of Glasya-Labolas");
+        add("item.ae2.sigil_marbas", "Sigil of Marbas");
+        add("block.ae2.ethereal_cable", "Ethereal ME Cable");
+        add("block.ae2.ethereal_cable_dense", "Dense Ethereal ME Cable");
+        add("ritual.ae2.craft_ascension_seal_djinni.started",
+                "Started ritual: Craft Ascension Seal: Djinni.");
+        add("ritual.ae2.craft_ascension_seal_djinni.finished",
+                "Finished ritual successfully: Craft Ascension Seal: Djinni.");
+        add("ritual.ae2.craft_ascension_seal_djinni.interrupted",
+                "Ritual interrupted: Craft Ascension Seal: Djinni.");
+        add("ritual.ae2.craft_ascension_seal_djinni.conditions",
+                "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_ascension_seal_afrit.started", "Started ritual: Craft Ascension Seal: Afrit.");
+        add("ritual.ae2.craft_ascension_seal_afrit.finished",
+                "Finished ritual successfully: Craft Ascension Seal: Afrit.");
+        add("ritual.ae2.craft_ascension_seal_afrit.interrupted",
+                "Ritual interrupted: Craft Ascension Seal: Afrit.");
+        add("ritual.ae2.craft_ascension_seal_afrit.conditions",
+                "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_ascension_seal_marid.started", "Started ritual: Craft Ascension Seal: Marid.");
+        add("ritual.ae2.craft_ascension_seal_marid.finished",
+                "Finished ritual successfully: Craft Ascension Seal: Marid.");
+        add("ritual.ae2.craft_ascension_seal_marid.interrupted",
+                "Ritual interrupted: Craft Ascension Seal: Marid.");
+        add("ritual.ae2.craft_ascension_seal_marid.conditions",
+                "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_conclave_throne.started", "Started ritual: Craft Conclave Throne.");
+        add("ritual.ae2.craft_conclave_throne.finished",
+                "Finished ritual successfully: Craft Conclave Throne.");
+        add("ritual.ae2.craft_conclave_throne.interrupted", "Ritual interrupted: Craft Conclave Throne.");
+        add("ritual.ae2.craft_conclave_throne.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_sigil_paimon.started", "Started ritual: Craft Sigil of Paimon.");
+        add("ritual.ae2.craft_sigil_paimon.finished", "Finished ritual successfully: Craft Sigil of Paimon.");
+        add("ritual.ae2.craft_sigil_paimon.interrupted", "Ritual interrupted: Craft Sigil of Paimon.");
+        add("ritual.ae2.craft_sigil_paimon.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_sigil_belial.started", "Started ritual: Craft Sigil of Belial.");
+        add("ritual.ae2.craft_sigil_belial.finished", "Finished ritual successfully: Craft Sigil of Belial.");
+        add("ritual.ae2.craft_sigil_belial.interrupted", "Ritual interrupted: Craft Sigil of Belial.");
+        add("ritual.ae2.craft_sigil_belial.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_sigil_zagan.started", "Started ritual: Craft Sigil of Zagan.");
+        add("ritual.ae2.craft_sigil_zagan.finished", "Finished ritual successfully: Craft Sigil of Zagan.");
+        add("ritual.ae2.craft_sigil_zagan.interrupted", "Ritual interrupted: Craft Sigil of Zagan.");
+        add("ritual.ae2.craft_sigil_zagan.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_sigil_bune.started", "Started ritual: Craft Sigil of Bune.");
+        add("ritual.ae2.craft_sigil_bune.finished", "Finished ritual successfully: Craft Sigil of Bune.");
+        add("ritual.ae2.craft_sigil_bune.interrupted", "Ritual interrupted: Craft Sigil of Bune.");
+        add("ritual.ae2.craft_sigil_bune.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_sigil_glasya_labolas.started",
+                "Started ritual: Craft Sigil of Glasya-Labolas.");
+        add("ritual.ae2.craft_sigil_glasya_labolas.finished",
+                "Finished ritual successfully: Craft Sigil of Glasya-Labolas.");
+        add("ritual.ae2.craft_sigil_glasya_labolas.interrupted",
+                "Ritual interrupted: Craft Sigil of Glasya-Labolas.");
+        add("ritual.ae2.craft_sigil_glasya_labolas.conditions",
+                "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_sigil_marbas.started", "Started ritual: Craft Sigil of Marbas.");
+        add("ritual.ae2.craft_sigil_marbas.finished", "Finished ritual successfully: Craft Sigil of Marbas.");
+        add("ritual.ae2.craft_sigil_marbas.interrupted", "Ritual interrupted: Craft Sigil of Marbas.");
+        add("ritual.ae2.craft_sigil_marbas.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_ethereal_cable.started", "Started ritual: Craft Ethereal ME Cable.");
+        add("ritual.ae2.craft_ethereal_cable.finished",
+                "Finished ritual successfully: Craft Ethereal ME Cable.");
+        add("ritual.ae2.craft_ethereal_cable.interrupted", "Ritual interrupted: Craft Ethereal ME Cable.");
+        add("ritual.ae2.craft_ethereal_cable.conditions", "Not all requirements for this ritual are met.");
+        add("ritual.ae2.craft_ethereal_cable_dense.started",
+                "Started ritual: Craft Dense Ethereal ME Cable.");
+        add("ritual.ae2.craft_ethereal_cable_dense.finished",
+                "Finished ritual successfully: Craft Dense Ethereal ME Cable.");
+        add("ritual.ae2.craft_ethereal_cable_dense.interrupted",
+                "Ritual interrupted: Craft Dense Ethereal ME Cable.");
+        add("ritual.ae2.craft_ethereal_cable_dense.conditions",
+                "Not all requirements for this ritual are met.");
+        add("book.ae2.spirits.name", "Applied Energistics 2");
+        add("book.ae2.spirits.intro.page0.text",
+                "Occultism and the ME network of Applied Energistics 2 work together: rituals become patterns, souls become a resource of the network, and spirits work for it.\\\n\\\nThe steps are those of Occultism: [#](AA00AA)Foliot[#](), [#](AA00AA)Djinni[#](), [#](AA00AA)Afrit[#]() and [#](AA00AA)Marid[#](). Each entry opens once you have read the one before.");
+        add("book.ae2.spirits.intro.page1.title", "More details");
+        add("book.ae2.spirits.intro.page1.text",
+                "This book shows the way and the rituals. How each machine works is in the guide of AE2: hold **G** over its item.\\\n\\\nThe rituals use circles of their own, drawn with **Anima Chalk** and the chalks of Occultism. A **Ritual Chamber** that knows the Anima line can craft them too, but infusions are always done by hand.");
+        add("book.ae2.spirits.foliot.text",
+                "It all starts with [Spirit Quartz](entry://ae2/spirit_quartz):\n\n- **Ritual Chamber**: a small pentacle that does rituals as patterns. Its spirit limits which ones.\n- **Mob Soul Storage Cells** of 1k and 4k.\n- **Ritual Terminal**: shows the chambers and Summoners of the network.\n\nThe quartz also makes [Anima Chalk](entry://ae2/anima_chalk).");
+        add("book.ae2.spirits.djinni.text",
+                "Now souls enter the network:\n\n- **Soul Altar**: harvests the souls of mobs that die near it.\n- **Soul Designator** and **Summoner**.\n\nThis step needs [Anima Alloy](entry://ae2/anima_alloy), for Anima Processors. Next are the [seal of the Djinni](entry://ae2/ascension_seal_djinni) and the first infusions.");
+        add("book.ae2.spirits.afrit.text",
+                "With the essence of an Afrit you can make:\n\n- The **Summoning Anchor** and the **Lamp Warden**.\n- The card **Celerity**.\n\nThe [seal of the Afrit](entry://ae2/ascension_seal_afrit) raises your machines one more step.");
+        add("book.ae2.spirits.marid.text",
+                "The last step needs the essence of a Marid. It gives you the card **Epiphany**, for instant rituals, and [Solomonic Brass](entry://ae2/solomonic_brass).\\\n\\\nThe brass is for the [seal of the Marid](entry://ae2/ascension_seal_marid) and the [Conclave](entry://ae2/conclave).");
+        add("book.ae2.spirits.spirit_quartz.text",
+                "Throw Charged Certus Quartz into [Spirit Fire](entry://getting_started/spirit_fire). Certus Quartz without a charge does not work.");
+        add("book.ae2.spirits.spirit_geode.text",
+                "While spirit fire burns within 3 blocks, crystals grow on its free sides as on budding amethyst. A full cluster drops Spirit Quartz.");
+        add("book.ae2.spirits.anima_chalk.text",
+                "Craft the impure chalk, and throw it into spirit fire. It draws the circles of these rituals, and wears out like the other chalks.");
+        add("book.ae2.spirits.anima_alloy.text",
+                "The ritual sacrifices a mob. In a Ritual Chamber, its soul comes from the network instead.");
+        add("book.ae2.spirits.anima_press.text",
+                "For the Inscriber. An iron block copies it, as with the other presses.\\\n\\\nThe **Anima Processor** is part of almost everything from here on.");
+        add("book.ae2.spirits.seals.text",
+                "The Soul Altar, the Summoner and the Lamp Warden start with a Foliot. Right-click one with the seals of the Djinni, the Afrit and the Marid, in that order, to raise it. It keeps its power when broken.");
+        add("book.ae2.spirits.solomonic_brass.text",
+                "The sacrifice is an evoker, vindicator, ravager or piglin brute. In a Ritual Chamber, its soul comes from the network instead.");
+        add("book.ae2.spirits.soul_aegis.text",
+                "When you would die, it spends souls of the linked network to save you, and then rests.\\\n\\\nLink it with sneak + right-click on a machine of the network.");
+        add("book.ae2.spirits.spirit_mill.page0.text",
+                "Crushes with the recipes of Occultism, much faster than the spirit alone. It takes what its filter asks of the network, and gives back what it makes.");
+        add("book.ae2.spirits.spirit_mill.page1.title", "Its spirit");
+        add("book.ae2.spirits.spirit_mill.page1.text",
+                "The four spirit machines are empty at first. Right-click a tame spirit with one in your hand to catch it: a better spirit works faster.\\\n\\\nSneak + right-click the placed machine to release it.\\\n\\\nMachines that touch pass on what they make.");
+        add("book.ae2.spirits.spirit_furnace.text",
+                "Smelts without fuel. Next to a [Spirit Mill](entry://ae2/spirit_mill), it takes the dusts that the mill makes.");
+        add("book.ae2.spirits.spirit_crystallizer.text",
+                "Turns dusts into gems, with the recipes of the crystallizer spirits of Occultism.");
+        add("book.ae2.spirits.spirit_trader.text",
+                "Makes the trades of the spirit inside. Only a spirit with a trader's job works.");
+        add("book.ae2.spirits.ethereal_cable.text",
+                "A cable that only those with the Third Eye can see and touch. Its color shows whether the network is online, full or offline.");
+        add("book.ae2.spirits.conclave.name", "Conclave");
+        add("book.ae2.spirits.conclave.page0.text",
+                "A throne on an altar of Conclave Stones and Pillars calls a demon, for a sacrifice and a tribute of souls.\\\n\\\nThree are kings. They need the greater altar:\n\n- **Paimon** crafts without patterns.\n- **Belial** gives infinite channels.\n- **Zagan** doubles raw ores.");
+        add("book.ae2.spirits.conclave.page1.title", "Dukes and Presidents");
+        add("book.ae2.spirits.conclave.page1.text",
+                "The lesser altar is enough for them:\n\n- **Bune** has a vault without limits.\n- **Glasya-Labolas** improves the Soul Altars.\n- **Marbas** speeds up the machines next to Pattern Providers.");
+        add("book.ae2.spirits.conclave.page2.title", "The tribute");
+        add("book.ae2.spirits.conclave.page2.text",
+                "From time to time the demon takes souls from the network. The throne shows which mob it wants next. Without those, it takes more souls of its other mobs, and without them it leaves.");
+        add("book.ae2.spirits.sigils.name", "Sigils");
+        add("book.ae2.spirits.sigils.text",
+                "The sigil on the throne says which demon comes. Each needs a sacrifice, as Solomonic Brass does.");
+        add("advancements.ae2.occultism.root", "Spirits in the Network");
+        add("advancements.ae2.occultism.root.desc", "Applied Energistics 2 meets Occultism");
+        add("advancements.ae2.occultism.spirit_quartz", "Cold Embers");
+        add("advancements.ae2.occultism.spirit_quartz.desc", "Throw Charged Certus Quartz into spirit fire");
+        add("advancements.ae2.occultism.soul_reliquary", "The Harvest Begins");
+        add("advancements.ae2.occultism.soul_reliquary.desc", "Make a Soul Altar");
+        add("advancements.ae2.occultism.anima_alloy", "Metal with a Soul");
+        add("advancements.ae2.occultism.anima_alloy.desc", "Make Anima Alloy in a ritual");
+        add("advancements.ae2.occultism.anima_processor", "A Mind of Its Own");
+        add("advancements.ae2.occultism.anima_processor.desc", "Make an Anima Processor");
+        add("advancements.ae2.occultism.summoner", "Who Calls Is Answered");
+        add("advancements.ae2.occultism.summoner.desc", "Make a Summoner");
+        add("advancements.ae2.occultism.ascension", "Ascension");
+        add("advancements.ae2.occultism.ascension.desc", "Make an Ascension Seal");
+        add("advancements.ae2.occultism.afrit", "Tamed Fire");
+        add("advancements.ae2.occultism.afrit.desc", "Get the essence of an Afrit");
+        add("advancements.ae2.occultism.summon_anchor", "Doors Everywhere");
+        add("advancements.ae2.occultism.summon_anchor.desc", "Make a Summoning Anchor");
+        add("advancements.ae2.occultism.marid", "From the Depths");
+        add("advancements.ae2.occultism.marid.desc", "Get the essence of a Marid");
+        add("advancements.ae2.occultism.mob_soul_cell", "A Sea of Souls");
+        add("advancements.ae2.occultism.mob_soul_cell.desc", "Make a 64k ME Mob Soul Storage Cell");
+        add("advancements.ae2.occultism.epiphany", "In the Blink of an Eye");
+        add("advancements.ae2.occultism.epiphany.desc", "Make the Thaumaturgic Card: Epiphany");
+        add("advancements.ae2.occultism.solomonic_brass", "The King's Metal");
+        add("advancements.ae2.occultism.solomonic_brass.desc", "Make Solomonic Brass");
+        add("advancements.ae2.occultism.ascension_marid", "Sealed by the Sea");
+        add("advancements.ae2.occultism.ascension_marid.desc", "Make the seal of the Marid");
+        add("advancements.ae2.occultism.conclave", "The Empty Seat");
+        add("advancements.ae2.occultism.conclave.desc", "Make a Conclave Throne");
         for (var type : java.util.List.of("Mana", "Source", "Spell")) {
             var tunnel = type.toLowerCase(java.util.Locale.ROOT) + "_p2p_tunnel";
             add("item.ae2." + tunnel, type + " P2P Tunnel");

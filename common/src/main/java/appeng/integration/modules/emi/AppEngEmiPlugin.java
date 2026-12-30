@@ -43,6 +43,8 @@ import appeng.core.localization.ItemModText;
 import appeng.core.localization.LocalizationEnum;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.integration.modules.itemlists.ItemPredicates;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.viewers.OccultismEmi;
 import appeng.menu.me.items.CraftingTermMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
@@ -141,6 +143,10 @@ public class AppEngEmiPlugin implements EmiPlugin {
         // In-World Transformation
         registry.addCategory(EmiTransformRecipe.CATEGORY);
         adaptRecipeType(registry, AERecipeTypes.TRANSFORM, EmiTransformRecipe::new);
+
+        if (OccultismCompat.isActive()) {
+            OccultismEmi.register(registry);
+        }
 
         // Facades
         if (AEConfig.instance().isEnableFacadeRecipesInRecipeViewer()) {

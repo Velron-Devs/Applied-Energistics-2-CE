@@ -91,11 +91,11 @@ The tiers of molecular assemblers, pattern providers and matter condensers come 
 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
 
 The infinity cells (code in the `infinity` packages) come from it too. Their textures (`textures/item/infinity_*_cell.png` and
-`textures/block/drive/infinity`) use the casing of the 256k DISK drive of [AE2 Things](https://github.com/ProjectET/AE2Things) by
-ProjectET (MIT, see above), recolored for each material. The colors, the stars
-and the halo behind them in screens follow the look of Avaritia, without any of its files.
+`textures/block/drive/infinity`) are edited versions of the infinity cell of
+[InfinityCell](https://github.com/DrLlzardov/InfinityCell) by DrLlzardov, with one of its two pieces in the colors of the material.
 
-MIT License: [AE2AdditionalSolutions.txt](common/src/main/resources/META-INF/licenses/AE2AdditionalSolutions.txt)
+MIT License: [AE2AdditionalSolutions.txt](common/src/main/resources/META-INF/licenses/AE2AdditionalSolutions.txt)\
+InfinityCell, LGPL-3.0: [InfinityCell.txt](common/src/main/resources/META-INF/licenses/InfinityCell.txt)
 
 ## AE2 Storage Warnings
 
@@ -137,7 +137,8 @@ MIT License: [MESpawner.txt](common/src/main/resources/META-INF/licenses/MESpawn
 
 Mob souls, their cells, the Soul Altar with its cards, the Soul Designator, the anima materials and the pentacle to make them, and
 the Ritual Chamber with its cards, the Summoner and its anchor, the Soul Emitter, the Ritual Terminal, the ritual infusions, the spirit
-machines and the Lamp Warden
+machines, the Lamp Warden, the Ascension Seals, the Conclave with its demons, the Ethereal ME Cables, the Spirit Geode, the
+advancements and the chapter of the Dictionary of Spirits
 (`integration/modules/occultism`) come from Occult AE, Copyright (c) dyvehn, by way of the NeoForge branch of this
 project. So do their textures, with the colors the original computes from those of AE2 and Occultism already applied.
 

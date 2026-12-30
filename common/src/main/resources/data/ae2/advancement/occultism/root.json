@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["occultism"] },
+    {
+      "condition": "fabric:not",
+      "value": { "condition": "fabric:all_mods_loaded", "values": ["occultae"] }
+    }
+  ],
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "occultae" }
+    }
+  ],
+  "display": {
+    "icon": { "id": "ae2:ritual_chamber" },
+    "title": { "translate": "advancements.ae2.occultism.root" },
+    "description": { "translate": "advancements.ae2.occultism.root.desc" },
+    "background": "occultism:textures/block/otherstone.png",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "frame": "task"
+  },
+  "criteria": {
+    "item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "items": ["ae2:ritual_chamber", "ae2:spirit_quartz"] }]
+      }
+    }
+  }
+}

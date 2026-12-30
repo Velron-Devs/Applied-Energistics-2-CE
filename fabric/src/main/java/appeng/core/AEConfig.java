@@ -369,6 +369,26 @@ public final class AEConfig {
         return List.copyOf(common.lampWardenRanking.get());
     }
 
+    public int getConclaveTributeInterval() {
+        return common.conclaveTributeInterval.get();
+    }
+
+    public int getConclaveMaxKings() {
+        return common.conclaveMaxKings.get();
+    }
+
+    public int getConclaveMaxLesser() {
+        return common.conclaveMaxLesser.get();
+    }
+
+    public int getConclaveGlasyaRadius() {
+        return common.conclaveGlasyaRadius.get();
+    }
+
+    public int getConclaveZaganCapacity() {
+        return common.conclaveZaganCapacity.get();
+    }
+
     public int getSpawnerEnergyCost() {
         return common.spawnerEnergyCost.get();
     }
@@ -941,6 +961,11 @@ public final class AEConfig {
         public final DoubleValue lampWardenWear;
         public final IntValue lampWardenSpares;
         public final ModConfigSpec.ConfigValue<List<? extends String>> lampWardenRanking;
+        public final IntValue conclaveTributeInterval;
+        public final IntValue conclaveMaxKings;
+        public final IntValue conclaveMaxLesser;
+        public final IntValue conclaveGlasyaRadius;
+        public final IntValue conclaveZaganCapacity;
 
         public final IntValue spawnerEnergyCost;
         public final DoubleValue wirelessTransceiverPowerDrain;
@@ -1121,6 +1146,16 @@ public final class AEConfig {
                             "occultism:miner_afrit_deeps", "occultism:miner_djinni_ores",
                             "occultism:miner_foliot_unspecialized"), () -> "occultism:miner_foliot_unspecialized",
                             o -> o instanceof String);
+            this.conclaveTributeInterval = define(builder, "conclaveTributeInterval", 1200, 20, 72000,
+                    "Ticks between the tributes that a demon of the Conclave takes");
+            this.conclaveMaxKings = define(builder, "conclaveMaxKings", 1, 0, 16,
+                    "Kings of the Conclave that can serve a network at once");
+            this.conclaveMaxLesser = define(builder, "conclaveMaxLesser", 2, 0, 16,
+                    "Dukes and presidents of the Conclave that can serve a network at once");
+            this.conclaveGlasyaRadius = define(builder, "conclaveGlasyaRadius", 4, 0, 16,
+                    "Blocks that Glasya-Labolas adds to the radius of the Soul Altars");
+            this.conclaveZaganCapacity = define(builder, "conclaveZaganCapacity", 4096, 64, 1_000_000,
+                    "Smelted items that Zagan can hold before the network takes them. More ore is stored as it is");
             this.spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
                     "AE used by the ME Spawner per mob and work cycle");
             this.wirelessTransceiverPowerDrain = define(builder, "wirelessTransceiverPowerDrain", 10.0, 0.0, 100_000.0,

@@ -13,7 +13,10 @@ import appeng.api.client.AEKeyRendering;
 import appeng.core.AEConfig;
 import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.MobSoulKeyType;
+import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.OccultismText;
+import appeng.integration.modules.occultism.SpiritGeodeBlock;
+import appeng.integration.modules.occultism.ascension.Ascension;
 import appeng.integration.modules.occultism.infusion.RitualInfusion;
 import appeng.integration.modules.occultism.summoner.SummonKey;
 import appeng.integration.modules.occultism.summoner.SummonKeyType;
@@ -31,7 +34,18 @@ public final class OccultismClient {
         return FastColor.ARGB32.opaque(BasicStorageCell.getColor(stack, tintIndex));
     }
 
-    public static void addInfusionTooltip(ItemStack stack, List<Component> lines) {
+    public static void addTooltip(ItemStack stack, List<Component> lines) {
+        var tier = Ascension.of(stack);
+        if (tier != null) {
+            lines.add(Math.min(1, lines.size()), OccultismText.AscensionTier.text(Ascension.getName(tier))
+                    .withStyle(ChatFormatting.GRAY));
+        }
+        if (stack.has(OccultismContent.BUNE_VAULT)) {
+            lines.add(OccultismText.ConclaveKeepsVault.text().withStyle(ChatFormatting.GOLD));
+        }
+        if (stack.is(OccultismContent.SPIRIT_GEODE.asItem())) {
+            lines.add(OccultismText.GeodeHint.text(SpiritGeodeBlock.FIRE_RADIUS).withStyle(ChatFormatting.GRAY));
+        }
         var infusion = RitualInfusion.get(stack);
         if (infusion == null) {
             return;

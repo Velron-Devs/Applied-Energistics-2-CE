@@ -53,6 +53,10 @@ import appeng.api.upgrades.UpgradeInventories;
 import appeng.blockentity.grid.AENetworkedBlockEntity;
 import appeng.core.AEConfig;
 import appeng.helpers.IConfigInvHost;
+import appeng.integration.modules.occultism.ascension.Ascension;
+import appeng.integration.modules.occultism.chamber.ChamberTier;
+import appeng.integration.modules.occultism.conclave.ConclaveThroneBlockEntity;
+import appeng.integration.modules.occultism.conclave.Demon;
 import appeng.util.ConfigInventory;
 import appeng.util.SettingsFrom;
 import appeng.util.TagExpression;
@@ -65,6 +69,7 @@ public class SoulAltarBlockEntity extends AENetworkedBlockEntity
     public static final int UPGRADE_SLOTS = 2;
     public static final int FILTER_SLOTS = 18;
     public static final int RADIUS_PER_CARD = 2;
+    public static final int RADIUS_PER_SEAL = 2;
     private static final int CHECK_INTERVAL = 20;
 
     public enum FilterChange {
@@ -108,6 +113,15 @@ public class SoulAltarBlockEntity extends AENetworkedBlockEntity
         updateRadius();
     }
 
+    /** A seal changes it. */
+    @Override
+    public void setBlockState(BlockState state) {
+        super.setBlockState(state);
+        if (level instanceof ServerLevel) {
+            updateRadius();
+        }
+    }
+
     private void updateRadius() {
         var newRadius = calculateRadius();
         if (newRadius != radius) {
@@ -118,7 +132,13 @@ public class SoulAltarBlockEntity extends AENetworkedBlockEntity
 
     private int calculateRadius() {
         return AEConfig.instance().getSoulAltarRadius()
-                + RADIUS_PER_CARD * upgrades.getInstalledUpgrades(OccultismContent.RANGE_CARD);
+                + RADIUS_PER_CARD * upgrades.getInstalledUpgrades(OccultismContent.RANGE_CARD)
+                + RADIUS_PER_SEAL * Ascension.getSeals(this)
+                + (isGlasyaServing() ? AEConfig.instance().getConclaveGlasyaRadius() : 0);
+    }
+
+    private boolean isGlasyaServing() {
+        return ConclaveThroneBlockEntity.isServing(getMainNode().getGrid(), Demon.GLASYA_LABOLAS);
     }
 
     /** The server tells the client, as it depends on the config. */
@@ -131,11 +151,15 @@ public class SoulAltarBlockEntity extends AENetworkedBlockEntity
     }
 
     public int getSoulsPerMob() {
-        return 1 + upgrades.getInstalledUpgrades(OccultismContent.AMPLIFIER_CARD);
+        return (1 + upgrades.getInstalledUpgrades(OccultismContent.AMPLIFIER_CARD)) * (isGlasyaServing() ? 2 : 1);
     }
 
     public double getEnergyCost(EntityType<?> type) {
-        return MobSouls.getHarvestCost(type)
+        if (isGlasyaServing()) {
+            return 0;
+        }
+        var factor = Ascension.isAtLeast(this, ChamberTier.MARID) ? 0.5 : 1;
+        return factor * MobSouls.getHarvestCost(type)
                 * Math.pow(AEConfig.instance().getSoulAltarAmplifierEnergyFactor(),
                         upgrades.getInstalledUpgrades(OccultismContent.AMPLIFIER_CARD));
     }

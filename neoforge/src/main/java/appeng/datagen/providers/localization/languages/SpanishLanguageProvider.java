@@ -1318,7 +1318,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("book.ae2.anima_djinni.description", "Para rituales de Applied Energistics 2");
         add("book.ae2.anima_djinni.page0.title", "Círculo de ánima");
         add("book.ae2.anima_djinni.page0.text",
-                "**Propósito:** crear aleación de ánima y la prensa de ánima.\n\nLa tiza de ánima se hace con tiza blanca impura, dos de cuarzo espiritual y arena o tierra de almas, y se purifica en el fuego espiritual. El cuarzo espiritual es cuarzo certus cargado lanzado al fuego espiritual.\n\nLos ingredientes van en cuencos de sacrificio cercanos, como en cualquier otro ritual.");
+                "**Propósito:** crear aleación de ánima y la prensa de ánima.\\\n\\\nLa tiza de ánima se hace con tiza blanca impura, dos de cuarzo espiritual y arena o tierra de almas, y se purifica en el fuego espiritual. El cuarzo espiritual es cuarzo certus cargado lanzado al fuego espiritual.\\\n\\\nLos ingredientes van en cuencos de sacrificio cercanos, como en cualquier otro ritual.");
         add("book.ae2.anima_djinni.page2.title", "Materiales");
         add("book.ae2.anima_djinni.page2.text",
                 "- 1 cuenco ritual dorado, en el centro\n- 16 glifos de tiza de ánima\n- 4 glifos base de cualquier color\n- 4 glifos base que no sean blancos\n- 4 glifos morados\n- 16 glifos verde lima\n- 4 velas\n- 4 calaveras de esqueleto");
@@ -1472,15 +1472,15 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("multiblock.ae2.anima_afrit", "Círculo mayor de ánima");
         add("multiblock.ae2.anima_marid", "Gran círculo de Salomón");
         add("book.ae2.anima_foliot.page0.text",
-                "**Propósito:** infundir cascos y botas.\n\nPon la pieza en el cuenco dorado y los ingredientes en cuencos de sacrificio cercanos. Vuelve con sus encantamientos y su desgaste, y solo admite una infusión.");
+                "**Propósito:** infundir cascos y botas.\\\n\\\nPon la pieza en el cuenco dorado y los ingredientes en cuencos de sacrificio cercanos. Vuelve con sus encantamientos y su desgaste, y solo admite una infusión.");
         add("book.ae2.anima_foliot.page2.text",
                 "- 1 cuenco ritual dorado, en el centro\n- 8 glifos de tiza de ánima\n- 4 glifos base de cualquier color\n- 4 glifos morados\n- 4 velas");
         add("book.ae2.anima_afrit.page0.text",
-                "**Propósito:** infundir espadas, hachas y herramientas con ayuda de un afrit.\n\nAñade un anillo al círculo de ánima. La pieza va en el cuenco dorado, y los ingredientes en cuencos de sacrificio cercanos.");
+                "**Propósito:** infundir espadas, hachas y herramientas con ayuda de un afrit.\\\n\\\nAñade un anillo al círculo de ánima. La pieza va en el cuenco dorado, y los ingredientes en cuencos de sacrificio cercanos.");
         add("book.ae2.anima_afrit.page2.text",
                 "- 1 cuenco ritual dorado, en el centro\n- 32 glifos de tiza de ánima\n- 4 glifos base de cualquier color\n- 4 glifos base que no sean blancos\n- 4 glifos morados\n- 16 glifos verde lima\n- 20 glifos naranjas\n- 4 glifos rojos\n- 8 velas\n- 4 calaveras de esqueleto\n- 4 cristales espirituales armonizados");
         add("book.ae2.anima_marid.page0.text",
-                "**Propósito:** crear latón salomónico, e infundir petos y grebas con ayuda de un marid.\n\nAñade un anillo al círculo mayor de ánima. La pieza va en el cuenco dorado, y los ingredientes en cuencos de sacrificio cercanos.");
+                "**Propósito:** crear latón salomónico, e infundir petos y grebas con ayuda de un marid.\\\n\\\nAñade un anillo al círculo mayor de ánima. La pieza va en el cuenco dorado, y los ingredientes en cuencos de sacrificio cercanos.");
         add("book.ae2.anima_marid.page2.text",
                 "- 1 cuenco ritual dorado, en el centro\n- 56 glifos de tiza de ánima\n- 4 glifos base de cualquier color\n- 4 glifos base que no sean blancos\n- 4 glifos morados\n- 16 glifos verde lima\n- 20 glifos naranjas\n- 4 glifos rojos\n- 24 glifos azules\n- 4 glifos negros\n- 8 velas\n- 4 calaveras de esqueleto\n- 8 cristales espirituales armonizados\n- 4 calaveras de esqueleto del Wither");
         add("gui.ae2.occultism.GreaterAnimaCircle", "Círculo mayor de ánima");
@@ -1550,6 +1550,262 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.occultism.WardenNoLamp", "Sin lámpara");
         add("gui.ae2.occultism.WardenWear", "Desgaste: %s%%");
         add("gui.ae2.occultism.WardenStats", "Cambios: %s, pedidas: %s");
+
+        // Conclave of Occultism
+        add("item.ae2.ascension_seal_djinni", "Sello de ascensión: Djinni");
+        add("item.ae2.ascension_seal_afrit", "Sello de ascensión: Afrit");
+        add("item.ae2.ascension_seal_marid", "Sello de ascensión: Marid");
+        add("block.ae2.conclave_throne", "Trono del cónclave");
+        add("block.ae2.conclave_stone", "Piedra del cónclave");
+        add("block.ae2.conclave_pillar", "Pilar del cónclave");
+        add("item.ae2.sigil_paimon", "Sigilo de Paimon");
+        add("item.ae2.sigil_belial", "Sigilo de Belial");
+        add("item.ae2.sigil_zagan", "Sigilo de Zagan");
+        add("item.ae2.sigil_bune", "Sigilo de Bune");
+        add("item.ae2.sigil_glasya_labolas", "Sigilo de Glasya-Labolas");
+        add("item.ae2.sigil_marbas", "Sigilo de Marbas");
+        add("block.ae2.ethereal_cable", "Cable ME etéreo");
+        add("block.ae2.ethereal_cable_dense", "Cable ME etéreo denso");
+        add("ritual.ae2.craft_ascension_seal_djinni.started",
+                "Comenzando el ritual: Crear Sello de ascensión: Djinni.");
+        add("ritual.ae2.craft_ascension_seal_djinni.finished",
+                "Ritual completado con éxito: Crear Sello de ascensión: Djinni.");
+        add("ritual.ae2.craft_ascension_seal_djinni.interrupted",
+                "Interrupción en el ritual: Crear Sello de ascensión: Djinni.");
+        add("ritual.ae2.craft_ascension_seal_djinni.conditions",
+                "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_ascension_seal_afrit.started",
+                "Comenzando el ritual: Crear Sello de ascensión: Afrit.");
+        add("ritual.ae2.craft_ascension_seal_afrit.finished",
+                "Ritual completado con éxito: Crear Sello de ascensión: Afrit.");
+        add("ritual.ae2.craft_ascension_seal_afrit.interrupted",
+                "Interrupción en el ritual: Crear Sello de ascensión: Afrit.");
+        add("ritual.ae2.craft_ascension_seal_afrit.conditions",
+                "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_ascension_seal_marid.started",
+                "Comenzando el ritual: Crear Sello de ascensión: Marid.");
+        add("ritual.ae2.craft_ascension_seal_marid.finished",
+                "Ritual completado con éxito: Crear Sello de ascensión: Marid.");
+        add("ritual.ae2.craft_ascension_seal_marid.interrupted",
+                "Interrupción en el ritual: Crear Sello de ascensión: Marid.");
+        add("ritual.ae2.craft_ascension_seal_marid.conditions",
+                "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_conclave_throne.started", "Comenzando el ritual: Crear Trono del cónclave.");
+        add("ritual.ae2.craft_conclave_throne.finished",
+                "Ritual completado con éxito: Crear Trono del cónclave.");
+        add("ritual.ae2.craft_conclave_throne.interrupted",
+                "Interrupción en el ritual: Crear Trono del cónclave.");
+        add("ritual.ae2.craft_conclave_throne.conditions",
+                "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_sigil_paimon.started", "Comenzando el ritual: Crear Sigilo de Paimon.");
+        add("ritual.ae2.craft_sigil_paimon.finished", "Ritual completado con éxito: Crear Sigilo de Paimon.");
+        add("ritual.ae2.craft_sigil_paimon.interrupted",
+                "Interrupción en el ritual: Crear Sigilo de Paimon.");
+        add("ritual.ae2.craft_sigil_paimon.conditions", "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_sigil_belial.started", "Comenzando el ritual: Crear Sigilo de Belial.");
+        add("ritual.ae2.craft_sigil_belial.finished", "Ritual completado con éxito: Crear Sigilo de Belial.");
+        add("ritual.ae2.craft_sigil_belial.interrupted",
+                "Interrupción en el ritual: Crear Sigilo de Belial.");
+        add("ritual.ae2.craft_sigil_belial.conditions", "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_sigil_zagan.started", "Comenzando el ritual: Crear Sigilo de Zagan.");
+        add("ritual.ae2.craft_sigil_zagan.finished", "Ritual completado con éxito: Crear Sigilo de Zagan.");
+        add("ritual.ae2.craft_sigil_zagan.interrupted", "Interrupción en el ritual: Crear Sigilo de Zagan.");
+        add("ritual.ae2.craft_sigil_zagan.conditions", "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_sigil_bune.started", "Comenzando el ritual: Crear Sigilo de Bune.");
+        add("ritual.ae2.craft_sigil_bune.finished", "Ritual completado con éxito: Crear Sigilo de Bune.");
+        add("ritual.ae2.craft_sigil_bune.interrupted", "Interrupción en el ritual: Crear Sigilo de Bune.");
+        add("ritual.ae2.craft_sigil_bune.conditions", "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_sigil_glasya_labolas.started",
+                "Comenzando el ritual: Crear Sigilo de Glasya-Labolas.");
+        add("ritual.ae2.craft_sigil_glasya_labolas.finished",
+                "Ritual completado con éxito: Crear Sigilo de Glasya-Labolas.");
+        add("ritual.ae2.craft_sigil_glasya_labolas.interrupted",
+                "Interrupción en el ritual: Crear Sigilo de Glasya-Labolas.");
+        add("ritual.ae2.craft_sigil_glasya_labolas.conditions",
+                "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_sigil_marbas.started", "Comenzando el ritual: Crear Sigilo de Marbas.");
+        add("ritual.ae2.craft_sigil_marbas.finished", "Ritual completado con éxito: Crear Sigilo de Marbas.");
+        add("ritual.ae2.craft_sigil_marbas.interrupted",
+                "Interrupción en el ritual: Crear Sigilo de Marbas.");
+        add("ritual.ae2.craft_sigil_marbas.conditions", "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_ethereal_cable.started", "Comenzando el ritual: Crear Cable ME etéreo.");
+        add("ritual.ae2.craft_ethereal_cable.finished",
+                "Ritual completado con éxito: Crear Cable ME etéreo.");
+        add("ritual.ae2.craft_ethereal_cable.interrupted",
+                "Interrupción en el ritual: Crear Cable ME etéreo.");
+        add("ritual.ae2.craft_ethereal_cable.conditions",
+                "No se cumplen todos los requisitos de este ritual.");
+        add("ritual.ae2.craft_ethereal_cable_dense.started",
+                "Comenzando el ritual: Crear Cable ME etéreo denso.");
+        add("ritual.ae2.craft_ethereal_cable_dense.finished",
+                "Ritual completado con éxito: Crear Cable ME etéreo denso.");
+        add("ritual.ae2.craft_ethereal_cable_dense.interrupted",
+                "Interrupción en el ritual: Crear Cable ME etéreo denso.");
+        add("ritual.ae2.craft_ethereal_cable_dense.conditions",
+                "No se cumplen todos los requisitos de este ritual.");
+        add("gui.ae2.occultism.AscensionTitle", "%s (%s)");
+        add("gui.ae2.occultism.AscensionTier", "Espíritu vinculado: %s");
+        add("gui.ae2.occultism.AscensionDone", "%s ahora tiene el poder de un %s");
+        add("gui.ae2.occultism.AscensionAlready", "Ya tiene el poder de un %s");
+        add("gui.ae2.occultism.AscensionNeedsPrevious", "Primero necesita el sello del %s");
+        add("gui.ae2.occultism.SealEffect", "Eleva una máquina de %s a %s");
+        add("gui.ae2.occultism.SealHint",
+                "Haz clic derecho en un Altar de almas, Invocador o Guardián de lámparas");
+        add("gui.ae2.occultism.SummonerProblemSeal", "Para esto necesita el sello del %s");
+        add("gui.ae2.occultism.SummonerAnchorSeal", "Las anclas necesitan el sello del %s");
+        add("gui.ae2.occultism.WardenModeSeal", "Para elegir la mejor lámpara necesita el sello del %s");
+        add("gui.ae2.occultism.DemonPaimon", "Paimon");
+        add("gui.ae2.occultism.DemonBelial", "Belial");
+        add("gui.ae2.occultism.DemonZagan", "Zagan");
+        add("gui.ae2.occultism.DemonBune", "Bune");
+        add("gui.ae2.occultism.DemonGlasya", "Glasya-Labolas");
+        add("gui.ae2.occultism.DemonMarbas", "Marbas");
+        add("gui.ae2.occultism.DemonPaimonBoon",
+                "Fabrica todas las recetas de la mesa de trabajo sin patrones");
+        add("gui.ae2.occultism.DemonBelialBoon", "La red tiene canales infinitos");
+        add("gui.ae2.occultism.DemonZaganBoon",
+                "El mineral en bruto que entra en la red se funde y rinde el doble");
+        add("gui.ae2.occultism.DemonBuneBoon", "Una bóveda para cualquier cantidad de cualquier cosa");
+        add("gui.ae2.occultism.DemonGlasyaBoon",
+                "Los Altares de almas llegan más lejos, dan el doble de almas y no gastan energía");
+        add("gui.ae2.occultism.DemonMarbasBoon",
+                "Las máquinas junto a los proveedores de patrones trabajan el doble de rápido");
+        add("gui.ae2.occultism.RankPresident", "Presidente del Infierno");
+        add("gui.ae2.occultism.RankDuke", "Duque del Infierno");
+        add("gui.ae2.occultism.RankKing", "Rey del Infierno");
+        add("gui.ae2.occultism.ConclaveSummon", "Invocar");
+        add("gui.ae2.occultism.ConclaveDismiss", "Despedir");
+        add("gui.ae2.occultism.ConclaveTakeSigil", "Tomar sigilo");
+        add("gui.ae2.occultism.ConclaveNoSigil", "Haz clic derecho en el trono con un sigilo");
+        add("gui.ae2.occultism.ConclaveProblemFloor",
+                "Al suelo de %s×%s bloques le faltan %s piedras del cónclave");
+        add("gui.ae2.occultism.ConclaveProblemColumns",
+                "Faltan %s de %s columnas (%s pilares del cónclave con una vela encima)");
+        add("gui.ae2.occultism.ConclaveProblemDuplicate", "%s ya sirve a esta red");
+        add("gui.ae2.occultism.ConclaveProblemKings", "Esta red no puede tener más reyes");
+        add("gui.ae2.occultism.ConclaveProblemLesser", "Esta red no puede tener más duques y presidentes");
+        add("gui.ae2.occultism.ConclaveProblemSacrifice", "La red no tiene todo el sacrificio");
+        add("gui.ae2.occultism.ConclaveEndedSigil", "El pacto terminó: se tomó el sigilo");
+        add("gui.ae2.occultism.ConclaveEndedAltar", "El pacto terminó: el altar está roto");
+        add("gui.ae2.occultism.ConclaveEndedTribute",
+                "%s se fue sin tributo: %s almas de %s, o %s de sus otras criaturas");
+        add("gui.ae2.occultism.ConclaveTribute", "En %s s toma %s almas de %s");
+        add("gui.ae2.occultism.ConclaveTributeTheme", "Si faltan, %s almas de: %s");
+        add("gui.ae2.occultism.ConclaveWorkshop", "Máquinas aceleradas: %s");
+        add("gui.ae2.occultism.ConclaveVaultTypes", "Tipos en la bóveda: %s");
+        add("gui.ae2.occultism.ConclaveVault", "Bóveda de Bune");
+        add("gui.ae2.occultism.ConclaveCrucible", "Crisol de Zagan");
+        add("gui.ae2.occultism.ConclaveKeepsVault", "Guarda la bóveda de Bune");
+
+        // Geode, recipe viewers, book and advancements of Occultism
+        add("block.ae2.spirit_geode", "Geoda espiritual");
+        add("block.ae2.small_spirit_quartz_bud", "Brote de cuarzo espiritual pequeño");
+        add("block.ae2.medium_spirit_quartz_bud", "Brote de cuarzo espiritual mediano");
+        add("block.ae2.large_spirit_quartz_bud", "Brote de cuarzo espiritual grande");
+        add("block.ae2.spirit_quartz_cluster", "Racimo de cuarzo espiritual");
+        add("gui.ae2.occultism.GeodeHint",
+                "Da cuarzo espiritual si arde fuego espiritual a %s bloques o menos");
+        add("gui.ae2.occultism.ViewerCategory", "Líneas de rituales");
+        add("gui.ae2.occultism.ViewerTitle", "%s %s/%s: %s");
+        add("gui.ae2.occultism.ViewerMinTier", "Cámara: %s o mejor");
+        add("gui.ae2.occultism.ViewerAnyChamber", "Sirve cualquier cámara");
+        add("gui.ae2.occultism.ViewerRituals", "Desbloquea %s rituales:");
+        add("gui.ae2.occultism.ViewerRitualsMore", "%s rituales (%s sin mostrar):");
+        add("gui.ae2.occultism.ViewerNoRituals", "No desbloquea rituales");
+        add("gui.ae2.occultism.ViewerGlyphs", "%s glifos");
+        add("gui.ae2.occultism.ViewerItems", "%s objetos");
+        add("gui.ae2.occultism.ViewerAtChamber", "En la Cámara de rituales");
+        add("gui.ae2.occultism.ViewerAtSummoner", "En el Invocador");
+        add("gui.ae2.occultism.ViewerNotListed",
+                "Ninguna Cámara de rituales de la red sabe hacer este ritual");
+        add("gui.ae2.occultism.ViewerNotReady", "A la red le faltan ingredientes");
+        add("book.ae2.spirits.name", "Applied Energistics 2");
+        add("book.ae2.spirits.intro.page0.text",
+                "Occultism y la red ME de Applied Energistics 2 trabajan juntos: los rituales son patrones, las almas son un recurso de la red y los espíritus trabajan para ella.\\\n\\\nLos pasos son los de Occultism: [#](AA00AA)Foliot[#](), [#](AA00AA)Djinni[#](), [#](AA00AA)Afrit[#]() y [#](AA00AA)Marid[#](). Cada entrada se abre cuando lees la anterior.");
+        add("book.ae2.spirits.intro.page1.title", "Más detalles");
+        add("book.ae2.spirits.intro.page1.text",
+                "Este libro muestra el camino y los rituales. Cómo funciona cada máquina está en la guía de AE2: mantén **G** sobre su objeto.\\\n\\\nLos rituales usan círculos propios, dibujados con **Tiza de ánima** y las tizas de Occultism. Una **Cámara de rituales** que conozca la línea Ánima también puede fabricarlos, pero las infusiones siempre se hacen a mano.");
+        add("book.ae2.spirits.foliot.text",
+                "Todo empieza con el [Cuarzo espiritual](entry://ae2/spirit_quartz):\n\n- **Cámara de rituales**: un pentáculo pequeño que hace rituales como patrones. Su espíritu limita cuáles.\n- **Celdas de almas de criaturas** de 1k y 4k.\n- **Terminal de rituales**: muestra las cámaras e Invocadores de la red.\n\nCon el cuarzo también se hace la [Tiza de ánima](entry://ae2/anima_chalk).");
+        add("book.ae2.spirits.djinni.text",
+                "Ahora las almas entran en la red:\n\n- **Altar de almas**: cosecha las almas de las criaturas que mueren cerca.\n- **Designador de almas** e **Invocador**.\n\nEste paso necesita [Aleación de ánima](entry://ae2/anima_alloy), para los Procesadores de ánima. Después vienen el [sello del Djinni](entry://ae2/ascension_seal_djinni) y las primeras infusiones.");
+        add("book.ae2.spirits.afrit.text",
+                "Con la esencia de un Afrit puedes hacer:\n\n- El **Ancla de invocación** y el **Guardián de lámparas**.\n- La tarjeta **Celeridad**.\n\nEl [sello del Afrit](entry://ae2/ascension_seal_afrit) sube tus máquinas un paso más.");
+        add("book.ae2.spirits.marid.text",
+                "El último paso necesita la esencia de un Marid. Te da la tarjeta **Epifanía**, para rituales instantáneos, y el [Latón salomónico](entry://ae2/solomonic_brass).\\\n\\\nEl latón es para el [sello del Marid](entry://ae2/ascension_seal_marid) y el [Cónclave](entry://ae2/conclave).");
+        add("book.ae2.spirits.spirit_quartz.text",
+                "Tira cuarzo certus cargado al [fuego espiritual](entry://getting_started/spirit_fire). El cuarzo certus sin carga no sirve.");
+        add("book.ae2.spirits.spirit_geode.text",
+                "Mientras arda fuego espiritual a 3 bloques o menos, crecen cristales en sus lados libres como en la amatista en brote. Un racimo completo suelta cuarzo espiritual.");
+        add("book.ae2.spirits.anima_chalk.text",
+                "Fabrica la tiza impura y tírala al fuego espiritual. Dibuja los círculos de estos rituales y se gasta como las otras tizas.");
+        add("book.ae2.spirits.anima_alloy.text",
+                "El ritual sacrifica una criatura. En una Cámara de rituales, su alma sale de la red.");
+        add("book.ae2.spirits.anima_press.text",
+                "Para el Prensador. Un bloque de hierro la copia, como con las otras prensas.\\\n\\\nEl **Procesador de ánima** es parte de casi todo a partir de aquí.");
+        add("book.ae2.spirits.seals.text",
+                "El Altar de almas, el Invocador y el Guardián de lámparas empiezan con un Foliot. Haz clic derecho en uno con los sellos del Djinni, el Afrit y el Marid, en ese orden, para subirlo. Al romperlo conserva su poder.");
+        add("book.ae2.spirits.solomonic_brass.text",
+                "El sacrificio es un invocador, vindicador, devastador o piglin bruto. En una Cámara de rituales, su alma sale de la red.");
+        add("book.ae2.spirits.soul_aegis.text",
+                "Cuando vas a morir, gasta almas de la red vinculada para salvarte y después descansa.\\\n\\\nVincúlala agachándote y haciendo clic derecho en una máquina de la red.");
+        add("book.ae2.spirits.spirit_mill.page0.text",
+                "Tritura con las recetas de Occultism, mucho más rápido que el espíritu solo. Toma de la red lo que pide su filtro y devuelve lo que hace.");
+        add("book.ae2.spirits.spirit_mill.page1.title", "Su espíritu");
+        add("book.ae2.spirits.spirit_mill.page1.text",
+                "Las cuatro máquinas espirituales están vacías al principio. Haz clic derecho en un espíritu domesticado con una en la mano para atraparlo: un espíritu mejor trabaja más rápido.\\\n\\\nAgáchate y haz clic derecho en la máquina colocada para soltarlo.\\\n\\\nLas máquinas que se tocan se pasan lo que hacen.");
+        add("book.ae2.spirits.spirit_furnace.text",
+                "Funde sin combustible. Junto a un [Molino espiritual](entry://ae2/spirit_mill), toma los polvos que hace el molino.");
+        add("book.ae2.spirits.spirit_crystallizer.text",
+                "Convierte polvos en gemas, con las recetas de los espíritus cristalizadores de Occultism.");
+        add("book.ae2.spirits.spirit_trader.text",
+                "Hace los intercambios del espíritu que tiene dentro. Solo sirve un espíritu con trabajo de comerciante.");
+        add("book.ae2.spirits.ethereal_cable.text",
+                "Un cable que solo ven y tocan quienes tienen el Tercer Ojo. Su color muestra si la red está en línea, llena o sin conexión.");
+        add("book.ae2.spirits.conclave.name", "Cónclave");
+        add("book.ae2.spirits.conclave.page0.text",
+                "Un trono sobre un altar de Piedras y Pilares del cónclave llama a un demonio, a cambio de un sacrificio y un tributo de almas.\\\n\\\nTres son reyes. Necesitan el altar mayor:\n\n- **Paimon** fabrica sin patrones.\n- **Belial** da canales infinitos.\n- **Zagan** duplica el mineral en bruto.");
+        add("book.ae2.spirits.conclave.page1.title", "Duques y presidentes");
+        add("book.ae2.spirits.conclave.page1.text",
+                "Les basta el altar menor:\n\n- **Bune** tiene una bóveda sin límites.\n- **Glasya-Labolas** mejora los Altares de almas.\n- **Marbas** acelera las máquinas junto a los Proveedores de patrones.");
+        add("book.ae2.spirits.conclave.page2.title", "El tributo");
+        add("book.ae2.spirits.conclave.page2.text",
+                "Cada cierto tiempo el demonio toma almas de la red. El trono muestra qué criatura quiere después. Si faltan, toma más almas de sus otras criaturas, y sin ellas se va.");
+        add("book.ae2.spirits.sigils.name", "Sigilos");
+        add("book.ae2.spirits.sigils.text",
+                "El sigilo del trono dice qué demonio viene. Cada uno necesita un sacrificio, como el Latón salomónico.");
+        add("advancements.ae2.occultism.root", "Espíritus en la red");
+        add("advancements.ae2.occultism.root.desc", "Applied Energistics 2 se une a Occultism");
+        add("advancements.ae2.occultism.spirit_quartz", "Brasas frías");
+        add("advancements.ae2.occultism.spirit_quartz.desc",
+                "Tira cuarzo certus cargado al fuego espiritual");
+        add("advancements.ae2.occultism.soul_reliquary", "Empieza la cosecha");
+        add("advancements.ae2.occultism.soul_reliquary.desc", "Haz un Altar de almas");
+        add("advancements.ae2.occultism.anima_alloy", "Metal con alma");
+        add("advancements.ae2.occultism.anima_alloy.desc", "Haz Aleación de ánima en un ritual");
+        add("advancements.ae2.occultism.anima_processor", "Con ideas propias");
+        add("advancements.ae2.occultism.anima_processor.desc", "Haz un Procesador de ánima");
+        add("advancements.ae2.occultism.summoner", "Quien llama recibe respuesta");
+        add("advancements.ae2.occultism.summoner.desc", "Haz un Invocador");
+        add("advancements.ae2.occultism.ascension", "Ascensión");
+        add("advancements.ae2.occultism.ascension.desc", "Haz un Sello de ascensión");
+        add("advancements.ae2.occultism.afrit", "Fuego domado");
+        add("advancements.ae2.occultism.afrit.desc", "Consigue la esencia de un Afrit");
+        add("advancements.ae2.occultism.summon_anchor", "Puertas por todas partes");
+        add("advancements.ae2.occultism.summon_anchor.desc", "Haz un Ancla de invocación");
+        add("advancements.ae2.occultism.marid", "Desde las profundidades");
+        add("advancements.ae2.occultism.marid.desc", "Consigue la esencia de un Marid");
+        add("advancements.ae2.occultism.mob_soul_cell", "Un mar de almas");
+        add("advancements.ae2.occultism.mob_soul_cell.desc",
+                "Haz una Celda de almacenamiento de almas de criaturas ME de 64k");
+        add("advancements.ae2.occultism.epiphany", "En un abrir y cerrar de ojos");
+        add("advancements.ae2.occultism.epiphany.desc", "Haz la Tarjeta taumatúrgica: Epifanía");
+        add("advancements.ae2.occultism.solomonic_brass", "El metal del rey");
+        add("advancements.ae2.occultism.solomonic_brass.desc", "Haz Latón salomónico");
+        add("advancements.ae2.occultism.ascension_marid", "Sellado por el mar");
+        add("advancements.ae2.occultism.ascension_marid.desc", "Haz el sello del Marid");
+        add("advancements.ae2.occultism.conclave", "El asiento vacío");
+        add("advancements.ae2.occultism.conclave.desc", "Haz un Trono del cónclave");
 
         // ME Spawner
         add("block.ae2.me_spawner", "Generador de criaturas ME");

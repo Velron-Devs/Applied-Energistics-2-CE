@@ -32,6 +32,7 @@ import appeng.core.definitions.AEItems;
 import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulMobs;
+import appeng.integration.modules.occultism.ascension.Ascension;
 import appeng.integration.modules.occultism.chamber.ChamberLine;
 import appeng.integration.modules.occultism.chamber.ChamberRituals;
 import appeng.integration.modules.occultism.chamber.ChamberTier;
@@ -69,7 +70,8 @@ public final class SummonerTestPlots {
     }
 
     private static void network(PlotBuilder plot) {
-        plot.block(SUMMONER, OccultismContent.SUMMONER);
+        plot.blockState(SUMMONER, OccultismContent.SUMMONER.block().defaultBlockState().setValue(Ascension.PROPERTY,
+                ChamberTier.MARID));
         plot.creativeEnergyCell(SUMMONER.below());
         plot.block(CHAMBER, OccultismContent.RITUAL_CHAMBERS.get(ChamberTier.MARID));
         plot.block(EMITTER, OccultismContent.SOUL_EMITTER);

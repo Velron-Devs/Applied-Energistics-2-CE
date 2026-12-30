@@ -16,6 +16,11 @@ item_ids:
 - ae2:mob_soul_storage_cell_16k
 - ae2:mob_soul_storage_cell_64k
 - ae2:spirit_quartz
+- ae2:spirit_geode
+- ae2:small_spirit_quartz_bud
+- ae2:medium_spirit_quartz_bud
+- ae2:large_spirit_quartz_bud
+- ae2:spirit_quartz_cluster
 - ae2:chalk_anima
 - ae2:chalk_anima_impure
 - ae2:anima_alloy_ingot
@@ -92,6 +97,8 @@ También enlaza [anclas de invocación](summoner.md) con un Invocador.
 ## Materiales
 
 - **Cuarzo espiritual**: lanza <ItemLink id="charged_certus_quartz_crystal" /> al fuego espiritual.
+- **Geoda espiritual**: mientras arda fuego espiritual a 3 bloques o menos, crece cuarzo espiritual en sus lados libres,
+  como en la amatista en brote.
 - **Tiza de ánima**: lanza tiza de ánima impura al fuego espiritual. Dibuja los glifos del círculo de ánima, un pentáculo del
   Diccionario de espíritus.
 - **Aleación de ánima**: un ritual en el círculo de ánima con el libro vinculado de un djinn, 2 lingotes de hierro y 2 de

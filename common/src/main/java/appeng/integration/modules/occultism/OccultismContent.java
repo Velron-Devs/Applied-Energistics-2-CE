@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 import com.klikli_dev.occultism.common.block.ChalkGlyphBlock;
@@ -13,11 +14,14 @@ import com.klikli_dev.occultism.common.item.tool.ChalkItem;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
@@ -30,11 +34,20 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.BlockDefinition;
 import appeng.core.definitions.DeferredBlockEntityType;
 import appeng.core.definitions.ItemDefinition;
+import appeng.integration.modules.occultism.ascension.AscensionSealItem;
+import appeng.integration.modules.occultism.cable.EtherealCableBlock;
+import appeng.integration.modules.occultism.cable.EtherealCableBlockEntity;
 import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlock;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
 import appeng.integration.modules.occultism.chamber.RitualPattern;
+import appeng.integration.modules.occultism.conclave.ConclaveMenu;
+import appeng.integration.modules.occultism.conclave.ConclavePillarBlock;
+import appeng.integration.modules.occultism.conclave.ConclaveThroneBlock;
+import appeng.integration.modules.occultism.conclave.ConclaveThroneBlockEntity;
+import appeng.integration.modules.occultism.conclave.Demon;
+import appeng.integration.modules.occultism.conclave.SigilItem;
 import appeng.integration.modules.occultism.infusion.RitualInfusion;
 import appeng.integration.modules.occultism.machine.CapturedSpirit;
 import appeng.integration.modules.occultism.machine.LampWardenBlock;
@@ -119,6 +132,28 @@ public final class OccultismContent {
     public static final DeferredBlockEntityType<LampWardenBlockEntity> LAMP_WARDEN_ENTITY = AEBlockEntities.create(
             "lamp_warden", LampWardenBlockEntity.class, LampWardenBlockEntity::new, LAMP_WARDEN);
 
+    /** By the spirit that they bind. */
+    public static final Map<ChamberTier, ItemDefinition<AscensionSealItem>> ASCENSION_SEALS = ascensionSeals();
+
+    public static final BlockDefinition<Block> CONCLAVE_STONE = AEBlocks.block("Conclave Stone",
+            AppEng.makeId("conclave_stone"), () -> new Block(conclaveStone()));
+    public static final BlockDefinition<ConclavePillarBlock> CONCLAVE_PILLAR = AEBlocks.block("Conclave Pillar",
+            AppEng.makeId("conclave_pillar"), () -> new ConclavePillarBlock(conclaveStone().noOcclusion()));
+    public static final BlockDefinition<ConclaveThroneBlock> CONCLAVE_THRONE = AEBlocks.block("Conclave Throne",
+            AppEng.makeId("conclave_throne"), ConclaveThroneBlock::new);
+    public static final DeferredBlockEntityType<ConclaveThroneBlockEntity> CONCLAVE_THRONE_ENTITY = AEBlockEntities
+            .create("conclave_throne", ConclaveThroneBlockEntity.class, ConclaveThroneBlockEntity::new,
+                    CONCLAVE_THRONE);
+    public static final Map<Demon, ItemDefinition<SigilItem>> SIGILS = sigils();
+
+    public static final BlockDefinition<EtherealCableBlock> ETHEREAL_CABLE = AEBlocks.block("Ethereal ME Cable",
+            AppEng.makeId("ethereal_cable"), () -> new EtherealCableBlock(false));
+    public static final BlockDefinition<EtherealCableBlock> DENSE_ETHEREAL_CABLE = AEBlocks.block(
+            "Dense Ethereal ME Cable", AppEng.makeId("ethereal_cable_dense"), () -> new EtherealCableBlock(true));
+    public static final DeferredBlockEntityType<EtherealCableBlockEntity> ETHEREAL_CABLE_ENTITY = AEBlockEntities
+            .create("ethereal_cable", EtherealCableBlockEntity.class, EtherealCableBlockEntity::new, ETHEREAL_CABLE,
+                    DENSE_ETHEREAL_CABLE);
+
     /** What a Ritual Chamber was given, on the item of one that was broken. */
     public static final DataComponentType<Map<ResourceLocation, Integer>> CHAMBER_MATERIALS = component(
             "chamber_materials", DataComponentType.<Map<ResourceLocation, Integer>>builder()
@@ -147,6 +182,14 @@ public final class OccultismContent {
     public static final DataComponentType<Boolean> LAMP_WARDEN_BEST = component("lamp_warden_best",
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
+    /** The recipe that Paimon crafts, on the item that stands for its pattern. */
+    public static final DataComponentType<ResourceLocation> PAIMON_RECIPE = component("paimon_recipe",
+            DataComponentType.<ResourceLocation>builder().persistent(ResourceLocation.CODEC)
+                    .networkSynchronized(ResourceLocation.STREAM_CODEC));
+    /** On the item of a throne that Bune served. */
+    public static final DataComponentType<UUID> BUNE_VAULT = component("bune_vault",
+            DataComponentType.<UUID>builder().persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
+
     static {
         component("ritual_infusion", RitualInfusion.COMPONENT);
         component("infusion_link", RitualInfusion.LINK);
@@ -157,6 +200,15 @@ public final class OccultismContent {
     public static final Map<String, ItemDefinition<BasicStorageCell>> CELLS = cells();
 
     public static final ItemDefinition<MaterialItem> SPIRIT_QUARTZ = material("Spirit Quartz", "spirit_quartz");
+    public static final BlockDefinition<SpiritGeodeBlock> SPIRIT_GEODE = AEBlocks.block("Spirit Geode",
+            AppEng.makeId("spirit_geode"), () -> new SpiritGeodeBlock());
+    /** From the smallest bud to the cluster. */
+    public static final List<BlockDefinition<AmethystClusterBlock>> SPIRIT_QUARTZ_STAGES = List.of(
+            spiritQuartz("Small Spirit Quartz Bud", "small_spirit_quartz_bud", 3, 4, 1, SoundType.SMALL_AMETHYST_BUD),
+            spiritQuartz("Medium Spirit Quartz Bud", "medium_spirit_quartz_bud", 4, 3, 2,
+                    SoundType.MEDIUM_AMETHYST_BUD),
+            spiritQuartz("Large Spirit Quartz Bud", "large_spirit_quartz_bud", 5, 3, 4, SoundType.LARGE_AMETHYST_BUD),
+            spiritQuartz("Spirit Quartz Cluster", "spirit_quartz_cluster", 7, 3, 6, SoundType.AMETHYST_CLUSTER));
     public static final ItemDefinition<MaterialItem> ANIMA_ALLOY = material("Anima Alloy", "anima_alloy_ingot");
     public static final ItemDefinition<MaterialItem> SOLOMONIC_BRASS = material("Solomonic Brass",
             "iesnium_alloy_ingot");
@@ -188,6 +240,7 @@ public final class OccultismContent {
         Objects.requireNonNull(RitualTerminalMenu.TYPE);
         Objects.requireNonNull(SpiritMachineMenu.TYPE);
         Objects.requireNonNull(LampWardenMenu.TYPE);
+        Objects.requireNonNull(ConclaveMenu.TYPE);
     }
 
     private static Item chalk() {
@@ -196,6 +249,13 @@ public final class OccultismContent {
 
     private static ItemDefinition<MaterialItem> material(String name, String id) {
         return AEItems.item(name, AppEng.makeId(id), MaterialItem::new);
+    }
+
+    private static BlockDefinition<AmethystClusterBlock> spiritQuartz(String name, String id, float height, float width,
+            int light, SoundType sound) {
+        return AEBlocks.block(name, AppEng.makeId(id), () -> new AmethystClusterBlock(height, width,
+                BlockBehaviour.Properties.of().strength(1.5F).sound(sound).noOcclusion().forceSolidOn()
+                        .pushReaction(PushReaction.DESTROY).lightLevel(state -> light)));
     }
 
     private static <T> DataComponentType<T> component(String id, DataComponentType.Builder<T> builder) {
@@ -216,6 +276,30 @@ public final class OccultismContent {
                     () -> new RitualChamberBlock(tier)));
         }
         return chambers;
+    }
+
+    private static Map<ChamberTier, ItemDefinition<AscensionSealItem>> ascensionSeals() {
+        var seals = new EnumMap<ChamberTier, ItemDefinition<AscensionSealItem>>(ChamberTier.class);
+        for (var tier : List.of(ChamberTier.DJINNI, ChamberTier.AFRIT, ChamberTier.MARID)) {
+            seals.put(tier, AEItems.item("Ascension Seal: " + tier.getDisplayName().getString(),
+                    AppEng.makeId("ascension_seal_" + tier.getSerializedName()),
+                    p -> new AscensionSealItem(p, tier)));
+        }
+        return seals;
+    }
+
+    private static Map<Demon, ItemDefinition<SigilItem>> sigils() {
+        var sigils = new EnumMap<Demon, ItemDefinition<SigilItem>>(Demon.class);
+        for (var demon : Demon.values()) {
+            sigils.put(demon, AEItems.item("Sigil of " + demon.getDisplayName().getString(),
+                    AppEng.makeId("sigil_" + demon.getId()), p -> new SigilItem(p, demon)));
+        }
+        return sigils;
+    }
+
+    private static BlockBehaviour.Properties conclaveStone() {
+        return BlockBehaviour.Properties.of().strength(4.0F, 1200.0F).requiresCorrectToolForDrops()
+                .sound(SoundType.DEEPSLATE_BRICKS);
     }
 
     private static Map<SpiritMachineKind, BlockDefinition<SpiritMachineBlock>> spiritMachines() {

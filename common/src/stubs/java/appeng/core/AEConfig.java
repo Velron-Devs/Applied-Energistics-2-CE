@@ -198,6 +198,26 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public int getConclaveTributeInterval() {
+        throw new AssertionError();
+    }
+
+    public int getConclaveMaxKings() {
+        throw new AssertionError();
+    }
+
+    public int getConclaveMaxLesser() {
+        throw new AssertionError();
+    }
+
+    public int getConclaveGlasyaRadius() {
+        throw new AssertionError();
+    }
+
+    public int getConclaveZaganCapacity() {
+        throw new AssertionError();
+    }
+
     public int getSpawnerEnergyCost() {
         throw new AssertionError();
     }

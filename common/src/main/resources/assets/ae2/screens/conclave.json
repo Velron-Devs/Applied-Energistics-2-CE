@@ -1,0 +1,18 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json"],
+  "generatedBackground": {
+    "width": 220,
+    "height": 184
+  },
+  "text": {
+    "dialog_title": {
+      "text": { "translate": "block.ae2.conclave_throne" },
+      "position": { "left": 8, "top": 7 }
+    }
+  },
+  "widgets": {
+    "summon": { "left": 7, "top": 159, "width": 101, "height": 18 },
+    "takeSigil": { "left": 112, "top": 159, "width": 101, "height": 18 }
+  }
+}

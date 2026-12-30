@@ -106,6 +106,9 @@ dependencies {
             break
     }
 
+    if (runtime_tooltip_mod == 'jade') {
+        modLocalRuntime "maven.modrinth:jade:${jade_fabric_version}"
+    }
     if (runtime_tooltip_mod == 'top') {
         modLocalRuntime("mcjty.theoneprobe:theoneprobe:${top_fabric_version}") { transitive = false }
         modLocalRuntime "maven.modrinth:forge-config-api-port:${forge_config_api_port_version}"
@@ -321,7 +324,7 @@ loom {
             displayName = 'Fabric Compat Tests'
             source sourceSets.compattest
             // They are not found by themselves on Fabric
-            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots'
+            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots'
             runDirectory = file("../run/${minecraft_version}/fabric/compattest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"

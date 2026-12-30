@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["occultism"] },
+    {
+      "condition": "fabric:not",
+      "value": { "condition": "fabric:all_mods_loaded", "values": ["occultae"] }
+    }
+  ],
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "occultae" }
+    }
+  ],
+  "parent": "ae2:occultism/afrit",
+  "display": {
+    "icon": { "id": "ae2:mob_soul_storage_cell_64k" },
+    "title": { "translate": "advancements.ae2.occultism.mob_soul_cell" },
+    "description": {
+      "translate": "advancements.ae2.occultism.mob_soul_cell.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "ae2:mob_soul_storage_cell_64k" }] }
+    }
+  }
+}

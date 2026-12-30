@@ -1,0 +1,69 @@
+{
+  "textures": {
+    "base": "ae2:part/cable/smart/purple",
+    "solid": "ae2:block/ethereal_cable_base",
+    "particle": "ae2:part/cable/smart/purple"
+  },
+  "elements": [
+    {
+      "from": [4, 4, 4],
+      "to": [12, 12, 12],
+      "faces": {
+        "north": {
+          "texture": "#solid",
+          "uv": [4, 4, 12, 12]
+        },
+        "east": {
+          "texture": "#solid",
+          "uv": [4, 4, 12, 12]
+        },
+        "south": {
+          "texture": "#solid",
+          "uv": [12, 4, 4, 12]
+        },
+        "west": {
+          "texture": "#solid",
+          "uv": [12, 4, 4, 12]
+        },
+        "up": {
+          "texture": "#solid",
+          "uv": [4, 4, 12, 12]
+        },
+        "down": {
+          "texture": "#solid",
+          "uv": [4, 4, 12, 12]
+        }
+      }
+    },
+    {
+      "from": [3.99, 3.99, 3.99],
+      "to": [12.01, 12.01, 12.01],
+      "faces": {
+        "north": {
+          "texture": "#base",
+          "uv": [4, 4, 12, 12]
+        },
+        "east": {
+          "texture": "#base",
+          "uv": [4, 4, 12, 12]
+        },
+        "south": {
+          "texture": "#base",
+          "uv": [12, 4, 4, 12]
+        },
+        "west": {
+          "texture": "#base",
+          "uv": [12, 4, 4, 12]
+        },
+        "up": {
+          "texture": "#base",
+          "uv": [4, 4, 12, 12]
+        },
+        "down": {
+          "texture": "#base",
+          "uv": [4, 4, 12, 12]
+        }
+      }
+    }
+  ]
+}

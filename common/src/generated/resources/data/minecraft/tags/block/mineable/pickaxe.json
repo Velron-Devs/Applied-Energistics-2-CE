@@ -287,6 +287,38 @@
     {
       "id": "ae2:lamp_warden",
       "required": false
+    },
+    {
+      "id": "ae2:conclave_stone",
+      "required": false
+    },
+    {
+      "id": "ae2:conclave_pillar",
+      "required": false
+    },
+    {
+      "id": "ae2:conclave_throne",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_geode",
+      "required": false
+    },
+    {
+      "id": "ae2:small_spirit_quartz_bud",
+      "required": false
+    },
+    {
+      "id": "ae2:medium_spirit_quartz_bud",
+      "required": false
+    },
+    {
+      "id": "ae2:large_spirit_quartz_bud",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_quartz_cluster",
+      "required": false
     }
   ]
 }

@@ -16,6 +16,11 @@ item_ids:
 - ae2:mob_soul_storage_cell_16k
 - ae2:mob_soul_storage_cell_64k
 - ae2:spirit_quartz
+- ae2:spirit_geode
+- ae2:small_spirit_quartz_bud
+- ae2:medium_spirit_quartz_bud
+- ae2:large_spirit_quartz_bud
+- ae2:spirit_quartz_cluster
 - ae2:chalk_anima
 - ae2:chalk_anima_impure
 - ae2:anima_alloy_ingot
@@ -79,6 +84,7 @@ Occultismがあると、ネットワークにモブの魂を種類ごとに保�
 ## 材料
 
 - **妖霊クォーツ**: <ItemLink id="charged_certus_quartz_crystal" />を妖霊の炎に投げ込みます。
+- **妖霊のジオード**: 3ブロック以内で妖霊の炎が燃えている間、芽生えたアメジストのように空いた面に妖霊クォーツが育ちます。
 - **アニマのチョーク**: 不純なアニマのチョークを妖霊の炎に投げ込みます。妖霊の辞典に載っている魔法陣「アニマの円」のグリフを描きます。
 - **アニマ合金**: アニマの円で、束縛済みのジンの束縛の書、鉄インゴット2個、妖霊クォーツ2個を使い、一般的なモブを生け贄にする儀式です。2個できます。
 - **アニマ回路の金型**: 同じ円での別の儀式で、鉄ブロック、アニマ合金2個、妖霊クォーツ1個、異界石2個を使います。<ItemLink id="inscriber" />と鉄ブロックで複製できます。

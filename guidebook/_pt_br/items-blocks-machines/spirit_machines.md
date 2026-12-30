@@ -62,8 +62,8 @@ Cuida das lâmpadas mineradoras dos Poços de Mina Dimensionais que encostam nel
 - Pede de novo a mesma lâmpada quando não há mais na rede. Com uma [Câmara de Rituais](ritual_chamber.md) de Afrit ou Marid na rede, isso
   repara a gasta, que mantém seu nome e seus encantamentos.
 
-Ele usa a melhor lâmpada da rede, e troca a atual quando há uma melhor. Na sua tela, você também pode fazer com que ele mantenha o tipo de
-lâmpada de cada poço.
+Ele mantém o tipo de lâmpada de cada poço. Com os [Selos de Ascensão](ascension_seals.md) ele faz mais: o do Djinni permite usar a melhor lâmpada da rede, e
+trocar a atual quando há uma melhor; o do Afrit, pedir lâmpadas; e o do Marid guarda o dobro de reservas.
 
 <OptionalSection modId="occultism">
   <RecipeFor id="lamp_warden" />

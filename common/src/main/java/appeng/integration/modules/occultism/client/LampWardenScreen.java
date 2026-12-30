@@ -10,6 +10,8 @@ import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.AE2Button;
 import appeng.integration.modules.occultism.OccultismText;
+import appeng.integration.modules.occultism.ascension.Ascension;
+import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.machine.LampWardenMenu;
 
 public class LampWardenScreen extends AEBaseScreen<LampWardenMenu> {
@@ -23,12 +25,16 @@ public class LampWardenScreen extends AEBaseScreen<LampWardenMenu> {
     public LampWardenScreen(LampWardenMenu menu, Inventory playerInventory, Component title, ScreenStyle style) {
         super(menu, playerInventory, title, style);
         mode = widgets.addButton("mode", Component.empty(), () -> menu.setBest(!menu.best));
-        mode.setTooltip(Tooltip.create(OccultismText.WardenModeHint.text()));
     }
 
     @Override
     protected void updateBeforeRender() {
         super.updateBeforeRender();
+        setTextContent(TEXT_ID_DIALOG_TITLE, Ascension.getTitle(menu.getBlockEntity()));
+        var modeAllowed = Ascension.isAtLeast(menu.getBlockEntity(), ChamberTier.DJINNI);
+        mode.active = modeAllowed;
+        mode.setTooltip(Tooltip.create(modeAllowed ? OccultismText.WardenModeHint.text()
+                : OccultismText.WardenModeSeal.text(Ascension.getName(ChamberTier.DJINNI))));
         mode.setMessage((menu.best ? OccultismText.WardenBest : OccultismText.WardenSame).text());
         setTextContent("status", menu.online ? OccultismText.WardenStats.text(menu.swaps, menu.ordered)
                 : OccultismText.AltarOffline.text().withStyle(ChatFormatting.RED));

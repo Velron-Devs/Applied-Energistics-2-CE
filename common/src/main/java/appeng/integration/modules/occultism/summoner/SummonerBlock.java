@@ -8,11 +8,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-import appeng.block.AEBaseEntityBlock;
+import appeng.integration.modules.occultism.ascension.AscendableBlock;
 import appeng.menu.MenuOpener;
 import appeng.menu.locator.MenuLocators;
 
-public class SummonerBlock extends AEBaseEntityBlock<SummonerBlockEntity> {
+public class SummonerBlock extends AscendableBlock<SummonerBlockEntity> {
     public SummonerBlock() {
         super(metalProps().lightLevel(state -> 7));
     }

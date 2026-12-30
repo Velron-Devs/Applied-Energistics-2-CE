@@ -23,6 +23,8 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import appeng.api.parts.PartModelsInternal;
 import appeng.client.render.crafting.MolecularAssemblerRenderer;
 import appeng.client.render.tesr.CrankRenderer;
+import appeng.integration.modules.occultism.OccultismCompat;
+import appeng.integration.modules.occultism.client.EtherealCableRenderer;
 
 /**
  * FABRIC: Additional models are registered through a Fabric model loading plugin instead of NeoForge's
@@ -35,6 +37,9 @@ public class InitAdditionalModels {
             context.addModels(MolecularAssemblerRenderer.LIGHTS_MODEL.id());
             context.addModels(CrankRenderer.BASE_MODEL.id());
             context.addModels(CrankRenderer.HANDLE_MODEL.id());
+            if (OccultismCompat.isActive()) {
+                EtherealCableRenderer.MODELS.forEach(model -> context.addModels(model.id()));
+            }
 
             PartModelsInternal.freeze();
             context.addModels(PartModelsInternal.getModels());

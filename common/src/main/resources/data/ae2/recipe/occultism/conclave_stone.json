@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["occultism"] },
+    {
+      "condition": "fabric:not",
+      "value": { "condition": "fabric:all_mods_loaded", "values": ["occultae"] }
+    }
+  ],
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "occultae" }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["OOO", "OBO", "OOO"],
+  "key": {
+    "O": {
+      "item": "occultism:otherstone"
+    },
+    "B": {
+      "item": "ae2:iesnium_alloy_ingot"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "ae2:conclave_stone"
+  }
+}

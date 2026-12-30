@@ -1,0 +1,52 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "ae2",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "pentacles/anima_foliot"
+  },
+  "description": "",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:iron_boots"
+  },
+  "name": "gui.ae2.occultism.InfusionEtherealBoots",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "minecraft:iron_boots"
+      },
+      "text": "gui.ae2.occultism.InfusionEtherealBootsHint",
+      "title": ""
+    },
+    {
+      "type": "occultism:ritual_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "ae2:occultism/infuse_ethereal_boots",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "ae2/third_eye_helm",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 12,
+  "x": -5,
+  "y": 6
+}

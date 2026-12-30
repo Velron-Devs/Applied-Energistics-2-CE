@@ -394,10 +394,10 @@ public final class InfusionTestPlots {
         plot.test(helper -> {
             var level = helper.getLevel();
             var patterns = ChamberRituals.get(level).getRituals(AppEng.makeId("anima_marid"));
-            helper.check(patterns.size() == 1 && patterns.getFirst().getPrimaryOutput().what()
-                    .equals(AEItemKey.of(OccultismContent.SOLOMONIC_BRASS)), "patterns: " + patterns);
+            helper.check(patterns.stream().filter(pattern -> pattern.getPrimaryOutput().what()
+                    .equals(AEItemKey.of(OccultismContent.SOLOMONIC_BRASS))).count() == 1, "patterns: " + patterns);
             // Infusions depend on the item that is put in, so chambers don't do them
-            helper.check(ChamberRituals.get(level).getRituals(AppEng.makeId("anima_afrit")).isEmpty(), "infusions");
+            helper.check(ChamberRituals.get(level).getRituals(AppEng.makeId("anima_foliot")).isEmpty(), "infusions");
             helper.succeed();
         });
     }

@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["occultism"] },
+    {
+      "condition": "fabric:not",
+      "value": { "condition": "fabric:all_mods_loaded", "values": ["occultae"] }
+    }
+  ],
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "occultism" },
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "occultae" }
+    }
+  ],
+  "parent": "ae2:occultism/afrit",
+  "display": {
+    "icon": { "id": "ae2:summon_anchor" },
+    "title": { "translate": "advancements.ae2.occultism.summon_anchor" },
+    "description": {
+      "translate": "advancements.ae2.occultism.summon_anchor.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "ae2:summon_anchor" }] }
+    }
+  }
+}
