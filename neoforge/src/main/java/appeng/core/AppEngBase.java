@@ -40,6 +40,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -89,6 +90,7 @@ import appeng.init.InitMenuTypes;
 import appeng.init.InitStats;
 import appeng.init.InitVillager;
 import appeng.init.client.InitParticleTypes;
+import appeng.init.client.agriculture.AgricultureClient;
 import appeng.init.internal.InitBlockEntityMoveStrategies;
 import appeng.init.internal.InitGridLinkables;
 import appeng.init.internal.InitGridServices;
@@ -191,7 +193,10 @@ public abstract class AppEngBase implements AppEng {
             ConnectorEvents.init();
         }
         CraftingAssemblers.init(modEventBus);
-        AgricultureModule.init(modEventBus);
+        AgricultureModule.init();
+        if (AgricultureModule.isActive() && FMLEnvironment.dist.isClient()) {
+            AgricultureClient.register(modEventBus);
+        }
         CreateTransitionalItems.init();
         if (MekanismSupport.isAvailable()) {
             MekanismContent.init(modEventBus);
@@ -328,6 +333,9 @@ public abstract class AppEngBase implements AppEng {
         }
         if (OritechCompat.isActive()) {
             OritechCompat.setup();
+        }
+        if (AgricultureModule.isActive()) {
+            AgricultureModule.setup();
         }
         if (MekanismSupport.isModLoaded()) {
             MekanismIntegration.setup();

@@ -40,7 +40,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Whole walls of Tom's, Sophisticated and Functional Storage through one block | With an add-on | Yes |
 | Compacting drawers counted once in autocrafting | With an add-on | Yes |
 | Molecular assemblers for the tables of Re:Avaritia and Extended Crafting | With an add-on | On NeoForge |
-| Crops and mob materials from Mystical Agriculture without a farm | With an add-on | On NeoForge |
+| Crops and mob materials from Mystical Agriculture without a farm | With an add-on | Yes |
 | Recipes for the machines of Create, and patterns from its schematicannon | With add-ons | On NeoForge |
 | Machines of Oritech as part of the network | With an add-on | Yes |
 | Chemicals of Mekanism in the network, and machines that multiply crystals | With add-ons | On NeoForge |
@@ -208,7 +208,7 @@ The API for Applied Energistics 2. It is open source to discuss changes, improve
 
 ### Maven
 
-Versions after 20.0.0 are in [this project's own repository](https://velron-devs.github.io/Applied-Energistics-2-CE/), for both loaders:
+The versions from 21.1.0 on are in [this project's own repository](https://velron-devs.github.io/Applied-Energistics-2-CE/), for both loaders:
 
 ```groovy
 repositories {
@@ -234,9 +234,7 @@ dependencies {
 }
 ```
 
-`VERSION` is `<mod_version>+mc<minecraft_version>`: the page of the repository shows the newest one. 20.1.0 and 20.1.1 have no `:api` for Fabric: there, use `modImplementation` with the whole mod.
-
-20.0.0, for NeoForge only, is on [JitPack](https://jitpack.io/#Velron-Devs/Applied-Energistics-2-CE) (`https://jitpack.io`): `com.github.Velron-Devs:Applied-Energistics-2-CE:20.0.0-neoforge-1.21.1:api` is the API, and without `:api` it is the whole mod.
+`VERSION` is `<mod_version>+mc<minecraft_version>`: the page of the repository shows the newest one.
 
 The mod id stays `ae2`, so addons made for AE2 declare the same dependency in `neoforge.mods.toml` or `fabric.mod.json`.
 

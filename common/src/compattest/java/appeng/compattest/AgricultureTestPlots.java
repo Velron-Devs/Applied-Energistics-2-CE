@@ -1,7 +1,9 @@
 package appeng.compattest;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -13,11 +15,14 @@ import appeng.api.config.Actionable;
 import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
+import appeng.block.agriculture.ChamberBlock;
 import appeng.blockentity.agriculture.ChamberBlockEntity;
+import appeng.blockentity.agriculture.CropChamberBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.helpers.agriculture.Templates;
+import appeng.helpers.patternprovider.PatternProviderTarget;
 import appeng.me.helpers.BaseActionSource;
 import appeng.server.testplots.TestPlot;
 import appeng.server.testplots.TestPlotClass;
@@ -71,6 +76,7 @@ public final class AgricultureTestPlots {
                         chamber.getUpgrades().addItems(AgricultureModule.amplificationCard().stack());
                         start(helper, new ItemStack(mystical("inferium_seeds")));
                         helper.assertEquals(CHAMBER, ChamberBlockEntity.STATUS_MISSING, chamber.status());
+                        helper.assertBlockProperty(CHAMBER, ChamberBlock.POWERED, true);
                         helper.getGrid(CHAMBER).getStorageService().getInventory().insert(water,
                                 2 * AEFluidKey.AMOUNT_BUCKET, Actionable.MODULATE, new BaseActionSource());
                         helper.assertEquals(CHAMBER, ChamberBlockEntity.STATUS_WORKING, chamber.status());
@@ -128,5 +134,42 @@ public final class AgricultureTestPlots {
                     })
                     .thenSucceed();
         }).maxTicks(300);
+    }
+
+    /** Pipes fill the tank and cannot empty it, and worlds of 21.1.0 keep their water. */
+    @TestPlot("agriculture_water_tank")
+    public static void tank(PlotBuilder plot) {
+        plot.creativeEnergyCell(CHAMBER.below());
+        plot.block(CHAMBER, AgricultureModule.cropChamber());
+        plot.test(helper -> helper.startSequence()
+                .thenExecuteAfter(20, () -> {
+                    var chamber = helper.<CropChamberBlockEntity>getBlockEntity(CHAMBER);
+                    var water = AEFluidKey.of(Fluids.WATER);
+                    var source = new BaseActionSource();
+                    var outside = PatternProviderTarget.get(helper.getLevel(), chamber.getBlockPos(), chamber,
+                            Direction.UP, source);
+                    helper.check(outside != null, "no way in for pipes");
+                    outside.insert(water, 3 * AEFluidKey.AMOUNT_BUCKET, Actionable.MODULATE);
+                    helper.assertEquals(CHAMBER, 3 * AEFluidKey.AMOUNT_BUCKET, chamber.storedWater());
+                    helper.assertEquals(CHAMBER, 0L, outside.insert(AEFluidKey.of(Fluids.LAVA),
+                            AEFluidKey.AMOUNT_BUCKET, Actionable.MODULATE));
+                    helper.assertEquals(CHAMBER, 0L, chamber.waterTank().extract(0, water,
+                            AEFluidKey.AMOUNT_BUCKET, Actionable.MODULATE));
+
+                    var registries = helper.getLevel().registryAccess();
+                    var saved = chamber.saveWithoutMetadata(registries);
+                    chamber.waterTank().clear();
+                    chamber.loadTag(saved, registries);
+                    helper.assertEquals(CHAMBER, 3 * AEFluidKey.AMOUNT_BUCKET, chamber.storedWater());
+
+                    var fluid = new CompoundTag();
+                    fluid.putString("id", "minecraft:water");
+                    fluid.putInt("amount", 5000);
+                    saved.remove("water");
+                    saved.put("Fluid", fluid);
+                    chamber.loadTag(saved, registries);
+                    helper.assertEquals(CHAMBER, 5 * AEFluidKey.AMOUNT_BUCKET, chamber.storedWater());
+                })
+                .thenSucceed());
     }
 }

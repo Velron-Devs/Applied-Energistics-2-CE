@@ -17,8 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
@@ -33,8 +31,7 @@ import appeng.api.networking.security.IActionSource;
 import appeng.api.networking.ticking.IGridTickable;
 import appeng.api.networking.ticking.TickRateModulation;
 import appeng.api.networking.ticking.TickingRequest;
-import appeng.api.stacks.AEFluidKey;
-import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.storage.MEStorage;
 import appeng.api.upgrades.IUpgradeInventory;
@@ -46,6 +43,7 @@ import appeng.blockentity.grid.AENetworkedPoweredBlockEntity;
 import appeng.client.render.effects.ParticleTypes;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.agriculture.AgricultureModule;
+import appeng.helpers.patternprovider.PatternProviderTarget;
 import appeng.me.helpers.MachineSource;
 import appeng.util.ConfigManager;
 import appeng.util.inv.AppEngInternalInventory;
@@ -286,10 +284,8 @@ public abstract class ChamberBlockEntity extends AENetworkedPoweredBlockEntity
             long amount = product.amount() * multiplier;
             if (!toSides) {
                 network.insert(product.what(), amount, Actionable.MODULATE, source);
-            } else if (product.what() instanceof AEItemKey item) {
-                pushItems(level, item, amount);
-            } else if (product.what() instanceof AEFluidKey fluid) {
-                pushFluid(level, fluid, amount);
+            } else {
+                pushToSides(level, product.what(), amount, source);
             }
         }
 
@@ -299,29 +295,18 @@ public abstract class ChamberBlockEntity extends AENetworkedPoweredBlockEntity
     }
 
     /** Whatever does not fit is lost. */
-    private void pushItems(ServerLevel level, AEItemKey key, long amount) {
+    private void pushToSides(ServerLevel level, AEKey key, long amount, IActionSource source) {
         for (var side : outputSides) {
-            var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.relative(side),
-                    side.getOpposite());
-            while (handler != null && amount > 0) {
-                int batch = (int) Math.min(amount, key.getMaxStackSize());
-                int inserted = batch
-                        - ItemHandlerHelper.insertItemStacked(handler, key.toStack(batch), false).getCount();
-                if (inserted <= 0) {
-                    break;
-                }
-                amount -= inserted;
+            var pos = worldPosition.relative(side);
+            if (amount <= 0) {
+                break;
             }
-        }
-    }
-
-    private void pushFluid(ServerLevel level, AEFluidKey key, long amount) {
-        for (var side : outputSides) {
-            var handler = level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.relative(side),
-                    side.getOpposite());
-            if (handler != null && amount > 0) {
-                amount -= handler.fill(key.toStack((int) Math.min(amount, Integer.MAX_VALUE)),
-                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            if (!level.isLoaded(pos)) {
+                continue;
+            }
+            var target = PatternProviderTarget.get(level, pos, level.getBlockEntity(pos), side.getOpposite(), source);
+            if (target != null) {
+                amount -= target.insert(key, amount, Actionable.MODULATE);
             }
         }
     }

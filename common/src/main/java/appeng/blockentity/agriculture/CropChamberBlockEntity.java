@@ -3,6 +3,7 @@ package appeng.blockentity.agriculture;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -18,17 +19,16 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEKeyType;
 import appeng.api.stacks.GenericStack;
 import appeng.api.storage.MEStorage;
 import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.helpers.agriculture.Templates;
+import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.menu.agriculture.CropChamberMenu;
 
 /**
@@ -38,34 +38,18 @@ public class CropChamberBlockEntity extends ChamberBlockEntity {
     private static final int WATER_COST = AEFluidKey.AMOUNT_BUCKET;
 
     /** Input only, used before the water of the network. */
-    private final FluidTank water = new FluidTank(200 * AEFluidKey.AMOUNT_BUCKET,
-            stack -> stack.is(Fluids.WATER)) {
-        @Override
-        public FluidStack drain(FluidStack resource, IFluidHandler.FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, IFluidHandler.FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        protected void onContentsChanged() {
-            saveChanges();
-        }
-    };
+    private final GenericStackInv water = new WaterTank();
 
     public CropChamberBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 
-    public IFluidHandler waterTank() {
+    public GenericStackInv waterTank() {
         return water;
     }
 
     public int storedWater() {
-        return water.getFluidAmount();
+        return (int) water.getAmount(0);
     }
 
     @Override
@@ -85,20 +69,19 @@ public class CropChamberBlockEntity extends ChamberBlockEntity {
 
     @Override
     protected boolean hasIngredients(@Nullable MEStorage network, IActionSource source) {
-        long missing = WATER_COST - water.getFluidAmount();
+        long missing = WATER_COST - storedWater();
         return missing <= 0 || network != null
                 && network.extract(AEFluidKey.of(Fluids.WATER), missing, Actionable.SIMULATE, source) >= missing;
     }
 
     @Override
     protected void consumeIngredients(@Nullable MEStorage network, IActionSource source) {
-        int fromTank = Math.min(water.getFluidAmount(), WATER_COST);
+        int fromTank = Math.min(storedWater(), WATER_COST);
         if (fromTank < WATER_COST && network != null) {
             network.extract(AEFluidKey.of(Fluids.WATER), WATER_COST - fromTank, Actionable.MODULATE, source);
         }
         if (fromTank > 0) {
-            water.getFluid().shrink(fromTank);
-            saveChanges();
+            setWater(storedWater() - fromTank);
         }
     }
 
@@ -134,12 +117,32 @@ public class CropChamberBlockEntity extends ChamberBlockEntity {
     @Override
     public void saveAdditional(CompoundTag data, HolderLookup.Provider registries) {
         super.saveAdditional(data, registries);
-        water.writeToNBT(registries, data);
+        water.writeToChildTag(data, "water", registries);
     }
 
     @Override
     public void loadTag(CompoundTag data, HolderLookup.Provider registries) {
         super.loadTag(data, registries);
-        water.readFromNBT(registries, data);
+        if (data.contains("Fluid")) {
+            // Saved by 21.1.0, in millibuckets
+            setWater(data.getCompound("Fluid").getLong("amount") * AEFluidKey.AMOUNT_BUCKET / 1000);
+        } else {
+            water.readFromChildTag(data, "water", registries);
+        }
+    }
+
+    private void setWater(long amount) {
+        water.setStack(0, amount <= 0 ? null : new GenericStack(AEFluidKey.of(Fluids.WATER), amount));
+    }
+
+    private class WaterTank extends GenericStackInv {
+        WaterTank() {
+            super(Set.of(AEKeyType.fluids()), CropChamberBlockEntity.this::saveChanges, Mode.STORAGE, 1);
+            setFilter((slot, what) -> what instanceof AEFluidKey fluid && fluid.getFluid() == Fluids.WATER);
+        }
+
+        public boolean canExtract() {
+            return false;
+        }
     }
 }

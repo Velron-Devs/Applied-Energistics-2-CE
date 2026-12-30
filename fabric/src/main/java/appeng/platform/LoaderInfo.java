@@ -15,6 +15,11 @@ public final class LoaderInfo {
         return FabricLoader.getInstance().isModLoaded(modId);
     }
 
+    /** Whether this is a run of the data generators, which need the content for every optional mod. */
+    public static boolean isDataGeneration() {
+        return false;
+    }
+
     public static Path getGameDir() {
         return FabricLoader.getInstance().getGameDir();
     }

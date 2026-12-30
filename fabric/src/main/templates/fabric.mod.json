@@ -30,7 +30,8 @@
       "appeng.integration.modules.sophisticated.recipeviewers.SophisticatedEmiPlugin"
     ],
     "jei_mod_plugin": [
-      "appeng.integration.modules.jei.AppEngJeiPlugin"
+      "appeng.integration.modules.jei.AppEngJeiPlugin",
+      "appeng.integration.modules.agriculture.AgricultureJeiPlugin"
     ],
     "rei_client": [
       "appeng.integration.modules.rei.ReiPlugin"

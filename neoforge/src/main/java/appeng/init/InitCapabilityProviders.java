@@ -28,6 +28,7 @@ import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
 import appeng.core.definitions.ResourceCells;
+import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.helpers.externalstorage.GenericStackFluidStorage;
@@ -80,6 +81,9 @@ public final class InitCapabilityProviders {
         initInterface(event);
         initReplenisher(event);
         initSpawner(event);
+        if (AgricultureModule.isActive()) {
+            initAgriculture(event);
+        }
         initPatternProvider(event);
         initCondenser(event);
         initMEChest(event);
@@ -171,6 +175,11 @@ public final class InitCapabilityProviders {
     private static void initSpawner(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(AECapabilities.GENERIC_INTERNAL_INV, SpawnerModule.EXPERIENCE_LIQUEFIER_ENTITY.get(),
                 (be, context) -> be.getStorage());
+    }
+
+    private static void initAgriculture(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(AECapabilities.GENERIC_INTERNAL_INV, AgricultureModule.cropChamberEntity().get(),
+                (be, context) -> be.waterTank());
     }
 
     private static void initReplenisher(RegisterCapabilitiesEvent event) {

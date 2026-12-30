@@ -1,5 +1,5 @@
 InfinityCell by DrLlzardov
-https://github.com/DrLlzardov/InfinityCell
+https://www.curseforge.com/minecraft/mc-mods/infinitycell
 
 Licensed under the GNU Lesser General Public License, version 3 (LGPL v3), as declared in the metadata of the
 released mod. License text: https://www.gnu.org/licenses/lgpl-3.0.txt

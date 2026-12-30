@@ -18,7 +18,8 @@ item_ids:
 # Agriculture Automation
 
 With Mystical Agriculture installed, two machines grow crops and make biological materials inside the network. The item
-in their slot is only a template: it is never used up. They are only in the NeoForge version.
+in their slot is only a template: it is never used up. On Fabric this needs the
+unofficial port of Mystical Agriculture.
 
 Each cycle costs 200 AE and takes 10 seconds, or 1 second with two <ItemLink id="speed_card" />s. Power can come from
 the network, or from FE cables, which fill an internal buffer first used by the machine.

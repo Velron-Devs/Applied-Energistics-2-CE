@@ -92,7 +92,7 @@ The tiers of molecular assemblers, pattern providers and matter condensers come 
 
 The infinity cells (code in the `infinity` packages) come from it too. Their textures (`textures/item/infinity_*_cell.png` and
 `textures/block/drive/infinity`) are edited versions of the infinity cell of
-[InfinityCell](https://github.com/DrLlzardov/InfinityCell) by DrLlzardov, with one of its two pieces in the colors of the material.
+[InfinityCell](https://www.curseforge.com/minecraft/mc-mods/infinitycell) by DrLlzardov, with one of its two pieces in the colors of the material.
 
 MIT License: [AE2AdditionalSolutions.txt](common/src/main/resources/META-INF/licenses/AE2AdditionalSolutions.txt)\
 InfinityCell, LGPL-3.0: [InfinityCell.txt](common/src/main/resources/META-INF/licenses/InfinityCell.txt)

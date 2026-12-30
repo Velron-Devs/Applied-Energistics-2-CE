@@ -19,6 +19,8 @@ import appeng.api.stacks.AEItemKey;
 import appeng.core.localization.AgricultureText;
 
 class ChamberCategory implements IRecipeCategory<ChamberDisplay> {
+    private static final int WIDTH = 170;
+
     private final RecipeType<ChamberDisplay> type;
     private final Component title;
     private final IDrawable icon;
@@ -48,7 +50,7 @@ class ChamberCategory implements IRecipeCategory<ChamberDisplay> {
 
     @Override
     public int getWidth() {
-        return 170;
+        return WIDTH;
     }
 
     @Override
@@ -86,6 +88,15 @@ class ChamberCategory implements IRecipeCategory<ChamberDisplay> {
     }
 
     private static void text(GuiGraphics guiGraphics, AgricultureText text, int y) {
-        guiGraphics.drawString(Minecraft.getInstance().font, text.text(), 2, y, 0x7E7E7E, false);
+        var font = Minecraft.getInstance().font;
+        var line = text.text();
+        // Long translations get smaller, to stay inside
+        var scale = Math.min(1, (WIDTH - 4F) / font.width(line));
+        var pose = guiGraphics.pose();
+        pose.pushPose();
+        pose.translate(2, y, 0);
+        pose.scale(scale, scale, 1);
+        guiGraphics.drawString(font, line, 0, 0, 0x7E7E7E, false);
+        pose.popPose();
     }
 }

@@ -33,6 +33,7 @@ import appeng.blockentity.tiers.TieredProviderBlockEntity;
 import appeng.core.definitions.AEBlockEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.helpers.externalstorage.GenericStackFluidStorage;
@@ -68,6 +69,9 @@ public final class InitApiLookup {
         initInterface();
         initReplenisher();
         initSpawner();
+        if (AgricultureModule.isActive()) {
+            initAgriculture();
+        }
         initPatternProvider();
         initCondenser();
         initMEChest();
@@ -118,6 +122,11 @@ public final class InitApiLookup {
     private static void initSpawner() {
         AECapabilities.GENERIC_INTERNAL_INV.registerForBlockEntity((be, context) -> be.getStorage(),
                 SpawnerModule.EXPERIENCE_LIQUEFIER_ENTITY.get());
+    }
+
+    private static void initAgriculture() {
+        AECapabilities.GENERIC_INTERNAL_INV.registerForBlockEntity((be, context) -> be.waterTank(),
+                AgricultureModule.cropChamberEntity().get());
     }
 
     private static void initReplenisher() {

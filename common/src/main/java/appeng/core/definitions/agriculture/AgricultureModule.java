@@ -8,13 +8,6 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
 import appeng.api.upgrades.Upgrades;
 import appeng.block.agriculture.ChamberBlock;
@@ -27,10 +20,10 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.BlockDefinition;
 import appeng.core.definitions.DeferredBlockEntityType;
 import appeng.core.definitions.ItemDefinition;
-import appeng.init.client.agriculture.AgricultureClient;
 import appeng.items.agriculture.MilkProteinItem;
 import appeng.menu.agriculture.BiomaterialChamberMenu;
 import appeng.menu.agriculture.CropChamberMenu;
+import appeng.platform.LoaderInfo;
 
 /**
  * Crop and livestock automation for Mystical Agriculture, ported from AppliedAgriculture by CreativeEVW. Nothing is
@@ -64,14 +57,11 @@ public final class AgricultureModule {
      * Not active next to the original AppliedAgriculture, which does the same things.
      */
     public static boolean isActive() {
-        if (DatagenModLoader.isRunningDataGen()) {
-            return true;
-        }
-        var mods = ModList.get();
-        return mods.isLoaded("mysticalagriculture") && !mods.isLoaded("appliedagriculture");
+        return LoaderInfo.isDataGeneration()
+                || LoaderInfo.isModLoaded("mysticalagriculture") && !LoaderInfo.isModLoaded("appliedagriculture");
     }
 
-    public static void init(IEventBus modBus) {
+    public static void init() {
         if (!isActive()) {
             return;
         }
@@ -101,18 +91,14 @@ public final class AgricultureModule {
         // Loads the classes, which queues the menu types for registration
         Objects.requireNonNull(CropChamberMenu.TYPE);
         Objects.requireNonNull(BiomaterialChamberMenu.TYPE);
+    }
 
-        modBus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(
-                Capabilities.FluidHandler.BLOCK, cropChamberEntity.get(), (be, side) -> be.waterTank()));
-        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
-            Upgrades.add(amplificationCard, cropChamber, 6);
-            Upgrades.add(AEItems.SPEED_CARD, cropChamber, 2);
-            Upgrades.add(yieldSynthesisCard, biomaterialChamber, 6);
-            Upgrades.add(AEItems.SPEED_CARD, biomaterialChamber, 2);
-        }));
-        if (FMLEnvironment.dist.isClient()) {
-            AgricultureClient.register(modBus);
-        }
+    /** Once the items are registered. */
+    public static void setup() {
+        Upgrades.add(amplificationCard(), cropChamber(), 6);
+        Upgrades.add(AEItems.SPEED_CARD, cropChamber(), 2);
+        Upgrades.add(yieldSynthesisCard(), biomaterialChamber(), 6);
+        Upgrades.add(AEItems.SPEED_CARD, biomaterialChamber(), 2);
     }
 
     public static BlockDefinition<ChamberBlock<CropChamberBlockEntity>> cropChamber() {

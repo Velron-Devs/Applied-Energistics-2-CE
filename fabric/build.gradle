@@ -167,6 +167,12 @@ dependencies {
         modLocalRuntime("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
         localRuntime "com.electronwill.night-config:toml:3.8.0"
     }
+    if (runtime_mysticalagriculture == 'true') {
+        modLocalRuntime("curse.maven:mystical-agriculture-fabric-${mysticalagriculture_fabric_id}:${mysticalagriculture_fabric_file_id}") { transitive = false }
+        modLocalRuntime("curse.maven:cucumber-library-fabric-${cucumber_fabric_id}:${cucumber_fabric_file_id}") { transitive = false }
+        modLocalRuntime("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
+        localRuntime "com.electronwill.night-config:toml:3.8.0"
+    }
     if (runtime_curio == 'true') {
         modLocalRuntime "io.github.fromthearakiel:curiosfabric:${curios_fabric_version}"
         modLocalRuntime "curse.maven:geminilib-1758873:${geminilib_file_id}"
@@ -181,6 +187,9 @@ dependencies {
     modCompattestImplementation("maven.modrinth:modonomicon:${modonomicon_fabric_version}") { transitive = false }
     modCompattestImplementation("maven.modrinth:geckolib:${geckolib_fabric_version}") { transitive = false }
     modCompattestImplementation("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
+    // The chambers that grow its crops.
+    modCompattestImplementation("curse.maven:mystical-agriculture-fabric-${mysticalagriculture_fabric_id}:${mysticalagriculture_fabric_file_id}") { transitive = false }
+    modCompattestImplementation("curse.maven:cucumber-library-fabric-${cucumber_fabric_id}:${cucumber_fabric_file_id}") { transitive = false }
     modCompattestImplementation("maven.modrinth:oritech:${oritech_fabric_version}") { transitive = false }
     modCompattestImplementation("maven.modrinth:architectury-api:${architectury_fabric_version}") { transitive = false }
     modCompattestImplementation("maven.modrinth:athena-ctm:${athena_fabric_version}") { transitive = false }
@@ -387,7 +396,7 @@ loom {
             displayName = 'Fabric Compat Tests'
             source sourceSets.compattest
             // They are not found by themselves on Fabric
-            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots,appeng.compattest.OritechTestPlots'
+            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots,appeng.compattest.OritechTestPlots,appeng.compattest.AgricultureTestPlots'
             runDirectory = file("../run/${minecraft_version}/fabric/compattest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"

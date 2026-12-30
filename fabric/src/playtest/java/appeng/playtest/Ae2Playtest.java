@@ -89,6 +89,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 
 import dev.arakiel.curiosfabric.api.CuriosApi;
@@ -108,6 +109,8 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.storage.StorageCells;
 import appeng.api.util.AEColor;
 import appeng.api.util.DimensionalBlockPos;
+import appeng.blockentity.agriculture.BiomaterialChamberBlockEntity;
+import appeng.blockentity.agriculture.CropChamberBlockEntity;
 import appeng.blockentity.machines.BrewingMachineBlockEntity;
 import appeng.blockentity.machines.ContainerProtectionBlockEntity;
 import appeng.blockentity.machines.EnchantingMachineBlockEntity;
@@ -138,6 +141,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.SkyStoneVariants;
+import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.spawner.ExperienceFluids;
 import appeng.core.definitions.spawner.SpawnerModule;
 import appeng.core.localization.GuiText;
@@ -332,6 +336,9 @@ public class Ae2Playtest implements ClientModInitializer {
         }
         if (step("occultism") && OccultismCompat.isActive()) {
             occultism();
+        }
+        if (step("agriculture") && AgricultureModule.isActive()) {
+            agriculture();
         }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
@@ -1114,6 +1121,74 @@ public class Ae2Playtest implements ClientModInitializer {
     /**
      * Mob souls and the Soul Altar. Needs -Pruntime_occultism=true.
      */
+    private static void agriculture() {
+        var origin = onServer(srv -> new BlockPos(60, srv.overworld().getMinBuildHeight() + 5, 40));
+        onServer(srv -> {
+            var level = srv.overworld();
+            player(srv).teleportTo(level, origin.getX() + 1.5, origin.getY() + 1, origin.getZ() - 2.5, Set.of(), 0, 25);
+            for (var x = 0; x <= 3; x++) {
+                level.setBlockAndUpdate(origin.offset(x, -1, 0), AEBlocks.CREATIVE_ENERGY_CELL.block()
+                        .defaultBlockState());
+            }
+            level.setBlockAndUpdate(origin, AgricultureModule.cropChamber().block().defaultBlockState());
+            level.setBlockAndUpdate(origin.offset(2, 0, 0),
+                    AgricultureModule.biomaterialChamber().block().defaultBlockState());
+            return null;
+        });
+        waitTicks(60);
+        openGuiAt(origin, be -> {
+            if (!(be instanceof CropChamberBlockEntity chamber)) {
+                return false;
+            }
+            chamber.waterTank().insert(0, AEFluidKey.of(Fluids.WATER), 20L * AEFluidKey.AMOUNT_BUCKET,
+                    Actionable.MODULATE);
+            chamber.template().setItemDirect(0, new ItemStack(BuiltInRegistries.ITEM
+                    .get(ResourceLocation.fromNamespaceAndPath("mysticalagriculture", "diamond_seeds"))));
+            chamber.getUpgrades().addItems(AgricultureModule.amplificationCard().stack());
+            chamber.getUpgrades().addItems(AEItems.SPEED_CARD.stack());
+            return true;
+        }, "gui_crop_assembly_chamber");
+        openGuiAt(origin.offset(2, 0, 0), be -> {
+            if (!(be instanceof BiomaterialChamberBlockEntity chamber)) {
+                return false;
+            }
+            chamber.template().setItemDirect(0, new ItemStack(Items.MOOSHROOM_SPAWN_EGG));
+            chamber.setPushesToSides(true);
+            return true;
+        }, "gui_biomaterial_synthesis_chamber");
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 1.5, origin.getY() + 1, origin.getZ() - 2.5,
+                    Set.of(), 0, 25);
+            return null;
+        });
+        waitTicks(40);
+        screenshot("agriculture_chambers");
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 0.5, origin.getY() + 0.1, origin.getZ() - 1.3,
+                    Set.of(), 0, 45);
+            return null;
+        });
+        waitTicks(20);
+        screenshot("agriculture_chamber_close");
+        if (FabricLoader.getInstance().isModLoaded("jei")) {
+            for (var name : List.of("crop_assembly_chamber", "biomaterial_synthesis_chamber")) {
+                onClient(mc -> {
+                    mc.setScreen(new InventoryScreen(mc.player));
+                    return null;
+                });
+                waitTicks(20);
+                onClient(mc -> {
+                    JeiPlaytestPlugin.getTypes().stream().filter(type -> type.getUid().getPath().equals(name))
+                            .forEach(JeiPlaytestPlugin::open);
+                    return null;
+                });
+                waitTicks(20);
+                screenshot("jei_" + name);
+                closeScreen();
+            }
+        }
+    }
+
     private static void occultism() {
         var origin = onServer(srv -> {
             var level = srv.overworld();

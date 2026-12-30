@@ -18,7 +18,8 @@ item_ids:
 # Automação de Agricultura
 
 Com Mystical Agriculture instalado, duas máquinas cultivam plantações e fazem materiais biológicos dentro da rede. O
-item no espaço delas é só um modelo: ele nunca é gasto. Elas só existem na versão de NeoForge.
+item no espaço delas é só um modelo: ele nunca é gasto. No Fabric, é preciso o port não
+oficial de Mystical Agriculture.
 
 Cada ciclo custa 200 AE e leva 10 segundos, ou 1 segundo com dois <ItemLink id="speed_card" />. A energia pode vir da
 rede ou de cabos de FE, que enchem uma reserva interna que a máquina usa primeiro.

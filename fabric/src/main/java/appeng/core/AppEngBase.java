@@ -56,6 +56,7 @@ import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
+import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.connector.ConnectorModule;
 import appeng.core.definitions.infinity.InfinityCells;
 import appeng.core.definitions.machines.MachinesModule;
@@ -164,6 +165,7 @@ public abstract class AppEngBase implements AppEng {
         if (OritechCompat.isActive()) {
             OritechCompat.init();
         }
+        AgricultureModule.init();
         if (LoaderInfo.isModLoaded("sophisticatedcore")) {
             SophisticatedInit.init();
         }
@@ -266,6 +268,9 @@ public abstract class AppEngBase implements AppEng {
         }
         if (OritechCompat.isActive()) {
             OritechCompat.setup();
+        }
+        if (AgricultureModule.isActive()) {
+            AgricultureModule.setup();
         }
     }
 
