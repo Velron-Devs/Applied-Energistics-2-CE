@@ -17,6 +17,13 @@ public enum ChamberLine {
             occultism("craft_djinni", ChamberTier.FOLIOT, OccultismText.SpiritDjinni),
             occultism("craft_afrit", ChamberTier.DJINNI, OccultismText.SpiritAfrit),
             occultism("craft_marid", ChamberTier.AFRIT, OccultismText.SpiritMarid)),
+    SUMMON(OccultismText.LineSummon,
+            occultism("summon_foliot", ChamberTier.FOLIOT, OccultismText.SpiritFoliot),
+            occultism("summon_djinni", ChamberTier.DJINNI, OccultismText.SpiritDjinni),
+            occultism("summon_unbound_afrit", ChamberTier.DJINNI, OccultismText.SpiritUnboundAfrit),
+            occultism("summon_afrit", ChamberTier.AFRIT, OccultismText.SpiritAfrit),
+            occultism("summon_unbound_marid", ChamberTier.AFRIT, OccultismText.SpiritUnboundMarid),
+            occultism("summon_marid", ChamberTier.MARID, OccultismText.SpiritMarid)),
     POSSESS(OccultismText.LinePossess,
             occultism("possess_foliot", ChamberTier.FOLIOT, OccultismText.SpiritFoliot),
             occultism("possess_djinni", ChamberTier.DJINNI, OccultismText.SpiritDjinni),
@@ -26,6 +33,8 @@ public enum ChamberLine {
     CONTACT(OccultismText.LineContact,
             occultism("contact_wild_spirit", ChamberTier.DJINNI, OccultismText.SpiritWild),
             occultism("contact_eldritch_spirit", ChamberTier.MARID, OccultismText.SpiritEldritch)),
+    RESURRECT(OccultismText.LineResurrect,
+            occultism("resurrect_spirit", ChamberTier.FOLIOT, OccultismText.SpiritResurrected)),
     ANIMA(OccultismText.LineAnima,
             new Level(AppEng.makeId("anima_djinni"), ChamberTier.DJINNI, OccultismText.AnimaCircle));
 

@@ -52,6 +52,10 @@
 - With Occultism, the Ritual Chamber does its rituals through autocrafting, with the co-processors of the crafting CPUs and with mob souls
   as sacrifices. It is raised with the materials of each pentacle, gives the loot of possessed mobs, turns items in spirit fire and repairs
   miner lamps. Two cards make it faster or instant. Its options are the `ritualChamber` ones in the config.
+- With Occultism, the Summoner brings mobs into the world: from their soul, without loot, or with the rituals that a Ritual Chamber has learnt.
+  It can be ordered from terminals, repeat its last request with redstone, or keep a number of mobs alive, above it or above a Summoning
+  Anchor. The Soul Emitter gives a signal by the souls in the network, and the Ritual Terminal shows all chambers and summoners. Their
+  options are the `summoner` ones in the config, and `ritualChamberSoulGems` lets the chamber fill Soul Gems.
 
 ### NeoForge
 

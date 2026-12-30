@@ -31,13 +31,15 @@ A new chamber is empty and can't do rituals. Put in it, by hand or with pipes, w
 right side of its screen: chalk, candles, crystals and bowls. Each glyph wears its chalk by one use. Then press the button. What it
 learns is kept when you break it.
 
-The arrows change between its four lines:
+The arrows change between its six lines:
 - **Crafting**: brings in the spirit of the chamber. Foliot, Djinni, Afrit and Marid, one after the other.
+- **Summoning**: rituals for the [Summoner](summoner.md) of the network, not for the chamber itself.
 - **Possession**: rituals that would summon a possessed mob give what the mob drops instead.
 - **Contact**: rituals of the wild and eldritch spirits.
+- **Resurrection**: also for the Summoner.
 - **Anima**: rituals of the [anima circle](mob_souls.md).
 
-The levels of the last three need a chamber with a spirit strong enough.
+The levels of the others need a chamber with a spirit strong enough.
 
 ## Rituals
 
@@ -51,6 +53,7 @@ Sacrifices are paid with the [mob souls](mob_souls.md) stored in the network.
 Chambers with a spirit also:
 - Turn items in spirit fire, at once, for 50 AE each.
 - Repair the worn miner lamps stored in the network, with the repair ritual of Occultism. This needs an Afrit or a Marid.
+- Fill empty Soul Gems with the souls of the network, if `ritualChamberSoulGems` is on in the config.
 
 ## Cards
 

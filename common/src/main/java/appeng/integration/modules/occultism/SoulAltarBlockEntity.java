@@ -168,7 +168,8 @@ public class SoulAltarBlockEntity extends AENetworkedBlockEntity
             return false;
         }
         var soul = MobSoulKey.of(mob.getType());
-        var amount = getSoulsPerMob();
+        // One that came from a soul only gives it back
+        var amount = SoulMobs.isFromSoul(mob) ? 1 : getSoulsPerMob();
         var energy = grid.getEnergyService();
         var cost = getEnergyCost(mob.getType());
         if (!canStore(soul, amount)

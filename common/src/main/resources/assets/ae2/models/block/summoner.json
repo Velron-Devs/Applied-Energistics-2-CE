@@ -1,0 +1,13 @@
+{
+  "parent": "ae2:block/ritual_chamber_lit",
+  "textures": {
+    "front": "ae2:block/summoner_side",
+    "back": "ae2:block/summoner_side",
+    "side": "ae2:block/summoner_side",
+    "top": "ae2:block/summoner_top",
+    "bottom": "ae2:block/summoner_bottom",
+    "front_glow": "ae2:block/summoner_side_glow",
+    "side_glow": "ae2:block/summoner_side_glow",
+    "top_glow": "ae2:block/summoner_top_glow"
+  }
+}

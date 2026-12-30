@@ -150,6 +150,11 @@ import appeng.integration.modules.occultism.chamber.ChamberLine;
 import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.client.AltarRangeView;
+import appeng.integration.modules.occultism.client.SummonerScreen;
+import appeng.integration.modules.occultism.summoner.RitualTerminalBlockEntity;
+import appeng.integration.modules.occultism.summoner.SoulEmitterBlockEntity;
+import appeng.integration.modules.occultism.summoner.SummonTarget;
+import appeng.integration.modules.occultism.summoner.SummonerBlockEntity;
 import appeng.items.parts.FacadeItem;
 import appeng.items.tools.powered.UniversalTerminalItem;
 import appeng.me.helpers.BaseActionSource;
@@ -1104,6 +1109,10 @@ public class Ae2Playtest implements ClientModInitializer {
             for (var tier : ChamberTier.values()) {
                 plot.block(new BlockPos(tier.ordinal(), 1, 1), OccultismContent.RITUAL_CHAMBERS.get(tier));
             }
+            plot.block("6 0 0", OccultismContent.SUMMONER);
+            plot.block("7 0 0", OccultismContent.SOUL_EMITTER);
+            plot.block("8 0 0", OccultismContent.SUMMON_ANCHOR);
+            plot.block("7 1 0", OccultismContent.RITUAL_TERMINAL);
             plot.build(level, player(srv), pos);
             for (int i = 0; i < 14; i++) {
                 level.setBlockAndUpdate(pos.offset(-1 - i % 5, 0, -i / 5), OccultismContent.ANIMA_GLYPH.get()
@@ -1126,7 +1135,7 @@ public class Ae2Playtest implements ClientModInitializer {
                 var id = BuiltInRegistries.ITEM.getKey(item);
                 if (id.getNamespace().equals(AppEng.MOD_ID) && id.getPath()
                         .matches(
-                                ".*(anima|soul_reliquary|reliquary_card|soul_designator|ritual_chamber|thaumaturgic_card|mob_soul|spirit_quartz).*")) {
+                                ".*(anima|soul_reliquary|reliquary_card|soul_designator|ritual_chamber|thaumaturgic_card|mob_soul|spirit_quartz|summoner|summon_anchor|soul_emitter|ritual_terminal).*")) {
                     inventory.setItem(slot++, new ItemStack(item));
                 }
             }
@@ -1198,6 +1207,61 @@ public class Ae2Playtest implements ClientModInitializer {
                 && chamber.getTier() == ChamberTier.DJINNI
                 && chamber.getUpgrades().addItems(OccultismContent.CELERITY_CARD.stack()).isEmpty(),
                 "gui_ritual_chamber_djinni");
+        openGuiAt(chamberPos, be -> {
+            if (!(be instanceof RitualChamberBlockEntity chamber)) {
+                return false;
+            }
+            for (var part : chamber.getProgress(ChamberLine.SUMMON)) {
+                var icon = part.material().icon().toStack();
+                for (var i = 0; i < 3; i++) {
+                    chamber.getInternalInventory()
+                            .addItems(part.material().chalk() ? icon.copy() : icon.copyWithCount(4));
+                }
+            }
+            chamber.advance(ChamberLine.CRAFT);
+            return true;
+        }, "gui_ritual_chamber_evolving");
+        waitTicks(120);
+        onServer(srv -> {
+            if (srv.overworld().getBlockEntity(chamberPos) instanceof RitualChamberBlockEntity chamber) {
+                chamber.advance(ChamberLine.SUMMON);
+            }
+            if (srv.overworld().getBlockEntity(origin.offset(6, 0, 0)) instanceof SummonerBlockEntity summoner) {
+                summoner.keep(SummonTarget.ofSoul(EntityType.PIG), 2, null);
+            }
+            return null;
+        });
+        openGuiAt(origin.offset(6, 0, 0), be -> be instanceof SummonerBlockEntity summoner
+                && summoner.toggleAnchor(origin.offset(8, 0, 0)), "gui_summoner", () -> {
+                    waitTicks(30);
+                    onClient(mc -> {
+                        var screen = (SummonerScreen) mc.screen;
+                        var entries = screen.getMenu().entries.list();
+                        var last = Math.min(entries.size(), 36) - 1;
+                        screen.mouseClicked(screen.getGuiLeft() + 16 + last % 9 * 18,
+                                screen.getGuiTop() + 27 + last / 9 * 18,
+                                0);
+                        return null;
+                    });
+                    waitTicks(5);
+                    screenshot("gui_summoner_selected");
+                });
+        openGuiAt(origin.offset(7, 0, 0), be -> {
+            if (be instanceof SoulEmitterBlockEntity emitter) {
+                emitter.getConfig().setStack(0, new GenericStack(MobSoulKey.of(EntityType.PIG), 1));
+                return true;
+            }
+            return false;
+        }, "gui_soul_emitter");
+        openGuiAt(origin.offset(7, 1, 0), be -> be instanceof RitualTerminalBlockEntity, "gui_ritual_terminal");
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 7.5, origin.getY() + 1.5, origin.getZ() - 4,
+                    Set.of(),
+                    0, 20);
+            return null;
+        });
+        waitTicks(20);
+        screenshot("summoner");
     }
 
     private static boolean step(String name) {

@@ -31,13 +31,15 @@ Uma câmara nova está vazia e não pode fazer rituais. Coloque nela, à mão ou
 lado direito da sua tela: gizes, velas, cristais e tigelas. Cada glifo gasta um uso do seu giz. Depois aperte o botão. O que ela
 aprende é mantido ao quebrá-la.
 
-As setas alternam entre suas quatro linhas:
+As setas alternam entre suas seis linhas:
 - **Criação**: traz o espírito da câmara. Foliot, Djinni, Afrit e Marid, um depois do outro.
+- **Invocação**: rituais para o [Invocador](summoner.md) da rede, não para a própria câmara.
 - **Possessão**: os rituais que invocariam uma criatura possuída dão, em vez disso, o que ela solta.
 - **Contato**: os rituais dos espíritos selvagens e ancestrais.
+- **Ressurreição**: também para o Invocador.
 - **Anima**: os rituais do [círculo de anima](mob_souls.md).
 
-Os níveis das três últimas precisam de uma câmara com um espírito forte o bastante.
+Os níveis das outras precisam de uma câmara com um espírito forte o bastante.
 
 ## Rituais
 
@@ -51,6 +53,7 @@ Os sacrifícios são pagos com as [almas de criaturas](mob_souls.md) guardadas n
 As câmaras com um espírito também:
 - Transformam itens em fogo espiritual, na hora, por 50 AE cada um.
 - Consertam as lâmpadas de minerador gastas guardadas na rede, com o ritual de conserto do Occultism. Isso precisa de um Afrit ou um Marid.
+- Enchem Gemas de Alma vazias com as almas da rede, se `ritualChamberSoulGems` estiver ativado na configuração.
 
 ## Cartões
 

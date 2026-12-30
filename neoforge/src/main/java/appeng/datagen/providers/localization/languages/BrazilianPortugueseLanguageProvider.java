@@ -961,6 +961,65 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.occultism.CelerityCardHint", "Rituais 4 vezes mais rápidos");
         add("gui.ae2.occultism.EpiphanyCardHint", "Rituais instantâneos");
 
+        // Summoner of Occultism
+        add("block.ae2.summoner", "Invocador");
+        add("block.ae2.summon_anchor", "Âncora de Invocação");
+        add("block.ae2.soul_emitter", "Emissor de Almas");
+        add("block.ae2.ritual_terminal", "Terminal de Rituais");
+        add("gui.ae2.occultism.SpiritUnboundMarid", "Marid Desvinculado");
+        add("gui.ae2.occultism.SpiritResurrected", "Espírito Ressuscitado");
+        add("gui.ae2.occultism.LineSummon", "Invocação");
+        add("gui.ae2.occultism.LineResurrect", "Ressurreição");
+        add("gui.ae2.occultism.Summons", "Invocações");
+        add("gui.ae2.occultism.SummonSoul", "Invocar: %s");
+        add("gui.ae2.occultism.SummonerRequest", "Invocar");
+        add("gui.ae2.occultism.SummonerRequestHint",
+                "Invoca essa quantidade, um depois do outro. Um pulso de redstone repete o último pedido.");
+        add("gui.ae2.occultism.SummonerKeep", "Manter");
+        add("gui.ae2.occultism.SummonerKeepHint",
+                "Invoca outra criatura sempre que houver por perto menos das suas do que este número");
+        add("gui.ae2.occultism.SummonerStop", "Parar");
+        add("gui.ae2.occultism.SummonerStopHint",
+                "Devolve os ingredientes da invocação atual, e esquece a fila e as criaturas a manter");
+        add("gui.ae2.occultism.SummonerSelect", "Escolha uma alma ou ritual");
+        add("gui.ae2.occultism.SummonerEmpty", "Não há almas na rede, nem câmaras que saibam invocar");
+        add("gui.ae2.occultism.SummonerEnergy", "Energia: %s AE");
+        add("gui.ae2.occultism.SummonerPlaceHere", "Lugar: acima");
+        add("gui.ae2.occultism.SummonerPlaceAnchor", "Lugar: âncora %s/%s");
+        add("gui.ae2.occultism.SummonerPlaceHint",
+                "As Âncoras de Invocação são vinculadas com o Designador de Almas");
+        add("gui.ae2.occultism.SummonerPlaceAt", "Âncora em %s, %s, %s");
+        add("gui.ae2.occultism.SummonerIdle", "Parado");
+        add("gui.ae2.occultism.SummonerWorking", "%s: %s%%");
+        add("gui.ae2.occultism.SummonerQueue", "Na fila: %s");
+        add("gui.ae2.occultism.SummonerKeeping", "Mantendo: %s/%s");
+        add("gui.ae2.occultism.SummonerMissing", "Falta");
+        add("gui.ae2.occultism.SummonerGivenBack", "Devolvido depois");
+        add("gui.ae2.occultism.SummonerStored", "Na rede: %s");
+        add("gui.ae2.occultism.SummonerProblemUnknown", "Isto não pode mais ser invocado");
+        add("gui.ae2.occultism.SummonerProblemPentacle", "Nenhuma câmara da rede conhece seu pentáculo");
+        add("gui.ae2.occultism.SummonerProblemInputs", "Falta: %s");
+        add("gui.ae2.occultism.SummonerProblemEnergy", "Falta energia: %s AE");
+        add("gui.ae2.occultism.SummonerProblemSpace", "Não há espaço para a criatura");
+        add("gui.ae2.occultism.SummonerProblemAnchor", "A âncora sumiu ou não está carregada");
+        add("gui.ae2.occultism.SummonerProblemPlayer", "Quem pediu precisa estar conectado");
+        add("gui.ae2.occultism.SummonerProblemQueue", "A fila está cheia");
+        add("gui.ae2.occultism.SummonerProblemFailed", "A invocação falhou");
+        add("gui.ae2.occultism.DesignatorSummoner", "Vinculado ao Invocador em %s, %s, %s");
+        add("gui.ae2.occultism.DesignatorSummonerTarget", "Invocador: %s, %s, %s");
+        add("gui.ae2.occultism.DesignatorSummonerHint",
+                "Agache + clique direito em uma Âncora de Invocação para usá-la ou deixar de usá-la");
+        add("gui.ae2.occultism.DesignatorNoSummoner", "Primeiro agache + clique direito em um Invocador");
+        add("gui.ae2.occultism.DesignatorSummonerUnavailable",
+                "O Invocador sumiu, não está carregado ou está em outra dimensão");
+        add("gui.ae2.occultism.DesignatorAnchorLinked", "O Invocador agora usa esta âncora");
+        add("gui.ae2.occultism.DesignatorAnchorUnlinked", "O Invocador não usa mais esta âncora");
+        add("gui.ae2.occultism.DesignatorAnchorsFull", "O Invocador tem âncoras demais");
+        add("gui.ae2.occultism.EmitterAmount", "Almas na rede: %s");
+        add("gui.ae2.occultism.EmitterNoMob", "Falta uma alma, gema ou ovo");
+        add("gui.ae2.occultism.TerminalEmpty", "Não há câmaras nem invocadores na rede");
+        add("gui.ae2.occultism.TerminalStop", "Parar");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Gerador de Criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de Geradores");

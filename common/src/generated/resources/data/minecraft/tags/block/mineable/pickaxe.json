@@ -251,6 +251,22 @@
     {
       "id": "ae2:ritual_chamber_marid",
       "required": false
+    },
+    {
+      "id": "ae2:summoner",
+      "required": false
+    },
+    {
+      "id": "ae2:summon_anchor",
+      "required": false
+    },
+    {
+      "id": "ae2:soul_emitter",
+      "required": false
+    },
+    {
+      "id": "ae2:ritual_terminal",
+      "required": false
     }
   ]
 }

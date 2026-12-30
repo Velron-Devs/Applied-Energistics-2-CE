@@ -12,12 +12,14 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.integration.modules.occultism.chamber.RitualPattern;
+import appeng.integration.modules.occultism.summoner.SummonKeyType;
+import appeng.integration.modules.occultism.summoner.SummonPattern;
 import appeng.platform.LoaderInfo;
 
 /**
- * Souls of mobs as a resource of the network, the Soul Altar that harvests them, and the Ritual Chamber that uses them.
- * Comes from Occult AE (MIT, dyvehn). What listens to events is in each loader's OccultismEvents. Only call this if
- * {@link #isActive()}, as the other classes here need Occultism.
+ * Souls of mobs as a resource of the network, the Soul Altar that harvests them, and the Ritual Chamber and Summoner
+ * that use them. Comes from Occult AE (MIT, dyvehn). What listens to events is in each loader's OccultismEvents. Only
+ * call this if {@link #isActive()}, as the other classes here need Occultism.
  */
 public final class OccultismCompat {
     private OccultismCompat() {
@@ -30,8 +32,9 @@ public final class OccultismCompat {
         return LoaderInfo.isModLoaded("occultism") && !LoaderInfo.isModLoaded("occultae");
     }
 
-    public static void registerKeyType(Registry<AEKeyType> registry) {
+    public static void registerKeyTypes(Registry<AEKeyType> registry) {
         Registry.register(registry, MobSoulKeyType.INSTANCE.getId(), MobSoulKeyType.INSTANCE);
+        Registry.register(registry, SummonKeyType.INSTANCE.getId(), SummonKeyType.INSTANCE);
     }
 
     /**
@@ -54,6 +57,9 @@ public final class OccultismCompat {
             Upgrades.add(OccultismContent.CELERITY_CARD, chamber, 1, "block.ae2.ritual_chamber");
             Upgrades.add(OccultismContent.EPIPHANY_CARD, chamber, 1, "block.ae2.ritual_chamber");
         }
+        Upgrades.add(OccultismContent.CELERITY_CARD, OccultismContent.SUMMONER, 1);
+        Upgrades.add(OccultismContent.EPIPHANY_CARD, OccultismContent.SUMMONER, 1);
         PatternDetailsHelper.registerDecoder(new RitualPattern.Decoder());
+        PatternDetailsHelper.registerDecoder(new SummonPattern.Decoder());
     }
 }

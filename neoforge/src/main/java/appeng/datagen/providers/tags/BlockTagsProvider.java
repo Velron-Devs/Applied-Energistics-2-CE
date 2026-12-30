@@ -178,7 +178,8 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
         // These only exist if the mod they are for is there
         for (var id : List.of("fluix_mana_pool", "me_source_jar", "source_acceptor", "soul_collector",
                 "soul_broadcast", "soul_reliquary", "ritual_chamber", "ritual_chamber_foliot", "ritual_chamber_djinni",
-                "ritual_chamber_afrit", "ritual_chamber_marid")) {
+                "ritual_chamber_afrit", "ritual_chamber_marid", "summoner", "summon_anchor", "soul_emitter",
+                "ritual_terminal")) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(AppEng.makeId(id));
         }
 

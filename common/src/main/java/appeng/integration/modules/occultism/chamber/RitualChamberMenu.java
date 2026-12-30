@@ -143,6 +143,9 @@ public class RitualChamberMenu extends UpgradeableMenu<RitualChamberBlockEntity>
                 results.add(item);
             }
         }
+        for (var summon : ChamberRituals.get(getHost().getLevel()).getSummons(step.pentacle())) {
+            results.add(AEItemKey.of(summon.recipe().getResultItem(getHost().getLevel().registryAccess())));
+        }
         return new NextLevel(materials, results);
     }
 }

@@ -198,6 +198,10 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("block.ae2.ritual_chamber_marid", "Ritual Chamber: Marid");
         add("item.ae2.thaumaturgic_card_celerity", "Thaumaturgic Card: Celerity");
         add("item.ae2.thaumaturgic_card_epiphany", "Thaumaturgic Card: Epiphany");
+        add("block.ae2.summoner", "Summoner");
+        add("block.ae2.summon_anchor", "Summoning Anchor");
+        add("block.ae2.soul_emitter", "Soul Emitter");
+        add("block.ae2.ritual_terminal", "Ritual Terminal");
         for (var type : java.util.List.of("Mana", "Source", "Spell")) {
             var tunnel = type.toLowerCase(java.util.Locale.ROOT) + "_p2p_tunnel";
             add("item.ae2." + tunnel, type + " P2P Tunnel");

@@ -15,7 +15,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -24,6 +27,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 
@@ -32,17 +36,30 @@ import appeng.api.crafting.IPatternDetailsDecoder;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
+import appeng.core.AppEng;
 import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.MobSouls;
 import appeng.integration.modules.occultism.OccultismContent;
+import appeng.integration.modules.occultism.SoulMobs;
 
 /**
- * A ritual or a recipe of the spirit fire that a {@link RitualChamberBlockEntity} offers to the network.
+ * A ritual, a recipe of the spirit fire or a Soul Gem to fill, that a {@link RitualChamberBlockEntity} offers to the
+ * network.
  */
 public final class RitualPattern implements IPatternDetails {
     private static final Set<ResourceLocation> CRAFT_TYPES = Set.of(id("craft"), id("craft_with_spirit_name"),
             id("craft_miner_spirit"));
     private static final ResourceLocation SUMMON_TYPE = id("summon");
+    private static final Set<ResourceLocation> TAMED_TYPES = Set.of(id("summon_tamed"),
+            id("summon_with_chance_of_chicken_tamed"));
+    private static final Set<ResourceLocation> SUMMON_TYPES = Set.of(SUMMON_TYPE, id("summon_wild"),
+            id("summon_spirit_with_job"));
+    /** Their spirits have to be fought. */
+    private static final Set<ResourceLocation> UNBOUND_PENTACLES = Set.of(id("summon_unbound_afrit"),
+            id("summon_unbound_marid"));
+    /** Not a recipe: a Soul Gem that is filled with a soul of the network. */
+    private static final ResourceLocation FILL_SOUL_GEM = AppEng.makeId("fill_soul_gem");
+    private static final ResourceLocation SOUL_GEM = id("soul_gem");
     private static final ResourceLocation REPAIR_TYPE = id("repair");
 
     private final AEItemKey definition;
@@ -72,13 +89,42 @@ public final class RitualPattern implements IPatternDetails {
      */
     static boolean isAutomatable(RitualRecipe recipe, Level level) {
         return (CRAFT_TYPES.contains(recipe.getRitualType()) || isLootSummon(recipe, level))
-                && !recipe.getResultItem(level.registryAccess()).isEmpty()
+                && hasItems(recipe, level);
+    }
+
+    private static boolean hasItems(RitualRecipe recipe, Level level) {
+        return !recipe.getResultItem(level.registryAccess()).isEmpty()
                 && recipe.getActivationItem().getItems().length > 0
                 && recipe.getIngredients().stream().allMatch(i -> i.getItems().length > 0);
     }
 
+    /**
+     * Rituals whose mob stays in the world, which are for the Summoner.
+     */
+    public static boolean isSummon(RitualRecipe recipe, Level level) {
+        return (SUMMON_TYPES.contains(recipe.getRitualType()) || summonsTamed(recipe))
+                && (recipe.getEntityToSummon() != null || recipe.getEntityTagToSummon() != null)
+                && !isLootSummon(recipe, level) && hasItems(recipe, level);
+    }
+
+    public static boolean summonsTamed(RitualRecipe recipe) {
+        return TAMED_TYPES.contains(recipe.getRitualType());
+    }
+
+    /**
+     * The first is the item that starts the ritual. What the player would use nearby is given back.
+     */
+    public static List<IInput> getSummonInputs(RitualRecipe recipe) {
+        var inputs = getRitualInputs(recipe);
+        if (recipe.requiresItemUse()) {
+            inputs.add(new UsedInput(new IngredientInput(recipe.getItemToUse())));
+        }
+        return inputs;
+    }
+
     private static boolean isLootSummon(RitualRecipe recipe, Level level) {
-        if (!SUMMON_TYPE.equals(recipe.getRitualType()) || recipe.getEntityToSummon() == null) {
+        if (!SUMMON_TYPE.equals(recipe.getRitualType()) || recipe.getEntityToSummon() == null
+                || UNBOUND_PENTACLES.contains(recipe.getPentacleId())) {
             return false;
         }
         // Eggs and icons stand for a mob that stays
@@ -97,13 +143,18 @@ public final class RitualPattern implements IPatternDetails {
                 && recipe.getIngredients().stream().allMatch(i -> i.getItems().length > 0);
     }
 
-    static RitualPattern ofRitual(ResourceLocation id, RitualRecipe recipe, Level level) {
+    private static List<IInput> getRitualInputs(RitualRecipe recipe) {
         var inputs = new ArrayList<IInput>();
         inputs.add(new IngredientInput(recipe.getActivationItem()));
         addIngredients(inputs, recipe);
         if (recipe.requiresSacrifice()) {
             inputs.add(new SoulInput(recipe.getEntityToSacrifice()));
         }
+        return inputs;
+    }
+
+    static RitualPattern ofRitual(ResourceLocation id, RitualRecipe recipe, Level level) {
+        var inputs = getRitualInputs(recipe);
         var result = recipe.getResultItem(level.registryAccess()).copy();
         if (isLootSummon(recipe, level)) {
             result = new ItemStack(result.getItem());
@@ -147,6 +198,39 @@ public final class RitualPattern implements IPatternDetails {
                 new GenericStack(AEItemKey.of(result), result.getCount()));
     }
 
+    /**
+     * A Soul Gem with the mob inside, which drops nothing as it comes from a soul.
+     */
+    static AEItemKey getFilledGem(MobSoulKey soul) {
+        var mob = soul.toTag(null);
+        var tags = new ListTag();
+        tags.add(StringTag.valueOf(SoulMobs.FROM_SOUL));
+        mob.put("Tags", tags);
+        var gem = new ItemStack(BuiltInRegistries.ITEM.get(SOUL_GEM));
+        gem.set(DataComponents.ENTITY_DATA, CustomData.of(mob));
+        return AEItemKey.of(gem);
+    }
+
+    static RitualPattern ofSoulGem(MobSoulKey soul) {
+        var filled = new GenericStack(getFilledGem(soul), 1);
+        return new RitualPattern(new Encoded(FILL_SOUL_GEM, Optional.of(filled)), null,
+                List.of(new ExactInput(AEItemKey.of(BuiltInRegistries.ITEM.get(SOUL_GEM))), new ExactInput(soul)),
+                filled);
+    }
+
+    /**
+     * @return Null if this is not for a Soul Gem.
+     */
+    @Nullable
+    static RitualPattern decodeSoulGem(Encoded encoded) {
+        if (!encoded.recipe().equals(FILL_SOUL_GEM) || encoded.repaired().isEmpty()
+                || !(encoded.repaired().get().what() instanceof AEItemKey gem)) {
+            return null;
+        }
+        var contents = MobSouls.getContents(gem.toStack());
+        return contents == null ? null : ofSoulGem(contents.soul());
+    }
+
     private static void addIngredients(List<IInput> inputs, RitualRecipe recipe) {
         for (var ingredient : recipe.getIngredients()) {
             inputs.add(new IngredientInput(ingredient));
@@ -158,7 +242,7 @@ public final class RitualPattern implements IPatternDetails {
     }
 
     /**
-     * Null for the spirit fire.
+     * Null for the spirit fire and Soul Gems.
      */
     @Nullable
     public RitualRecipe getRitual() {
@@ -216,6 +300,35 @@ public final class RitualPattern implements IPatternDetails {
         @Override
         public boolean isValid(AEKey input, Level level) {
             return input instanceof AEItemKey item && item.matches(ingredient);
+        }
+    }
+
+    private record ExactInput(AEKey key) implements SingleInput {
+        @Override
+        public GenericStack[] getPossibleInputs() {
+            return new GenericStack[] { new GenericStack(key, 1) };
+        }
+
+        @Override
+        public boolean isValid(AEKey input, Level level) {
+            return key.equals(input);
+        }
+    }
+
+    private record UsedInput(IngredientInput item) implements SingleInput {
+        @Override
+        public GenericStack[] getPossibleInputs() {
+            return item.getPossibleInputs();
+        }
+
+        @Override
+        public boolean isValid(AEKey input, Level level) {
+            return item.isValid(input, level);
+        }
+
+        @Override
+        public AEKey getRemainingKey(AEKey template) {
+            return template;
         }
     }
 

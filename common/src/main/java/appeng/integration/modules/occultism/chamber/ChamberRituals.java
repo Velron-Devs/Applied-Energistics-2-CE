@@ -27,7 +27,7 @@ import net.minecraft.world.level.Level;
 import appeng.api.stacks.AEItemKey;
 
 /**
- * What the recipes that are loaded let a Ritual Chamber do.
+ * What the recipes that are loaded let a Ritual Chamber and a Summoner do.
  */
 public final class ChamberRituals {
     private static final Map<RecipeManager, ChamberRituals> LOADED = new WeakHashMap<>();
@@ -38,9 +38,16 @@ public final class ChamberRituals {
     record Repair(ResourceLocation id, RitualRecipe recipe, Set<Item> lamps) {
     }
 
+    /**
+     * A ritual for the Summoner.
+     */
+    public record Summon(ResourceLocation id, RitualRecipe recipe) {
+    }
+
     // A new one every time that recipes are loaded
     private final Collection<RecipeHolder<?>> recipes;
     private final Map<ResourceLocation, List<RitualPattern>> byPentacle = new HashMap<>();
+    private final Map<ResourceLocation, List<Summon>> summons = new HashMap<>();
     private final Map<ResourceLocation, Integer> bowls = new HashMap<>();
     private final List<RitualPattern> spiritFire = new ArrayList<>();
     private final List<Repair> repairs = new ArrayList<>();
@@ -55,6 +62,9 @@ public final class ChamberRituals {
             if (RitualPattern.isAutomatable(recipe, level)) {
                 byPentacle.computeIfAbsent(recipe.getPentacleId(), id -> new ArrayList<>())
                         .add(RitualPattern.ofRitual(holder.id(), recipe, level));
+            } else if (RitualPattern.isSummon(recipe, level)) {
+                summons.computeIfAbsent(recipe.getPentacleId(), id -> new ArrayList<>())
+                        .add(new Summon(holder.id(), recipe));
             } else if (RitualPattern.isRepair(recipe)) {
                 var lamps = new HashSet<Item>();
                 for (var lamp : recipe.getActivationItem().getItems()) {
@@ -96,6 +106,13 @@ public final class ChamberRituals {
         return byPentacle.getOrDefault(pentacle, List.of());
     }
 
+    /**
+     * What a Summoner can do once a chamber of its network knows the pentacle.
+     */
+    public List<Summon> getSummons(ResourceLocation pentacle) {
+        return summons.getOrDefault(pentacle, List.of());
+    }
+
     public List<RitualPattern> getSpiritFire() {
         return spiritFire;
     }
@@ -134,6 +151,10 @@ public final class ChamberRituals {
 
     @Nullable
     RitualPattern decode(RitualPattern.Encoded encoded, Level level) {
+        var gem = RitualPattern.decodeSoulGem(encoded);
+        if (gem != null) {
+            return gem;
+        }
         var recipe = level.getRecipeManager().byKey(encoded.recipe()).map(RecipeHolder::value).orElse(null);
         if (recipe instanceof SpiritFireRecipe fire) {
             return RitualPattern.ofSpiritFire(encoded.recipe(), fire, level);

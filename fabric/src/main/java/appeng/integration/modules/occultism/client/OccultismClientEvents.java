@@ -11,6 +11,9 @@ import appeng.init.client.InitScreens;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarMenu;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
+import appeng.integration.modules.occultism.summoner.RitualTerminalMenu;
+import appeng.integration.modules.occultism.summoner.SoulEmitterMenu;
+import appeng.integration.modules.occultism.summoner.SummonerMenu;
 
 /**
  * Only load this class if the integration is active.
@@ -24,9 +27,17 @@ public final class OccultismClientEvents {
                 "/screens/soul_reliquary.json");
         InitScreens.register(MenuScreens::register, RitualChamberMenu.TYPE, RitualChamberScreen::new,
                 "/screens/ritual_chamber.json");
+        InitScreens.register(MenuScreens::register, SummonerMenu.TYPE, SummonerScreen::new,
+                "/screens/summoner.json");
+        InitScreens.register(MenuScreens::register, SoulEmitterMenu.TYPE, SoulEmitterScreen::new,
+                "/screens/soul_emitter.json");
+        InitScreens.register(MenuScreens::register, RitualTerminalMenu.TYPE, RitualTerminalScreen::new,
+                "/screens/ritual_terminal.json");
         BlockEntityRenderers.register(OccultismContent.RITUAL_CHAMBER_ENTITY.get(), RitualChamberRenderer::new);
         // NeoForge reads this from the model
         BlockRenderLayerMap.INSTANCE.putBlock(OccultismContent.SOUL_ALTAR.block(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(OccultismContent.SUMMONER.block(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(OccultismContent.RITUAL_TERMINAL.block(), RenderType.cutout());
         for (var chamber : OccultismContent.RITUAL_CHAMBERS.values()) {
             BlockRenderLayerMap.INSTANCE.putBlock(chamber.block(), RenderType.cutout());
         }

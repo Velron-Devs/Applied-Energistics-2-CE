@@ -262,6 +262,34 @@ public final class AEConfig {
         return common.ritualChamberEnergyPerSpiritFire.get();
     }
 
+    public boolean isRitualChamberFillingSoulGems() {
+        return common.ritualChamberSoulGems.get();
+    }
+
+    public double getSummonerDurationFactor() {
+        return common.summonerDurationFactor.get();
+    }
+
+    public int getSummonerSoulTicks() {
+        return common.summonerSoulTicks.get();
+    }
+
+    public double getSummonerEnergyPerSoul() {
+        return common.summonerEnergyPerSoul.get();
+    }
+
+    public double getSummonerEnergyPerHealth() {
+        return common.summonerEnergyPerHealth.get();
+    }
+
+    public double getSummonerEnergyPerRitual() {
+        return common.summonerEnergyPerRitual.get();
+    }
+
+    public int getSummonerKeepRadius() {
+        return common.summonerKeepRadius.get();
+    }
+
     public int getSpawnerEnergyCost() {
         return common.spawnerEnergyCost.get();
     }
@@ -846,6 +874,13 @@ public final class AEConfig {
         public final IntValue ritualChamberParallelRituals;
         public final BooleanValue ritualChamberSpiritFire;
         public final DoubleValue ritualChamberEnergyPerSpiritFire;
+        public final BooleanValue ritualChamberSoulGems;
+        public final DoubleValue summonerDurationFactor;
+        public final IntValue summonerSoulTicks;
+        public final DoubleValue summonerEnergyPerSoul;
+        public final DoubleValue summonerEnergyPerHealth;
+        public final DoubleValue summonerEnergyPerRitual;
+        public final IntValue summonerKeepRadius;
         public final DoubleValue wirelessTransceiverPowerDrain;
         public final DoubleValue wirelessTransceiverCrossDimensionDrain;
         public final BooleanValue wirelessTransceiverCrossDimension;
@@ -979,6 +1014,20 @@ public final class AEConfig {
             this.ritualChamberEnergyPerSpiritFire = define(builder, "ritualChamberEnergyPerSpiritFire", 50.0, 0.0,
                     1_000_000.0,
                     "AE used by the Ritual Chamber per recipe of the spirit fire");
+            this.ritualChamberSoulGems = define(builder, "ritualChamberSoulGems", false,
+                    "Whether the Ritual Chamber offers to fill Soul Gems, one recipe for each kind of soul in the network");
+            this.summonerDurationFactor = define(builder, "summonerDurationFactor", 1.0, 0.01, 10.0,
+                    "How long the rituals of the Summoner take, compared to those of Occultism");
+            this.summonerSoulTicks = define(builder, "summonerSoulTicks", 20, 1, 1200,
+                    "Ticks that the Summoner takes for a mob from its soul");
+            this.summonerEnergyPerSoul = define(builder, "summonerEnergyPerSoul", 200.0, 0.0, 1_000_000.0,
+                    "AE used by the Summoner per mob from its soul");
+            this.summonerEnergyPerHealth = define(builder, "summonerEnergyPerHealth", 10.0, 0.0, 1_000_000.0,
+                    "Extra AE used by the Summoner per point of maximum health of that mob");
+            this.summonerEnergyPerRitual = define(builder, "summonerEnergyPerRitual", 1000.0, 0.0, 1_000_000.0,
+                    "AE used by the Summoner per ritual of a foliot. It doubles with each stronger spirit");
+            this.summonerKeepRadius = define(builder, "summonerKeepRadius", 16, 1, 64,
+                    "How far from the Summoner or its anchor the mobs that it keeps are counted");
             this.spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
                     "AE used by the ME Spawner per mob and work cycle");
             this.soulAltarRadius = define(builder, "soulAltarRadius", 4, 1, 32,

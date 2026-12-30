@@ -12,6 +12,7 @@ import com.klikli_dev.occultism.common.block.ChalkGlyphBlock;
 import com.klikli_dev.occultism.common.item.tool.ChalkItem;
 import com.mojang.serialization.Codec;
 
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
@@ -34,6 +35,17 @@ import appeng.integration.modules.occultism.chamber.RitualChamberBlock;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
 import appeng.integration.modules.occultism.chamber.RitualPattern;
+import appeng.integration.modules.occultism.summoner.RitualTerminalBlock;
+import appeng.integration.modules.occultism.summoner.RitualTerminalBlockEntity;
+import appeng.integration.modules.occultism.summoner.RitualTerminalMenu;
+import appeng.integration.modules.occultism.summoner.SoulEmitterBlock;
+import appeng.integration.modules.occultism.summoner.SoulEmitterBlockEntity;
+import appeng.integration.modules.occultism.summoner.SoulEmitterMenu;
+import appeng.integration.modules.occultism.summoner.SummonAnchorBlock;
+import appeng.integration.modules.occultism.summoner.SummonTarget;
+import appeng.integration.modules.occultism.summoner.SummonerBlock;
+import appeng.integration.modules.occultism.summoner.SummonerBlockEntity;
+import appeng.integration.modules.occultism.summoner.SummonerMenu;
 import appeng.items.materials.MaterialItem;
 import appeng.items.storage.BasicStorageCell;
 import appeng.items.storage.StorageTier;
@@ -71,6 +83,22 @@ public final class OccultismContent {
             AppEng.makeId("thaumaturgic_card_epiphany"),
             p -> new AltarCardItem(p, OccultismText.EpiphanyCardHint::text));
 
+    public static final BlockDefinition<SummonerBlock> SUMMONER = AEBlocks.block("Summoner",
+            AppEng.makeId("summoner"), SummonerBlock::new);
+    public static final DeferredBlockEntityType<SummonerBlockEntity> SUMMONER_ENTITY = AEBlockEntities.create(
+            "summoner", SummonerBlockEntity.class, SummonerBlockEntity::new, SUMMONER);
+    public static final BlockDefinition<SummonAnchorBlock> SUMMON_ANCHOR = AEBlocks.block("Summoning Anchor",
+            AppEng.makeId("summon_anchor"), SummonAnchorBlock::new);
+    public static final BlockDefinition<SoulEmitterBlock> SOUL_EMITTER = AEBlocks.block("Soul Emitter",
+            AppEng.makeId("soul_emitter"), SoulEmitterBlock::new);
+    public static final DeferredBlockEntityType<SoulEmitterBlockEntity> SOUL_EMITTER_ENTITY = AEBlockEntities.create(
+            "soul_emitter", SoulEmitterBlockEntity.class, SoulEmitterBlockEntity::new, SOUL_EMITTER);
+    public static final BlockDefinition<RitualTerminalBlock> RITUAL_TERMINAL = AEBlocks.block("Ritual Terminal",
+            AppEng.makeId("ritual_terminal"), RitualTerminalBlock::new);
+    public static final DeferredBlockEntityType<RitualTerminalBlockEntity> RITUAL_TERMINAL_ENTITY = AEBlockEntities
+            .create("ritual_terminal", RitualTerminalBlockEntity.class, RitualTerminalBlockEntity::new,
+                    RITUAL_TERMINAL);
+
     /** What a Ritual Chamber was given, on the item of one that was broken. */
     public static final DataComponentType<Map<ResourceLocation, Integer>> CHAMBER_MATERIALS = component(
             "chamber_materials", DataComponentType.<Map<ResourceLocation, Integer>>builder()
@@ -80,6 +108,14 @@ public final class OccultismContent {
     public static final DataComponentType<RitualPattern.Encoded> ENCODED_RITUAL = component("encoded_ritual",
             DataComponentType.<RitualPattern.Encoded>builder().persistent(RitualPattern.Encoded.CODEC)
                     .networkSynchronized(RitualPattern.Encoded.STREAM_CODEC));
+
+    public static final DataComponentType<SummonTarget> ENCODED_SUMMON = component("encoded_summon",
+            DataComponentType.<SummonTarget>builder().persistent(SummonTarget.MAP_CODEC.codec())
+                    .networkSynchronized(SummonTarget.STREAM_CODEC));
+    /** The Summoner that a Soul Designator links anchors to. */
+    public static final DataComponentType<GlobalPos> LINKED_SUMMONER = component("linked_summoner",
+            DataComponentType.<GlobalPos>builder().persistent(GlobalPos.CODEC)
+                    .networkSynchronized(GlobalPos.STREAM_CODEC));
 
     /** By size. */
     public static final Map<String, ItemDefinition<BasicStorageCell>> CELLS = cells();
@@ -109,6 +145,9 @@ public final class OccultismContent {
         // Registers the menus
         Objects.requireNonNull(SoulAltarMenu.TYPE);
         Objects.requireNonNull(RitualChamberMenu.TYPE);
+        Objects.requireNonNull(SummonerMenu.TYPE);
+        Objects.requireNonNull(SoulEmitterMenu.TYPE);
+        Objects.requireNonNull(RitualTerminalMenu.TYPE);
     }
 
     private static Item chalk() {

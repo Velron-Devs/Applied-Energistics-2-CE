@@ -33,7 +33,8 @@ Souls show up in terminals as their mob. Their cells hold 8 souls per byte and u
 partitioned, and takes an Inverter Card, an Equal Distribution Card and an Overflow Destruction Card.
 
 To filter for a soul, right-click a filter slot with a filled Soul Gem. In a terminal, right-click with it to store the
-soul and keep the gem. Souls can't be put back into gems.
+soul and keep the gem. A [Ritual Chamber](ritual_chamber.md) can put
+souls back into gems, if `ritualChamberSoulGems` is on in the config.
 
 <OptionalSection modId="occultism">
   <RecipeFor id="mob_soul_storage_cell_1k" />
@@ -84,6 +85,8 @@ the filter, or to remove it.
 <OptionalSection modId="occultism">
   <RecipeFor id="soul_designator" />
 </OptionalSection>
+
+It also links [Summoning Anchors](summoner.md) to a Summoner.
 
 ## Materials
 

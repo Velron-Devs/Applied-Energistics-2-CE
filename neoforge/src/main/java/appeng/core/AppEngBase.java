@@ -296,7 +296,7 @@ public abstract class AppEngBase implements AppEng {
         Registry.register(registry, AEKeyType.fluids().getId(), AEKeyType.fluids());
         ResourceCellsSetup.registerKeyTypes(registry);
         if (OccultismCompat.isActive()) {
-            OccultismCompat.registerKeyType(registry);
+            OccultismCompat.registerKeyTypes(registry);
         }
     }
 

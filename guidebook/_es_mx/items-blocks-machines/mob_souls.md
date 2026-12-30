@@ -34,7 +34,8 @@ criaturas. Se pueden particionar, y admiten una Tarjeta inversora, una de distri
 desbordamiento.
 
 Para filtrar por un alma, haz clic derecho en una ranura de filtro con una Soul Gem llena. En una terminal, haz clic derecho
-con ella para guardar el alma y quedarte con la gema. Las almas no se pueden devolver a las gemas.
+con ella para guardar el alma y quedarte con la gema. Una [Cámara de rituales](ritual_chamber.md)
+puede devolver las almas a las gemas, si `ritualChamberSoulGems` está activado en la configuración.
 
 <OptionalSection modId="occultism">
   <RecipeFor id="mob_soul_storage_cell_1k" />
@@ -85,6 +86,8 @@ derecho en una criatura para añadirla al filtro o quitarla.
 <OptionalSection modId="occultism">
   <RecipeFor id="soul_designator" />
 </OptionalSection>
+
+También enlaza [anclas de invocación](summoner.md) con un Invocador.
 
 ## Materiales
 

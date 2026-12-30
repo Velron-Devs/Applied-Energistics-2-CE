@@ -19,6 +19,8 @@
     "ArmorDyeRecipeMixin",
     "EnchantmentHelperMixin",
     "ItemEntityMixin",
+    "MobFromSoulConversionMixin",
+    "MobFromSoulMixin",
     "ManaPoolBlockEntityMixin",
     "tests.StructureUtilsMixin",
     "tests.TestCommandMixin",

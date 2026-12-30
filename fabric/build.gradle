@@ -318,7 +318,7 @@ loom {
             displayName = 'Fabric Compat Tests'
             source sourceSets.compattest
             // They are not found by themselves on Fabric
-            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots'
+            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots'
             runDirectory = file("../run/${minecraft_version}/fabric/compattest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"

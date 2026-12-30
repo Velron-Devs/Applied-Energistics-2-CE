@@ -17,6 +17,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 
 import appeng.api.config.Actionable;
+import appeng.api.crafting.IPatternDetails;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.inventories.InternalInventory;
 import appeng.api.stacks.AEItemKey;
@@ -31,7 +32,8 @@ import appeng.integration.modules.occultism.chamber.ChamberRituals;
 import appeng.integration.modules.occultism.chamber.ChamberTier;
 import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
-import appeng.integration.modules.occultism.chamber.RitualPattern;
+import appeng.integration.modules.occultism.summoner.SummonPattern;
+import appeng.integration.modules.occultism.summoner.SummonTarget;
 import appeng.me.helpers.BaseActionSource;
 import appeng.server.testplots.TestPlot;
 import appeng.server.testplots.TestPlotClass;
@@ -179,12 +181,19 @@ public final class RitualChamberTestPlots {
                                 helper.check(material.accepts().test(material.icon().toStack()),
                                         step.pentacle() + " doesn't take " + material.icon(), CHAMBER);
                             }
-                            helper.check(line == ChamberLine.POSSESS || !rituals.getRituals(step.pentacle()).isEmpty(),
+                            var summons = rituals.getSummons(step.pentacle());
+                            helper.check(line == ChamberLine.POSSESS || !summons.isEmpty()
+                                    || !rituals.getRituals(step.pentacle()).isEmpty(),
                                     "no rituals: "
                                             + step.pentacle(),
                                     CHAMBER);
+                            for (var summon : summons) {
+                                var pattern = SummonPattern.of(SummonTarget.ofRitual(summon.id()), level);
+                                helper.check(pattern != null, "no summon: " + summon.id(), CHAMBER);
+                                checkPattern(helper, pattern, summon.id(), definitions);
+                            }
                             for (var pattern : rituals.getRituals(step.pentacle())) {
-                                checkPattern(helper, pattern, definitions);
+                                checkPattern(helper, pattern, pattern.getRecipeId(), definitions);
                             }
                         }
                         while (chamber.getNext(line) != null) {
@@ -196,7 +205,8 @@ public final class RitualChamberTestPlots {
                         helper.assertEquals(CHAMBER, line.getLevels().size(), chamber.getLevel(line));
                     }
                     helper.check(rituals.getSpiritFire().size() > 10, "spirit fire", CHAMBER);
-                    rituals.getSpiritFire().forEach(pattern -> checkPattern(helper, pattern, definitions));
+                    rituals.getSpiritFire()
+                            .forEach(pattern -> checkPattern(helper, pattern, pattern.getRecipeId(), definitions));
                 })
                 .thenSucceed());
     }
@@ -210,14 +220,15 @@ public final class RitualChamberTestPlots {
         return true;
     }
 
-    private static void checkPattern(PlotTestHelper helper, RitualPattern pattern, HashSet<AEItemKey> definitions) {
-        helper.check(definitions.add(pattern.getDefinition()), "twice: " + pattern.getRecipeId(), CHAMBER);
+    private static void checkPattern(PlotTestHelper helper, IPatternDetails pattern, ResourceLocation id,
+            HashSet<AEItemKey> definitions) {
+        helper.check(definitions.add(pattern.getDefinition()), "twice: " + id, CHAMBER);
         helper.assertEquals(CHAMBER, pattern,
                 PatternDetailsHelper.decodePattern(pattern.getDefinition(), helper.getLevel()));
         for (var input : pattern.getInputs()) {
-            helper.check(input.getPossibleInputs().length > 0, "no input: " + pattern.getRecipeId(), CHAMBER);
+            helper.check(input.getPossibleInputs().length > 0, "no input: " + id, CHAMBER);
             for (var possible : input.getPossibleInputs()) {
-                helper.check(input.isValid(possible.what(), helper.getLevel()), pattern.getRecipeId() + " doesn't take "
+                helper.check(input.isValid(possible.what(), helper.getLevel()), id + " doesn't take "
                         + possible.what(), CHAMBER);
             }
         }
@@ -331,7 +342,8 @@ public final class RitualChamberTestPlots {
     public static void recipes(PlotBuilder plot) {
         plot.block(CHAMBER, AEBlocks.FLUIX_BLOCK);
         plot.test(helper -> {
-            for (var id : List.of("ritual_chamber", "thaumaturgic_card_celerity", "thaumaturgic_card_epiphany")) {
+            for (var id : List.of("ritual_chamber", "thaumaturgic_card_celerity", "thaumaturgic_card_epiphany",
+                    "summoner", "summon_anchor", "soul_emitter", "ritual_terminal")) {
                 var recipe = helper.getLevel().getRecipeManager().byKey(AppEng.makeId("occultism/" + id)).orElse(null);
                 helper.check(recipe != null, "no recipe " + id);
                 for (var ingredient : recipe.value().getIngredients()) {

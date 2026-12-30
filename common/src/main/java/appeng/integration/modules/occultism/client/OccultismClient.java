@@ -6,6 +6,8 @@ import net.minecraft.world.item.ItemStack;
 import appeng.api.client.AEKeyRendering;
 import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.MobSoulKeyType;
+import appeng.integration.modules.occultism.summoner.SummonKey;
+import appeng.integration.modules.occultism.summoner.SummonKeyType;
 import appeng.items.storage.BasicStorageCell;
 
 /**
@@ -22,5 +24,6 @@ public final class OccultismClient {
 
     public static void registerKeyRendering() {
         AEKeyRendering.register(MobSoulKeyType.INSTANCE, MobSoulKey.class, new MobSoulRenderHandler());
+        AEKeyRendering.register(SummonKeyType.INSTANCE, SummonKey.class, new SummonRenderHandler());
     }
 }

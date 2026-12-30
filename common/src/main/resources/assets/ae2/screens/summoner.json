@@ -1,0 +1,30 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "common/player_inventory.json",
+    "common/toolbox.json"
+  ],
+  "generatedBackground": {
+    "width": 316,
+    "height": 182
+  },
+  "widgets": {
+    "search": { "left": 86, "top": 4, "width": 82, "height": 12 },
+    "scrollbar": { "left": 171, "top": 18, "width": 7, "height": 72 },
+    "count": { "left": 184, "top": 71, "width": 20, "height": 12 },
+    "summon": { "left": 207, "top": 67, "width": 46, "height": 18 },
+    "keep": { "left": 254, "top": 67, "width": 54, "height": 18 },
+    "place": { "left": 182, "top": 87, "width": 126, "height": 18 },
+    "stop": { "left": 182, "top": 107, "width": 126, "height": 18 }
+  },
+  "text": {
+    "dialog_title": {
+      "text": { "translate": "block.ae2.summoner" },
+      "position": { "left": 8, "top": 6 }
+    },
+    "energy": {
+      "position": { "left": 182, "top": 56 }
+    }
+  }
+}

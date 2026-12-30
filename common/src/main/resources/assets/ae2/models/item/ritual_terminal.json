@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "ae2:block/ritual_terminal_side",
+    "front": "ae2:block/ritual_terminal_front",
+    "side": "ae2:block/ritual_terminal_side"
+  },
+  "elements": [
+    {
+      "from": [2, 2, 7],
+      "to": [14, 14, 9],
+      "faces": {
+        "north": {
+          "uv": [2, 2, 14, 14],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [2, 2, 14, 14],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [14, 2, 16, 14],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [0, 2, 2, 14],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [2, 0, 14, 2],
+          "texture": "#side"
+        },
+        "down": {
+          "uv": [2, 14, 14, 16],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [4, 4, 9],
+      "to": [12, 12, 10],
+      "faces": {
+        "south": {
+          "uv": [4, 4, 12, 12],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [12, 4, 13, 12],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [3, 4, 4, 12],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [4, 3, 12, 4],
+          "texture": "#side"
+        },
+        "down": {
+          "uv": [4, 12, 12, 13],
+          "texture": "#side"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [20, 200, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.85, 0.85, 0.85]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.25, 0.25, 0.25]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "thirdperson_righthand": {
+      "rotation": [75, 225, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.375, 0.375, 0.375]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 225, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.4, 0.4, 0.4]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 45, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.4, 0.4, 0.4]
+    }
+  }
+}

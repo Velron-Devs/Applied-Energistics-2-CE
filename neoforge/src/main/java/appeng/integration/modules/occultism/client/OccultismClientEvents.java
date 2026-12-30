@@ -11,6 +11,9 @@ import appeng.init.client.InitScreens;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarMenu;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
+import appeng.integration.modules.occultism.summoner.RitualTerminalMenu;
+import appeng.integration.modules.occultism.summoner.SoulEmitterMenu;
+import appeng.integration.modules.occultism.summoner.SummonerMenu;
 
 /**
  * Only load this class if the integration is active.
@@ -24,6 +27,12 @@ public final class OccultismClientEvents {
                 SoulAltarScreen::new, "/screens/soul_reliquary.json"));
         modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, RitualChamberMenu.TYPE,
                 RitualChamberScreen::new, "/screens/ritual_chamber.json"));
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, SummonerMenu.TYPE,
+                SummonerScreen::new, "/screens/summoner.json"));
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, SoulEmitterMenu.TYPE,
+                SoulEmitterScreen::new, "/screens/soul_emitter.json"));
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, RitualTerminalMenu.TYPE,
+                RitualTerminalScreen::new, "/screens/ritual_terminal.json"));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
                 OccultismContent.RITUAL_CHAMBER_ENTITY.get(), RitualChamberRenderer::new));
         modEventBus.addListener((RegisterColorHandlersEvent.Block event) -> event.register(

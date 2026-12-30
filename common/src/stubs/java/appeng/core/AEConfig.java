@@ -138,6 +138,34 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public boolean isRitualChamberFillingSoulGems() {
+        throw new AssertionError();
+    }
+
+    public double getSummonerDurationFactor() {
+        throw new AssertionError();
+    }
+
+    public int getSummonerSoulTicks() {
+        throw new AssertionError();
+    }
+
+    public double getSummonerEnergyPerSoul() {
+        throw new AssertionError();
+    }
+
+    public double getSummonerEnergyPerHealth() {
+        throw new AssertionError();
+    }
+
+    public double getSummonerEnergyPerRitual() {
+        throw new AssertionError();
+    }
+
+    public int getSummonerKeepRadius() {
+        throw new AssertionError();
+    }
+
     public int getSpawnerEnergyCost() {
         throw new AssertionError();
     }

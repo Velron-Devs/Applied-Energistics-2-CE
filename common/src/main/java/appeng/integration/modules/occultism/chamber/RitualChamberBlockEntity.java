@@ -62,6 +62,8 @@ import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.UpgradeInventories;
 import appeng.blockentity.grid.AENetworkedInvBlockEntity;
 import appeng.core.AEConfig;
+import appeng.integration.modules.occultism.MobSoulKey;
+import appeng.integration.modules.occultism.MobSouls;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.util.Platform;
 import appeng.util.SettingsFrom;
@@ -80,8 +82,11 @@ public class RitualChamberBlockEntity extends AENetworkedInvBlockEntity
     public static final int EVOLUTION_TICKS = 100;
     private static final int CELERITY_FACTOR = 4;
     private static final int PATTERN_INTERVAL = 100;
-    /** For how long it can still repair a lamp that is no longer in the network, as it may be on its way. */
-    private static final int LAMP_MEMORY_TICKS = 6000;
+    /**
+     * For how long it still offers what it does with a lamp or soul that is no longer in the network, as it may be on
+     * its way.
+     */
+    private static final int MEMORY_TICKS = 6000;
 
     private static final class Running {
         private final ResourceLocation recipe;
@@ -123,6 +128,7 @@ public class RitualChamberBlockEntity extends AENetworkedInvBlockEntity
     private List<IPatternDetails> patterns = List.of();
     private int ticksUntilPatterns;
     private final Map<AEItemKey, Long> repairedLamps = new HashMap<>();
+    private final Map<MobSoulKey, Long> soulsForGems = new HashMap<>();
 
     // The game time at which it reaches the next tier, or -1
     private long evolutionEnd = -1;
@@ -314,6 +320,9 @@ public class RitualChamberBlockEntity extends AENetworkedInvBlockEntity
                 found.addAll(rituals.getSpiritFire());
             }
             addRepairs(level, rituals, pentacles, found);
+            if (AEConfig.instance().isRitualChamberFillingSoulGems()) {
+                addSoulGems(level, found);
+            }
         }
         if (!found.equals(patterns)) {
             patterns = List.copyOf(found);
@@ -352,7 +361,7 @@ public class RitualChamberBlockEntity extends AENetworkedInvBlockEntity
                 }
             }
         }
-        repairedLamps.entrySet().removeIf(entry -> now - entry.getValue() > LAMP_MEMORY_TICKS
+        repairedLamps.entrySet().removeIf(entry -> now - entry.getValue() > MEMORY_TICKS
                 && !grid.getCraftingService().isRequesting(entry.getKey()));
         for (var repair : available) {
             for (var lamp : repairedLamps.keySet()) {
@@ -361,6 +370,22 @@ public class RitualChamberBlockEntity extends AENetworkedInvBlockEntity
                 }
             }
         }
+    }
+
+    private void addSoulGems(ServerLevel level, List<IPatternDetails> found) {
+        var grid = getMainNode().getGrid();
+        if (grid == null) {
+            return;
+        }
+        var now = level.getGameTime();
+        for (var entry : grid.getStorageService().getCachedInventory()) {
+            if (entry.getKey() instanceof MobSoulKey soul && entry.getLongValue() > 0
+                    && MobSouls.hasSoul(soul.getEntityType())) {
+                soulsForGems.put(soul, now);
+            }
+        }
+        soulsForGems.entrySet().removeIf(entry -> now - entry.getValue() > MEMORY_TICKS);
+        soulsForGems.keySet().forEach(soul -> found.add(RitualPattern.ofSoulGem(soul)));
     }
 
     @Override

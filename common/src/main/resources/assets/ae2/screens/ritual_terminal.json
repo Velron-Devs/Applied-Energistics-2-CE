@@ -1,0 +1,17 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json"],
+  "generatedBackground": {
+    "width": 234,
+    "height": 171
+  },
+  "text": {
+    "dialog_title": {
+      "text": { "translate": "block.ae2.ritual_terminal" },
+      "position": { "left": 8, "top": 7 }
+    }
+  },
+  "widgets": {
+    "scrollbar": { "left": 219, "top": 20, "width": 7, "height": 143 }
+  }
+}
