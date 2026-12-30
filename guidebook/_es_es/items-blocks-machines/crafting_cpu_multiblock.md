@@ -13,7 +13,10 @@ item_ids:
 - ae2:64k_crafting_storage
 - ae2:256k_crafting_storage
 - ae2:crafting_accelerator
-- ae2:mega_crafting_accelerator
+- ae2:dense_crafting_accelerator
+- ae2:hyperdense_crafting_accelerator
+- ae2:quantum_crafting_accelerator
+- ae2:interstellar_crafting_accelerator
 - ae2:crafting_monitor
 - ae2:crafting_unit
 ---
@@ -123,9 +126,32 @@ receta que se puedan hacer en paralelo.
 
 <RecipeFor id="crafting_accelerator" />
 
-La <ItemLink id="mega_crafting_accelerator" /> hace el trabajo de 4 coprocesadores en un solo bloque.
+Las unidades de coprocesamiento por niveles hacen el trabajo de muchos coprocesadores en un solo bloque:
 
-<RecipeFor id="mega_crafting_accelerator" />
+<Row>
+  <BlockImage id="dense_crafting_accelerator" scale="3" />
+
+  <BlockImage id="hyperdense_crafting_accelerator" scale="3" />
+
+  <BlockImage id="quantum_crafting_accelerator" scale="3" />
+
+  <BlockImage id="interstellar_crafting_accelerator" scale="3" />
+</Row>
+
+| Unidad | Coprocesadores |
+| --- | --- |
+| Densa | 10 |
+| Hiperdensa | 40 |
+| Cuántica | 70 |
+| Interestelar | 200 |
+
+<RecipeFor id="dense_crafting_accelerator" />
+
+<RecipeFor id="hyperdense_crafting_accelerator" />
+
+<RecipeFor id="quantum_crafting_accelerator" />
+
+<RecipeFor id="interstellar_crafting_accelerator" />
 
 # Monitor de fabricación
 

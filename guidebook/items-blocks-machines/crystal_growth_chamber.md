@@ -8,15 +8,16 @@ categories:
 - machines
 item_ids:
 - ae2:crystal_growth_chamber
-- ae2:mega_crystal_growth_chamber
+- ae2:dense_crystal_growth_chamber
+- ae2:hyperdense_crystal_growth_chamber
+- ae2:quantum_crystal_growth_chamber
+- ae2:interstellar_crystal_growth_chamber
 ---
 
 # The Crystal Growth Chamber
 
 <Row>
   <BlockImage id="crystal_growth_chamber" scale="6" />
-
-  <BlockImage id="mega_crystal_growth_chamber" scale="6" />
 </Row>
 
 Grows crystals from [budding certus quartz](budding_certus.md) inside a single block, instead of a farm with
@@ -30,7 +31,24 @@ ones again.
 
 The crystals can be sent to the network or to adjacent inventories, which is set with the buttons on the left.
 
-The MEGA version has 6 rows instead of 3.
+The tiered chambers have more rows. Their screen shows 6 at a time, and the arrows on the left change the page.
+
+<Row>
+  <BlockImage id="dense_crystal_growth_chamber" scale="3" />
+
+  <BlockImage id="hyperdense_crystal_growth_chamber" scale="3" />
+
+  <BlockImage id="quantum_crystal_growth_chamber" scale="3" />
+
+  <BlockImage id="interstellar_crystal_growth_chamber" scale="3" />
+</Row>
+
+| Chamber | Rows |
+| --- | --- |
+| Dense | 6 |
+| Hyperdense | 12 |
+| Quantum | 18 |
+| Interstellar | 24 |
 
 ## Upgrades
 
@@ -41,4 +59,10 @@ The MEGA version has 6 rows instead of 3.
 
 <RecipeFor id="crystal_growth_chamber" />
 
-<RecipeFor id="mega_crystal_growth_chamber" />
+<RecipeFor id="dense_crystal_growth_chamber" />
+
+<RecipeFor id="hyperdense_crystal_growth_chamber" />
+
+<RecipeFor id="quantum_crystal_growth_chamber" />
+
+<RecipeFor id="interstellar_crystal_growth_chamber" />

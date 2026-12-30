@@ -138,7 +138,7 @@ public class CrystalGrowthChamberBlockEntity extends AENetworkedPoweredBlockEnti
     }
 
     public void openMenu(Player player) {
-        MenuOpener.open(rows.length == 3 ? CrystalGrowthChamberMenu.TYPE : CrystalGrowthChamberMenu.MEGA_TYPE, player,
+        MenuOpener.open(rows.length == 3 ? CrystalGrowthChamberMenu.TYPE : CrystalGrowthChamberMenu.TIERED_TYPE, player,
                 MenuLocators.forBlockEntity(this));
     }
 
@@ -881,7 +881,7 @@ public class CrystalGrowthChamberBlockEntity extends AENetworkedPoweredBlockEnti
         System.arraycopy(saved, 0, progress, 0, Math.min(saved.length, progress.length));
     }
 
-    // The catalyst is saved after the rows. Upgraded from a chamber with fewer rows (MEGA Upgrade), it loads into the
+    // The catalyst is saved after the rows. Upgraded from a chamber with fewer rows (Dense Upgrade), it loads into the
     // first slot of the first new row: move it to its own.
     private void moveUpgradedCatalyst(int savedRows) {
         if (savedRows <= 0 || savedRows >= rows.length) {

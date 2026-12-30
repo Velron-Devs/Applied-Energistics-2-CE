@@ -8,7 +8,6 @@ categories:
 - machines
 item_ids:
 - ae2:molecular_assembler
-- ae2:mega_molecular_assembler
 ---
 
 # The Molecular Assembler
@@ -53,11 +52,4 @@ The Molecular Assembler supports the following [upgrades](upgrade_cards.md):
 
 Optifine breaks the "push to adjacent inventories" function so most crafting setups with assemblers won't work.
 
-# The MEGA Molecular Assembler
-
-<BlockImage id="mega_molecular_assembler" scale="6" />
-
-Does 4 jobs at once. It only takes them from <ItemLink id="pattern_provider" />s, and has no slot for a pattern. The
-speed cards in it apply to all jobs.
-
-<RecipeFor id="mega_molecular_assembler" />
+The [tiered molecular assemblers](tiered_molecular_assemblers.md) run up to 200 jobs at once.

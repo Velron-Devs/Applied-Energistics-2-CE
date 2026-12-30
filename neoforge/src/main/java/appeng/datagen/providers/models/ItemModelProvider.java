@@ -67,7 +67,7 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         flatSingleLayer(AEItems.ENDER_DUST, "item/ender_dust");
         flatSingleLayer(AEItems.ENERGY_CARD, "item/card_energy");
         flatSingleLayer(AEItems.GREATER_ENERGY_CARD, "item/greater_energy_card");
-        flatSingleLayer(AEItems.MEGA_UPGRADE, "item/mega_upgrade");
+        flatSingleLayer(AEItems.DENSE_UPGRADE, "item/dense_upgrade");
         flatSingleLayer(AEItems.PORTABLE_CELL_WORKBENCH, "item/portable_cell_workbench");
         flatSingleLayer(AEItems.COMPRESSION_CARD, "item/compression_card");
         flatSingleLayer(AEItems.BULK_CELL_COMPONENT, "item/bulk_cell_component");

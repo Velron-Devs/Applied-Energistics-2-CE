@@ -32,13 +32,15 @@ import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.SkyStoneVariants;
+import appeng.core.definitions.tiers.CraftingTier;
+import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.core.localization.GuiText;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
 import appeng.items.AEBaseItem;
 import appeng.parts.AEBasePart;
 
 /**
- * Turns a machine that is already placed into its MEGA version, which keeps the content and the settings.
+ * Turns a machine that is already placed into its Dense version, which keeps the content and the settings.
  */
 public class MachineUpgradeItem extends AEBaseItem {
     @Nullable
@@ -53,10 +55,11 @@ public class MachineUpgradeItem extends AEBaseItem {
     private static Map<Item, Item> getBlocks() {
         if (blocks == null) {
             var map = new LinkedHashMap<Item, Item>();
-            map.put(AEBlocks.PATTERN_PROVIDER.asItem(), AEBlocks.MEGA_PATTERN_PROVIDER.asItem());
-            map.put(AEBlocks.INTERFACE.asItem(), AEBlocks.MEGA_INTERFACE.asItem());
-            map.put(AEBlocks.MOLECULAR_ASSEMBLER.asItem(), AEBlocks.MEGA_MOLECULAR_ASSEMBLER.asItem());
-            map.put(AEBlocks.CRYSTAL_GROWTH_CHAMBER.asItem(), AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER.asItem());
+            map.put(AEBlocks.PATTERN_PROVIDER.asItem(), ExtraTiers.PROVIDERS.get(CraftingTier.DENSE).asItem());
+            map.put(AEBlocks.INTERFACE.asItem(), ExtraTiers.INTERFACES.get(CraftingTier.DENSE).asItem());
+            map.put(AEBlocks.MOLECULAR_ASSEMBLER.asItem(), ExtraTiers.ASSEMBLERS.get(CraftingTier.DENSE).asItem());
+            map.put(AEBlocks.CRYSTAL_GROWTH_CHAMBER.asItem(),
+                    ExtraTiers.GROWTH_CHAMBERS.get(CraftingTier.DENSE).asItem());
             blocks = map;
         }
         return blocks;
@@ -65,8 +68,8 @@ public class MachineUpgradeItem extends AEBaseItem {
     private static Map<Item, Item> getParts() {
         if (parts == null) {
             parts = Map.of(
-                    AEParts.PATTERN_PROVIDER.asItem(), AEParts.MEGA_PATTERN_PROVIDER.asItem(),
-                    AEParts.INTERFACE.asItem(), AEParts.MEGA_INTERFACE.asItem());
+                    AEParts.PATTERN_PROVIDER.asItem(), ExtraTiers.PROVIDER_PARTS.get(CraftingTier.DENSE).asItem(),
+                    AEParts.INTERFACE.asItem(), ExtraTiers.INTERFACE_PARTS.get(CraftingTier.DENSE).asItem());
         }
         return parts;
     }

@@ -49,7 +49,6 @@ public final class InitRenderTypes {
             AEBlocks.CRAFTING_MONITOR,
             AEBlocks.CONTROLLER,
             AEBlocks.MOLECULAR_ASSEMBLER,
-            AEBlocks.MEGA_MOLECULAR_ASSEMBLER,
             AEBlocks.QUARTZ_GLASS,
             AEBlocks.QUARTZ_VIBRANT_GLASS,
             AEBlocks.QUARTZ_FIXTURE,
@@ -62,7 +61,6 @@ public final class InitRenderTypes {
             AEBlocks.DRIVE,
             AEBlocks.CRAFTING_UNIT,
             AEBlocks.CRAFTING_ACCELERATOR,
-            AEBlocks.MEGA_CRAFTING_ACCELERATOR,
             AEBlocks.CRAFTING_STORAGE_1K,
             AEBlocks.CRAFTING_STORAGE_4K,
             AEBlocks.CRAFTING_STORAGE_16K,
@@ -96,6 +94,9 @@ public final class InitRenderTypes {
         }
 
         // The lights of these are translucent
+        for (var definition : AEBlocks.TIERED_CRAFTING_ACCELERATORS.values()) {
+            BlockRenderLayerMap.INSTANCE.putBlock(definition.block(), RenderType.cutout());
+        }
         for (var definition : ExtraTiers.ASSEMBLERS.values()) {
             BlockRenderLayerMap.INSTANCE.putBlock(definition.block(), RenderType.translucent());
         }

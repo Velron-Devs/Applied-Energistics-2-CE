@@ -59,7 +59,6 @@ public class UpgradeRecipes extends AE2RecipeProvider {
                 new UnitTransformTier(AEBlocks.CRAFTING_STORAGE_64K, AEItems.CELL_COMPONENT_64K),
                 new UnitTransformTier(AEBlocks.CRAFTING_STORAGE_256K, AEItems.CELL_COMPONENT_256K),
                 new UnitTransformTier(AEBlocks.CRAFTING_ACCELERATOR, AEItems.ENGINEERING_PROCESSOR),
-                new UnitTransformTier(AEBlocks.MEGA_CRAFTING_ACCELERATOR, AEItems.MILLION_PROCESSOR),
                 new UnitTransformTier(AEBlocks.CRAFTING_MONITOR, AEParts.STORAGE_MONITOR)));
 
         storageCellUpgradeRecipes(consumer);

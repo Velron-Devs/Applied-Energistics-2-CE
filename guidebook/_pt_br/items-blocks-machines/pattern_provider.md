@@ -9,8 +9,6 @@ categories:
 item_ids:
 - ae2:pattern_provider
 - ae2:cable_pattern_provider
-- ae2:mega_pattern_provider
-- ae2:cable_mega_pattern_provider
 ---
 
 # O Provedor de Padrões
@@ -219,21 +217,10 @@ poderá usar o montador para todos os seus padrões de fabricação, ferraria e 
 *Observe que aqui há exatamente 8 provedores, o número máximo de canais que podem passar por um único montador, provedor
 ou cabo não denso.*
 
-## MEGA Pattern Provider
-
-<Row>
-<BlockImage id="mega_pattern_provider" scale="4" />
-<ItemImage id="cable_mega_pattern_provider" scale="4" />
-</Row>
-
-O <ItemLink id="mega_pattern_provider" /> faz o mesmo com o dobro de espaços: guarda até 18 padrões.
+Os [provedores de padrões por níveis](tiered_pattern_providers.md) guardam até 4.000 padrões.
 
 ## Receitas
 
 <RecipeFor id="pattern_provider" />
 
 <RecipeFor id="cable_pattern_provider" />
-
-<Recipe id="network/blocks/mega_pattern_provider" />
-
-<RecipeFor id="cable_mega_pattern_provider" />

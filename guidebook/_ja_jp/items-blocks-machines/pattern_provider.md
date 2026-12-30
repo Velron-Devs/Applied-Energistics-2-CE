@@ -9,8 +9,6 @@ categories:
 item_ids:
 - ae2:pattern_provider
 - ae2:cable_pattern_provider
-- ae2:mega_pattern_provider
-- ae2:cable_mega_pattern_provider
 ---
 
 # パターンプロバイダー
@@ -173,21 +171,10 @@ item_ids:
 
 *これには8つのプロバイダーがあり、これは単一の組立機、プロバイダー、または高密度以外のケーブルを介してルーティングできるチャンネルの最大数であることに注意してください。*
 
-## MEGA Pattern Provider
-
-<Row>
-<BlockImage id="mega_pattern_provider" scale="4" />
-<ItemImage id="cable_mega_pattern_provider" scale="4" />
-</Row>
-
-<ItemLink id="mega_pattern_provider" />は、2倍のスロットで同じことをします。最大18個のパターンを入れられます。
+[段階別のパターンプロバイダー](tiered_pattern_providers.md)には、最大4,000個のパターンを入れられます。
 
 ## レシピ
 
 <RecipeFor id="pattern_provider" />
 
 <RecipeFor id="cable_pattern_provider" />
-
-<Recipe id="network/blocks/mega_pattern_provider" />
-
-<RecipeFor id="cable_mega_pattern_provider" />

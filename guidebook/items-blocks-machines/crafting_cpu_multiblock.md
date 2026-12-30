@@ -13,7 +13,10 @@ item_ids:
 - ae2:64k_crafting_storage
 - ae2:256k_crafting_storage
 - ae2:crafting_accelerator
-- ae2:mega_crafting_accelerator
+- ae2:dense_crafting_accelerator
+- ae2:hyperdense_crafting_accelerator
+- ae2:quantum_crafting_accelerator
+- ae2:interstellar_crafting_accelerator
 - ae2:crafting_monitor
 - ae2:crafting_unit
 ---
@@ -116,9 +119,32 @@ However, this is not as relevant because you'll typically have more coprocessors
 
 <RecipeFor id="crafting_accelerator" />
 
-The <ItemLink id="mega_crafting_accelerator" /> does the work of 4 co-processors in a single block.
+The tiered co-processing units do the work of many co-processors in a single block:
 
-<RecipeFor id="mega_crafting_accelerator" />
+<Row>
+  <BlockImage id="dense_crafting_accelerator" scale="3" />
+
+  <BlockImage id="hyperdense_crafting_accelerator" scale="3" />
+
+  <BlockImage id="quantum_crafting_accelerator" scale="3" />
+
+  <BlockImage id="interstellar_crafting_accelerator" scale="3" />
+</Row>
+
+| Unit | Co-processors |
+| --- | --- |
+| Dense | 10 |
+| Hyperdense | 40 |
+| Quantum | 70 |
+| Interstellar | 200 |
+
+<RecipeFor id="dense_crafting_accelerator" />
+
+<RecipeFor id="hyperdense_crafting_accelerator" />
+
+<RecipeFor id="quantum_crafting_accelerator" />
+
+<RecipeFor id="interstellar_crafting_accelerator" />
 
 # Crafting Monitor
 

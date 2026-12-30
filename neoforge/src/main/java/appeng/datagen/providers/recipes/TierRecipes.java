@@ -12,6 +12,7 @@ import net.minecraft.world.level.ItemLike;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import appeng.core.definitions.BlockDefinition;
 import appeng.core.definitions.tiers.CondenserTier;
 import appeng.core.definitions.tiers.CraftingTier;
 import appeng.core.definitions.tiers.ExtraTiers;
@@ -28,15 +29,12 @@ public class TierRecipes extends AE2RecipeProvider {
     public void buildRecipes(RecipeOutput output) {
         ItemLike assembler = AEBlocks.MOLECULAR_ASSEMBLER;
         ItemLike provider = AEBlocks.PATTERN_PROVIDER;
+        ItemLike meInterface = AEBlocks.INTERFACE;
+        ItemLike accelerator = AEBlocks.CRAFTING_ACCELERATOR;
+        ItemLike chamber = AEBlocks.CRYSTAL_GROWTH_CHAMBER;
         for (var tier : CraftingTier.values()) {
             var nextAssembler = ExtraTiers.ASSEMBLERS.get(tier);
-            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, nextAssembler)
-                    .requires(assembler)
-                    .requires(AEItems.FORMATION_CORE)
-                    .requires(AEItems.ANNIHILATION_CORE)
-                    .requires(tier.processor())
-                    .unlockedBy("has_previous", has(assembler))
-                    .save(output, AppEng.makeId("tiers/" + nextAssembler.id().getPath()));
+            next(output, tier, assembler, nextAssembler);
             assembler = nextAssembler;
 
             var nextProvider = ExtraTiers.PROVIDERS.get(tier);
@@ -50,15 +48,21 @@ public class TierRecipes extends AE2RecipeProvider {
                     .requires(tier.processor())
                     .unlockedBy("has_previous", has(provider))
                     .save(output, AppEng.makeId(path));
-            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, part)
-                    .requires(nextProvider)
-                    .unlockedBy("has_block", has(nextProvider))
-                    .save(output, AppEng.makeId(path + "_to_part"));
-            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, nextProvider)
-                    .requires(part)
-                    .unlockedBy("has_part", has(part))
-                    .save(output, AppEng.makeId(path + "_from_part"));
+            convert(output, nextProvider, part);
             provider = nextProvider;
+
+            var nextInterface = ExtraTiers.INTERFACES.get(tier);
+            next(output, tier, meInterface, nextInterface);
+            convert(output, nextInterface, ExtraTiers.INTERFACE_PARTS.get(tier));
+            meInterface = nextInterface;
+
+            var nextAccelerator = AEBlocks.TIERED_CRAFTING_ACCELERATORS.get(tier);
+            next(output, tier, accelerator, nextAccelerator);
+            accelerator = nextAccelerator;
+
+            var nextChamber = ExtraTiers.GROWTH_CHAMBERS.get(tier);
+            next(output, tier, chamber, nextChamber);
+            chamber = nextChamber;
         }
 
         // Two condenser tiers per processor: the first takes two of them, the second one and both cores
@@ -78,6 +82,34 @@ public class TierRecipes extends AE2RecipeProvider {
                     .save(output, AppEng.makeId("tiers/" + next.id().getPath()));
             condenser = next;
         }
+    }
+
+    /**
+     * The block of the tier before, both cores and the processor of the tier.
+     */
+    private static void next(RecipeOutput output, CraftingTier tier, ItemLike previous, BlockDefinition<?> result) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result)
+                .requires(previous)
+                .requires(AEItems.FORMATION_CORE)
+                .requires(AEItems.ANNIHILATION_CORE)
+                .requires(tier.processor())
+                .unlockedBy("has_previous", has(previous))
+                .save(output, AppEng.makeId("tiers/" + result.id().getPath()));
+    }
+
+    /**
+     * Turns a block into its cable part and back.
+     */
+    private static void convert(RecipeOutput output, BlockDefinition<?> block, ItemLike part) {
+        var path = "tiers/" + block.id().getPath();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, part)
+                .requires(block)
+                .unlockedBy("has_block", has(block))
+                .save(output, AppEng.makeId(path + "_to_part"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, block)
+                .requires(part)
+                .unlockedBy("has_part", has(part))
+                .save(output, AppEng.makeId(path + "_from_part"));
     }
 
     @Override

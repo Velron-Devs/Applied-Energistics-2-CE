@@ -58,9 +58,9 @@ public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<
         widgets.addOpenPriorityButton();
 
         var configSlots = menu.getSlots(SlotSemantics.CONFIG);
-        for (int i = 0; i < configSlots.size(); i++) {
+        for (int i = 0; i < Math.min(configSlots.size(), getVisibleConfigSlots()); i++) {
             var button = new SetAmountButton(btn -> {
-                var idx = amountButtons.indexOf(btn);
+                var idx = getFirstConfigSlot() + amountButtons.indexOf(btn);
                 var configSlot = configSlots.get(idx);
                 menu.openSetAmountMenu(configSlot.slot);
             });
@@ -69,6 +69,20 @@ public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<
             widgets.add("amtButton" + (1 + i), button);
             amountButtons.add(button);
         }
+    }
+
+    /**
+     * How many of the filter slots the screen shows at once.
+     */
+    protected int getVisibleConfigSlots() {
+        return Integer.MAX_VALUE;
+    }
+
+    /**
+     * The first of the filter slots that the screen shows now.
+     */
+    protected int getFirstConfigSlot() {
+        return 0;
     }
 
     @Override
@@ -83,7 +97,7 @@ public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<
         var configSlots = menu.getSlots(SlotSemantics.CONFIG);
         for (int i = 0; i < amountButtons.size(); i++) {
             var button = amountButtons.get(i);
-            var item = configSlots.get(i).getItem();
+            var item = configSlots.get(getFirstConfigSlot() + i).getItem();
             button.visible = !item.isEmpty();
         }
     }

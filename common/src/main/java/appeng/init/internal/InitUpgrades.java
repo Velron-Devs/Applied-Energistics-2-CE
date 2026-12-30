@@ -46,10 +46,6 @@ public final class InitUpgrades {
         Upgrades.add(AEItems.CRAFTING_CARD, AEBlocks.INTERFACE, 1, interfaceGroup);
         Upgrades.add(AEItems.FUZZY_CARD, AEParts.INTERFACE, 1, interfaceGroup);
         Upgrades.add(AEItems.FUZZY_CARD, AEBlocks.INTERFACE, 1, interfaceGroup);
-        for (var megaInterface : List.of(AEParts.MEGA_INTERFACE, AEBlocks.MEGA_INTERFACE)) {
-            Upgrades.add(AEItems.CRAFTING_CARD, megaInterface, 1, interfaceGroup);
-            Upgrades.add(AEItems.FUZZY_CARD, megaInterface, 1, interfaceGroup);
-        }
 
         // Replenisher
         Upgrades.add(AEItems.CRAFTING_CARD, AEBlocks.REPLENISHER, 1);
@@ -207,7 +203,6 @@ public final class InitUpgrades {
 
         // Molecular Assembler
         Upgrades.add(AEItems.SPEED_CARD, AEBlocks.MOLECULAR_ASSEMBLER, 5);
-        Upgrades.add(AEItems.SPEED_CARD, AEBlocks.MEGA_MOLECULAR_ASSEMBLER, 5);
         appeng.core.definitions.tiers.ExtraTiers.initUpgrades();
         appeng.core.definitions.spawner.SpawnerModule.initUpgrades();
         if (appeng.core.MachinesConfig.enabled()) {
@@ -216,17 +211,15 @@ public final class InitUpgrades {
         Upgrades.add(AEItems.COMPRESSION_CARD, AEItems.BULK_ITEM_CELL, 1);
 
         // Inscriber
-        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16)) {
+        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X64)) {
             Upgrades.add(AEItems.SPEED_CARD, inscriber, 4);
         }
         for (var inscriber : List.of(AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8,
-                AEBlocks.ADVANCED_INSCRIBER_X16)) {
+                AEBlocks.ADVANCED_INSCRIBER_X64)) {
             Upgrades.add(AEItems.SPEED_CARD, inscriber, 5);
         }
-        for (var chamber : List.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER, AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER)) {
-            Upgrades.add(AEItems.SPEED_CARD, chamber, 3);
-            Upgrades.add(AEItems.REDSTONE_CARD, chamber, 1);
-        }
+        Upgrades.add(AEItems.SPEED_CARD, AEBlocks.CRYSTAL_GROWTH_CHAMBER, 3);
+        Upgrades.add(AEItems.REDSTONE_CARD, AEBlocks.CRYSTAL_GROWTH_CHAMBER, 1);
 
         // Vibration Chamber
         Upgrades.add(AEItems.ENERGY_CARD, AEBlocks.VIBRATION_CHAMBER, 3);

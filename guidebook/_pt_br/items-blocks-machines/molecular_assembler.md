@@ -8,7 +8,6 @@ categories:
 - machines
 item_ids:
 - ae2:molecular_assembler
-- ae2:mega_molecular_assembler
 ---
 
 # O Montador Molecular
@@ -55,11 +54,4 @@ O Montador Molecular aceita as seguintes [melhorias](upgrade_cards.md):
 O Optifine quebra a função de "enviar para inventários adjacentes", então a maioria das montagens de fabricação com
 montadores não funciona.
 
-# O MEGA Molecular Assembler
-
-<BlockImage id="mega_molecular_assembler" scale="6" />
-
-Faz 4 trabalhos ao mesmo tempo. Ele só os recebe de <ItemLink id="pattern_provider" /> e não tem espaço para um padrão.
-Os cartões de aceleração nele valem para todos os trabalhos.
-
-<RecipeFor id="mega_molecular_assembler" />
+Os [montadores moleculares por níveis](tiered_molecular_assemblers.md) fazem até 200 trabalhos ao mesmo tempo.

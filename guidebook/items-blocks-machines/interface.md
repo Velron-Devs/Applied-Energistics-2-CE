@@ -9,8 +9,14 @@ categories:
 item_ids:
 - ae2:interface
 - ae2:cable_interface
-- ae2:mega_interface
-- ae2:cable_mega_interface
+- ae2:dense_interface
+- ae2:hyperdense_interface
+- ae2:quantum_interface
+- ae2:interstellar_interface
+- ae2:cable_dense_interface
+- ae2:cable_hyperdense_interface
+- ae2:cable_quantum_interface
+- ae2:cable_interstellar_interface
 ---
 
 # The Interface
@@ -145,14 +151,26 @@ The interface supports the following [upgrades](upgrade_cards.md):
 Priorities can be set by clicking the wrench in the top-right of the GUI. Interfaces with higher priority will get their items
 before those with lower priority,
 
-## MEGA Interface
+## Tiered Interfaces
 
 <Row>
-<BlockImage id="mega_interface" scale="4" />
-<ItemImage id="cable_mega_interface" scale="4" />
+  <BlockImage id="dense_interface" scale="3" />
+
+  <BlockImage id="hyperdense_interface" scale="3" />
+
+  <BlockImage id="quantum_interface" scale="3" />
+
+  <BlockImage id="interstellar_interface" scale="3" />
 </Row>
 
-The <ItemLink id="mega_interface" /> does the same with twice the slots: it keeps up to 18 stacks in stock.
+They do the same with more slots. Their screen shows 18 at a time, and the arrows on the left change the page.
+
+| Interface | Slots |
+| --- | --- |
+| Dense | 36 |
+| Hyperdense | 72 |
+| Quantum | 108 |
+| Interstellar | 144 |
 
 ## Recipes
 
@@ -160,6 +178,10 @@ The <ItemLink id="mega_interface" /> does the same with twice the slots: it keep
 
 <RecipeFor id="cable_interface" />
 
-<Recipe id="network/blocks/mega_interface" />
+<Recipe id="tiers/dense_interface" />
 
-<RecipeFor id="cable_mega_interface" />
+<Recipe id="tiers/hyperdense_interface" />
+
+<Recipe id="tiers/quantum_interface" />
+
+<Recipe id="tiers/interstellar_interface" />

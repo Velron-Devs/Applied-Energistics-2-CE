@@ -24,9 +24,9 @@ import appeng.me.helpers.IGridConnectedBlockEntity;
  * entity, extra random ticks (by chance) for a block that only ticks randomly. Blocks tagged as not to be accelerated
  * are left alone. Adapted from Applied Soul's {@code SoulBroadcastLogic} (MIT, Y_Xiao233).
  * <p>
- * Our own addition: AE2's machines (Molecular Assembler, Inscriber, MEGA's assembler...) do their work in ticks the
- * grid gives them, not in their block entity's, so they get as many extra grid ticks instead. Our own soul machines are
- * left out: they spend souls themselves.
+ * Our own addition: AE2's machines (Molecular Assembler, Inscriber, the tiered assemblers...) do their work in ticks
+ * the grid gives them, not in their block entity's, so they get as many extra grid ticks instead. Our own soul machines
+ * are left out: they spend souls themselves.
  */
 public final class SoulAcceleration {
     private SoulAcceleration() {

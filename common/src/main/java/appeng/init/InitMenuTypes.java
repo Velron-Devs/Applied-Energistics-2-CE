@@ -41,7 +41,6 @@ import appeng.menu.implementations.IOPortMenu;
 import appeng.menu.implementations.InscriberMenu;
 import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.MEChestMenu;
-import appeng.menu.implementations.MegaMolecularAssemblerMenu;
 import appeng.menu.implementations.MolecularAssemblerMenu;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.menu.implementations.PatternProviderMenu;
@@ -118,16 +117,15 @@ public final class InitMenuTypes {
                 IOPortMenu.TYPE,
                 InscriberMenu.TYPE,
                 CrystalGrowthChamberMenu.TYPE,
-                CrystalGrowthChamberMenu.MEGA_TYPE,
+                CrystalGrowthChamberMenu.TIERED_TYPE,
                 InterfaceMenu.TYPE,
-                InterfaceMenu.MEGA_TYPE,
+                InterfaceMenu.TIERED_TYPE,
                 ReplenisherMenu.TYPE,
                 MEStorageMenu.TYPE,
                 MEStorageMenu.PORTABLE_FLUID_CELL_TYPE,
                 MEStorageMenu.PORTABLE_ITEM_CELL_TYPE,
                 MEStorageMenu.WIRELESS_TYPE,
                 MolecularAssemblerMenu.TYPE,
-                MegaMolecularAssemblerMenu.TYPE,
                 appeng.menu.tiers.TieredAssemblerMenu.TYPE,
                 appeng.menu.tiers.ProviderMenu.TYPE,
                 appeng.menu.tiers.ProviderInterfaceMenu.TYPE,
@@ -138,7 +136,6 @@ public final class InitMenuTypes {
                 FilterTerminalMenu.TYPE,
                 DriveTerminalMenu.TYPE,
                 PatternProviderMenu.TYPE,
-                PatternProviderMenu.MEGA_TYPE,
                 PatternEncodingTermMenu.TYPE,
                 PriorityMenu.TYPE,
                 QNBMenu.TYPE,

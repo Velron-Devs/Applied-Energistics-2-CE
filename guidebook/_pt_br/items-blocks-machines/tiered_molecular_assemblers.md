@@ -26,10 +26,10 @@ Como o <ItemLink id="molecular_assembler" />, mas cada bloco faz muitos trabalho
 
 | Montador | Trabalhos ao mesmo tempo |
 | ------------ | ------------ |
-| Dense        | 10           |
-| Hyperdense   | 40           |
-| Quantum      | 70           |
-| Interstellar | 200          |
+| Denso        | 10           |
+| Hiperdenso   | 40           |
+| Quântico     | 70           |
+| Interestelar | 200          |
 
 Precisa de energia da rede e de um <ItemLink id="pattern_provider" /> (de qualquer tipo) ao lado, que envia o padrão e os
 ingredientes. O resultado volta pelo mesmo lado. Não é possível inserir um padrão à mão.

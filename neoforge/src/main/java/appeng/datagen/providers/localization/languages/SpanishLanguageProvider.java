@@ -297,8 +297,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         // Cable parts
         add("item.ae2.cable_energy_acceptor", "Aceptador de energía");
         add("item.ae2.cable_interface", "Interfaz ME");
-        add("item.ae2.cable_mega_interface", "Interfaz MEGA");
-        add("item.ae2.cable_mega_pattern_provider", "Proveedor de patrones MEGA");
+        add("item.ae2.cable_dense_interface", "Panel de interfaz ME densa");
+        add("item.ae2.cable_hyperdense_interface", "Panel de interfaz ME hiperdensa");
+        add("item.ae2.cable_quantum_interface", "Panel de interfaz ME cuántica");
+        add("item.ae2.cable_interstellar_interface", "Panel de interfaz ME interestelar");
         add("item.ae2.cable_dense_pattern_provider", "Panel proveedor de patrones ME denso");
         add("item.ae2.cable_hyperdense_pattern_provider", "Panel proveedor de patrones ME hiperdenso");
         add("item.ae2.cable_quantum_pattern_provider", "Panel proveedor de patrones ME cuántico");
@@ -347,8 +349,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.chest", "Cofre ME");
         add("block.ae2.interface", "Interfaz ME");
         add("block.ae2.pattern_provider", "Proveedor de patrones ME");
-        add("block.ae2.mega_interface", "Interfaz MEGA");
-        add("block.ae2.mega_pattern_provider", "Proveedor de patrones MEGA");
+        add("block.ae2.dense_interface", "Interfaz ME densa");
+        add("block.ae2.hyperdense_interface", "Interfaz ME hiperdensa");
+        add("block.ae2.quantum_interface", "Interfaz ME cuántica");
+        add("block.ae2.interstellar_interface", "Interfaz ME interestelar");
         add("block.ae2.dense_pattern_provider", "Proveedor de patrones ME denso");
         add("block.ae2.hyperdense_pattern_provider", "Proveedor de patrones ME hiperdenso");
         add("block.ae2.quantum_pattern_provider", "Proveedor de patrones ME cuántico");
@@ -387,7 +391,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         // Crafting CPU blocks
         add("block.ae2.crafting_unit", "Unidad de fabricación");
         add("block.ae2.crafting_accelerator", "Unidad de coprocesamiento de fabricación");
-        add("block.ae2.mega_crafting_accelerator", "Unidad de coprocesamiento de fabricación MEGA");
+        add("block.ae2.dense_crafting_accelerator", "Unidad de coprocesamiento de fabricación densa");
+        add("block.ae2.hyperdense_crafting_accelerator", "Unidad de coprocesamiento de fabricación hiperdensa");
+        add("block.ae2.quantum_crafting_accelerator", "Unidad de coprocesamiento de fabricación cuántica");
+        add("block.ae2.interstellar_crafting_accelerator", "Unidad de coprocesamiento de fabricación interestelar");
         add("block.ae2.crafting_monitor", "Monitor de fabricación");
         add("block.ae2.matrix_frame", "Marco de matriz");
 
@@ -402,17 +409,19 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         // Machines
         add("block.ae2.inscriber", "Prensador");
         add("block.ae2.inscriber_x8", "Prensador x8");
-        add("block.ae2.inscriber_x16", "Prensador x16");
+        add("block.ae2.inscriber_x64", "Prensador x64");
         add("block.ae2.advanced_inscriber", "Prensador avanzado");
         add("block.ae2.advanced_inscriber_x8", "Prensador avanzado x8");
-        add("block.ae2.advanced_inscriber_x16", "Prensador avanzado x16");
-        add("block.ae2.mega_molecular_assembler", "Ensamblador molecular MEGA");
+        add("block.ae2.advanced_inscriber_x64", "Prensador avanzado x64");
         add("block.ae2.dense_molecular_assembler", "Ensamblador molecular denso");
         add("block.ae2.hyperdense_molecular_assembler", "Ensamblador molecular hiperdenso");
         add("block.ae2.quantum_molecular_assembler", "Ensamblador molecular cuántico");
         add("block.ae2.interstellar_molecular_assembler", "Ensamblador molecular interestelar");
         add("block.ae2.crystal_growth_chamber", "Cámara de crecimiento de cristales");
-        add("block.ae2.mega_crystal_growth_chamber", "Cámara de crecimiento de cristales MEGA");
+        add("block.ae2.dense_crystal_growth_chamber", "Cámara de cristales densa");
+        add("block.ae2.hyperdense_crystal_growth_chamber", "Cámara de cristales hiperdensa");
+        add("block.ae2.quantum_crystal_growth_chamber", "Cámara de cristales cuántica");
+        add("block.ae2.interstellar_crystal_growth_chamber", "Cámara de cristales interestelar");
         add("block.ae2.charger", "Cargador");
         add("block.ae2.crank", "Manivela de madera");
         add("block.ae2.molecular_assembler", "Ensamblador molecular");
@@ -565,11 +574,11 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("item.ae2.equal_distribution_card", "Tarjeta de distribución equitativa");
         add("item.ae2.energy_card", "Tarjeta de energía");
         add("item.ae2.greater_energy_card", "Tarjeta de energía superior");
-        add("item.ae2.mega_upgrade", "Mejora MEGA");
-        add("item.ae2.bulk_cell_component", "Componente de almacenamiento MEGA a granel");
-        add("item.ae2.bulk_item_cell", "Celda de almacenamiento de objetos MEGA a granel");
+        add("item.ae2.dense_upgrade", "Mejora densa");
+        add("item.ae2.bulk_cell_component", "Componente de almacenamiento a granel");
+        add("item.ae2.bulk_item_cell", "Celda de almacenamiento de objetos a granel");
         add("item.ae2.compression_card", "Tarjeta de compresión");
-        add("item.ae2.decompression_module", "Módulo de descompresión MEGA");
+        add("item.ae2.decompression_module", "Módulo de descompresión");
         add("item.ae2.cell_dock", "Base de celdas ME");
         add("item.ae2.portable_cell_workbench", "Banco de trabajo de celdas portátil");
 
@@ -2644,6 +2653,9 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.tiers.NextJob", "Trabajo siguiente (Shift: 10)");
         add("gui.ae2.tiers.NextBusyJob", "Siguiente trabajo en curso");
         add("gui.ae2.tiers.Patterns", "Patrones (%s/%s)");
+        add("gui.ae2.tiers.Page", "Página %s de %s");
+        add("gui.ae2.tiers.PreviousPage", "Página anterior");
+        add("gui.ae2.tiers.NextPage", "Página siguiente");
         add("gui.ae2.tiers.OpenInterface", "Interfaz");
         add("gui.ae2.tiers.OpenPatterns", "Patrones");
         add("gui.ae2.tiers.LockedWhileLow", "Bloqueado: sin señal");

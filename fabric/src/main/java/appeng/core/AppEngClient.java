@@ -379,7 +379,6 @@ public class AppEngClient extends AppEngBase {
         BlockEntityRenderers.register(AEBlockEntities.ME_CHEST.get(), ChestBlockEntityRenderer::new);
         BlockEntityRenderers.register(AEBlockEntities.CRAFTING_MONITOR.get(), CraftingMonitorRenderer::new);
         BlockEntityRenderers.register(AEBlockEntities.MOLECULAR_ASSEMBLER.get(), MolecularAssemblerRenderer::new);
-        BlockEntityRenderers.register(AEBlockEntities.MEGA_MOLECULAR_ASSEMBLER.get(), MolecularAssemblerRenderer::new);
         BlockEntityRenderers.register(AEBlockEntities.CABLE_BUS.get(), CableBusTESR::new);
         BlockEntityRenderers.register(AEBlockEntities.SKY_STONE_TANK.get(), SkyStoneTankBlockEntityRenderer::new);
     }

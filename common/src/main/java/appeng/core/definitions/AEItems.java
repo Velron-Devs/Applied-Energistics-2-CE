@@ -255,11 +255,11 @@ public final class AEItems {
     public static final ItemDefinition<Item> EQUAL_DISTRIBUTION_CARD = item("Equal Distribution Card", AEItemIds.EQUAL_DISTRIBUTION_CARD, Upgrades::createUpgradeCardItem);
     public static final ItemDefinition<EnergyCardItem> ENERGY_CARD = item("Energy Card", AEItemIds.ENERGY_CARD, p -> new EnergyCardItem(p, 1));
     public static final ItemDefinition<EnergyCardItem> GREATER_ENERGY_CARD = item("Greater Energy Card", AppEng.makeId("greater_energy_card"), p -> new EnergyCardItem(p, 8));
-    public static final ItemDefinition<MachineUpgradeItem> MEGA_UPGRADE = item("MEGA Upgrade", AppEng.makeId("mega_upgrade"), MachineUpgradeItem::new);
+    public static final ItemDefinition<MachineUpgradeItem> DENSE_UPGRADE = item("Dense Upgrade", AppEng.makeId("dense_upgrade"), MachineUpgradeItem::new);
     public static final ItemDefinition<PortableCellWorkbenchItem> PORTABLE_CELL_WORKBENCH = item("Portable Cell Workbench", AppEng.makeId("portable_cell_workbench"), p -> new PortableCellWorkbenchItem(p.stacksTo(1)));
     public static final ItemDefinition<Item> COMPRESSION_CARD = item("Compression Card", AppEng.makeId("compression_card"), Upgrades::createUpgradeCardItem);
-    public static final ItemDefinition<MaterialItem> BULK_CELL_COMPONENT = item("MEGA Bulk Storage Component", AppEng.makeId("bulk_cell_component"), MaterialItem::new);
-    public static final ItemDefinition<BulkCellItem> BULK_ITEM_CELL = item("MEGA Bulk Item Storage Cell", AppEng.makeId("bulk_item_cell"), p -> new BulkCellItem(p.stacksTo(1)));
+    public static final ItemDefinition<MaterialItem> BULK_CELL_COMPONENT = item("Bulk Storage Component", AppEng.makeId("bulk_cell_component"), MaterialItem::new);
+    public static final ItemDefinition<BulkCellItem> BULK_ITEM_CELL = item("Bulk Item Storage Cell", AppEng.makeId("bulk_item_cell"), p -> new BulkCellItem(p.stacksTo(1)));
     public static final ItemDefinition<MaterialItem> SPATIAL_2_CELL_COMPONENT = item("2³ Spatial Component", AEItemIds.SPATIAL_2_CELL_COMPONENT, MaterialItem::new);
     public static final ItemDefinition<MaterialItem> SPATIAL_16_CELL_COMPONENT = item("16³ Spatial Component", AEItemIds.SPATIAL_16_CELL_COMPONENT, MaterialItem::new);
     public static final ItemDefinition<MaterialItem> SPATIAL_128_CELL_COMPONENT = item("128³ Spatial Component", AEItemIds.SPATIAL_128_CELL_COMPONENT, MaterialItem::new);

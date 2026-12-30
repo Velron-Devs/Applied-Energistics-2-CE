@@ -9,10 +9,10 @@ categories:
 item_ids:
 - ae2:inscriber
 - ae2:inscriber_x8
-- ae2:inscriber_x16
+- ae2:inscriber_x64
 - ae2:advanced_inscriber
 - ae2:advanced_inscriber_x8
-- ae2:advanced_inscriber_x16
+- ae2:advanced_inscriber_x64
 ---
 
 # 刻印機
@@ -86,26 +86,26 @@ D.**出力** 刻印機の左側、右側、前面、背面から取得します(
 <Row>
   <BlockImage id="inscriber_x8" scale="3" />
 
-  <BlockImage id="inscriber_x16" scale="3" />
+  <BlockImage id="inscriber_x64" scale="3" />
 
   <BlockImage id="advanced_inscriber" scale="3" />
 
   <BlockImage id="advanced_inscriber_x8" scale="3" />
 
-  <BlockImage id="advanced_inscriber_x16" scale="3" />
+  <BlockImage id="advanced_inscriber_x64" scale="3" />
 </Row>
 
 一度に多く処理する刻印機と、より速く動作する刻印機があります:
 
-*   <ItemLink id="inscriber_x8" />と<ItemLink id="inscriber_x16" />は、1回分の時間と電力で、同じレシピを最大8回または16回分同時に処理します。すべてが出力スロットに収まる必要があります。
-*   <ItemLink id="advanced_inscriber" />はより速く動作し、<ItemLink id="speed_card" />を5枚まで入れられます。<ItemLink id="advanced_inscriber_x8" />と<ItemLink id="advanced_inscriber_x16" />は、さらに最大8回または16回分を同時に処理します。
+*   <ItemLink id="inscriber_x8" />と<ItemLink id="inscriber_x64" />は、1回分の時間と電力で、同じレシピを最大8回または64回分同時に処理します。すべてが出力スロットに収まる必要があります。
+*   <ItemLink id="advanced_inscriber" />はより速く動作し、<ItemLink id="speed_card" />を5枚まで入れられます。<ItemLink id="advanced_inscriber_x8" />と<ItemLink id="advanced_inscriber_x64" />は、さらに最大8回または64回分を同時に処理します。
 
 <RecipeFor id="inscriber_x8" />
 
-<RecipeFor id="inscriber_x16" />
+<RecipeFor id="inscriber_x64" />
 
 <RecipeFor id="advanced_inscriber" />
 
 <RecipeFor id="advanced_inscriber_x8" />
 
-<RecipeFor id="advanced_inscriber_x16" />
+<RecipeFor id="advanced_inscriber_x64" />

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:charged_certus_quartz_crystal"
+    },
+    "i": {
+      "item": "ae2:advanced_inscriber_x8"
+    }
+  },
+  "pattern": [
+    "iii",
+    "ici",
+    "iii"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:advanced_inscriber_x64"
+  }
+}

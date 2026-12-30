@@ -13,13 +13,19 @@
 - Dense, Hyperdense, Quantum and Interstellar Molecular Assemblers, which run 10, 40, 70 and 200 jobs at once.
 - Dense, Hyperdense, Quantum and Interstellar Pattern Providers, as blocks and on cables, for 1000, 2000, 3000 and 4000 patterns.
   They can be searched, and are an interface at the same time. When broken, many patterns come out in packages.
+- Dense, Hyperdense, Quantum and Interstellar Interfaces, as blocks and on cables, with 36, 72, 108 and 144 slots in pages of 18.
+- Dense, Hyperdense, Quantum and Interstellar Crafting Co-Processing Units, which count as 10, 40, 70 and 200 co-processors.
+- Dense, Hyperdense, Quantum and Interstellar Crystal Growth Chambers, with 6, 12, 18 and 24 rows in pages of 6.
+- The MEGA interface, pattern provider, molecular assembler, co-processing unit and crystal growth chamber were removed. Those in a
+  world, on cables and in inventories become the Dense ones and keep their contents and settings. The MEGA Upgrade is now the Dense
+  Upgrade, and turns placed machines into Dense ones.
 - Matter Condensers from Mk1 to Mk8, where each item counts as 2 up to 256.
 - Data packs, and KubeJS on NeoForge, can add outputs to the Matter Condenser. A new button lists all of them.
 - ME Spawner: puts the drops of a mob into the network without spawning it, from a spawn egg or a Monster Disk with up to 256 mobs.
   It uses `spawnerEnergyCost` per mob (100000 AE) every 10 seconds. The Spawner Controller filters the drops of all spawners, and the
   Experience Liquefier turns Experience Crystals into liquid experience.
 - NeoForge: with Apotheosis, a weapon with a rarity in the ME Spawner also gives a gem and a material of its level per cycle.
-- Inscribers x8 and x16, and Advanced Inscribers x8 and x16: they do up to 8 or 16 operations at once, for the time and energy of one.
+- Inscribers x8 and x64, and Advanced Inscribers x8 and x64: they do up to 8 or 64 operations at once, for the time and energy of one.
 - All inscribers can lock their presses, so that automation does not take them out. The presses start unlocked in the normal ones and
   locked in the advanced ones.
 - The MEGA Advanced Inscriber was removed. Those in a world become Advanced Inscribers x8 and keep their cards and settings. What does

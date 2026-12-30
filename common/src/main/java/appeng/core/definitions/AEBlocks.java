@@ -25,6 +25,7 @@ import static appeng.block.AEBaseBlock.stoneProps;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -60,7 +61,6 @@ import appeng.block.crafting.CraftingBlockItem;
 import appeng.block.crafting.CraftingMonitorBlock;
 import appeng.block.crafting.CraftingUnitBlock;
 import appeng.block.crafting.CraftingUnitType;
-import appeng.block.crafting.MegaMolecularAssemblerBlock;
 import appeng.block.crafting.MolecularAssemblerBlock;
 import appeng.block.crafting.PatternProviderBlock;
 import appeng.block.misc.AdvancedInscriberBlock;
@@ -101,6 +101,7 @@ import appeng.block.storage.SkyChestBlock;
 import appeng.block.storage.SkyStoneTankBlock;
 import appeng.core.AppEng;
 import appeng.core.MainCreativeTab;
+import appeng.core.definitions.tiers.CraftingTier;
 import appeng.debug.CubeGeneratorBlock;
 import appeng.debug.EnergyGeneratorBlock;
 import appeng.debug.ItemGenBlock;
@@ -121,11 +122,14 @@ import appeng.platform.registries.DeferredRegister;
 public final class AEBlocks {
     public static final DeferredRegister.Blocks DR = DeferredRegister.createBlocks(AppEng.MOD_ID);
 
-    // Blocks that were replaced: the MEGA Advanced Inscriber of 20.2.0 and the Inscriber x64 of the NeoForge branch
+    // The MEGA blocks and parts of 20.2.0, replaced by others
     static {
         for (var register : List.of(DR, AEItems.DR)) {
             register.addAlias(AppEng.makeId("mega_advanced_inscriber"), AppEng.makeId("advanced_inscriber_x8"));
-            register.addAlias(AppEng.makeId("inscriber_x64"), AppEng.makeId("inscriber_x16"));
+            for (var name : List.of("interface", "pattern_provider", "molecular_assembler", "crafting_accelerator",
+                    "crystal_growth_chamber")) {
+                register.addAlias(AppEng.makeId("mega_" + name), AppEng.makeId("dense_" + name));
+            }
         }
     }
 
@@ -188,12 +192,11 @@ public final class AEBlocks {
 
     public static final BlockDefinition<InscriberBlock> INSCRIBER = block("Inscriber", AEBlockIds.INSCRIBER, () -> new InscriberBlock(metalProps().noOcclusion()));
     public static final BlockDefinition<InscriberBlock> INSCRIBER_X8 = block("Inscriber x8", AppEng.makeId("inscriber_x8"), () -> new InscriberBlock(metalProps().noOcclusion(), 8));
-    public static final BlockDefinition<InscriberBlock> INSCRIBER_X16 = block("Inscriber x16", AppEng.makeId("inscriber_x16"), () -> new InscriberBlock(metalProps().noOcclusion(), 16));
+    public static final BlockDefinition<InscriberBlock> INSCRIBER_X64 = block("Inscriber x64", AppEng.makeId("inscriber_x64"), () -> new InscriberBlock(metalProps().noOcclusion(), 64));
     public static final BlockDefinition<AdvancedInscriberBlock> ADVANCED_INSCRIBER = block("Advanced Inscriber", AppEng.makeId("advanced_inscriber"), () -> new AdvancedInscriberBlock(metalProps().noOcclusion(), 1));
     public static final BlockDefinition<AdvancedInscriberBlock> ADVANCED_INSCRIBER_X8 = block("Advanced Inscriber x8", AppEng.makeId("advanced_inscriber_x8"), () -> new AdvancedInscriberBlock(metalProps().noOcclusion(), 8));
-    public static final BlockDefinition<AdvancedInscriberBlock> ADVANCED_INSCRIBER_X16 = block("Advanced Inscriber x16", AppEng.makeId("advanced_inscriber_x16"), () -> new AdvancedInscriberBlock(metalProps().noOcclusion(), 16));
+    public static final BlockDefinition<AdvancedInscriberBlock> ADVANCED_INSCRIBER_X64 = block("Advanced Inscriber x64", AppEng.makeId("advanced_inscriber_x64"), () -> new AdvancedInscriberBlock(metalProps().noOcclusion(), 64));
     public static final BlockDefinition<CrystalGrowthChamberBlock> CRYSTAL_GROWTH_CHAMBER = block("Crystal Growth Chamber", AppEng.makeId("crystal_growth_chamber"), CrystalGrowthChamberBlock::new);
-    public static final BlockDefinition<CrystalGrowthChamberBlock> MEGA_CRYSTAL_GROWTH_CHAMBER = block("MEGA Crystal Growth Chamber", AppEng.makeId("mega_crystal_growth_chamber"), CrystalGrowthChamberBlock::new);
     public static final BlockDefinition<WirelessAccessPointBlock> WIRELESS_ACCESS_POINT = block("ME Wireless Access Point", AEBlockIds.WIRELESS_ACCESS_POINT, WirelessAccessPointBlock::new);
     public static final BlockDefinition<WirelessTransceiverBlock> WIRELESS_TRANSCEIVER = block("ME Wireless Transceiver", AEBlockIds.WIRELESS_TRANSCEIVER, WirelessTransceiverBlock::new);
     public static final BlockDefinition<ChargerBlock> CHARGER = block("Charger", AEBlockIds.CHARGER, ChargerBlock::new);
@@ -208,7 +211,6 @@ public final class AEBlocks {
     public static final BlockDefinition<DriveBlock> DRIVE = block("ME Drive", AEBlockIds.DRIVE, DriveBlock::new);
     public static final BlockDefinition<MEChestBlock> ME_CHEST = block("ME Chest", AEBlockIds.ME_CHEST, MEChestBlock::new);
     public static final BlockDefinition<InterfaceBlock> INTERFACE = block("ME Interface", AEBlockIds.INTERFACE, InterfaceBlock::new);
-    public static final BlockDefinition<InterfaceBlock> MEGA_INTERFACE = block("MEGA Interface", AppEng.makeId("mega_interface"), InterfaceBlock::new);
     public static final BlockDefinition<ReplenisherBlock> REPLENISHER = block("ME Replenisher", AEBlockIds.REPLENISHER, ReplenisherBlock::new);
     public static final BlockDefinition<CellWorkbenchBlock> CELL_WORKBENCH = block("Cell Workbench", AEBlockIds.CELL_WORKBENCH, CellWorkbenchBlock::new);
     public static final BlockDefinition<IOPortBlock> IO_PORT = block("ME IO Port", AEBlockIds.IO_PORT, IOPortBlock::new);
@@ -225,7 +227,7 @@ public final class AEBlocks {
 
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_UNIT = block("Crafting Unit", AEBlockIds.CRAFTING_UNIT, () -> new CraftingUnitBlock(CraftingUnitType.UNIT));
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_ACCELERATOR = craftingBlock("Crafting Co-Processing Unit", AEBlockIds.CRAFTING_ACCELERATOR, () -> new CraftingUnitBlock(CraftingUnitType.ACCELERATOR));
-    public static final BlockDefinition<CraftingUnitBlock> MEGA_CRAFTING_ACCELERATOR = craftingBlock("MEGA Crafting Co-Processing Unit", AppEng.makeId("mega_crafting_accelerator"), () -> new CraftingUnitBlock(CraftingUnitType.MEGA_ACCELERATOR));
+    public static final Map<CraftingTier, BlockDefinition<CraftingUnitBlock>> TIERED_CRAFTING_ACCELERATORS = createTieredAccelerators();
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_1K = craftingBlock("1k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_1K, () -> new CraftingUnitBlock(CraftingUnitType.STORAGE_1K));
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_4K = craftingBlock("4k Crafting Storage",AEBlockIds.CRAFTING_STORAGE_4K, () -> new CraftingUnitBlock(CraftingUnitType.STORAGE_4K));
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_16K = craftingBlock("16k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_16K, () -> new CraftingUnitBlock(CraftingUnitType.STORAGE_16K));
@@ -237,6 +239,16 @@ public final class AEBlocks {
      * Crafting storage blocks of the tiers above 256k, in ascending order.
      */
     public static final Map<StorageTier, BlockDefinition<CraftingUnitBlock>> HIGH_CRAFTING_STORAGE = createHighCraftingStorage();
+
+    private static Map<CraftingTier, BlockDefinition<CraftingUnitBlock>> createTieredAccelerators() {
+        var blocks = new EnumMap<CraftingTier, BlockDefinition<CraftingUnitBlock>>(CraftingTier.class);
+        for (var tier : CraftingTier.values()) {
+            blocks.put(tier, craftingBlock(tier.englishName() + " Crafting Co-Processing Unit",
+                    AppEng.makeId(tier.id() + "_crafting_accelerator"),
+                    () -> new CraftingUnitBlock(CraftingUnitType.accelerator(tier))));
+        }
+        return blocks;
+    }
 
     private static Map<StorageTier, BlockDefinition<CraftingUnitBlock>> createHighCraftingStorage() {
         var result = new LinkedHashMap<StorageTier, BlockDefinition<CraftingUnitBlock>>();
@@ -253,9 +265,7 @@ public final class AEBlocks {
     }
 
     public static final BlockDefinition<PatternProviderBlock> PATTERN_PROVIDER = block("ME Pattern Provider", AEBlockIds.PATTERN_PROVIDER, PatternProviderBlock::new);
-    public static final BlockDefinition<PatternProviderBlock> MEGA_PATTERN_PROVIDER = block("MEGA Pattern Provider", AppEng.makeId("mega_pattern_provider"), PatternProviderBlock::new);
     public static final BlockDefinition<MolecularAssemblerBlock> MOLECULAR_ASSEMBLER = block("Molecular Assembler", AEBlockIds.MOLECULAR_ASSEMBLER, () -> new MolecularAssemblerBlock(metalProps().noOcclusion()));
-    public static final BlockDefinition<MegaMolecularAssemblerBlock> MEGA_MOLECULAR_ASSEMBLER = block("MEGA Molecular Assembler", AppEng.makeId("mega_molecular_assembler"), () -> new MegaMolecularAssemblerBlock(metalProps().noOcclusion()));
 
     public static final BlockDefinition<LightDetectorBlock> LIGHT_DETECTOR = block("Light Detecting Fixture", AEBlockIds.LIGHT_DETECTOR, LightDetectorBlock::new);
     public static final BlockDefinition<PaintSplotchesBlock> PAINT = block("Paint", AEBlockIds.PAINT, PaintSplotchesBlock::new);

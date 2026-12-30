@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:interface"
+    },
+    {
+      "item": "ae2:formation_core"
+    },
+    {
+      "item": "ae2:annihilation_core"
+    },
+    {
+      "item": "ae2:million_processor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:dense_interface"
+  }
+}

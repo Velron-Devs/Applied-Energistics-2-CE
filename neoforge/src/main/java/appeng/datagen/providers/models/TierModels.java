@@ -27,6 +27,7 @@ public class TierModels extends AE2BlockStateProvider {
         ExtraTiers.ASSEMBLERS.forEach(this::assembler);
         for (var tier : CraftingTier.values()) {
             provider(tier);
+            interfaceModels(tier);
         }
 
         var condenser = external("block/condenser");
@@ -93,6 +94,25 @@ public class TierModels extends AE2BlockStateProvider {
                 .texture("particle", back);
         itemModels().getBuilder(ExtraTiers.PROVIDER_PARTS.get(tier).id().getPath())
                 .parent(external("item/cable_pattern_provider"))
+                .texture("front", front)
+                .texture("back", back);
+    }
+
+    private void interfaceModels(CraftingTier tier) {
+        var block = ExtraTiers.INTERFACES.get(tier);
+        var textures = "block/tiers/interface/" + tier.id();
+        simpleBlockAndItem(block, models().cubeAll("block/" + block.id().getPath(),
+                AppEng.makeId(textures + "_interface")));
+
+        var front = AppEng.makeId(textures + "_part_interface");
+        var back = front.withSuffix("_back");
+        models().getBuilder("part/" + tier.id() + "_interface_base")
+                .parent(external("part/interface_base"))
+                .texture("front", front)
+                .texture("back", back)
+                .texture("particle", back);
+        itemModels().getBuilder(ExtraTiers.INTERFACE_PARTS.get(tier).id().getPath())
+                .parent(external("item/cable_interface"))
                 .texture("front", front)
                 .texture("back", back);
     }

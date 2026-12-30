@@ -14,6 +14,8 @@ import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceContent;
+import appeng.core.definitions.tiers.CraftingTier;
+import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.core.localization.GuiText;
 import appeng.resourcecells.ResourceContainerStrategy;
 import appeng.resourcecells.ResourceType;
@@ -46,12 +48,14 @@ public final class SoulCompat {
         addSoulCard(AEParts.IMPORT_BUS, ioBuses);
         addSoulCard(AEParts.EXPORT_BUS, ioBuses);
         addSoulCard(AEParts.INTERFACE, GuiText.Interface.getTranslationKey());
-        addSoulCard(AEParts.MEGA_INTERFACE, GuiText.Interface.getTranslationKey());
         var providers = AEBlocks.PATTERN_PROVIDER.asItem().getDescriptionId();
         addSoulCard(AEParts.PATTERN_PROVIDER, providers);
         addSoulCard(AEBlocks.PATTERN_PROVIDER, providers);
-        addSoulCard(AEParts.MEGA_PATTERN_PROVIDER, providers);
-        addSoulCard(AEBlocks.MEGA_PATTERN_PROVIDER, providers);
+        for (var tier : CraftingTier.values()) {
+            addSoulCard(ExtraTiers.INTERFACE_PARTS.get(tier), GuiText.Interface.getTranslationKey());
+            addSoulCard(ExtraTiers.PROVIDER_PARTS.get(tier), providers);
+            addSoulCard(ExtraTiers.PROVIDERS.get(tier), providers);
+        }
     }
 
     private static void addSoulCard(ItemLike machine, String group) {

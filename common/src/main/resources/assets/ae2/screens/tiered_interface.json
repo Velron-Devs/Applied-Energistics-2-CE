@@ -1,0 +1,100 @@
+{
+  "$schema": "schema.json",
+  "includes": ["interface.json"],
+  "helpTopic": "items-blocks-machines/interface.md",
+  "background": {
+    "texture": "guis/tiered_interface.png",
+    "srcRect": [0, 0, 176, 243]
+  },
+  "slots": {
+    "CONFIG": {
+      "left": 8,
+      "top": 53,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "STORAGE": {
+      "left": 8,
+      "top": 71,
+      "grid": "BREAK_AFTER_9COLS"
+    }
+  },
+  "text": {
+    "page": {
+      "align": "RIGHT",
+      "position": {
+        "right": 8,
+        "top": 24
+      }
+    },
+    "dialog_title": {
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "interface_stored_items": {
+      "$comment": "Not shown: each config row sits right above its storage row.",
+      "text": "",
+      "position": {
+        "left": 8,
+        "top": 91
+      }
+    }
+  },
+  "widgets": {
+    "amtButton10": {
+      "left": 8,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton11": {
+      "left": 26,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton12": {
+      "left": 44,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton13": {
+      "left": 62,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton14": {
+      "left": 80,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton15": {
+      "left": 98,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton16": {
+      "left": 116,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton17": {
+      "left": 134,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton18": {
+      "left": 152,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    }
+  }
+}

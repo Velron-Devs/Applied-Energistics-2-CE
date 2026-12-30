@@ -55,6 +55,7 @@ import appeng.me.helpers.MachineSource;
 import appeng.util.SaturatingMath;
 
 public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
+    private static final int MAX_THREADS_PER_BLOCK = 256;
 
     private static final String LOG_MARK_AS_COMPLETE = "Completed job for %s.";
 
@@ -156,10 +157,11 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
             this.storage = SaturatingMath.add(this.storage, te.getStorageBytes());
         }
         if (te.getAcceleratorThreads() > 0) {
-            if (te.getAcceleratorThreads() <= 16) {
+            if (te.getAcceleratorThreads() <= MAX_THREADS_PER_BLOCK) {
                 this.accelerator += te.getAcceleratorThreads();
             } else {
-                throw new IllegalArgumentException("Co-processor threads may not exceed 16 per single unit block.");
+                throw new IllegalArgumentException(
+                        "Co-processor threads may not exceed " + MAX_THREADS_PER_BLOCK + " per single unit block.");
             }
         }
     }

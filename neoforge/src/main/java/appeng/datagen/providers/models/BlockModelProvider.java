@@ -36,6 +36,7 @@ import appeng.block.storage.MEChestBlock;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.BlockDefinition;
+import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.init.client.InitItemModelsProperties;
 
 public class BlockModelProvider extends AE2BlockStateProvider {
@@ -65,8 +66,8 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         multiVariantGenerator(AEBlocks.INSCRIBER,
                 Variant.variant().with(VariantProperties.MODEL, inscriber.getLocation()))
                 .with(createFacingSpinDispatch());
-        for (var block : List.of(AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16, AEBlocks.ADVANCED_INSCRIBER,
-                AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X16)) {
+        for (var block : List.of(AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X64, AEBlocks.ADVANCED_INSCRIBER,
+                AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X64)) {
             var texture = makeId("block/" + modelPath(block));
             var model = models().getBuilder(modelPath(block)).parent(inscriber)
                     .texture("base", texture).texture("particle", texture);
@@ -82,7 +83,6 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         quartzGrowthAccelerator();
         meChest();
         patternProvider(AEBlocks.PATTERN_PROVIDER);
-        patternProvider(AEBlocks.MEGA_PATTERN_PROVIDER);
         vibrationChamber();
         spatialAnchor();
         ioPort();
@@ -122,7 +122,6 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         simpleBlockAndItem(AEBlocks.CONDENSER);
         simpleBlockAndItem(AEBlocks.ENERGY_ACCEPTOR);
         simpleBlockAndItem(AEBlocks.INTERFACE);
-        simpleBlockAndItem(AEBlocks.MEGA_INTERFACE);
         // TODO: Uses existing textures until the replenisher gets its own
         simpleBlockAndItem(AEBlocks.REPLENISHER, models().cubeColumn(AEBlocks.REPLENISHER.id().getPath(),
                 AppEng.makeId("block/pattern_provider"), AppEng.makeId("block/interface")));
@@ -133,7 +132,8 @@ public class BlockModelProvider extends AE2BlockStateProvider {
         simpleBlockAndItem(AEBlocks.DEBUG_ENERGY_GEN, "block/debug/energy_gen");
 
         craftingModel(AEBlocks.CRAFTING_ACCELERATOR, "accelerator");
-        craftingModel(AEBlocks.MEGA_CRAFTING_ACCELERATOR, "mega_accelerator");
+        AEBlocks.TIERED_CRAFTING_ACCELERATORS
+                .forEach((tier, block) -> craftingModel(block, tier.id() + "_accelerator"));
         craftingModel(AEBlocks.CRAFTING_UNIT, "unit");
         craftingModel(AEBlocks.CRAFTING_STORAGE_1K, "1k_storage");
         craftingModel(AEBlocks.CRAFTING_STORAGE_4K, "4k_storage");
@@ -149,17 +149,9 @@ public class BlockModelProvider extends AE2BlockStateProvider {
                 makeId("block/generics/bottom"),
                 makeId("block/cell_workbench_top")));
 
-        for (var chamber : List.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER, AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER)) {
-            var name = modelPath(chamber);
-            var top = makeId("block/" + name + "_top");
-            var offModel = models().cubeColumn(name, makeId("block/" + name + "_side_off"), top);
-            var onModel = models().cubeColumn(name + "_on", makeId("block/" + name + "_side_on"), top);
-            getVariantBuilder(chamber.block())
-                    .partialState().with(CrystalGrowthChamberBlock.WORKING, false)
-                    .setModels(new ConfiguredModel(offModel))
-                    .partialState().with(CrystalGrowthChamberBlock.WORKING, true)
-                    .setModels(new ConfiguredModel(onModel));
-            simpleBlockItem(chamber.block(), offModel);
+        growthChamber(AEBlocks.CRYSTAL_GROWTH_CHAMBER, "block/");
+        for (var chamber : ExtraTiers.GROWTH_CHAMBERS.values()) {
+            growthChamber(chamber, "block/tiers/chamber/");
         }
 
         energyCell(AEBlocks.ENERGY_CELL, "block/energy_cell");
@@ -439,6 +431,19 @@ public class BlockModelProvider extends AE2BlockStateProvider {
                     .predicate(InitItemModelsProperties.ENERGY_FILL_LEVEL_ID, fillFactor)
                     .model(models.get(i));
         }
+    }
+
+    private void growthChamber(BlockDefinition<?> chamber, String textures) {
+        var name = modelPath(chamber);
+        var top = makeId(textures + name + "_top");
+        var offModel = models().cubeColumn(name, makeId(textures + name + "_side_off"), top);
+        var onModel = models().cubeColumn(name + "_on", makeId(textures + name + "_side_on"), top);
+        getVariantBuilder(chamber.block())
+                .partialState().with(CrystalGrowthChamberBlock.WORKING, false)
+                .setModels(new ConfiguredModel(offModel))
+                .partialState().with(CrystalGrowthChamberBlock.WORKING, true)
+                .setModels(new ConfiguredModel(onModel));
+        simpleBlockItem(chamber.block(), offModel);
     }
 
     private void craftingModel(BlockDefinition<?> block, String name) {

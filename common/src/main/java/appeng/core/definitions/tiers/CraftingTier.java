@@ -9,7 +9,8 @@ import appeng.core.definitions.AEItems;
 import appeng.core.localization.TierText;
 
 /**
- * The tiers of the molecular assemblers and pattern providers. Each one uses one of the fork's high tier processors.
+ * The tiers of the molecular assemblers, pattern providers, interfaces, co-processors and crystal growth chambers. Each
+ * one uses one of the fork's high tier processors.
  */
 public enum CraftingTier {
     DENSE("Dense", 10, 1000, () -> AEItems.MILLION_PROCESSOR),
@@ -34,10 +35,24 @@ public enum CraftingTier {
     }
 
     /**
-     * How many crafting jobs an assembler of this tier runs at once.
+     * How many crafting jobs an assembler of this tier runs at once, and how many threads its co-processor adds.
      */
     public int jobs() {
         return jobs;
+    }
+
+    /**
+     * How many slots an interface of this tier has.
+     */
+    public int interfaceSlots() {
+        return 36 * (ordinal() + 1);
+    }
+
+    /**
+     * How many rows a crystal growth chamber of this tier has.
+     */
+    public int growthRows() {
+        return 6 * (ordinal() + 1);
     }
 
     /**

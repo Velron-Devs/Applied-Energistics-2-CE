@@ -39,6 +39,7 @@ import appeng.client.render.model.MemoryCardModel;
 import appeng.client.render.model.MeteoriteCompassModel;
 import appeng.client.render.tesr.spatial.SpatialPylonModel;
 import appeng.core.AppEng;
+import appeng.core.definitions.tiers.CraftingTier;
 import appeng.hooks.BuiltInModelHooks;
 import appeng.items.storage.StorageTier;
 import appeng.parts.automation.PlaneModel;
@@ -85,8 +86,10 @@ public final class InitBuiltInModels {
         }
         addBuiltInModel("block/crafting/accelerator_formed",
                 () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.ACCELERATOR)));
-        addBuiltInModel("block/crafting/mega_accelerator_formed",
-                () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.MEGA_ACCELERATOR)));
+        for (var tier : CraftingTier.values()) {
+            addBuiltInModel("block/crafting/" + tier.id() + "_accelerator_formed",
+                    () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.accelerator(tier))));
+        }
         addBuiltInModel("block/crafting/monitor_formed",
                 () -> new CraftingCubeModel(new CraftingUnitModelProvider(CraftingUnitType.MONITOR)));
         addBuiltInModel("block/crafting/unit_formed",

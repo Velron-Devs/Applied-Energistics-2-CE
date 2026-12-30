@@ -9,10 +9,10 @@ categories:
 item_ids:
 - ae2:inscriber
 - ae2:inscriber_x8
-- ae2:inscriber_x16
+- ae2:inscriber_x64
 - ae2:advanced_inscriber
 - ae2:advanced_inscriber_x8
-- ae2:advanced_inscriber_x16
+- ae2:advanced_inscriber_x64
 ---
 
 # El prensador
@@ -102,28 +102,28 @@ El prensador admite las siguientes [mejoras](upgrade_cards.md):
 <Row>
   <BlockImage id="inscriber_x8" scale="3" />
 
-  <BlockImage id="inscriber_x16" scale="3" />
+  <BlockImage id="inscriber_x64" scale="3" />
 
   <BlockImage id="advanced_inscriber" scale="3" />
 
   <BlockImage id="advanced_inscriber_x8" scale="3" />
 
-  <BlockImage id="advanced_inscriber_x16" scale="3" />
+  <BlockImage id="advanced_inscriber_x64" scale="3" />
 </Row>
 
 Hay prensadores que hacen más a la vez y otros que trabajan más rápido:
 
-*   El <ItemLink id="inscriber_x8" /> y el <ItemLink id="inscriber_x16" /> hacen hasta 8 o 16 operaciones de la misma receta a la vez,
+*   El <ItemLink id="inscriber_x8" /> y el <ItemLink id="inscriber_x64" /> hacen hasta 8 o 64 operaciones de la misma receta a la vez,
     con el tiempo y la energía de una. Todas tienen que caber en la ranura de salida.
 *   El <ItemLink id="advanced_inscriber" /> trabaja más rápido y admite hasta 5 <ItemLink id="speed_card" />. El
-    <ItemLink id="advanced_inscriber_x8" /> y el <ItemLink id="advanced_inscriber_x16" /> hacen además hasta 8 o 16 operaciones a la vez.
+    <ItemLink id="advanced_inscriber_x8" /> y el <ItemLink id="advanced_inscriber_x64" /> hacen además hasta 8 o 64 operaciones a la vez.
 
 <RecipeFor id="inscriber_x8" />
 
-<RecipeFor id="inscriber_x16" />
+<RecipeFor id="inscriber_x64" />
 
 <RecipeFor id="advanced_inscriber" />
 
 <RecipeFor id="advanced_inscriber_x8" />
 
-<RecipeFor id="advanced_inscriber_x16" />
+<RecipeFor id="advanced_inscriber_x64" />

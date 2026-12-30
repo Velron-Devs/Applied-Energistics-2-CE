@@ -9,8 +9,14 @@ categories:
 item_ids:
 - ae2:interface
 - ae2:cable_interface
-- ae2:mega_interface
-- ae2:cable_mega_interface
+- ae2:dense_interface
+- ae2:hyperdense_interface
+- ae2:quantum_interface
+- ae2:interstellar_interface
+- ae2:cable_dense_interface
+- ae2:cable_hyperdense_interface
+- ae2:cable_quantum_interface
+- ae2:cable_interstellar_interface
 ---
 
 # インターフェース
@@ -129,14 +135,26 @@ item_ids:
 
 優先度は、GUIの右上にあるレンチをクリックして設定できます。優先度の高いインターフェースは、優先度の低いインターフェースよりも先にアイテムを取得します。
 
-## MEGA Interface
+## 段階別のインターフェース
 
 <Row>
-<BlockImage id="mega_interface" scale="4" />
-<ItemImage id="cable_mega_interface" scale="4" />
+  <BlockImage id="dense_interface" scale="3" />
+
+  <BlockImage id="hyperdense_interface" scale="3" />
+
+  <BlockImage id="quantum_interface" scale="3" />
+
+  <BlockImage id="interstellar_interface" scale="3" />
 </Row>
 
-<ItemLink id="mega_interface" />は、2倍のスロットで同じことをします。最大18スタックをストックできます。
+より多くのスロットで同じことをします。画面には18スロットずつ表示され、左側の矢印でページを切り替えます。
+
+| インターフェース | スロット |
+| --- | --- |
+| 濃縮 | 36 |
+| 超濃縮 | 72 |
+| 量子 | 108 |
+| 星間 | 144 |
 
 ## レシピ
 
@@ -144,6 +162,10 @@ item_ids:
 
 <RecipeFor id="cable_interface" />
 
-<Recipe id="network/blocks/mega_interface" />
+<Recipe id="tiers/dense_interface" />
 
-<RecipeFor id="cable_mega_interface" />
+<Recipe id="tiers/hyperdense_interface" />
+
+<Recipe id="tiers/quantum_interface" />
+
+<Recipe id="tiers/interstellar_interface" />

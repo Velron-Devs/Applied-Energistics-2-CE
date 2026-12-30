@@ -15,7 +15,7 @@ Os tipos de armazenamento tendem a ser:
 * Armazenamento geral, para todas as coisas variadas que você tem em quantidades que vão de poucas unidades a alguns
   milhares. Usa [células](../items-blocks-machines/storage_cells.md) pequenas, como as de 4k ou 16k.
 * Armazenamento em massa, para tudo aquilo de que você tem mais de alguns milhares, como pedregulho ou ferro. Usa
-  células grandes, como as de 256k ou as do complemento MEGA.
+  células grandes, como as de 256k ou as de 1M em diante.
 * Armazenamento local em fazendas, como descrito em [Armazenamento Local Especializado](specialized-local-storage.md) e
   nas [diversas](simple-certus-farm.md) [fazendas](semiauto-certus-farm.md) [de certus](advanced-certus-farm.md).
 

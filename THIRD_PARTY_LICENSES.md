@@ -68,10 +68,10 @@ The textures and drive models of the cells, portable cells and cell components a
 [MEGA Cells](https://github.com/62832/MEGACells) by 62832, under CC BY-NC-SA 3.0.
 
 The bulk cell with its compression card and decompression module, the ME Cell Dock, the Portable Cell Workbench, the
-Superdense Energy Cell, the Greater Energy Card and the MEGA interface, pattern provider and co-processing unit are adapted
+Superdense Energy Cell, the Greater Energy Card and the bigger interfaces and co-processing units are adapted
 from the same mod (LGPL-3.0), by way of AE2 Legacy Addons by ArrivedBog593, with their textures.
 
-## Advanced inscribers, crystal growth chambers and MEGA Molecular Assembler
+## Advanced inscribers, crystal growth chambers and Dense Upgrade
 
 These come by way of AE2 Legacy Addons by ArrivedBog593, and go back to:
 
@@ -247,7 +247,7 @@ Both jars contain [GuideME Community Edition](https://github.com/Velron-Devs/Gui
 ## Applied More Machines
 
 The optional extra machines (AE Enchanting Table, AE Fishing Machine, AE Brewing Machine and AE Container Protection; code in the
-`machines` subpackages) and the Inscribers x8 and x16 are based on
+`machines` subpackages) and the Inscribers x8 and x64 are based on
 [Applied More Machines](https://github.com/XinXi1337/Applied_More_Machines), Copyright (c) 2026 XinXi, by way of the NeoForge branch
 of this project. Their block, screen and book textures (`textures/block/machines`, `textures/guis/machines` and
 `textures/entity/machines`) come from it. The art of Applied Energistics 2 that they build on stays under CC BY-NC-SA 3.0.

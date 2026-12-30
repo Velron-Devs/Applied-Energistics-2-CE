@@ -3,12 +3,16 @@ package appeng.block.crafting;
 import net.minecraft.world.item.Item;
 
 import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.tiers.CraftingTier;
 import appeng.util.SaturatingMath;
 
 public enum CraftingUnitType implements ICraftingUnitType {
     UNIT(0),
     ACCELERATOR(0),
-    MEGA_ACCELERATOR(0),
+    DENSE_ACCELERATOR(0),
+    HYPERDENSE_ACCELERATOR(0),
+    QUANTUM_ACCELERATOR(0),
+    INTERSTELLAR_ACCELERATOR(0),
     STORAGE_1K(1),
     STORAGE_4K(4),
     STORAGE_16K(16),
@@ -42,6 +46,14 @@ public enum CraftingUnitType implements ICraftingUnitType {
         this.storageKb = storageKb;
     }
 
+    public static CraftingUnitType accelerator(CraftingTier tier) {
+        return valueOf(tier.name() + "_ACCELERATOR");
+    }
+
+    private CraftingTier acceleratorTier() {
+        return CraftingTier.valueOf(name().replace("_ACCELERATOR", ""));
+    }
+
     @Override
     public long getStorageBytes() {
         return SaturatingMath.multiply(1024, this.storageKb);
@@ -51,7 +63,8 @@ public enum CraftingUnitType implements ICraftingUnitType {
     public int getAcceleratorThreads() {
         return switch (this) {
             case ACCELERATOR -> 1;
-            case MEGA_ACCELERATOR -> 4;
+            case DENSE_ACCELERATOR, HYPERDENSE_ACCELERATOR, QUANTUM_ACCELERATOR, INTERSTELLAR_ACCELERATOR ->
+                acceleratorTier().jobs();
             default -> 0;
         };
     }
@@ -61,7 +74,8 @@ public enum CraftingUnitType implements ICraftingUnitType {
         var definition = switch (this) {
             case UNIT -> AEBlocks.CRAFTING_UNIT;
             case ACCELERATOR -> AEBlocks.CRAFTING_ACCELERATOR;
-            case MEGA_ACCELERATOR -> AEBlocks.MEGA_CRAFTING_ACCELERATOR;
+            case DENSE_ACCELERATOR, HYPERDENSE_ACCELERATOR, QUANTUM_ACCELERATOR, INTERSTELLAR_ACCELERATOR ->
+                AEBlocks.TIERED_CRAFTING_ACCELERATORS.get(acceleratorTier());
             case STORAGE_1K -> AEBlocks.CRAFTING_STORAGE_1K;
             case STORAGE_4K -> AEBlocks.CRAFTING_STORAGE_4K;
             case STORAGE_16K -> AEBlocks.CRAFTING_STORAGE_16K;

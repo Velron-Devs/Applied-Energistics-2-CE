@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "working=false": {
+      "model": "ae2:block/quantum_crystal_growth_chamber"
+    },
+    "working=true": {
+      "model": "ae2:block/quantum_crystal_growth_chamber_on"
+    }
+  }
+}

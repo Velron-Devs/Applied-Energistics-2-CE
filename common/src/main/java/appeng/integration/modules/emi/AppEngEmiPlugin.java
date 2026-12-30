@@ -98,8 +98,8 @@ public class AppEngEmiPlugin implements EmiPlugin {
 
         // Inscriber
         registry.addCategory(EmiInscriberRecipe.CATEGORY);
-        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16,
-                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X16)) {
+        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X64,
+                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X64)) {
             registry.addWorkstation(EmiInscriberRecipe.CATEGORY, EmiStack.of(inscriber));
         }
         if (MachinesConfig.enabled()) {
@@ -116,7 +116,9 @@ public class AppEngEmiPlugin implements EmiPlugin {
         // Crystal growth
         registry.addCategory(EmiCrystalGrowthRecipe.CATEGORY);
         registry.addWorkstation(EmiCrystalGrowthRecipe.CATEGORY, EmiStack.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER));
-        registry.addWorkstation(EmiCrystalGrowthRecipe.CATEGORY, EmiStack.of(AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER));
+        for (var chamber : appeng.core.definitions.tiers.ExtraTiers.GROWTH_CHAMBERS.values()) {
+            registry.addWorkstation(EmiCrystalGrowthRecipe.CATEGORY, EmiStack.of(chamber));
+        }
         adaptRecipeType(registry, AERecipeTypes.CRYSTAL_GROWTH, EmiCrystalGrowthRecipe::new);
 
         // Special upgrade recipes

@@ -36,9 +36,9 @@ public class CrystalGrowthChamberMenu extends UpgradeableMenu<CrystalGrowthChamb
             .create(CrystalGrowthChamberMenu::new, CrystalGrowthChamberBlockEntity.class)
             .build("crystal_growth_chamber");
 
-    public static final MenuType<CrystalGrowthChamberMenu> MEGA_TYPE = MenuTypeBuilder
+    public static final MenuType<CrystalGrowthChamberMenu> TIERED_TYPE = MenuTypeBuilder
             .create(CrystalGrowthChamberMenu::new, CrystalGrowthChamberBlockEntity.class)
-            .build("mega_crystal_growth_chamber");
+            .build("tiered_crystal_growth_chamber");
 
     /**
      * The catalyst slot (its place is in the screen's style).
@@ -49,8 +49,13 @@ public class CrystalGrowthChamberMenu extends UpgradeableMenu<CrystalGrowthChamb
     private static final String SET_EXPORT = "setExportToNetwork";
     private static final String SET_REFILL = "setRefillCatalyst";
     private static final String SET_REDSTONE = "setRedstoneMode";
+    private static final String SET_PAGE = "setPage";
+    /**
+     * The larger chambers show their rows in pages.
+     */
+    public static final int ROWS_PER_PAGE = 6;
 
-    // One field a row: GuiSync needs fields.
+    // One field a row of the page: GuiSync needs fields.
     @GuiSync(10)
     public int progress0;
     @GuiSync(11)
@@ -71,6 +76,8 @@ public class CrystalGrowthChamberMenu extends UpgradeableMenu<CrystalGrowthChamb
     public boolean exportToNetwork;
     @GuiSync(19)
     public boolean refillCatalyst;
+    @GuiSync(20)
+    public int page;
 
     public CrystalGrowthChamberMenu(
             MenuType<CrystalGrowthChamberMenu> menuType, int id, Inventory playerInventory,
@@ -81,6 +88,7 @@ public class CrystalGrowthChamberMenu extends UpgradeableMenu<CrystalGrowthChamb
         registerClientAction(SET_EXPORT, Boolean.class, this::setExportToNetwork);
         registerClientAction(SET_REFILL, Boolean.class, this::setRefillCatalyst);
         registerClientAction(SET_REDSTONE, Integer.class, this::chooseRedstoneMode);
+        registerClientAction(SET_PAGE, Integer.class, this::setPage);
 
         for (var row = 0; row < host.getRowCount(); row++) {
             var inv = host.getRow(row);
@@ -187,16 +195,37 @@ public class CrystalGrowthChamberMenu extends UpgradeableMenu<CrystalGrowthChamb
         return getHost().getRowCount();
     }
 
+    public int getPageCount() {
+        return (getRowCount() + ROWS_PER_PAGE - 1) / ROWS_PER_PAGE;
+    }
+
+    /**
+     * How many rows a page shows.
+     */
+    public int getVisibleRowCount() {
+        return Math.min(getRowCount(), ROWS_PER_PAGE);
+    }
+
+    /**
+     * From the client, the server follows.
+     */
+    public void setPage(int newPage) {
+        page = Math.clamp(newPage, 0, getPageCount() - 1);
+        if (isClientSide()) {
+            sendClientAction(SET_PAGE, page);
+        }
+    }
+
     @Override
     protected void standardDetectAndSendChanges() {
         if (isServerSide()) {
             var host = getHost();
-            progress0 = progressOf(host, 0);
-            progress1 = progressOf(host, 1);
-            progress2 = progressOf(host, 2);
-            progress3 = progressOf(host, 3);
-            progress4 = progressOf(host, 4);
-            progress5 = progressOf(host, 5);
+            progress0 = progressOf(host, page * ROWS_PER_PAGE + 0);
+            progress1 = progressOf(host, page * ROWS_PER_PAGE + 1);
+            progress2 = progressOf(host, page * ROWS_PER_PAGE + 2);
+            progress3 = progressOf(host, page * ROWS_PER_PAGE + 3);
+            progress4 = progressOf(host, page * ROWS_PER_PAGE + 4);
+            progress5 = progressOf(host, page * ROWS_PER_PAGE + 5);
             damagedMode = host.getDamagedMode();
             chargeOutput = host.isChargeOutput();
             exportToNetwork = host.isExportToNetwork();

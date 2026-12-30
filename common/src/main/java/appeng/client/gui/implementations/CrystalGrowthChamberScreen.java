@@ -18,12 +18,14 @@ import net.minecraft.world.level.Level;
 
 import appeng.api.config.RedstoneMode;
 import appeng.api.config.Settings;
+import appeng.block.tiers.TieredGrowthChamberBlock;
 import appeng.blockentity.misc.ChargerBlockEntity;
 import appeng.blockentity.misc.ChargerRecipes;
 import appeng.blockentity.misc.CrystalGrowthChamberBlockEntity;
 import appeng.blockentity.misc.CrystalGrowthChamberBlockEntity.DamagedMode;
 import appeng.client.gui.Icon;
 import appeng.client.gui.style.ScreenStyle;
+import appeng.client.gui.tiers.PageButton;
 import appeng.client.gui.widgets.IconButton;
 import appeng.client.gui.widgets.ProgressBar;
 import appeng.client.gui.widgets.SettingToggleButton;
@@ -32,8 +34,10 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.GuiText;
+import appeng.core.localization.TierText;
 import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.CrystalGrowthChamberMenu;
+import appeng.menu.slot.AppEngSlot;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.handlers.CrystalGrowthRecipe;
 
@@ -53,15 +57,26 @@ public class CrystalGrowthChamberScreen extends UpgradeableScreen<CrystalGrowthC
 
     private final List<ProgressBar> progressBars = new ArrayList<>();
     private final SettingToggleButton<RedstoneMode> redstoneMode;
+    @Nullable
+    private PageButton previous;
+    @Nullable
+    private PageButton next;
 
     public CrystalGrowthChamberScreen(
             CrystalGrowthChamberMenu menu, Inventory playerInventory, Component title, ScreenStyle style) {
         super(menu, playerInventory, title, style);
-        for (var row = 0; row < menu.getRowCount(); row++) {
+        for (var row = 0; row < menu.getVisibleRowCount(); row++) {
             var bar = new ProgressBar(
                     menu.rowProgress(row), style.getImage("progressBar"), ProgressBar.Direction.VERTICAL);
             widgets.add("progress" + row, bar);
             progressBars.add(bar);
+        }
+        if (menu.getPageCount() > 1) {
+            previous = addToLeftToolbar(PageButton.previous(() -> menu.setPage(menu.page - 1)));
+            next = addToLeftToolbar(PageButton.next(() -> menu.setPage(menu.page + 1)));
+        }
+        if (menu.getHost().getBlockState().getBlock() instanceof TieredGrowthChamberBlock block) {
+            setTextContent(TEXT_ID_DIALOG_TITLE, title.getString().isEmpty() ? block.getName() : title);
         }
         addToLeftToolbar(new DamagedModeButton());
         addToLeftToolbar(new ChargeButton());
@@ -78,7 +93,10 @@ public class CrystalGrowthChamberScreen extends UpgradeableScreen<CrystalGrowthC
     @Override
     protected void init() {
         super.init();
+        placeRows();
+    }
 
+    private void placeRows() {
         // One line a row: the style can only lay a semantic's slots out as one grid.
         var inputs = menu.getSlots(SlotSemantics.MACHINE_INPUT);
         var outputs = menu.getSlots(SlotSemantics.MACHINE_OUTPUT);
@@ -86,12 +104,29 @@ public class CrystalGrowthChamberScreen extends UpgradeableScreen<CrystalGrowthC
             for (var column = 0; column < INPUTS.length; column++) {
                 var slot = inputs.get(row * INPUTS.length + column);
                 slot.x = INPUTS[column];
-                slot.y = TOP + row * ROW;
+                slot.y = TOP + row % CrystalGrowthChamberMenu.ROWS_PER_PAGE * ROW;
+                show(slot, row);
             }
             var output = outputs.get(row);
             output.x = OUTPUT;
-            output.y = TOP + row * ROW;
+            output.y = TOP + row % CrystalGrowthChamberMenu.ROWS_PER_PAGE * ROW;
+            show(output, row);
         }
+    }
+
+    private void show(Slot slot, int row) {
+        if (slot instanceof AppEngSlot appEngSlot) {
+            appEngSlot.setActive(row / CrystalGrowthChamberMenu.ROWS_PER_PAGE == menu.page);
+        }
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (scrollY != 0 && menu.getPageCount() > 1 && getSlotUnderMouse() == null) {
+            menu.setPage(menu.page + (scrollY > 0 ? -1 : 1));
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override
@@ -99,6 +134,12 @@ public class CrystalGrowthChamberScreen extends UpgradeableScreen<CrystalGrowthC
         super.updateBeforeRender();
         redstoneMode.set(menu.getRedStoneMode());
         redstoneMode.setVisibility(menu.hasUpgrade(AEItems.REDSTONE_CARD));
+        if (previous != null && next != null) {
+            placeRows();
+            previous.active = menu.page > 0;
+            next.active = menu.page < menu.getPageCount() - 1;
+            setTextContent("page", TierText.Page.text(menu.page + 1, menu.getPageCount()));
+        }
         for (var row = 0; row < progressBars.size(); row++) {
             var progress = menu.rowProgress(row);
             progressBars.get(row).setFullMsg(
@@ -118,7 +159,9 @@ public class CrystalGrowthChamberScreen extends UpgradeableScreen<CrystalGrowthC
         var inputs = menu.getSlots(SlotSemantics.MACHINE_INPUT);
         var outputs = menu.getSlots(SlotSemantics.MACHINE_OUTPUT);
         CrystalGrowthRecipe anyRecipe = null;
-        for (var row = 0; row < menu.getRowCount(); row++) {
+        var firstRow = menu.page * CrystalGrowthChamberMenu.ROWS_PER_PAGE;
+        for (var row = firstRow; row < Math.min(menu.getRowCount(),
+                firstRow + CrystalGrowthChamberMenu.ROWS_PER_PAGE); row++) {
             var rowSlots = inputs.subList(row * INPUTS.length, (row + 1) * INPUTS.length);
             var recipe = recipeOf(level, rowSlots);
             if (recipe != null) {

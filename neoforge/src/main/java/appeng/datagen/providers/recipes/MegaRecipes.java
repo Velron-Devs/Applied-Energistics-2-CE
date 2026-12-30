@@ -49,20 +49,10 @@ public class MegaRecipes extends AE2RecipeProvider {
                 .unlockedBy("has_million_processor", has(AEItems.MILLION_PROCESSOR))
                 .save(consumer, AppEng.makeId("network/blocks/energy_mega_energy_cell"));
 
-        combine(consumer, "network/crafting/cpu_mega_crafting_accelerator", AEBlocks.MEGA_CRAFTING_ACCELERATOR,
-                AEBlocks.CRAFTING_UNIT, AEItems.MILLION_PROCESSOR);
         combine(consumer, "materials/greater_energy_card", AEItems.GREATER_ENERGY_CARD,
                 AEItems.ADVANCED_CARD, AEBlocks.MEGA_ENERGY_CELL);
         combine(consumer, "materials/greater_energy_card_upgrade", AEItems.GREATER_ENERGY_CARD,
                 AEItems.ENERGY_CARD, AEBlocks.MEGA_ENERGY_CELL);
-
-        combine(consumer, "network/blocks/mega_interface", AEBlocks.MEGA_INTERFACE,
-                AEBlocks.INTERFACE, AEItems.MILLION_PROCESSOR);
-        convert(consumer, "network/blocks/mega_interface", AEBlocks.MEGA_INTERFACE, AEParts.MEGA_INTERFACE);
-        combine(consumer, "network/blocks/mega_pattern_provider", AEBlocks.MEGA_PATTERN_PROVIDER,
-                AEBlocks.PATTERN_PROVIDER, AEItems.MILLION_PROCESSOR);
-        convert(consumer, "network/blocks/mega_pattern_provider", AEBlocks.MEGA_PATTERN_PROVIDER,
-                AEParts.MEGA_PATTERN_PROVIDER);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.ADVANCED_INSCRIBER)
                 .pattern("aha")
@@ -74,9 +64,9 @@ public class MegaRecipes extends AE2RecipeProvider {
                 .define('i', AEBlocks.INSCRIBER)
                 .unlockedBy("has_inscriber", has(AEBlocks.INSCRIBER))
                 .save(consumer, AppEng.makeId("network/blocks/advanced_inscriber"));
-        parallelInscriber(consumer, AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16);
+        parallelInscriber(consumer, AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X64);
         parallelInscriber(consumer, AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8,
-                AEBlocks.ADVANCED_INSCRIBER_X16);
+                AEBlocks.ADVANCED_INSCRIBER_X64);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.CRYSTAL_GROWTH_CHAMBER)
                 .pattern("aha")
@@ -88,8 +78,6 @@ public class MegaRecipes extends AE2RecipeProvider {
                 .define('h', Items.HOPPER)
                 .unlockedBy("has_growth_accelerator", has(AEBlocks.GROWTH_ACCELERATOR))
                 .save(consumer, AppEng.makeId("network/blocks/crystal_growth_chamber"));
-        combine(consumer, "network/blocks/mega_crystal_growth_chamber", AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER,
-                AEBlocks.CRYSTAL_GROWTH_CHAMBER, AEItems.MILLION_PROCESSOR);
         consumer.accept(AppEng.makeId("crystal_growth/certus_quartz_crystal"), new CrystalGrowthRecipe(
                 Optional.of(AEBlocks.FLAWLESS_BUDDING_QUARTZ.asItem()),
                 Optional.of(AEBlocks.FLAWED_BUDDING_QUARTZ.asItem()),
@@ -99,8 +87,6 @@ public class MegaRecipes extends AE2RecipeProvider {
                 Optional.of(AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED.asItem()),
                 AEItems.CERTUS_QUARTZ_CRYSTAL.stack()), null);
 
-        combine(consumer, "network/crafting/mega_molecular_assembler", AEBlocks.MEGA_MOLECULAR_ASSEMBLER,
-                AEBlocks.MOLECULAR_ASSEMBLER, AEItems.MILLION_PROCESSOR);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEItems.BULK_CELL_COMPONENT)
                 .pattern("aba")
                 .pattern("cdc")
@@ -153,11 +139,12 @@ public class MegaRecipes extends AE2RecipeProvider {
                 .define('h', AEItems.ITEM_CELL_HOUSING)
                 .unlockedBy("has_cell_workbench", has(AEBlocks.CELL_WORKBENCH))
                 .save(consumer, AppEng.makeId("tools/portable_cell_workbench"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.MEGA_UPGRADE)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.DENSE_UPGRADE)
                 .requires(AEItems.MILLION_PROCESSOR)
-                .requires(Tags.Items.INGOTS)
+                .requires(AEItems.FORMATION_CORE)
+                .requires(AEItems.ANNIHILATION_CORE)
                 .unlockedBy("has_million_processor", has(AEItems.MILLION_PROCESSOR))
-                .save(consumer, AppEng.makeId("materials/mega_upgrade"));
+                .save(consumer, AppEng.makeId("materials/dense_upgrade"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEItems.UNIVERSAL_PRESS)
                 .pattern("fcf")
@@ -186,7 +173,7 @@ public class MegaRecipes extends AE2RecipeProvider {
     }
 
     private static void parallelInscriber(RecipeOutput consumer, BlockDefinition<?> base, BlockDefinition<?> x8,
-            BlockDefinition<?> x16) {
+            BlockDefinition<?> x64) {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, x8)
                 .pattern("iii")
                 .pattern("ici")
@@ -195,24 +182,13 @@ public class MegaRecipes extends AE2RecipeProvider {
                 .define('c', AEItems.CERTUS_QUARTZ_CRYSTAL)
                 .unlockedBy("has_inscriber", has(base))
                 .save(consumer, AppEng.makeId("network/blocks/" + x8.id().getPath()));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, x16)
-                .requires(x8, 2)
-                .requires(AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, x64)
+                .pattern("iii")
+                .pattern("ici")
+                .pattern("iii")
+                .define('i', x8)
+                .define('c', AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED)
                 .unlockedBy("has_inscriber", has(x8))
-                .save(consumer, AppEng.makeId("network/blocks/" + x16.id().getPath()));
-    }
-
-    /**
-     * Turns a block into its cable part and back.
-     */
-    private static void convert(RecipeOutput consumer, String id, ItemLike block, ItemLike part) {
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, block)
-                .requires(part)
-                .unlockedBy("has_part", has(part))
-                .save(consumer, AppEng.makeId(id + "_alt"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, part)
-                .requires(block)
-                .unlockedBy("has_block", has(block))
-                .save(consumer, AppEng.makeId(id + "_part"));
+                .save(consumer, AppEng.makeId("network/blocks/" + x64.id().getPath()));
     }
 }

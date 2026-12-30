@@ -267,8 +267,8 @@ public class ReiPlugin implements REIClientPlugin {
             registry.addWorkstations(CondenserCategory.ID, EntryStacks.of(tier.stack()));
         }
 
-        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16,
-                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X16)) {
+        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X64,
+                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X64)) {
             registry.addWorkstations(InscriberRecipeCategory.ID, EntryStacks.of(inscriber.stack()));
         }
         if (MachinesConfig.enabled()) {
@@ -284,8 +284,10 @@ public class ReiPlugin implements REIClientPlugin {
         registry.addWorkstations(BuiltinPlugin.CRAFTING, EntryStacks.of(wirelessCraftingTerminal));
 
         registry.addWorkstations(ChargerDisplay.ID, EntryStacks.of(AEBlocks.CHARGER.stack()));
-        registry.addWorkstations(CrystalGrowthDisplay.ID, EntryStacks.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER.stack()),
-                EntryStacks.of(AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER.stack()));
+        registry.addWorkstations(CrystalGrowthDisplay.ID, EntryStacks.of(AEBlocks.CRYSTAL_GROWTH_CHAMBER.stack()));
+        for (var chamber : appeng.core.definitions.tiers.ExtraTiers.GROWTH_CHAMBERS.values()) {
+            registry.addWorkstations(CrystalGrowthDisplay.ID, EntryStacks.of(chamber.stack()));
+        }
         registry.addWorkstations(ChargerDisplay.ID, EntryStacks.of(AEBlocks.CRANK.stack()));
 
         var entropyManipulator = chargeFully(chargeFully(AEItems.ENTROPY_MANIPULATOR.stack()));

@@ -46,11 +46,6 @@ public class PatternProviderMenu extends AEBaseMenu {
             .create(PatternProviderMenu::new, PatternProviderLogicHost.class)
             .build("pattern_provider");
 
-    /** The one with twice the slots. */
-    public static final MenuType<PatternProviderMenu> MEGA_TYPE = MenuTypeBuilder
-            .create(PatternProviderMenu::new, PatternProviderLogicHost.class)
-            .build("mega_pattern_provider");
-
     public static final String ACTION_TOGGLE_AUTO_RETURN = "toggleAutoReturn";
 
     /** 1 or 0 for a host that can return the results of its machine, -1 for all others. */

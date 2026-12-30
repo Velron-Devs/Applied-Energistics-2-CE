@@ -64,8 +64,11 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
                         AEBlocks.CRAFTING_STORAGE_4K.block(), AEBlocks.CRAFTING_STORAGE_16K.block(),
                         AEBlocks.CRAFTING_STORAGE_64K.block(), AEBlocks.CRAFTING_STORAGE_256K.block(),
                         AEBlocks.CRAFTING_MONITOR.block(), AEBlocks.CRAFTING_UNIT.block(),
-                        AEBlocks.CRAFTING_ACCELERATOR.block(), AEBlocks.MEGA_CRAFTING_ACCELERATOR.block())
+                        AEBlocks.CRAFTING_ACCELERATOR.block())
                 .addOptionalTag(ConventionTags.GLASS_BLOCK.location());
+        for (var block : AEBlocks.TIERED_CRAFTING_ACCELERATORS.values()) {
+            tag(AETags.FACADE_BLOCK_WHITELIST).add(block.block());
+        }
         for (var block : AEBlocks.HIGH_CRAFTING_STORAGE.values()) {
             tag(AETags.FACADE_BLOCK_WHITELIST).add(block.block());
         }

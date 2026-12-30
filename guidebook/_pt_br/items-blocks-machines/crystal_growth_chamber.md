@@ -8,15 +8,16 @@ categories:
 - machines
 item_ids:
 - ae2:crystal_growth_chamber
-- ae2:mega_crystal_growth_chamber
+- ae2:dense_crystal_growth_chamber
+- ae2:hyperdense_crystal_growth_chamber
+- ae2:quantum_crystal_growth_chamber
+- ae2:interstellar_crystal_growth_chamber
 ---
 
 # A Crystal Growth Chamber
 
 <Row>
   <BlockImage id="crystal_growth_chamber" scale="6" />
-
-  <BlockImage id="mega_crystal_growth_chamber" scale="6" />
 </Row>
 
 Cultiva cristais a partir de [drusas de quartzo certus](budding_certus.md) dentro de um único bloco, em vez de uma
@@ -30,7 +31,24 @@ novo.
 
 Os cristais podem ser enviados para a rede ou para inventários adjacentes, o que se define com os botões à esquerda.
 
-A versão MEGA tem 6 fileiras em vez de 3.
+As câmaras por níveis têm mais fileiras. A tela mostra 6 por vez, e as setas à esquerda trocam a página.
+
+<Row>
+  <BlockImage id="dense_crystal_growth_chamber" scale="3" />
+
+  <BlockImage id="hyperdense_crystal_growth_chamber" scale="3" />
+
+  <BlockImage id="quantum_crystal_growth_chamber" scale="3" />
+
+  <BlockImage id="interstellar_crystal_growth_chamber" scale="3" />
+</Row>
+
+| Câmara | Fileiras |
+| --- | --- |
+| Densa | 6 |
+| Hiperdensa | 12 |
+| Quântica | 18 |
+| Interestelar | 24 |
 
 ## Melhorias
 
@@ -41,4 +59,10 @@ A versão MEGA tem 6 fileiras em vez de 3.
 
 <RecipeFor id="crystal_growth_chamber" />
 
-<RecipeFor id="mega_crystal_growth_chamber" />
+<RecipeFor id="dense_crystal_growth_chamber" />
+
+<RecipeFor id="hyperdense_crystal_growth_chamber" />
+
+<RecipeFor id="quantum_crystal_growth_chamber" />
+
+<RecipeFor id="interstellar_crystal_growth_chamber" />

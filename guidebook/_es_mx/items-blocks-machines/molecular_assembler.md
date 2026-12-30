@@ -8,7 +8,6 @@ categories:
 - machines
 item_ids:
 - ae2:molecular_assembler
-- ae2:mega_molecular_assembler
 ---
 
 # El ensamblador molecular
@@ -56,11 +55,4 @@ El ensamblador molecular admite las siguientes [mejoras](upgrade_cards.md):
 OptiFine estropea la función de "empujar a los inventarios adyacentes", así que la mayoría de los montajes de
 fabricación con ensambladores no funcionarán.
 
-# El ensamblador molecular MEGA
-
-<BlockImage id="mega_molecular_assembler" scale="6" />
-
-Hace 4 trabajos a la vez. Solo los recibe de un <ItemLink id="pattern_provider" />, y no tiene ranura para patrones. Sus
-tarjetas de velocidad se aplican a todos los trabajos.
-
-<RecipeFor id="mega_molecular_assembler" />
+Los [ensambladores moleculares por niveles](tiered_molecular_assemblers.md) hacen hasta 200 trabajos a la vez.

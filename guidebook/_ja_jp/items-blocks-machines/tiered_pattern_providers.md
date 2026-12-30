@@ -29,10 +29,10 @@ item_ids:
 
 | プロバイダー | パターン |
 | ------------ | -------- |
-| Dense        | 1,000    |
-| Hyperdense   | 2,000    |
-| Quantum      | 3,000    |
-| Interstellar | 4,000    |
+| 濃縮           | 1,000    |
+| 超濃縮          | 2,000    |
+| 量子           | 3,000    |
+| 星間           | 4,000    |
 
 <ItemLink id="pattern_provider" />と同じように動作し(ブロッキングモード、優先度、パターンアクセスターミナル、チャンネル1つ)、
 <ItemLink id="interface" />の働きもします。**Interface** タブには9個の設定スロットがあり、<ItemLink id="fuzzy_card" />と

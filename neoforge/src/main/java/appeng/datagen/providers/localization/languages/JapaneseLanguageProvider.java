@@ -1935,6 +1935,41 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.astral.array.redstone_hint",
                 "オンのときは生産にレッドストーン信号が必要です。オフのときは無視します。");
 
+        // Tiers of the crafting machines
+        add("block.ae2.dense_molecular_assembler", "濃縮分子組立機");
+        add("block.ae2.dense_pattern_provider", "ME濃縮パターンプロバイダー");
+        add("item.ae2.cable_dense_pattern_provider", "ME濃縮パターンプロバイダーパネル");
+        add("block.ae2.dense_interface", "ME濃縮インターフェース");
+        add("item.ae2.cable_dense_interface", "ME濃縮インターフェースパネル");
+        add("block.ae2.dense_crafting_accelerator", "濃縮並列クラフトユニット");
+        add("block.ae2.dense_crystal_growth_chamber", "濃縮クリスタル成長チャンバー");
+        add("block.ae2.hyperdense_molecular_assembler", "超濃縮分子組立機");
+        add("block.ae2.hyperdense_pattern_provider", "ME超濃縮パターンプロバイダー");
+        add("item.ae2.cable_hyperdense_pattern_provider", "ME超濃縮パターンプロバイダーパネル");
+        add("block.ae2.hyperdense_interface", "ME超濃縮インターフェース");
+        add("item.ae2.cable_hyperdense_interface", "ME超濃縮インターフェースパネル");
+        add("block.ae2.hyperdense_crafting_accelerator", "超濃縮並列クラフトユニット");
+        add("block.ae2.hyperdense_crystal_growth_chamber", "超濃縮クリスタル成長チャンバー");
+        add("block.ae2.quantum_molecular_assembler", "量子分子組立機");
+        add("block.ae2.quantum_pattern_provider", "ME量子パターンプロバイダー");
+        add("item.ae2.cable_quantum_pattern_provider", "ME量子パターンプロバイダーパネル");
+        add("block.ae2.quantum_interface", "ME量子インターフェース");
+        add("item.ae2.cable_quantum_interface", "ME量子インターフェースパネル");
+        add("block.ae2.quantum_crafting_accelerator", "量子並列クラフトユニット");
+        add("block.ae2.quantum_crystal_growth_chamber", "量子クリスタル成長チャンバー");
+        add("block.ae2.interstellar_molecular_assembler", "星間分子組立機");
+        add("block.ae2.interstellar_pattern_provider", "ME星間パターンプロバイダー");
+        add("item.ae2.cable_interstellar_pattern_provider", "ME星間パターンプロバイダーパネル");
+        add("block.ae2.interstellar_interface", "ME星間インターフェース");
+        add("item.ae2.cable_interstellar_interface", "ME星間インターフェースパネル");
+        add("block.ae2.interstellar_crafting_accelerator", "星間並列クラフトユニット");
+        add("block.ae2.interstellar_crystal_growth_chamber", "星間クリスタル成長チャンバー");
+        add("block.ae2.crystal_growth_chamber", "クリスタル成長チャンバー");
+        add("item.ae2.dense_upgrade", "濃縮アップグレード");
+        add("gui.ae2.tiers.Page", "%s / %s ページ");
+        add("gui.ae2.tiers.PreviousPage", "前のページ");
+        add("gui.ae2.tiers.NextPage", "次のページ");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");
@@ -1987,7 +2022,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("block.ae2.ae_brewing", "AE醸造機");
         add("block.ae2.ae_container_protection", "AEコンテナ保護装置");
         add("block.ae2.inscriber_x8", "刻印機 x8");
-        add("block.ae2.inscriber_x16", "刻印機 x16");
+        add("block.ae2.inscriber_x64", "刻印機 x64");
         add("gui.ae2.machines.EnergyStored", "エネルギー: %s / %s AE");
         add("gui.ae2.machines.Offline", "チャンネルまたは電力がありません");
         add("gui.ae2.machines.FishingFilter", "釣果フィルター");

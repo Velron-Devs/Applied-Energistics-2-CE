@@ -1040,8 +1040,8 @@ public class Ae2Playtest implements ClientModInitializer {
             }, "gui_ae_container_protection");
             case "parallel_inscribers" -> {
                 openGuiAt(startPos, be -> be.getBlockState().is(AEBlocks.INSCRIBER_X8.block()), "gui_inscriber_x8");
-                openGuiAt(startPos, be -> be.getBlockState().is(AEBlocks.ADVANCED_INSCRIBER_X16.block()),
-                        "gui_advanced_inscriber_x16");
+                openGuiAt(startPos, be -> be.getBlockState().is(AEBlocks.ADVANCED_INSCRIBER_X64.block()),
+                        "gui_advanced_inscriber_x64");
             }
             default -> {
             }

@@ -38,15 +38,14 @@ import appeng.core.definitions.tiers.ExtraTiers;
 import appeng.helpers.externalstorage.GenericStackFluidStorage;
 import appeng.helpers.externalstorage.GenericStackItemStorage;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
-import appeng.parts.crafting.MegaPatternProviderPart;
 import appeng.parts.crafting.PatternProviderPart;
 import appeng.parts.encoding.PatternEncodingTerminalPart;
 import appeng.parts.misc.InterfacePart;
-import appeng.parts.misc.MegaInterfacePart;
 import appeng.parts.networking.EnergyAcceptorPart;
 import appeng.parts.p2p.FEP2PTunnelPart;
 import appeng.parts.p2p.FluidP2PTunnelPart;
 import appeng.parts.p2p.ItemP2PTunnelPart;
+import appeng.parts.tiers.TieredInterfacePart;
 import appeng.parts.tiers.TieredProviderPart;
 
 /**
@@ -142,21 +141,17 @@ public final class InitApiLookup {
 
         AECapabilities.GENERIC_INTERNAL_INV.registerForBlockEntity(
                 (be, context) -> be.getInterfaceLogic().getStorage(),
-                AEBlockEntities.MEGA_INTERFACE.get());
+                ExtraTiers.INTERFACE_ENTITY.get());
 
         AECapabilities.ME_STORAGE.registerForBlockEntity(
                 (blockEntity, context) -> blockEntity.getInterfaceLogic().getInventory(),
-                AEBlockEntities.MEGA_INTERFACE.get());
+                ExtraTiers.INTERFACE_ENTITY.get());
     }
 
     private static void initPatternProvider() {
         AECapabilities.GENERIC_INTERNAL_INV.registerForBlockEntity(
                 (blockEntity, context) -> blockEntity.getLogic().getReturnInv(),
                 AEBlockEntities.PATTERN_PROVIDER.get());
-
-        AECapabilities.GENERIC_INTERNAL_INV.registerForBlockEntity(
-                (blockEntity, context) -> blockEntity.getLogic().getReturnInv(),
-                AEBlockEntities.MEGA_PATTERN_PROVIDER.get());
     }
 
     private static void initCondenser() {
@@ -204,9 +199,6 @@ public final class InitApiLookup {
         AECapabilities.CRAFTING_MACHINE.registerForBlockEntity(
                 (object, context) -> object,
                 AEBlockEntities.MOLECULAR_ASSEMBLER.get());
-        AECapabilities.CRAFTING_MACHINE.registerForBlockEntity(
-                (object, context) -> object,
-                AEBlockEntities.MEGA_MOLECULAR_ASSEMBLER.get());
         ItemStorage.SIDED.registerForBlockEntity(
                 (object, context) -> object.getItemHandler(),
                 AEBlockEntities.DEBUG_ITEM_GEN.get());
@@ -263,7 +255,7 @@ public final class InitApiLookup {
         AECapabilities.CRANKABLE.registerForBlockEntity((be, side) -> be.getCrankable(),
                 AEBlockEntities.CRYSTAL_GROWTH_CHAMBER.get());
         AECapabilities.CRANKABLE.registerForBlockEntity((be, side) -> be.getCrankable(),
-                AEBlockEntities.MEGA_CRYSTAL_GROWTH_CHAMBER.get());
+                ExtraTiers.GROWTH_CHAMBER_ENTITY.get());
         AECapabilities.CRANKABLE.registerForBlockEntity(GrowthAcceleratorBlockEntity::getCrankable,
                 AEBlockEntities.GROWTH_ACCELERATOR.get());
     }
@@ -279,13 +271,11 @@ public final class InitApiLookup {
                 InterfacePart.class);
         event.register(AECapabilities.ME_STORAGE,
                 (part, context) -> part.getInterfaceLogic().getInventory(), InterfacePart.class);
-        event.register(AECapabilities.GENERIC_INTERNAL_INV, (part, context) -> part.getLogic().getReturnInv(),
-                MegaPatternProviderPart.class);
         event.register(AECapabilities.GENERIC_INTERNAL_INV,
                 (part, context) -> part.getInterfaceLogic().getStorage(),
-                MegaInterfacePart.class);
+                TieredInterfacePart.class);
         event.register(AECapabilities.ME_STORAGE,
-                (part, context) -> part.getInterfaceLogic().getInventory(), MegaInterfacePart.class);
+                (part, context) -> part.getInterfaceLogic().getInventory(), TieredInterfacePart.class);
         event.register(AECapabilities.GENERIC_INTERNAL_INV, (part, context) -> part.genericInventory(),
                 TieredProviderPart.class);
         event.register(AECapabilities.ME_STORAGE,

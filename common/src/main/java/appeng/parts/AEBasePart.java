@@ -71,6 +71,7 @@ import appeng.api.util.AEColor;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.tiers.ExtraTiers;
+import appeng.items.tiers.TieredInterfacePartItem;
 import appeng.items.tiers.TieredProviderPartItem;
 import appeng.items.tools.MemoryCardItem;
 import appeng.util.IDebugExportable;
@@ -351,16 +352,14 @@ public abstract class AEBasePart
         Item partItem = appeng.core.definitions.SkyStoneVariants.getBase(getPartItem());
 
         // Blocks and parts share the same soul!
-        if (AEParts.MEGA_INTERFACE.asItem() == partItem) {
-            partItem = AEBlocks.MEGA_INTERFACE.asItem();
-        } else if (AEParts.MEGA_PATTERN_PROVIDER.asItem() == partItem) {
-            partItem = AEBlocks.MEGA_PATTERN_PROVIDER.asItem();
-        } else if (AEParts.INTERFACE.asItem() == partItem) {
+        if (AEParts.INTERFACE.asItem() == partItem) {
             partItem = AEBlocks.INTERFACE.asItem();
         } else if (AEParts.PATTERN_PROVIDER.asItem() == partItem) {
             partItem = AEBlocks.PATTERN_PROVIDER.asItem();
         } else if (partItem instanceof TieredProviderPartItem tiered) {
             partItem = ExtraTiers.PROVIDERS.get(tiered.tier()).asItem();
+        } else if (partItem instanceof TieredInterfacePartItem tiered) {
+            partItem = ExtraTiers.INTERFACES.get(tiered.tier()).asItem();
         }
 
         return MemoryCardItem.getSettingsSourceName(partItem);

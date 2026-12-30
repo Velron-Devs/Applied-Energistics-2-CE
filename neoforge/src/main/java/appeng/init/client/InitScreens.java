@@ -47,8 +47,6 @@ import appeng.client.gui.implementations.IOPortScreen;
 import appeng.client.gui.implementations.InscriberScreen;
 import appeng.client.gui.implementations.InterfaceScreen;
 import appeng.client.gui.implementations.MEChestScreen;
-import appeng.client.gui.implementations.MegaInterfaceScreen;
-import appeng.client.gui.implementations.MegaMolecularAssemblerScreen;
 import appeng.client.gui.implementations.MolecularAssemblerScreen;
 import appeng.client.gui.implementations.PatternProviderScreen;
 import appeng.client.gui.implementations.PriorityScreen;
@@ -90,6 +88,7 @@ import appeng.client.gui.style.StyleManager;
 import appeng.client.gui.tiers.ProviderInterfaceScreen;
 import appeng.client.gui.tiers.ProviderScreen;
 import appeng.client.gui.tiers.TieredAssemblerScreen;
+import appeng.client.gui.tiers.TieredInterfaceScreen;
 import appeng.core.MachinesConfig;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.implementations.CellDockMenu;
@@ -106,7 +105,6 @@ import appeng.menu.implementations.IOPortMenu;
 import appeng.menu.implementations.InscriberMenu;
 import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.MEChestMenu;
-import appeng.menu.implementations.MegaMolecularAssemblerMenu;
 import appeng.menu.implementations.MolecularAssemblerMenu;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.menu.implementations.PatternProviderMenu;
@@ -181,7 +179,7 @@ public final class InitScreens {
         register(event, VibrationChamberMenu.TYPE, VibrationChamberScreen::new, "/screens/vibration_chamber.json");
         register(event, CondenserMenu.TYPE, CondenserScreen::new, "/screens/condenser.json");
         register(event, InterfaceMenu.TYPE, InterfaceScreen<InterfaceMenu>::new, "/screens/interface.json");
-        register(event, InterfaceMenu.MEGA_TYPE, MegaInterfaceScreen::new, "/screens/mega_interface.json");
+        register(event, InterfaceMenu.TIERED_TYPE, TieredInterfaceScreen::new, "/screens/tiered_interface.json");
         register(event, ReplenisherMenu.TYPE, ReplenisherScreen::new, "/screens/replenisher.json");
         InitScreens.<FilterTerminalMenu, FilterTerminalScreen<FilterTerminalMenu>>register(
                 event, FilterTerminalMenu.TYPE, FilterTerminalScreen::new,
@@ -210,14 +208,12 @@ public final class InitScreens {
             register(event, BrewingMachineMenu.TYPE, BrewingMachineScreen::new, "/screens/ae_brewing.json");
             register(event, ContainerProtectionMenu.TYPE, ContainerProtectionScreen::new, "/screens/ae_container_protection.json");
         }
-        register(event, CrystalGrowthChamberMenu.MEGA_TYPE, CrystalGrowthChamberScreen::new, "/screens/mega_crystal_growth_chamber.json");
+        register(event, CrystalGrowthChamberMenu.TIERED_TYPE, CrystalGrowthChamberScreen::new, "/screens/tiered_crystal_growth_chamber.json");
         register(event, CellWorkbenchMenu.TYPE, CellWorkbenchScreen::new, "/screens/cell_workbench.json");
         register(event, CellWorkbenchMenu.PORTABLE_TYPE, CellWorkbenchScreen::new, "/screens/portable_cell_workbench.json");
         register(event, CellDockMenu.TYPE, CellDockScreen::new, "/screens/cell_dock.json");
         register(event, PatternProviderMenu.TYPE, PatternProviderScreen<PatternProviderMenu>::new, "/screens/pattern_provider.json");
-        register(event, PatternProviderMenu.MEGA_TYPE, PatternProviderScreen<PatternProviderMenu>::new, "/screens/mega_pattern_provider.json");
         register(event, MolecularAssemblerMenu.TYPE, MolecularAssemblerScreen::new, "/screens/molecular_assembler.json");
-        register(event, MegaMolecularAssemblerMenu.TYPE, MegaMolecularAssemblerScreen::new, "/screens/mega_molecular_assembler.json");
         register(event, TieredAssemblerMenu.TYPE, TieredAssemblerScreen::new, "/screens/tiered_molecular_assembler.json");
         register(event, ProviderMenu.TYPE, ProviderScreen::new, "/screens/tiered_pattern_provider.json");
         register(event, ProviderInterfaceMenu.TYPE, ProviderInterfaceScreen::new, "/screens/tiered_provider_interface.json");

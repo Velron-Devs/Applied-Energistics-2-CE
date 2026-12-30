@@ -15,7 +15,7 @@ Los tipos de almacenamiento suelen ser:
 * Almacenamiento general, para todas esas cosas variadas de las que tienes desde unas pocas hasta unos miles. Usa
   [celdas](../items-blocks-machines/storage_cells.md) pequeñas, como las de 4k o 16k.
 * Almacenamiento a granel, para todo aquello de lo que tienes más de unos miles, como la piedra labrada o el hierro. Usa
-  celdas grandes, como las de 256k o las del complemento MEGA.
+  celdas grandes, como las de 256k o las de 1M en adelante.
 * Almacenamiento local en las granjas, como se describe en [Almacenamiento local
   especializado](specialized-local-storage.md) y en las [distintas](simple-certus-farm.md)
   [granjas](semiauto-certus-farm.md) de [certus](advanced-certus-farm.md).

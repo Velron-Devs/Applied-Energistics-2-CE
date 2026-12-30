@@ -13,7 +13,10 @@ item_ids:
 - ae2:64k_crafting_storage
 - ae2:256k_crafting_storage
 - ae2:crafting_accelerator
-- ae2:mega_crafting_accelerator
+- ae2:dense_crafting_accelerator
+- ae2:hyperdense_crafting_accelerator
+- ae2:quantum_crafting_accelerator
+- ae2:interstellar_crafting_accelerator
 - ae2:crafting_monitor
 - ae2:crafting_unit
 ---
@@ -103,9 +106,32 @@ item_ids:
 
 <RecipeFor id="crafting_accelerator" />
 
-<ItemLink id="mega_crafting_accelerator" />は、1つのブロックで並列クラフトユニット4個分の働きをします。
+段階別の並列クラフトユニットは、1つのブロックで何個分もの働きをします:
 
-<RecipeFor id="mega_crafting_accelerator" />
+<Row>
+  <BlockImage id="dense_crafting_accelerator" scale="3" />
+
+  <BlockImage id="hyperdense_crafting_accelerator" scale="3" />
+
+  <BlockImage id="quantum_crafting_accelerator" scale="3" />
+
+  <BlockImage id="interstellar_crafting_accelerator" scale="3" />
+</Row>
+
+| ユニット | 並列クラフトユニット換算 |
+| --- | --- |
+| 濃縮 | 10 |
+| 超濃縮 | 40 |
+| 量子 | 70 |
+| 星間 | 200 |
+
+<RecipeFor id="dense_crafting_accelerator" />
+
+<RecipeFor id="hyperdense_crafting_accelerator" />
+
+<RecipeFor id="quantum_crafting_accelerator" />
+
+<RecipeFor id="interstellar_crafting_accelerator" />
 
 # クラフトモニター
 

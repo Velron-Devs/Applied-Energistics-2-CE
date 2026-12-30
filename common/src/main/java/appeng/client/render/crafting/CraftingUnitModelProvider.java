@@ -15,6 +15,7 @@ import net.minecraft.client.resources.model.Material;
 
 import appeng.block.crafting.CraftingUnitType;
 import appeng.core.AppEng;
+import appeng.core.definitions.tiers.CraftingTier;
 
 public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider<CraftingUnitType> {
 
@@ -26,7 +27,14 @@ public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider
     protected final static Material UNIT_BASE = texture("unit_base");
     protected final static Material LIGHT_BASE = texture("light_base");
     protected final static Material ACCELERATOR_LIGHT = texture("accelerator_light");
-    protected final static Material MEGA_ACCELERATOR_LIGHT = texture("mega_accelerator_light");
+    private static final Map<CraftingUnitType, Material> TIERED_ACCELERATOR_LIGHTS = new EnumMap<>(
+            CraftingUnitType.class);
+    static {
+        for (var tier : CraftingTier.values()) {
+            TIERED_ACCELERATOR_LIGHTS.put(CraftingUnitType.accelerator(tier),
+                    texture(tier.id() + "_accelerator_light"));
+        }
+    }
     protected final static Material STORAGE_1K_LIGHT = texture("1k_storage_light");
     protected final static Material STORAGE_4K_LIGHT = texture("4k_storage_light");
     protected final static Material STORAGE_16K_LIGHT = texture("16k_storage_light");
@@ -58,7 +66,8 @@ public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider
     public TextureAtlasSprite getLightMaterial(Function<Material, TextureAtlasSprite> textureGetter) {
         return switch (this.type) {
             case ACCELERATOR -> textureGetter.apply(ACCELERATOR_LIGHT);
-            case MEGA_ACCELERATOR -> textureGetter.apply(MEGA_ACCELERATOR_LIGHT);
+            case DENSE_ACCELERATOR, HYPERDENSE_ACCELERATOR, QUANTUM_ACCELERATOR, INTERSTELLAR_ACCELERATOR ->
+                textureGetter.apply(TIERED_ACCELERATOR_LIGHTS.get(this.type));
             case STORAGE_1K -> textureGetter.apply(STORAGE_1K_LIGHT);
             case STORAGE_4K -> textureGetter.apply(STORAGE_4K_LIGHT);
             case STORAGE_16K -> textureGetter.apply(STORAGE_16K_LIGHT);

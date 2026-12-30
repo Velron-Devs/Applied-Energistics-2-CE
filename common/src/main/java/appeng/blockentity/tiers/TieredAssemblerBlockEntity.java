@@ -371,7 +371,42 @@ public class TieredAssemblerBlockEntity extends AENetworkedBlockEntity
                 busyJobs++;
             }
         }
+        if (data.contains("thread0")) {
+            loadMegaJobs(data, registries);
+        }
         upgrades.readFromNBT(data, "upgrades", registries);
+    }
+
+    /**
+     * What a MEGA Molecular Assembler of 20.2.0 was doing: four jobs with the grid and the output of each in the
+     * inventory.
+     */
+    // TODO 1.22: Remove compat with the MEGA Molecular Assembler.
+    private void loadMegaJobs(CompoundTag data, HolderLookup.Provider registries) {
+        var inv = data.getCompound("inv");
+        for (int i = 0; i < 4; i++) {
+            var thread = data.getCompound("thread" + i);
+            var job = new AssemblerJob(thread.contains("pushDirection")
+                    ? Direction.from3DDataValue(thread.getInt("pushDirection"))
+                    : Direction.UP);
+            for (int slot = 0; slot < 9; slot++) {
+                job.grid.set(slot, ItemStack.parseOptional(registries, inv.getCompound("item" + (i * 10 + slot))));
+            }
+            var output = ItemStack.parseOptional(registries, inv.getCompound("item" + (i * 10 + 9)));
+            if (!output.isEmpty()) {
+                job.pending.add(output);
+            }
+            job.savedPattern = ItemStack.parseOptional(registries, thread.getCompound("plan"));
+            if (job.savedPattern.isEmpty() || !job.pending.isEmpty()) {
+                job.savedPattern = ItemStack.EMPTY;
+                job.addIngredients(job.pending);
+                job.grid.clear();
+            }
+            if (!job.pending.isEmpty() || !job.savedPattern.isEmpty()) {
+                jobs[i] = job;
+                busyJobs++;
+            }
+        }
     }
 
     @Override

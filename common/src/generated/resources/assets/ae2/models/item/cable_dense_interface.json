@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/cable_interface",
+  "textures": {
+    "back": "ae2:block/tiers/interface/dense_part_interface_back",
+    "front": "ae2:block/tiers/interface/dense_part_interface"
+  }
+}

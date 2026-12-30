@@ -9,8 +9,6 @@ categories:
 item_ids:
 - ae2:pattern_provider
 - ae2:cable_pattern_provider
-- ae2:mega_pattern_provider
-- ae2:cable_mega_pattern_provider
 ---
 
 # The Pattern Provider
@@ -206,21 +204,10 @@ It's really this simple, just put the patterns in the providers:
 *Note that this has exactly 8 providers, the maximum amount of channels that can be routed through a single assembler, provider, or
 non-dense cable.*
 
-## MEGA Pattern Provider
-
-<Row>
-<BlockImage id="mega_pattern_provider" scale="4" />
-<ItemImage id="cable_mega_pattern_provider" scale="4" />
-</Row>
-
-The <ItemLink id="mega_pattern_provider" /> does the same with twice the slots: it holds up to 18 patterns.
+The [tiered pattern providers](tiered_pattern_providers.md) hold up to 4,000 patterns.
 
 ## Recipes
 
 <RecipeFor id="pattern_provider" />
 
 <RecipeFor id="cable_pattern_provider" />
-
-<Recipe id="network/blocks/mega_pattern_provider" />
-
-<RecipeFor id="cable_mega_pattern_provider" />

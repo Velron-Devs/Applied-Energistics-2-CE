@@ -155,8 +155,8 @@ public class AppEngJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(AEParts.CRAFTING_TERMINAL.stack(), RecipeTypes.CRAFTING);
         registration.addRecipeCatalyst(AEItems.WIRELESS_CRAFTING_TERMINAL.stack(), RecipeTypes.CRAFTING);
         registration.addRecipeCatalyst(AEItems.WIRELESS_UNIVERSAL_TERMINAL.stack(), RecipeTypes.CRAFTING);
-        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X16,
-                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X16)) {
+        for (var inscriber : List.of(AEBlocks.INSCRIBER, AEBlocks.INSCRIBER_X8, AEBlocks.INSCRIBER_X64,
+                AEBlocks.ADVANCED_INSCRIBER, AEBlocks.ADVANCED_INSCRIBER_X8, AEBlocks.ADVANCED_INSCRIBER_X64)) {
             registration.addRecipeCatalyst(inscriber.stack(), InscriberCategory.TYPE);
         }
         if (MachinesConfig.enabled()) {
@@ -164,7 +164,9 @@ public class AppEngJeiPlugin implements IModPlugin {
         }
         registration.addRecipeCatalyst(AEBlocks.CHARGER.stack(), ChargerCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.CRYSTAL_GROWTH_CHAMBER.stack(), CrystalGrowthCategory.TYPE);
-        registration.addRecipeCatalyst(AEBlocks.MEGA_CRYSTAL_GROWTH_CHAMBER.stack(), CrystalGrowthCategory.TYPE);
+        for (var chamber : appeng.core.definitions.tiers.ExtraTiers.GROWTH_CHAMBERS.values()) {
+            registration.addRecipeCatalyst(chamber.stack(), CrystalGrowthCategory.TYPE);
+        }
         registration.addRecipeCatalyst(AEBlocks.CRANK.stack(), ChargerCategory.TYPE);
         registration.addRecipeCatalyst(AEBlocks.CONDENSER.stack(), CondenserCategory.TYPE);
         for (var condenser : appeng.core.definitions.tiers.ExtraTiers.CONDENSERS.values()) {

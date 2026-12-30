@@ -8,7 +8,6 @@ categories:
 - machines
 item_ids:
 - ae2:molecular_assembler
-- ae2:mega_molecular_assembler
 ---
 
 # 分子組立機
@@ -47,10 +46,4 @@ item_ids:
 
 OptiFineは「隣接するインベントリへの送信」機能を壊すので、分子組立機を使ったほとんどのクラフトセットアップは機能しません。
 
-# MEGA Molecular Assembler
-
-<BlockImage id="mega_molecular_assembler" scale="6" />
-
-4つのジョブを同時に行います。ジョブは<ItemLink id="pattern_provider" />からのみ受け取り、パターン用のスロットはありません。中の加速カードはすべてのジョブに効果があります。
-
-<RecipeFor id="mega_molecular_assembler" />
+[段階別の分子組立機](tiered_molecular_assemblers.md)は、最大200個のジョブを同時に行います。

@@ -44,10 +44,10 @@ public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
             .create(InterfaceMenu::new, InterfaceLogicHost.class)
             .build("interface");
 
-    /** The one with twice the slots. */
-    public static final MenuType<InterfaceMenu> MEGA_TYPE = MenuTypeBuilder
+    /** The one with pages of slots. */
+    public static final MenuType<InterfaceMenu> TIERED_TYPE = MenuTypeBuilder
             .create(InterfaceMenu::new, InterfaceLogicHost.class)
-            .build("mega_interface");
+            .build("tiered_interface");
 
     /** 1 or 0 for a host that can return the results of its machine, -1 for all others. */
     @GuiSync(902)

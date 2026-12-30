@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ae2:block/tiers/chamber/hyperdense_crystal_growth_chamber_top",
+    "side": "ae2:block/tiers/chamber/hyperdense_crystal_growth_chamber_side_on"
+  }
+}

@@ -2022,6 +2022,41 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.astral.array.redstone_hint",
                 "Ligado: a produção precisa de um sinal de redstone; desligado: a redstone é ignorada.");
 
+        // Tiers of the crafting machines
+        add("block.ae2.dense_molecular_assembler", "Montador Molecular Denso");
+        add("block.ae2.dense_pattern_provider", "Provedor de Padrões Denso");
+        add("item.ae2.cable_dense_pattern_provider", "Painel Provedor de Padrões Denso");
+        add("block.ae2.dense_interface", "Interface Densa");
+        add("item.ae2.cable_dense_interface", "Painel de Interface Densa");
+        add("block.ae2.dense_crafting_accelerator", "Unidade de Co Processamento de Fabricação Densa");
+        add("block.ae2.dense_crystal_growth_chamber", "Câmara de Cristais Densa");
+        add("block.ae2.hyperdense_molecular_assembler", "Montador Molecular Hiperdenso");
+        add("block.ae2.hyperdense_pattern_provider", "Provedor de Padrões Hiperdenso");
+        add("item.ae2.cable_hyperdense_pattern_provider", "Painel Provedor de Padrões Hiperdenso");
+        add("block.ae2.hyperdense_interface", "Interface Hiperdensa");
+        add("item.ae2.cable_hyperdense_interface", "Painel de Interface Hiperdensa");
+        add("block.ae2.hyperdense_crafting_accelerator", "Unidade de Co Processamento de Fabricação Hiperdensa");
+        add("block.ae2.hyperdense_crystal_growth_chamber", "Câmara de Cristais Hiperdensa");
+        add("block.ae2.quantum_molecular_assembler", "Montador Molecular Quântico");
+        add("block.ae2.quantum_pattern_provider", "Provedor de Padrões Quântico");
+        add("item.ae2.cable_quantum_pattern_provider", "Painel Provedor de Padrões Quântico");
+        add("block.ae2.quantum_interface", "Interface Quântica");
+        add("item.ae2.cable_quantum_interface", "Painel de Interface Quântica");
+        add("block.ae2.quantum_crafting_accelerator", "Unidade de Co Processamento de Fabricação Quântica");
+        add("block.ae2.quantum_crystal_growth_chamber", "Câmara de Cristais Quântica");
+        add("block.ae2.interstellar_molecular_assembler", "Montador Molecular Interestelar");
+        add("block.ae2.interstellar_pattern_provider", "Provedor de Padrões Interestelar");
+        add("item.ae2.cable_interstellar_pattern_provider", "Painel Provedor de Padrões Interestelar");
+        add("block.ae2.interstellar_interface", "Interface Interestelar");
+        add("item.ae2.cable_interstellar_interface", "Painel de Interface Interestelar");
+        add("block.ae2.interstellar_crafting_accelerator", "Unidade de Co Processamento de Fabricação Interestelar");
+        add("block.ae2.interstellar_crystal_growth_chamber", "Câmara de Cristais Interestelar");
+        add("block.ae2.crystal_growth_chamber", "Câmara de Crescimento de Cristais");
+        add("item.ae2.dense_upgrade", "Melhoria Densa");
+        add("gui.ae2.tiers.Page", "Página %s de %s");
+        add("gui.ae2.tiers.PreviousPage", "Página anterior");
+        add("gui.ae2.tiers.NextPage", "Próxima página");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Gerador de Criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de Geradores");
@@ -2076,7 +2111,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("block.ae2.ae_brewing", "Máquina de Poções AE");
         add("block.ae2.ae_container_protection", "Proteção de Recipientes AE");
         add("block.ae2.inscriber_x8", "Inscritor x8");
-        add("block.ae2.inscriber_x16", "Inscritor x16");
+        add("block.ae2.inscriber_x64", "Inscritor x64");
         add("gui.ae2.machines.EnergyStored", "Energia: %s / %s AE");
         add("gui.ae2.machines.Offline", "Sem canal ou sem energia");
         add("gui.ae2.machines.FishingFilter", "Filtro de Capturas");

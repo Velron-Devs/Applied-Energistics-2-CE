@@ -9,8 +9,14 @@ categories:
 item_ids:
 - ae2:interface
 - ae2:cable_interface
-- ae2:mega_interface
-- ae2:cable_mega_interface
+- ae2:dense_interface
+- ae2:hyperdense_interface
+- ae2:quantum_interface
+- ae2:interstellar_interface
+- ae2:cable_dense_interface
+- ae2:cable_hyperdense_interface
+- ae2:cable_quantum_interface
+- ae2:cable_interstellar_interface
 ---
 
 # A Interface
@@ -151,14 +157,26 @@ A interface aceita as seguintes [melhorias](upgrade_cards.md):
 As prioridades podem ser definidas clicando na chave no canto superior direito da interface. As interfaces com maior
 prioridade recebem os itens antes das de menor prioridade,
 
-## MEGA Interface
+## Interfaces por Níveis
 
 <Row>
-<BlockImage id="mega_interface" scale="4" />
-<ItemImage id="cable_mega_interface" scale="4" />
+  <BlockImage id="dense_interface" scale="3" />
+
+  <BlockImage id="hyperdense_interface" scale="3" />
+
+  <BlockImage id="quantum_interface" scale="3" />
+
+  <BlockImage id="interstellar_interface" scale="3" />
 </Row>
 
-A <ItemLink id="mega_interface" /> faz o mesmo com o dobro de espaços: mantém até 18 pilhas em estoque.
+Fazem o mesmo com mais espaços. A tela mostra 18 por vez, e as setas à esquerda trocam a página.
+
+| Interface | Espaços |
+| --- | --- |
+| Densa | 36 |
+| Hiperdensa | 72 |
+| Quântica | 108 |
+| Interestelar | 144 |
 
 ## Receitas
 
@@ -166,6 +184,10 @@ A <ItemLink id="mega_interface" /> faz o mesmo com o dobro de espaços: mantém 
 
 <RecipeFor id="cable_interface" />
 
-<Recipe id="network/blocks/mega_interface" />
+<Recipe id="tiers/dense_interface" />
 
-<RecipeFor id="cable_mega_interface" />
+<Recipe id="tiers/hyperdense_interface" />
+
+<Recipe id="tiers/quantum_interface" />
+
+<Recipe id="tiers/interstellar_interface" />

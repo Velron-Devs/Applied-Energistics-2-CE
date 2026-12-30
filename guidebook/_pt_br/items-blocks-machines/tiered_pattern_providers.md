@@ -29,10 +29,10 @@ item_ids:
 
 | Provedor | Padrões |
 | ------------ | -------- |
-| Dense        | 1.000    |
-| Hyperdense   | 2.000    |
-| Quantum      | 3.000    |
-| Interstellar | 4.000    |
+| Denso        | 1.000    |
+| Hiperdenso   | 2.000    |
+| Quântico     | 3.000    |
+| Interestelar | 4.000    |
 
 Funcionam como o <ItemLink id="pattern_provider" /> (modo de bloqueio, prioridade, terminal de acesso aos padrões, um
 canal) e também são uma <ItemLink id="interface" />: a aba **Interface** tem 9 espaços de configuração e aceita o

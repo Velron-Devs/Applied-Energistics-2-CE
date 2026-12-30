@@ -9,10 +9,10 @@ categories:
 item_ids:
 - ae2:inscriber
 - ae2:inscriber_x8
-- ae2:inscriber_x16
+- ae2:inscriber_x64
 - ae2:advanced_inscriber
 - ae2:advanced_inscriber_x8
-- ae2:advanced_inscriber_x16
+- ae2:advanced_inscriber_x64
 ---
 
 # O Inscritor
@@ -103,28 +103,28 @@ O inscritor aceita as seguintes [melhorias](upgrade_cards.md):
 <Row>
   <BlockImage id="inscriber_x8" scale="3" />
 
-  <BlockImage id="inscriber_x16" scale="3" />
+  <BlockImage id="inscriber_x64" scale="3" />
 
   <BlockImage id="advanced_inscriber" scale="3" />
 
   <BlockImage id="advanced_inscriber_x8" scale="3" />
 
-  <BlockImage id="advanced_inscriber_x16" scale="3" />
+  <BlockImage id="advanced_inscriber_x64" scale="3" />
 </Row>
 
 Há inscritores que fazem mais ao mesmo tempo e outros que trabalham mais rápido:
 
-*   O <ItemLink id="inscriber_x8" /> e o <ItemLink id="inscriber_x16" /> fazem até 8 ou 16 operações da mesma receita ao mesmo tempo,
+*   O <ItemLink id="inscriber_x8" /> e o <ItemLink id="inscriber_x64" /> fazem até 8 ou 64 operações da mesma receita ao mesmo tempo,
     com o tempo e a energia de uma. Todas precisam caber no espaço de saída.
 *   O <ItemLink id="advanced_inscriber" /> trabalha mais rápido e aceita até 5 <ItemLink id="speed_card" />. O
-    <ItemLink id="advanced_inscriber_x8" /> e o <ItemLink id="advanced_inscriber_x16" /> também fazem até 8 ou 16 operações ao mesmo tempo.
+    <ItemLink id="advanced_inscriber_x8" /> e o <ItemLink id="advanced_inscriber_x64" /> também fazem até 8 ou 64 operações ao mesmo tempo.
 
 <RecipeFor id="inscriber_x8" />
 
-<RecipeFor id="inscriber_x16" />
+<RecipeFor id="inscriber_x64" />
 
 <RecipeFor id="advanced_inscriber" />
 
 <RecipeFor id="advanced_inscriber_x8" />
 
-<RecipeFor id="advanced_inscriber_x16" />
+<RecipeFor id="advanced_inscriber_x64" />

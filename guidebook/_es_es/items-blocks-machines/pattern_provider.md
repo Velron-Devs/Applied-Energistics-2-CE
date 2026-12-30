@@ -9,8 +9,6 @@ categories:
 item_ids:
 - ae2:pattern_provider
 - ae2:cable_pattern_provider
-- ae2:mega_pattern_provider
-- ae2:cable_mega_pattern_provider
 ---
 
 # El proveedor de patrones
@@ -217,21 +215,10 @@ Es así de sencillo, solo pon los patrones en los proveedores:
 *Fíjate en que hay exactamente 8 proveedores, el número máximo de canales que pueden pasar por un solo ensamblador,
 proveedor o cable no denso.*
 
-## Proveedor de patrones MEGA
-
-<Row>
-<BlockImage id="mega_pattern_provider" scale="4" />
-<ItemImage id="cable_mega_pattern_provider" scale="4" />
-</Row>
-
-El <ItemLink id="mega_pattern_provider" /> hace lo mismo con el doble de espacios: guarda hasta 18 patrones.
+Los [proveedores de patrones por niveles](tiered_pattern_providers.md) guardan hasta 4.000 patrones.
 
 ## Recetas
 
 <RecipeFor id="pattern_provider" />
 
 <RecipeFor id="cable_pattern_provider" />
-
-<Recipe id="network/blocks/mega_pattern_provider" />
-
-<RecipeFor id="cable_mega_pattern_provider" />
