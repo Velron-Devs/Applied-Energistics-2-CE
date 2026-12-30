@@ -1,0 +1,36 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "common/player_inventory.json",
+    "common/toolbox.json"
+  ],
+  "background": {
+    "texture": "guis/biomaterial_synthesis_chamber.png",
+    "srcRect": [0, 0, 176, 168]
+  },
+  "slots": {
+    "STORAGE": {
+      "left": 80,
+      "top": 47
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "status": {
+      "position": {
+        "left": 8,
+        "top": 18
+      }
+    },
+    "power_cost": {
+      "text": { "translate": "gui.ae2.agriculture.PowerCost" },
+      "position": { "left": 8, "top": 64 }
+    }
+  }
+}

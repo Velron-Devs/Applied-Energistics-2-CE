@@ -64,8 +64,10 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.CraftingAssemblers;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
+import appeng.core.definitions.agriculture.AgricultureModule;
 import appeng.core.definitions.connector.ConnectorModule;
 import appeng.core.definitions.infinity.InfinityCells;
 import appeng.core.definitions.machines.MachinesModule;
@@ -179,6 +181,8 @@ public abstract class AppEngBase implements AppEng {
         if (ConnectorModule.init()) {
             ConnectorEvents.init();
         }
+        CraftingAssemblers.init(modEventBus);
+        AgricultureModule.init(modEventBus);
 
         modEventBus.addListener(this::registerRegistries);
         modEventBus.addListener(MainCreativeTab::initExternal);

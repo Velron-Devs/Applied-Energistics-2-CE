@@ -57,13 +57,18 @@ import appeng.datagen.providers.localization.languages.TraditionalChineseLanguag
 import appeng.datagen.providers.localization.languages.TurkishLanguageProvider;
 import appeng.datagen.providers.localization.languages.UkrainianLanguageProvider;
 import appeng.datagen.providers.loot.AE2LootTableProvider;
+import appeng.datagen.providers.loot.AgricultureLootTables;
+import appeng.datagen.providers.models.AgricultureModels;
 import appeng.datagen.providers.models.BlockModelProvider;
 import appeng.datagen.providers.models.CableModelProvider;
+import appeng.datagen.providers.models.CraftingAssemblerModels;
 import appeng.datagen.providers.models.DecorationModelProvider;
 import appeng.datagen.providers.models.ItemModelProvider;
 import appeng.datagen.providers.models.PartModelProvider;
+import appeng.datagen.providers.recipes.AgricultureRecipes;
 import appeng.datagen.providers.recipes.ChargerRecipes;
 import appeng.datagen.providers.recipes.CondenserRecipeProvider;
+import appeng.datagen.providers.recipes.CraftingAssemblerData;
 import appeng.datagen.providers.recipes.CraftingRecipes;
 import appeng.datagen.providers.recipes.DecorationBlockRecipes;
 import appeng.datagen.providers.recipes.DecorationRecipes;
@@ -155,6 +160,13 @@ public class AE2DataGenerators {
                 packOutput -> new appeng.datagen.providers.models.MachinesModels(packOutput, existingFileHelper));
         pack.addProvider(bindRegistries(appeng.datagen.providers.recipes.MachinesRecipes::new, registries));
         pack.addProvider(appeng.datagen.providers.loot.MachinesLootTables::new);
+
+        // Integrations with other mods
+        pack.addProvider(packOutput -> new CraftingAssemblerModels(packOutput, existingFileHelper));
+        pack.addProvider(CraftingAssemblerData::new);
+        pack.addProvider(packOutput -> new AgricultureModels(packOutput, existingFileHelper));
+        pack.addProvider(bindRegistries(AgricultureRecipes::new, registries));
+        pack.addProvider(AgricultureLootTables::new);
 
         // DataMaps
         pack.addProvider(bindRegistries(RaidHeroGiftsProvider::new, registries));

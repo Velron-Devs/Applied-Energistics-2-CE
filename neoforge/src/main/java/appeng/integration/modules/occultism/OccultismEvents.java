@@ -14,6 +14,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -49,9 +50,21 @@ public final class OccultismEvents {
                 RitualInfusions.tick(player);
             }
         });
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, OccultismEvents::onDrops);
         NeoForge.EVENT_BUS.addListener(OccultismEvents::onUseOnBlock);
         NeoForge.EVENT_BUS.addListener(OccultismEvents::onItemPickup);
         NeoForge.EVENT_BUS.addListener(OccultismEvents::onEntityInteract);
+    }
+
+    /**
+     * Mobs made from a soul only drop what they were given, and nothing that other mods add here.
+     */
+    private static void onDrops(LivingDropsEvent event) {
+        var mob = event.getEntity();
+        if (SoulMobs.isFromSoul(mob)) {
+            event.getDrops().forEach(mob.level()::addFreshEntity);
+            event.setCanceled(true);
+        }
     }
 
     private static void onUseOnBlock(PlayerInteractEvent.RightClickBlock event) {

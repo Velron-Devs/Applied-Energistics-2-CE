@@ -1388,6 +1388,57 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.inventory_connector.UsageOffline", "Desconectado, sem energia ou canal");
         add("gui.ae2.inventory_connector.Duplicates", "%s ignorados, já conectados em outro lugar");
 
+        // Assemblers for Re:Avaritia and Extended Crafting
+        add("block.ae2.assembler_sculk_table", "Montador Molecular da Mesa de Sculk");
+        add("block.ae2.assembler_nether_table", "Montador Molecular da Mesa do Nether");
+        add("block.ae2.assembler_end_table", "Montador Molecular da Mesa do End");
+        add("block.ae2.assembler_extreme_table", "Montador Molecular da Mesa Extrema");
+        add("block.ae2.assembler_neutron_compressor", "Montador Molecular do Compressor de Nêutrons");
+        add("block.ae2.assembler_basic_table", "Montador Molecular da Mesa Básica");
+        add("block.ae2.assembler_advanced_table", "Montador Molecular da Mesa Avançada");
+        add("block.ae2.assembler_elite_table", "Montador Molecular da Mesa de Elite");
+        add("block.ae2.assembler_ultimate_table", "Montador Molecular da Mesa Suprema");
+        add("block.ae2.assembler_ender_crafter", "Montador Molecular do Fabricador de Ender");
+        add("block.ae2.assembler_flux_crafter", "Montador Molecular do Fabricador de Fluxo");
+        add("block.ae2.assembler_quantum_compressor", "Montador Molecular do Compressor Quântico");
+        add("block.ae2.assembler_combination_crafter", "Montador Molecular do Núcleo de Combinação");
+        add("gui.ae2.crafting_assembler.UsePatterns", "Use padrões de processamento");
+        add("gui.ae2.crafting_assembler.PutCatalyst", "Coloque o catalisador em cima");
+        add("gui.ae2.crafting_assembler.UpgradeGroup", "Montadores para outros mods");
+
+        // Agriculture, with Mystical Agriculture
+        add("block.ae2.crop_assembly_chamber", "Câmara de Montagem de Plantações");
+        add("block.ae2.biomaterial_synthesis_chamber", "Câmara de Síntese de Biomateriais");
+        add("item.ae2.amplification_card", "Cartão de Amplificação");
+        add("item.ae2.yield_synthesis_card", "Cartão de Rendimento de Síntese");
+        add("item.ae2.milk_protein", "Proteína do Leite");
+        add("item.ae2.fungus_mixture", "Mistura de Fungos");
+        add("gui.ae2.agriculture.StatusIdle", "Inativa");
+        add("gui.ae2.agriculture.StatusWorking", "Trabalhando");
+        add("gui.ae2.agriculture.StatusMissing", "Falta energia ou água");
+        add("gui.ae2.agriculture.WaterCost", "Água: 1 balde por ciclo");
+        add("gui.ae2.agriculture.PowerCost", "Energia: 200 AE por ciclo");
+        add("gui.ae2.agriculture.WaterTank", "Tanque: %s/200 b");
+        add("gui.ae2.agriculture.StorageMode", "Modo de armazenamento");
+        add("gui.ae2.agriculture.StoreInNetwork", "Os produtos vão para a rede ME");
+        add("gui.ae2.agriculture.PushToSides",
+                "Os produtos só vão para os lados escolhidos; o que não couber se perde");
+        add("gui.ae2.agriculture.OutputSides", "Lados de saída");
+        add("gui.ae2.agriculture.OpenOutputSides", "Escolher lados de saída");
+        add("gui.ae2.agriculture.ClearOutputSides", "Limpar");
+        add("gui.ae2.agriculture.SideEnabled", "%s: ativado");
+        add("gui.ae2.agriculture.SideDisabled", "%s: desativado");
+        add("gui.ae2.agriculture.Front", "Frente");
+        add("gui.ae2.agriculture.Back", "Trás");
+        add("gui.ae2.agriculture.Top", "Cima");
+        add("gui.ae2.agriculture.Bottom", "Baixo");
+        add("gui.ae2.agriculture.Left", "Esquerda");
+        add("gui.ae2.agriculture.Right", "Direita");
+        add("gui.ae2.agriculture.CropCategory", "Câmara de Montagem de Plantações");
+        add("gui.ae2.agriculture.BiomaterialCategory", "Câmara de Síntese de Biomateriais");
+        add("gui.ae2.agriculture.NotConsumed", "A entrada não é consumida");
+        add("gui.ae2.agriculture.DropsAreExamples", "Os produtos da plantação são exemplos");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Gerador de Criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de Geradores");

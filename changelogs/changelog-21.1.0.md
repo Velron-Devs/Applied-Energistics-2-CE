@@ -86,6 +86,11 @@
 
 ### NeoForge
 
+- Molecular assemblers for the tables and compressors of Re:Avaritia and Extended Crafting: a single block next to a pattern provider,
+  without pedestals or alternators. The "+" button of recipe viewers puts the whole amount of a compressor in the pattern.
+- With Mystical Agriculture, the Crop Assembly Chamber harvests crops from a seed that is not used up, and the Biomaterial Synthesis
+  Chamber does the same with spawn eggs, Monster Disks, saplings and mushrooms.
+- With Occultism, mobs made from a soul no longer drop what other mods add, such as the essence of Mystical Agriculture.
 - Infinity cells for Kivi, with XyCraft World, and Ancient Stone, with Allthemodium.
 - Source, mana, blood and soul cells have a housing for each unit: k, M, B, T and Q. Each is made from the one before it, in
   the machines of its mod: the Enchanting Apparatus, the Terrestrial Agglomeration Plate, the altar of Neo Vitae and the

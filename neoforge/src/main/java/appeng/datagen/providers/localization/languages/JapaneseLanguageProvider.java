@@ -1308,6 +1308,58 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
                 "オフライン: 電力またはチャンネルがありません");
         add("gui.ae2.inventory_connector.Duplicates", "%s個は別の場所で接続済みのため除外");
 
+        // Assemblers for Re:Avaritia and Extended Crafting
+        add("block.ae2.assembler_sculk_table", "分子組立機 (スカルクの作業台)");
+        add("block.ae2.assembler_nether_table", "分子組立機 (ネザーの作業台)");
+        add("block.ae2.assembler_end_table", "分子組立機 (エンドの作業台)");
+        add("block.ae2.assembler_extreme_table", "分子組立機 (究極の作業台)");
+        add("block.ae2.assembler_neutron_compressor", "分子組立機 (中性子圧縮機)");
+        add("block.ae2.assembler_basic_table", "分子組立機 (基本の作業台)");
+        add("block.ae2.assembler_advanced_table", "分子組立機 (発展の作業台)");
+        add("block.ae2.assembler_elite_table", "分子組立機 (精鋭の作業台)");
+        add("block.ae2.assembler_ultimate_table", "分子組立機 (最終の作業台)");
+        add("block.ae2.assembler_ender_crafter", "分子組立機 (エンダークラフター)");
+        add("block.ae2.assembler_flux_crafter", "分子組立機 (フラックスクラフター)");
+        add("block.ae2.assembler_quantum_compressor", "分子組立機 (量子圧縮機)");
+        add("block.ae2.assembler_combination_crafter",
+                "分子組立機 (コンビネーションクラフター)");
+        add("gui.ae2.crafting_assembler.UsePatterns", "加工パターンを使用");
+        add("gui.ae2.crafting_assembler.PutCatalyst", "触媒は上のスロットへ");
+        add("gui.ae2.crafting_assembler.UpgradeGroup", "他のMod用の組立機");
+
+        // Agriculture, with Mystical Agriculture
+        add("block.ae2.crop_assembly_chamber", "作物組立室");
+        add("block.ae2.biomaterial_synthesis_chamber", "生体素材合成室");
+        add("item.ae2.amplification_card", "増幅カード");
+        add("item.ae2.yield_synthesis_card", "合成収量カード");
+        add("item.ae2.milk_protein", "乳タンパク質");
+        add("item.ae2.fungus_mixture", "キノコミックス");
+        add("gui.ae2.agriculture.StatusIdle", "待機中");
+        add("gui.ae2.agriculture.StatusWorking", "稼働中");
+        add("gui.ae2.agriculture.StatusMissing", "エネルギーか水が不足");
+        add("gui.ae2.agriculture.WaterCost", "水: 1サイクルにバケツ1杯");
+        add("gui.ae2.agriculture.PowerCost", "エネルギー: 1サイクルに200 AE");
+        add("gui.ae2.agriculture.WaterTank", "水タンク: %s/200 B");
+        add("gui.ae2.agriculture.StorageMode", "保管モード");
+        add("gui.ae2.agriculture.StoreInNetwork", "生産物はMEネットワークに入る");
+        add("gui.ae2.agriculture.PushToSides",
+                "生産物は選んだ面にだけ搬出され、入りきらない分は失われる");
+        add("gui.ae2.agriculture.OutputSides", "搬出面");
+        add("gui.ae2.agriculture.OpenOutputSides", "搬出面を選ぶ");
+        add("gui.ae2.agriculture.ClearOutputSides", "クリア");
+        add("gui.ae2.agriculture.SideEnabled", "%s: 有効");
+        add("gui.ae2.agriculture.SideDisabled", "%s: 無効");
+        add("gui.ae2.agriculture.Front", "前");
+        add("gui.ae2.agriculture.Back", "後ろ");
+        add("gui.ae2.agriculture.Top", "上");
+        add("gui.ae2.agriculture.Bottom", "下");
+        add("gui.ae2.agriculture.Left", "左");
+        add("gui.ae2.agriculture.Right", "右");
+        add("gui.ae2.agriculture.CropCategory", "作物組立室");
+        add("gui.ae2.agriculture.BiomaterialCategory", "生体素材合成室");
+        add("gui.ae2.agriculture.NotConsumed", "素材は消費されない");
+        add("gui.ae2.agriculture.DropsAreExamples", "作物のドロップは一例");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");

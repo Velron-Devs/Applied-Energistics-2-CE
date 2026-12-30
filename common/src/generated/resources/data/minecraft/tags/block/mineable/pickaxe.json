@@ -209,6 +209,66 @@
       "required": false
     },
     {
+      "id": "ae2:assembler_sculk_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_nether_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_end_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_extreme_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_neutron_compressor",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_basic_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_advanced_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_elite_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_ultimate_table",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_ender_crafter",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_flux_crafter",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_quantum_compressor",
+      "required": false
+    },
+    {
+      "id": "ae2:assembler_combination_crafter",
+      "required": false
+    },
+    {
+      "id": "ae2:crop_assembly_chamber",
+      "required": false
+    },
+    {
+      "id": "ae2:biomaterial_synthesis_chamber",
+      "required": false
+    },
+    {
       "id": "ae2:fluix_mana_pool",
       "required": false
     },

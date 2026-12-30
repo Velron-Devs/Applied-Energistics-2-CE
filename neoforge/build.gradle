@@ -183,6 +183,10 @@ dependencies {
     compattestImplementation "curse.maven:apotheosis-${apotheosis_id}:${apotheosis_file_id}"
     compattestImplementation "curse.maven:placebo-${placebo_id}:${placebo_file_id}"
     compattestRuntimeOnly "curse.maven:apothic-attributes-${apothic_attributes_id}:${apothic_attributes_file_id}"
+    compattestImplementation "maven.modrinth:re-avaritia:${re_avaritia_version}"
+    compattestImplementation "maven.modrinth:extended-crafting:${extendedcrafting_version}"
+    compattestImplementation "maven.modrinth:cucumber:${cucumber_version}"
+    compattestImplementation "maven.modrinth:mystical-agriculture:${mysticalagriculture_version}"
     compattestImplementation "curse.maven:occultism-${occultism_id}:${occultism_file_id}"
     compattestRuntimeOnly "curse.maven:smartbrainlib-${smartbrainlib_id}:${smartbrainlib_file_id}"
     // What Ars Nouveau, Botania, Neo Vitae and Occultism need to run.
@@ -214,6 +218,9 @@ dependencies {
     compileOnly "com.github.Modern-Mods:Modern-Mekanism:${modernmekanism_version}"
     compileOnly "curse.maven:apotheosis-${apotheosis_id}:${apotheosis_file_id}"
     compileOnly "curse.maven:placebo-${placebo_id}:${placebo_file_id}"
+    compileOnly "maven.modrinth:re-avaritia:${re_avaritia_version}"
+    compileOnly "maven.modrinth:extended-crafting:${extendedcrafting_version}"
+    compileOnly "maven.modrinth:cucumber:${cucumber_version}"
     compileOnly "curse.maven:occultism-${occultism_id}:${occultism_file_id}"
     // Its spirits extend a type of this
     compileOnly "curse.maven:smartbrainlib-${smartbrainlib_id}:${smartbrainlib_file_id}"

@@ -898,6 +898,58 @@ public final class AE2LanguageOrder {
                 "gui.ae2.inventory_connector.UsageOffline",
                 "gui.ae2.inventory_connector.Duplicates");
 
+        ORDER.section("table_assemblers", "Assemblers for Re:Avaritia and Extended Crafting");
+        ORDER.group(
+                "block.ae2.assembler_sculk_table",
+                "block.ae2.assembler_nether_table",
+                "block.ae2.assembler_end_table",
+                "block.ae2.assembler_extreme_table",
+                "block.ae2.assembler_neutron_compressor",
+                "block.ae2.assembler_basic_table",
+                "block.ae2.assembler_advanced_table",
+                "block.ae2.assembler_elite_table",
+                "block.ae2.assembler_ultimate_table",
+                "block.ae2.assembler_ender_crafter",
+                "block.ae2.assembler_flux_crafter",
+                "block.ae2.assembler_quantum_compressor",
+                "block.ae2.assembler_combination_crafter",
+                "gui.ae2.crafting_assembler.UsePatterns",
+                "gui.ae2.crafting_assembler.PutCatalyst",
+                "gui.ae2.crafting_assembler.UpgradeGroup");
+
+        ORDER.section("agriculture", "Agriculture, with Mystical Agriculture");
+        ORDER.group(
+                "block.ae2.crop_assembly_chamber",
+                "block.ae2.biomaterial_synthesis_chamber",
+                "item.ae2.amplification_card",
+                "item.ae2.yield_synthesis_card",
+                "item.ae2.milk_protein",
+                "item.ae2.fungus_mixture",
+                "gui.ae2.agriculture.StatusIdle",
+                "gui.ae2.agriculture.StatusWorking",
+                "gui.ae2.agriculture.StatusMissing",
+                "gui.ae2.agriculture.WaterCost",
+                "gui.ae2.agriculture.PowerCost",
+                "gui.ae2.agriculture.WaterTank",
+                "gui.ae2.agriculture.StorageMode",
+                "gui.ae2.agriculture.StoreInNetwork",
+                "gui.ae2.agriculture.PushToSides",
+                "gui.ae2.agriculture.OutputSides",
+                "gui.ae2.agriculture.OpenOutputSides",
+                "gui.ae2.agriculture.ClearOutputSides",
+                "gui.ae2.agriculture.SideEnabled",
+                "gui.ae2.agriculture.SideDisabled",
+                "gui.ae2.agriculture.Front",
+                "gui.ae2.agriculture.Back",
+                "gui.ae2.agriculture.Top",
+                "gui.ae2.agriculture.Bottom",
+                "gui.ae2.agriculture.Left",
+                "gui.ae2.agriculture.Right",
+                "gui.ae2.agriculture.CropCategory",
+                "gui.ae2.agriculture.BiomaterialCategory",
+                "gui.ae2.agriculture.NotConsumed",
+                "gui.ae2.agriculture.DropsAreExamples");
+
         ORDER.section("spawner", "ME Spawner");
         ORDER.group(
                 "block.ae2.me_spawner",

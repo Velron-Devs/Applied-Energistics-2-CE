@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedcrafting"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "extendedcrafting:ender_crafter"
+    },
+    {
+      "item": "ae2:molecular_assembler"
+    },
+    {
+      "item": "ae2:formation_core"
+    },
+    {
+      "item": "ae2:annihilation_core"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:assembler_ender_crafter"
+  }
+}

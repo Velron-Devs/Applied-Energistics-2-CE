@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagriculture"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "ae2:fluix_crystal"
+    },
+    "M": {
+      "item": "ae2:molecular_assembler"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "FMF",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:biomaterial_synthesis_chamber"
+  }
+}

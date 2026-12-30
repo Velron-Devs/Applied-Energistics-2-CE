@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagriculture"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ae2:advanced_card"
+    },
+    "C": {
+      "item": "ae2:crafting_accelerator"
+    },
+    "M": {
+      "item": "ae2:crop_assembly_chamber"
+    }
+  },
+  "pattern": [
+    "MCM",
+    "CAC",
+    "MCM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:amplification_card"
+  }
+}

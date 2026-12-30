@@ -11,8 +11,10 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
+import appeng.core.localization.AgricultureText;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.ConnectorText;
+import appeng.core.localization.CraftingAssemblerText;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.InGameTooltip;
 import appeng.core.localization.ItemModText;
@@ -45,6 +47,8 @@ public class LocalizationProvider extends OrderedLanguageProvider {
 
         addEnum(GuiText.class);
         addEnum(ConnectorText.class);
+        addEnum(AgricultureText.class);
+        addEnum(CraftingAssemblerText.class);
         addEnum(appeng.core.localization.TierText.class);
         addEnum(appeng.core.localization.InfinityText.class);
         addEnum(appeng.core.localization.UploadText.class);

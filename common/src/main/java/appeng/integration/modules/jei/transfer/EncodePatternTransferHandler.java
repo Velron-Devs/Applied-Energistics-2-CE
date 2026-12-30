@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import mezz.jei.api.constants.VanillaTypes;
@@ -82,7 +83,9 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu>
                                 .isIngredientVisible(VanillaTypes.ITEM_STACK, stack));
             } else {
                 EncodingHelper.encodeProcessingRecipe(menu,
-                        ExtraPatternInputs.addTo(recipe,
+                        ExtraPatternInputs.addTo(
+                                // Some mods give JEI their recipes without the holder
+                                recipe == null && recipeObject instanceof Recipe<?> bare ? bare : recipe,
                                 inputViews.stream().map(JeiStackHelper::toGenericStacks).toList()),
                         getOutputs(recipeSlots));
             }

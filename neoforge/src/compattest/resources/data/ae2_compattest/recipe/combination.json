@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "extendedcrafting" }
+  ],
+  "type": "extendedcrafting:combination",
+  "power_cost": 1000,
+  "power_rate": 100,
+  "input": { "item": "minecraft:diamond" },
+  "ingredients": [
+    { "item": "minecraft:gold_ingot" },
+    { "item": "minecraft:gold_ingot" },
+    { "item": "minecraft:water_bucket" }
+  ],
+  "result": { "id": "minecraft:emerald", "count": 2 }
+}

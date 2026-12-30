@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import me.shedaniel.math.Rectangle;
@@ -67,8 +68,14 @@ public class EncodePatternTransferHandler<T extends PatternEncodingTermMenu> ext
                         getGuiIngredientsForCrafting(display),
                         this::isIngredientVisible);
             } else {
+                // Displays taken over from another viewer may only know the id of their recipe
+                var source = recipe != null ? recipe
+                        : display.getDisplayLocation()
+                                .flatMap(id -> menu.getPlayer().level().getRecipeManager().byKey(id))
+                                .<Recipe<?>>map(RecipeHolder::value)
+                                .orElse(null);
                 EncodingHelper.encodeProcessingRecipe(menu,
-                        ExtraPatternInputs.addTo(recipe, GenericEntryStackHelper.ofInputs(display)),
+                        ExtraPatternInputs.addTo(source, GenericEntryStackHelper.ofInputs(display)),
                         GenericEntryStackHelper.ofOutputs(display));
             }
             var category = display.getCategoryIdentifier();

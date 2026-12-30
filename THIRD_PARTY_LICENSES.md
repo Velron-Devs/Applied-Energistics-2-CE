@@ -160,6 +160,15 @@ branch of this project.
 
 MIT License: [AE2CompactingFix.txt](common/src/main/resources/META-INF/licenses/AE2CompactingFix.txt)
 
+## AppliedAgriculture
+
+The chambers for Mystical Agriculture (code in the `agriculture` subpackages, `textures/block/agriculture`, and their cards and
+screens) come from [AppliedAgriculture](https://github.com/CreativeEVW/AppliedAgriculture), Copyright (c) 2026 CreativeEVW, by
+way of the NeoForge branch of this project. The textures are based on those of Applied Energistics 2, licensed
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+MIT License: [AppliedAgriculture.txt](common/src/main/resources/META-INF/licenses/AppliedAgriculture.txt)
+
 ## Wireless Terminal Color!
 
 Dyeing and renaming wireless terminals (`TerminalColor`, `ArmorDyeRecipeMixin`) and the textures of the dyed parts
