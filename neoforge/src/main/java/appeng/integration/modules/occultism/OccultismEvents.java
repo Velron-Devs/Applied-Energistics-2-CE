@@ -22,6 +22,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 import appeng.integration.modules.occultism.infusion.InfusionRitual;
 import appeng.integration.modules.occultism.infusion.RitualInfusions;
+import appeng.integration.modules.occultism.machine.SpiritMachineItem;
 
 /**
  * Only load this class if the integration is active.
@@ -72,6 +73,12 @@ public final class OccultismEvents {
 
     // Before the mob reacts to the click, such as a villager opening its trades.
     private static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        var caught = SpiritMachineItem.catchSpirit(event.getEntity(), event.getHand(), event.getTarget());
+        if (caught != InteractionResult.PASS) {
+            event.setCanceled(true);
+            event.setCancellationResult(caught);
+            return;
+        }
         if (event.getItemStack().getItem() instanceof SoulDesignatorItem
                 && event.getTarget() instanceof LivingEntity target) {
             event.setCanceled(true);

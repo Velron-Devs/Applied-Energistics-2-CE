@@ -958,8 +958,8 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.occultism.ChamberUnlocks", "Desbloqueia os rituais de:");
         add("gui.ae2.occultism.ChamberUnlocksMore", "… e mais %s");
         add("gui.ae2.occultism.ChamberUnlocksNothing", "Não desbloqueia rituais que a câmara possa fazer");
-        add("gui.ae2.occultism.CelerityCardHint", "Rituais 4 vezes mais rápidos");
-        add("gui.ae2.occultism.EpiphanyCardHint", "Rituais instantâneos");
+        add("gui.ae2.occultism.CelerityCardHint", "Rituais e máquinas espirituais 4 vezes mais rápidos");
+        add("gui.ae2.occultism.EpiphanyCardHint", "Rituais instantâneos. Máquinas espirituais 8 vezes mais rápidas");
 
         // Summoner of Occultism
         add("block.ae2.summoner", "Invocador");
@@ -1081,6 +1081,44 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("gui.ae2.occultism.InfusionLinked", "Vinculado à rede de %s em %s, %s, %s");
         add("gui.ae2.occultism.InfusionSaved", "A Égide gastou %s almas e salvou você");
         add("gui.ae2.occultism.InfusionResting", "Descansando: %s s");
+
+        // Spirit machines of Occultism
+        add("block.ae2.spirit_mill", "Moinho Espiritual");
+        add("block.ae2.spirit_furnace", "Fornalha Espiritual");
+        add("block.ae2.spirit_crystallizer", "Cristalizador Espiritual");
+        add("block.ae2.spirit_trader", "Mercador Espiritual");
+        add("block.ae2.lamp_warden", "Guardião de Lâmpadas");
+        add("gui.ae2.occultism.MachineSpiritName", "%s (%s)");
+        add("gui.ae2.occultism.MachineOutputMachines", "Máquinas, depois rede");
+        add("gui.ae2.occultism.MachineOutputNetwork", "Só para a rede");
+        add("gui.ae2.occultism.MachineOutputKeep", "Fica aqui");
+        add("gui.ae2.occultism.MachineOutputHint",
+                "Para onde vai o que ela faz. Primeiro para as máquinas espirituais que a tocam e podem usá-lo, e o resto para a rede; só para a rede; ou fica aqui para os canos retirarem.");
+        add("gui.ae2.occultism.MachineOn", "Ligada");
+        add("gui.ae2.occultism.MachineOff", "Parada");
+        add("gui.ae2.occultism.MachineSpeed", "%s itens a cada %s ticks");
+        add("gui.ae2.occultism.MachineSpeedInstant", "Instantânea: %s itens por tick");
+        add("gui.ae2.occultism.MachineProcessed", "Itens processados: %s");
+        add("gui.ae2.occultism.MachineWorking", "Trabalhando");
+        add("gui.ae2.occultism.MachineIdle", "Nada para processar");
+        add("gui.ae2.occultism.MachineNoSpirit", "Está sem espírito");
+        add("gui.ae2.occultism.MachineWrongSpirit", "Seu espírito não é mercador");
+        add("gui.ae2.occultism.MachineTurnedOff", "Desligada");
+        add("gui.ae2.occultism.MachineOutputFull", "Não há espaço para o que ela faz");
+        add("gui.ae2.occultism.MachineCatchHint",
+                "Clique com o botão direito em um espírito domesticado para capturá-lo");
+        add("gui.ae2.occultism.MachineReleaseHint",
+                "Agache + clique direito no bloco colocado para libertá-lo");
+        add("gui.ae2.occultism.MachineCaught", "%s agora está na máquina");
+        add("gui.ae2.occultism.MachineNotYours", "Este espírito não é seu");
+        add("gui.ae2.occultism.WardenBest", "Lâmpadas: as melhores");
+        add("gui.ae2.occultism.WardenSame", "Lâmpadas: sempre do mesmo tipo");
+        add("gui.ae2.occultism.WardenModeHint",
+                "As melhores: usa a melhor lâmpada da rede, mesmo que a atual não esteja gasta. Do mesmo tipo: cada poço de mina mantém seu tipo de lâmpada.");
+        add("gui.ae2.occultism.WardenNoMineshaft", "Nenhum Poço de Mina Dimensional encosta nele");
+        add("gui.ae2.occultism.WardenNoLamp", "Sem lâmpada");
+        add("gui.ae2.occultism.WardenWear", "Desgaste: %s%%");
+        add("gui.ae2.occultism.WardenStats", "Trocas: %s, pedidas: %s");
 
         // ME Spawner
         add("block.ae2.me_spawner", "Gerador de Criaturas ME");

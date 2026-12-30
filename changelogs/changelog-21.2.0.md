@@ -59,7 +59,11 @@
 - With Occultism, rituals add one of eight infusions to gear of any mod. Tools send what they mine to the network or smelt it, blades send souls,
   bows shoot the arrows of the network, and armor collects items, softens falls, shows the Otherworld or saves its owner with souls. The Ritual
   Chamber learns two more anima circles and crafts Solomonic Brass. The options are the `infusionAegis` ones in the config.
+- With Occultism, four machines have a tame spirit do its job for the network, much faster: the Spirit Mill, Furnace, Crystallizer and Trader. Right-click
+  the spirit with one to catch it. They pass on what they make to each other. The Lamp Warden swaps the lamps of Dimensional Mineshafts before
+  they break and has them repaired. Their options are the `spiritMachine` and `lampWarden` ones in the config.
 - Fixed wireless restock wasting arrows of the network when the bow uses arrows that are not in the inventory, such as those of a quiver.
+- The guide uses GuideME Community Edition 22.0.1. On Fabric, its key no longer keeps other mods or Minecraft from using the same key.
 
 ### NeoForge
 

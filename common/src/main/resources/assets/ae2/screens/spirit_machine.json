@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "common/player_inventory.json",
+    "common/toolbox.json"
+  ],
+  "generatedBackground": {
+    "width": 176,
+    "height": 212
+  },
+  "slots": {
+    "CONFIG": { "left": 8, "top": 19, "grid": "BREAK_AFTER_9COLS" },
+    "MACHINE_INPUT": { "left": 8, "top": 43, "grid": "BREAK_AFTER_3COLS" },
+    "MACHINE_OUTPUT": { "left": 116, "top": 43, "grid": "BREAK_AFTER_3COLS" }
+  },
+  "widgets": {
+    "output": { "left": 7, "top": 64, "width": 110, "height": 18 },
+    "enabled": { "left": 119, "top": 64, "width": 50, "height": 18 }
+  },
+  "text": {
+    "dialog_title": { "position": { "left": 8, "top": 6 } },
+    "spirit": { "position": { "left": 8, "top": 86 } },
+    "speed": { "position": { "left": 8, "top": 96 } },
+    "status": { "position": { "left": 8, "top": 106 } }
+  }
+}

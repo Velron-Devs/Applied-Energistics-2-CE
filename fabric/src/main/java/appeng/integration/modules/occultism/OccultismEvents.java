@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.Block;
 
 import appeng.integration.modules.occultism.infusion.InfusionRitual;
 import appeng.integration.modules.occultism.infusion.RitualInfusions;
+import appeng.integration.modules.occultism.machine.SpiritMachineItem;
 
 /**
  * Only load this class if the integration is active.
@@ -45,6 +46,10 @@ public final class OccultismEvents {
                 player.getItemInHand(hand), hitResult.getBlockPos()));
         // Before the mob reacts to the click, such as a villager opening its trades.
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
+            var caught = SpiritMachineItem.catchSpirit(player, hand, entity);
+            if (caught != InteractionResult.PASS) {
+                return caught;
+            }
             var stack = player.getItemInHand(hand);
             if (player.isSpectator() || !(stack.getItem() instanceof SoulDesignatorItem)
                     || !(entity instanceof LivingEntity target)) {

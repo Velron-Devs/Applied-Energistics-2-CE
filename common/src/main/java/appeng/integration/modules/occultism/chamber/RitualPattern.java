@@ -180,7 +180,7 @@ public final class RitualPattern implements IPatternDetails {
                 new GenericStack(repaired, 1));
     }
 
-    static AEItemKey withDamage(AEItemKey key, int damage) {
+    public static AEItemKey withDamage(AEItemKey key, int damage) {
         var stack = key.toStack();
         stack.setDamageValue(damage);
         return AEItemKey.of(stack);

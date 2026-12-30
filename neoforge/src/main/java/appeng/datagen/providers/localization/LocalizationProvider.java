@@ -230,6 +230,11 @@ public class LocalizationProvider extends OrderedLanguageProvider {
                 "**Purpose:** crafting Solomonic Brass, and infusing chestplates and leggings with the help of a Marid.\n\nIt adds a ring to the Greater Anima Circle. The piece goes in the golden bowl, and the ingredients in sacrificial bowls nearby.");
         add("book.ae2.anima_marid.page2.text",
                 "- 1 Golden Ritual Bowl, in the center\n- 56 Anima Chalk glyphs\n- 4 foundation glyphs of any color\n- 4 foundation glyphs that are not white\n- 4 purple glyphs\n- 16 lime glyphs\n- 20 orange glyphs\n- 4 red glyphs\n- 24 blue glyphs\n- 4 black glyphs\n- 8 candles\n- 4 skeleton skulls\n- 8 Spirit Attuned Crystals\n- 4 wither skeleton skulls");
+        add("block.ae2.spirit_mill", "Spirit Mill");
+        add("block.ae2.spirit_furnace", "Spirit Furnace");
+        add("block.ae2.spirit_crystallizer", "Spirit Crystallizer");
+        add("block.ae2.spirit_trader", "Spirit Trader");
+        add("block.ae2.lamp_warden", "Lamp Warden");
         for (var type : java.util.List.of("Mana", "Source", "Spell")) {
             var tunnel = type.toLowerCase(java.util.Locale.ROOT) + "_p2p_tunnel";
             add("item.ae2." + tunnel, type + " P2P Tunnel");

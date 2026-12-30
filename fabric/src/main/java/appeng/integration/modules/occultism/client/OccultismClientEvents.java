@@ -12,6 +12,8 @@ import appeng.init.client.InitScreens;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarMenu;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
+import appeng.integration.modules.occultism.machine.LampWardenMenu;
+import appeng.integration.modules.occultism.machine.SpiritMachineMenu;
 import appeng.integration.modules.occultism.summoner.RitualTerminalMenu;
 import appeng.integration.modules.occultism.summoner.SoulEmitterMenu;
 import appeng.integration.modules.occultism.summoner.SummonerMenu;
@@ -34,6 +36,11 @@ public final class OccultismClientEvents {
                 "/screens/soul_emitter.json");
         InitScreens.register(MenuScreens::register, RitualTerminalMenu.TYPE, RitualTerminalScreen::new,
                 "/screens/ritual_terminal.json");
+        InitScreens.register(MenuScreens::register, SpiritMachineMenu.TYPE, SpiritMachineScreen::new,
+                "/screens/spirit_machine.json");
+        InitScreens.register(MenuScreens::register, LampWardenMenu.TYPE, LampWardenScreen::new,
+                "/screens/lamp_warden.json");
+        BlockEntityRenderers.register(OccultismContent.SPIRIT_MACHINE_ENTITY.get(), SpiritMachineRenderer::new);
         BlockEntityRenderers.register(OccultismContent.RITUAL_CHAMBER_ENTITY.get(), RitualChamberRenderer::new);
         // NeoForge reads this from the model
         BlockRenderLayerMap.INSTANCE.putBlock(OccultismContent.SOUL_ALTAR.block(), RenderType.cutout());
@@ -41,6 +48,9 @@ public final class OccultismClientEvents {
         BlockRenderLayerMap.INSTANCE.putBlock(OccultismContent.RITUAL_TERMINAL.block(), RenderType.cutout());
         for (var chamber : OccultismContent.RITUAL_CHAMBERS.values()) {
             BlockRenderLayerMap.INSTANCE.putBlock(chamber.block(), RenderType.cutout());
+        }
+        for (var machine : OccultismContent.SPIRIT_MACHINES.values()) {
+            BlockRenderLayerMap.INSTANCE.putBlock(machine.block(), RenderType.cutout());
         }
         BlockRenderLayerMap.INSTANCE.putBlock(OccultismContent.ANIMA_GLYPH.get(), RenderType.cutout());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tintIndex) -> OccultismContent.ANIMA_COLOR,

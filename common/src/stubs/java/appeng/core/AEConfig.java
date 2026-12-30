@@ -174,6 +174,30 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public double getSpiritMachineSpeed() {
+        throw new AssertionError();
+    }
+
+    public int getSpiritMachineItems() {
+        throw new AssertionError();
+    }
+
+    public double getSpiritMachineEnergy() {
+        throw new AssertionError();
+    }
+
+    public double getLampWardenWear() {
+        throw new AssertionError();
+    }
+
+    public int getLampWardenSpares() {
+        throw new AssertionError();
+    }
+
+    public java.util.List<String> getLampWardenRanking() {
+        throw new AssertionError();
+    }
+
     public int getSpawnerEnergyCost() {
         throw new AssertionError();
     }

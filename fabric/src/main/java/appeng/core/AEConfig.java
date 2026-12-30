@@ -345,6 +345,30 @@ public final class AEConfig {
         return common.infusionAegisCooldown.get();
     }
 
+    public double getSpiritMachineSpeed() {
+        return common.spiritMachineSpeed.get();
+    }
+
+    public int getSpiritMachineItems() {
+        return common.spiritMachineItems.get();
+    }
+
+    public double getSpiritMachineEnergy() {
+        return common.spiritMachineEnergy.get();
+    }
+
+    public double getLampWardenWear() {
+        return common.lampWardenWear.get();
+    }
+
+    public int getLampWardenSpares() {
+        return common.lampWardenSpares.get();
+    }
+
+    public List<String> getLampWardenRanking() {
+        return List.copyOf(common.lampWardenRanking.get());
+    }
+
     public int getSpawnerEnergyCost() {
         return common.spawnerEnergyCost.get();
     }
@@ -911,6 +935,12 @@ public final class AEConfig {
         public final IntValue summonerKeepRadius;
         public final IntValue infusionAegisSouls;
         public final IntValue infusionAegisCooldown;
+        public final DoubleValue spiritMachineSpeed;
+        public final IntValue spiritMachineItems;
+        public final DoubleValue spiritMachineEnergy;
+        public final DoubleValue lampWardenWear;
+        public final IntValue lampWardenSpares;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> lampWardenRanking;
 
         public final IntValue spawnerEnergyCost;
         public final DoubleValue wirelessTransceiverPowerDrain;
@@ -1075,6 +1105,22 @@ public final class AEConfig {
                     "Mob souls that a Soul Aegis takes from its network to save its owner from death");
             this.infusionAegisCooldown = define(builder, "infusionAegisCooldown", 300, 0, 86_400,
                     "Seconds until a Soul Aegis can save its owner again");
+            this.spiritMachineSpeed = define(builder, "spiritMachineSpeed", 15.0, 0.1, 10_000.0,
+                    "How many times as fast as a spirit of Occultism the spirit machines are, without cards");
+            this.spiritMachineItems = define(builder, "spiritMachineItems", 8, 1, 64,
+                    "Items that the spirit machines process at once, for each one that the spirit would");
+            this.spiritMachineEnergy = define(builder, "spiritMachineEnergy", 5.0, 0.0, 1_000_000.0,
+                    "AE used by the spirit machines per item");
+            this.lampWardenWear = define(builder, "lampWardenWear", 0.9, 0.05, 1.0,
+                    "How worn a lamp is when the Lamp Warden takes it out. 1.0 is broken");
+            this.lampWardenSpares = define(builder, "lampWardenSpares", 1, 0, 64,
+                    "The Lamp Warden orders a lamp that it took out again if the network has fewer of that kind");
+            this.lampWardenRanking = builder
+                    .comment("The lamps that the Lamp Warden chooses from, the best first")
+                    .defineListAllowEmpty("lampWardenRanking", List.of("occultism:miner_marid_master",
+                            "occultism:miner_afrit_deeps", "occultism:miner_djinni_ores",
+                            "occultism:miner_foliot_unspecialized"), () -> "occultism:miner_foliot_unspecialized",
+                            o -> o instanceof String);
             this.spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
                     "AE used by the ME Spawner per mob and work cycle");
             this.wirelessTransceiverPowerDrain = define(builder, "wirelessTransceiverPowerDrain", 10.0, 0.0, 100_000.0,

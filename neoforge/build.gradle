@@ -211,6 +211,8 @@ dependencies {
     compileOnly "curse.maven:apotheosis-${apotheosis_id}:${apotheosis_file_id}"
     compileOnly "curse.maven:placebo-${placebo_id}:${placebo_file_id}"
     compileOnly "curse.maven:occultism-${occultism_id}:${occultism_file_id}"
+    // Its spirits extend a type of this
+    compileOnly "curse.maven:smartbrainlib-${smartbrainlib_id}:${smartbrainlib_file_id}"
     compileOnly "maven.modrinth:modonomicon:${modonomicon_version}"
     compileOnly "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
 

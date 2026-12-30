@@ -12,6 +12,8 @@ import appeng.init.client.InitScreens;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.SoulAltarMenu;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
+import appeng.integration.modules.occultism.machine.LampWardenMenu;
+import appeng.integration.modules.occultism.machine.SpiritMachineMenu;
 import appeng.integration.modules.occultism.summoner.RitualTerminalMenu;
 import appeng.integration.modules.occultism.summoner.SoulEmitterMenu;
 import appeng.integration.modules.occultism.summoner.SummonerMenu;
@@ -34,6 +36,12 @@ public final class OccultismClientEvents {
                 SoulEmitterScreen::new, "/screens/soul_emitter.json"));
         modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, RitualTerminalMenu.TYPE,
                 RitualTerminalScreen::new, "/screens/ritual_terminal.json"));
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, SpiritMachineMenu.TYPE,
+                SpiritMachineScreen::new, "/screens/spirit_machine.json"));
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens.register(event, LampWardenMenu.TYPE,
+                LampWardenScreen::new, "/screens/lamp_warden.json"));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
+                OccultismContent.SPIRIT_MACHINE_ENTITY.get(), SpiritMachineRenderer::new));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
                 OccultismContent.RITUAL_CHAMBER_ENTITY.get(), RitualChamberRenderer::new));
         modEventBus.addListener((RegisterColorHandlersEvent.Block event) -> event.register(

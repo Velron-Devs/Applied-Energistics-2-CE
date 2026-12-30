@@ -940,8 +940,8 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.occultism.ChamberUnlocks", "次の儀式を解放:");
         add("gui.ae2.occultism.ChamberUnlocksMore", "… ほか %s 件");
         add("gui.ae2.occultism.ChamberUnlocksNothing", "この部屋で行える儀式は解放されない");
-        add("gui.ae2.occultism.CelerityCardHint", "儀式が4倍速くなる");
-        add("gui.ae2.occultism.EpiphanyCardHint", "儀式が一瞬で終わる");
+        add("gui.ae2.occultism.CelerityCardHint", "儀式と妖霊の機械が4倍速くなる");
+        add("gui.ae2.occultism.EpiphanyCardHint", "儀式が一瞬で終わる。妖霊の機械は8倍速くなる");
 
         // Summoner of Occultism
         add("block.ae2.summoner", "召喚機");
@@ -1047,6 +1047,42 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("gui.ae2.occultism.InfusionLinked", "%s（%s, %s, %s）のネットワークにリンクしました");
         add("gui.ae2.occultism.InfusionSaved", "魂の盾が魂を%s個使い、あなたを救いました");
         add("gui.ae2.occultism.InfusionResting", "休息中：%s秒");
+
+        // Spirit machines of Occultism
+        add("block.ae2.spirit_mill", "妖霊の粉砕機");
+        add("block.ae2.spirit_furnace", "妖霊のかまど");
+        add("block.ae2.spirit_crystallizer", "妖霊の結晶化装置");
+        add("block.ae2.spirit_trader", "妖霊の取引所");
+        add("block.ae2.lamp_warden", "ランプの番人");
+        add("gui.ae2.occultism.MachineSpiritName", "%s（%s）");
+        add("gui.ae2.occultism.MachineOutputMachines", "機械、次にネットワーク");
+        add("gui.ae2.occultism.MachineOutputNetwork", "ネットワークのみ");
+        add("gui.ae2.occultism.MachineOutputKeep", "ここに残す");
+        add("gui.ae2.occultism.MachineOutputHint",
+                "作ったものの行き先。隣接する妖霊の機械のうち使えるものに先に渡して残りをネットワークへ送るか、ネットワークだけに送るか、パイプで取り出せるようここに残します。");
+        add("gui.ae2.occultism.MachineOn", "オン");
+        add("gui.ae2.occultism.MachineOff", "オフ");
+        add("gui.ae2.occultism.MachineSpeed", "%2$sティックごとに%1$s個");
+        add("gui.ae2.occultism.MachineSpeedInstant", "瞬時: 1ティックに%s個");
+        add("gui.ae2.occultism.MachineProcessed", "処理したアイテム: %s");
+        add("gui.ae2.occultism.MachineWorking", "作業中");
+        add("gui.ae2.occultism.MachineIdle", "処理するものがありません");
+        add("gui.ae2.occultism.MachineNoSpirit", "妖霊がいません");
+        add("gui.ae2.occultism.MachineWrongSpirit", "この妖霊は取引をしません");
+        add("gui.ae2.occultism.MachineTurnedOff", "停止中");
+        add("gui.ae2.occultism.MachineOutputFull", "作ったものの置き場がありません");
+        add("gui.ae2.occultism.MachineCatchHint", "手なずけた妖霊を右クリックすると捕まえます");
+        add("gui.ae2.occultism.MachineReleaseHint", "設置したブロックをスニーク＋右クリックすると解放します");
+        add("gui.ae2.occultism.MachineCaught", "%sが機械に入りました");
+        add("gui.ae2.occultism.MachineNotYours", "この妖霊はあなたのものではありません");
+        add("gui.ae2.occultism.WardenBest", "ランプ: 最も良いもの");
+        add("gui.ae2.occultism.WardenSame", "ランプ: 常に同じ種類");
+        add("gui.ae2.occultism.WardenModeHint",
+                "最も良いもの: 今のランプがまだ使えても、ネットワークで最も良いランプに替えます。同じ種類: 各坑道のランプの種類を変えません。");
+        add("gui.ae2.occultism.WardenNoMineshaft", "隣接する異次元坑道がありません");
+        add("gui.ae2.occultism.WardenNoLamp", "ランプなし");
+        add("gui.ae2.occultism.WardenWear", "消耗: %s%%");
+        add("gui.ae2.occultism.WardenStats", "交換: %s、注文中: %s");
 
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");

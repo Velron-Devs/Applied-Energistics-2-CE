@@ -1,0 +1,20 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json"],
+  "generatedBackground": {
+    "width": 200,
+    "height": 180
+  },
+  "text": {
+    "dialog_title": {
+      "text": { "translate": "block.ae2.lamp_warden" },
+      "position": { "left": 8, "top": 7 }
+    },
+    "status": {
+      "position": { "left": 8, "top": 165 }
+    }
+  },
+  "widgets": {
+    "mode": { "left": 7, "top": 142, "width": 186, "height": 18 }
+  }
+}

@@ -101,6 +101,7 @@ import appeng.api.parts.IPartHost;
 import appeng.api.parts.IPartItem;
 import appeng.api.parts.PartHelper;
 import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.storage.StorageCells;
 import appeng.api.util.AEColor;
@@ -158,6 +159,10 @@ import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.client.AltarRangeView;
 import appeng.integration.modules.occultism.client.SummonerScreen;
 import appeng.integration.modules.occultism.infusion.RitualInfusion;
+import appeng.integration.modules.occultism.machine.CapturedSpirit;
+import appeng.integration.modules.occultism.machine.LampWardenBlockEntity;
+import appeng.integration.modules.occultism.machine.SpiritMachineBlockEntity;
+import appeng.integration.modules.occultism.machine.SpiritMachineKind;
 import appeng.integration.modules.occultism.summoner.RitualTerminalBlockEntity;
 import appeng.integration.modules.occultism.summoner.SoulEmitterBlockEntity;
 import appeng.integration.modules.occultism.summoner.SummonTarget;
@@ -1270,6 +1275,53 @@ public class Ae2Playtest implements ClientModInitializer {
         waitTicks(20);
         screenshot("summoner");
         infusions(origin);
+        spiritMachines(origin.offset(0, 0, 60));
+    }
+
+    private static void spiritMachines(BlockPos origin) {
+        onServer(srv -> {
+            var level = srv.overworld();
+            var plot = new Plot(AppEng.makeId("playtest_spirit_machines"));
+            for (var kind : SpiritMachineKind.values()) {
+                plot.block(new BlockPos(kind.ordinal(), 0, 0), OccultismContent.SPIRIT_MACHINES.get(kind));
+            }
+            plot.creativeEnergyCell("4 0 0");
+            plot.block("4 1 0", AEBlocks.DRIVE);
+            plot.block("5 0 0", OccultismContent.LAMP_WARDEN);
+            plot.block("6 0 0", BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("occultism",
+                    "dimensional_mineshaft")));
+            plot.block("5 1 0", BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("occultism",
+                    "dimensional_mineshaft")));
+            plot.build(level, player(srv), origin);
+            var cells = ((DriveBlockEntity) level.getBlockEntity(origin.offset(4, 1, 0))).getInternalInventory();
+            cells.addItems(AEItems.ITEM_CELL_64K.stack());
+            var storage = StorageCells.getCellInventory(cells.getStackInSlot(0), null);
+            storage.insert(AEItemKey.of(Items.COBBLESTONE), 100000, Actionable.MODULATE, new BaseActionSource());
+            var lamp = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("occultism",
+                    "miner_marid_master")));
+            lamp.setDamageValue(lamp.getMaxDamage() / 3);
+            storage.insert(AEItemKey.of(lamp), 1, Actionable.MODULATE, new BaseActionSource());
+            storage.persist();
+            var tiers = List.of(ChamberTier.FOLIOT, ChamberTier.DJINNI, ChamberTier.AFRIT, ChamberTier.MARID);
+            for (var kind : SpiritMachineKind.values()) {
+                if (level.getBlockEntity(origin.offset(kind.ordinal(), 0, 0)) instanceof SpiritMachineBlockEntity be) {
+                    be.setSpirit(CapturedSpirit.of(tiers.get(kind.ordinal()), ""));
+                    if (kind == SpiritMachineKind.FURNACE) {
+                        be.getConfig().setStack(0, new GenericStack(AEItemKey.of(Items.COBBLESTONE), 1));
+                        be.setOutputMode(SpiritMachineBlockEntity.Output.NETWORK);
+                    }
+                }
+            }
+            player(srv).teleportTo(level, origin.getX() + 2, origin.getY() + 1, origin.getZ() - 3, Set.of(), 0, 25);
+            return null;
+        });
+        waitTicks(80);
+        screenshot("spirit_machines");
+        openGuiAt(origin, be -> be instanceof SpiritMachineBlockEntity machine
+                && machine.getKind() == SpiritMachineKind.FURNACE, "gui_spirit_furnace");
+        openGuiAt(origin, be -> be instanceof SpiritMachineBlockEntity machine
+                && machine.getKind() == SpiritMachineKind.TRADER, "gui_spirit_trader");
+        openGuiAt(origin, LampWardenBlockEntity.class::isInstance, "gui_lamp_warden");
     }
 
     /**

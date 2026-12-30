@@ -59,6 +59,10 @@ public final class OccultismCompat {
         }
         Upgrades.add(OccultismContent.CELERITY_CARD, OccultismContent.SUMMONER, 1);
         Upgrades.add(OccultismContent.EPIPHANY_CARD, OccultismContent.SUMMONER, 1);
+        for (var machine : OccultismContent.SPIRIT_MACHINES.values()) {
+            Upgrades.add(OccultismContent.CELERITY_CARD, machine, 1);
+            Upgrades.add(OccultismContent.EPIPHANY_CARD, machine, 1);
+        }
         PatternDetailsHelper.registerDecoder(new RitualPattern.Decoder());
         PatternDetailsHelper.registerDecoder(new SummonPattern.Decoder());
     }

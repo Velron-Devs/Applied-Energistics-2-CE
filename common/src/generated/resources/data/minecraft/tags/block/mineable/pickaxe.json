@@ -267,6 +267,26 @@
     {
       "id": "ae2:ritual_terminal",
       "required": false
+    },
+    {
+      "id": "ae2:spirit_mill",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_furnace",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_crystallizer",
+      "required": false
+    },
+    {
+      "id": "ae2:spirit_trader",
+      "required": false
+    },
+    {
+      "id": "ae2:lamp_warden",
+      "required": false
     }
   ]
 }

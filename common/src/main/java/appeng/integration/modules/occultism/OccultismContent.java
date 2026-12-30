@@ -36,6 +36,15 @@ import appeng.integration.modules.occultism.chamber.RitualChamberBlockEntity;
 import appeng.integration.modules.occultism.chamber.RitualChamberMenu;
 import appeng.integration.modules.occultism.chamber.RitualPattern;
 import appeng.integration.modules.occultism.infusion.RitualInfusion;
+import appeng.integration.modules.occultism.machine.CapturedSpirit;
+import appeng.integration.modules.occultism.machine.LampWardenBlock;
+import appeng.integration.modules.occultism.machine.LampWardenBlockEntity;
+import appeng.integration.modules.occultism.machine.LampWardenMenu;
+import appeng.integration.modules.occultism.machine.SpiritMachineBlock;
+import appeng.integration.modules.occultism.machine.SpiritMachineBlockEntity;
+import appeng.integration.modules.occultism.machine.SpiritMachineItem;
+import appeng.integration.modules.occultism.machine.SpiritMachineKind;
+import appeng.integration.modules.occultism.machine.SpiritMachineMenu;
 import appeng.integration.modules.occultism.summoner.RitualTerminalBlock;
 import appeng.integration.modules.occultism.summoner.RitualTerminalBlockEntity;
 import appeng.integration.modules.occultism.summoner.RitualTerminalMenu;
@@ -100,6 +109,16 @@ public final class OccultismContent {
             .create("ritual_terminal", RitualTerminalBlockEntity.class, RitualTerminalBlockEntity::new,
                     RITUAL_TERMINAL);
 
+    public static final Map<SpiritMachineKind, BlockDefinition<SpiritMachineBlock>> SPIRIT_MACHINES = spiritMachines();
+    @SuppressWarnings("unchecked")
+    public static final DeferredBlockEntityType<SpiritMachineBlockEntity> SPIRIT_MACHINE_ENTITY = AEBlockEntities
+            .create("spirit_machine", SpiritMachineBlockEntity.class, SpiritMachineBlockEntity::new,
+                    SPIRIT_MACHINES.values().toArray(BlockDefinition[]::new));
+    public static final BlockDefinition<LampWardenBlock> LAMP_WARDEN = AEBlocks.block("Lamp Warden",
+            AppEng.makeId("lamp_warden"), LampWardenBlock::new);
+    public static final DeferredBlockEntityType<LampWardenBlockEntity> LAMP_WARDEN_ENTITY = AEBlockEntities.create(
+            "lamp_warden", LampWardenBlockEntity.class, LampWardenBlockEntity::new, LAMP_WARDEN);
+
     /** What a Ritual Chamber was given, on the item of one that was broken. */
     public static final DataComponentType<Map<ResourceLocation, Integer>> CHAMBER_MATERIALS = component(
             "chamber_materials", DataComponentType.<Map<ResourceLocation, Integer>>builder()
@@ -117,6 +136,16 @@ public final class OccultismContent {
     public static final DataComponentType<GlobalPos> LINKED_SUMMONER = component("linked_summoner",
             DataComponentType.<GlobalPos>builder().persistent(GlobalPos.CODEC)
                     .networkSynchronized(GlobalPos.STREAM_CODEC));
+
+    public static final DataComponentType<CapturedSpirit> CAPTURED_SPIRIT = component("captured_spirit",
+            DataComponentType.<CapturedSpirit>builder().persistent(CapturedSpirit.CODEC)
+                    .networkSynchronized(CapturedSpirit.STREAM_CODEC));
+    public static final DataComponentType<SpiritMachineBlockEntity.Output> SPIRIT_MACHINE_OUTPUT = component(
+            "spirit_machine_output", DataComponentType.<SpiritMachineBlockEntity.Output>builder()
+                    .persistent(SpiritMachineBlockEntity.Output.CODEC)
+                    .networkSynchronized(ByteBufCodecs.fromCodec(SpiritMachineBlockEntity.Output.CODEC)));
+    public static final DataComponentType<Boolean> LAMP_WARDEN_BEST = component("lamp_warden_best",
+            DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
     static {
         component("ritual_infusion", RitualInfusion.COMPONENT);
@@ -157,6 +186,8 @@ public final class OccultismContent {
         Objects.requireNonNull(SummonerMenu.TYPE);
         Objects.requireNonNull(SoulEmitterMenu.TYPE);
         Objects.requireNonNull(RitualTerminalMenu.TYPE);
+        Objects.requireNonNull(SpiritMachineMenu.TYPE);
+        Objects.requireNonNull(LampWardenMenu.TYPE);
     }
 
     private static Item chalk() {
@@ -185,6 +216,21 @@ public final class OccultismContent {
                     () -> new RitualChamberBlock(tier)));
         }
         return chambers;
+    }
+
+    private static Map<SpiritMachineKind, BlockDefinition<SpiritMachineBlock>> spiritMachines() {
+        var machines = new EnumMap<SpiritMachineKind, BlockDefinition<SpiritMachineBlock>>(SpiritMachineKind.class);
+        machines.put(SpiritMachineKind.MILL, spiritMachine("Spirit Mill", SpiritMachineKind.MILL));
+        machines.put(SpiritMachineKind.FURNACE, spiritMachine("Spirit Furnace", SpiritMachineKind.FURNACE));
+        machines.put(SpiritMachineKind.CRYSTALLIZER,
+                spiritMachine("Spirit Crystallizer", SpiritMachineKind.CRYSTALLIZER));
+        machines.put(SpiritMachineKind.TRADER, spiritMachine("Spirit Trader", SpiritMachineKind.TRADER));
+        return machines;
+    }
+
+    private static BlockDefinition<SpiritMachineBlock> spiritMachine(String name, SpiritMachineKind kind) {
+        return AEBlocks.block(name, AppEng.makeId(kind.getId()), () -> new SpiritMachineBlock(kind),
+                SpiritMachineItem::new);
     }
 
     private static Map<String, ItemDefinition<BasicStorageCell>> cells() {

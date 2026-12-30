@@ -659,6 +659,41 @@ public final class AE2LanguageOrder {
                 "gui.ae2.occultism.InfusionSaved",
                 "gui.ae2.occultism.InfusionResting");
 
+        ORDER.section("spirit_machines", "Spirit machines, with Occultism");
+        ORDER.group(
+                "block.ae2.spirit_mill",
+                "block.ae2.spirit_furnace",
+                "block.ae2.spirit_crystallizer",
+                "block.ae2.spirit_trader",
+                "block.ae2.lamp_warden",
+                "gui.ae2.occultism.MachineSpiritName",
+                "gui.ae2.occultism.MachineOutputMachines",
+                "gui.ae2.occultism.MachineOutputNetwork",
+                "gui.ae2.occultism.MachineOutputKeep",
+                "gui.ae2.occultism.MachineOutputHint",
+                "gui.ae2.occultism.MachineOn",
+                "gui.ae2.occultism.MachineOff",
+                "gui.ae2.occultism.MachineSpeed",
+                "gui.ae2.occultism.MachineSpeedInstant",
+                "gui.ae2.occultism.MachineProcessed",
+                "gui.ae2.occultism.MachineWorking",
+                "gui.ae2.occultism.MachineIdle",
+                "gui.ae2.occultism.MachineNoSpirit",
+                "gui.ae2.occultism.MachineWrongSpirit",
+                "gui.ae2.occultism.MachineTurnedOff",
+                "gui.ae2.occultism.MachineOutputFull",
+                "gui.ae2.occultism.MachineCatchHint",
+                "gui.ae2.occultism.MachineReleaseHint",
+                "gui.ae2.occultism.MachineCaught",
+                "gui.ae2.occultism.MachineNotYours",
+                "gui.ae2.occultism.WardenBest",
+                "gui.ae2.occultism.WardenSame",
+                "gui.ae2.occultism.WardenModeHint",
+                "gui.ae2.occultism.WardenNoMineshaft",
+                "gui.ae2.occultism.WardenNoLamp",
+                "gui.ae2.occultism.WardenWear",
+                "gui.ae2.occultism.WardenStats");
+
         ORDER.section("spawner", "ME Spawner");
         ORDER.group(
                 "block.ae2.me_spawner",

@@ -179,7 +179,8 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
         for (var id : List.of("fluix_mana_pool", "me_source_jar", "source_acceptor", "soul_collector",
                 "soul_broadcast", "soul_reliquary", "ritual_chamber", "ritual_chamber_foliot", "ritual_chamber_djinni",
                 "ritual_chamber_afrit", "ritual_chamber_marid", "summoner", "summon_anchor", "soul_emitter",
-                "ritual_terminal")) {
+                "ritual_terminal", "spirit_mill", "spirit_furnace", "spirit_crystallizer", "spirit_trader",
+                "lamp_warden")) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(AppEng.makeId(id));
         }
 
