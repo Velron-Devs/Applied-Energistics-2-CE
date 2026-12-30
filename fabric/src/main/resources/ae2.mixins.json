@@ -5,6 +5,9 @@
   "compatibilityLevel": "JAVA_11",
   "plugin": "appeng.mixins.ConfigPlugin",
   "mixins": [
+    "functionalstorage.CompactingInventoryHandlerMixin",
+    "connector.BlockEntityChangedMixin",
+    "connector.BlockStateChangedMixin",
     "chunkloading.ChunkMapMixin",
     "chunkloading.MinecraftServerMixin",
     "chunkloading.ServerLevelMixin",

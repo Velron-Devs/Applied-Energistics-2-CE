@@ -1314,6 +1314,16 @@
   "advancements.ae2.occultism.conclave": "El asiento vacío",
   "advancements.ae2.occultism.conclave.desc": "Haz un Trono del cónclave",
 
+  "_comment.storage_connectors": "ME connectors for storage mods",
+  "block.ae2.me_toms_storage_connector": "Conector ME de Tom's Storage",
+  "block.ae2.me_sophisticated_storage_connector": "Conector ME de Sophisticated Storage",
+  "block.ae2.me_sophisticated_backpack_connector": "Conector ME de Sophisticated Backpacks",
+  "block.ae2.me_functional_storage_connector": "Conector ME de Functional Storage",
+  "gui.ae2.inventory_connector.Tooltip": "Monta como almacenamiento ME lo que %s guarda a su alrededor. Necesita un canal.",
+  "gui.ae2.inventory_connector.Usage": "Ranuras usadas: %s/%s, inventarios: %s, tipos de objetos: %s",
+  "gui.ae2.inventory_connector.UsageOffline": "Sin conexión, falta energía o canal",
+  "gui.ae2.inventory_connector.Duplicates": "%s omitidos, ya conectados en otro lado",
+
   "_comment.spawner": "ME Spawner",
   "block.ae2.me_spawner": "Generador de criaturas ME",
   "block.ae2.spawner_controller": "Controlador de generadores",

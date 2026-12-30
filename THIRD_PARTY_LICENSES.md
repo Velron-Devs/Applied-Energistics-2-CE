@@ -144,6 +144,22 @@ project. So do their textures, with the colors the original computes from those 
 
 MIT License: [OccultAE.txt](common/src/main/resources/META-INF/licenses/OccultAE.txt)
 
+## AE2 Inventory Connector
+
+The ME connectors for storage mods (code in the `connector` subpackages) come from
+[AE2 Inventory Connector](https://github.com/ledokua/ae2_inventory_connector) by LeDok, Copyright (c) 2026 LeDok, by way of the
+NeoForge branch of this project. Their textures (`textures/block/connector`) are recolors of its block texture.
+
+MIT License: [AE2InventoryConnector.txt](common/src/main/resources/META-INF/licenses/AE2InventoryConnector.txt)
+
+## AE2 Compacting Fix
+
+Counting the tiers of a compacting drawer as one stock in autocrafting (`crafting/compacting`) comes from
+[AE2 Compacting Fix](https://github.com/RoniCohen97/ae2-compacting-fix), Copyright (c) 2026 Roni Cohen, by way of the NeoForge
+branch of this project.
+
+MIT License: [AE2CompactingFix.txt](common/src/main/resources/META-INF/licenses/AE2CompactingFix.txt)
+
 ## Wireless Terminal Color!
 
 Dyeing and renaming wireless terminals (`TerminalColor`, `ArmorDyeRecipeMixin`) and the textures of the dyed parts

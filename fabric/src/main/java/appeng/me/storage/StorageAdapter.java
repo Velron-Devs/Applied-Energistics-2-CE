@@ -1,5 +1,7 @@
 package appeng.me.storage;
 
+import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
@@ -21,7 +23,7 @@ import appeng.util.Platform;
 /**
  * Adapts platform storage to {@link MEStorage} without monitoring capabilities.
  */
-public class StorageAdapter<V extends TransferVariant<?>> implements MEStorage {
+public class StorageAdapter<V extends TransferVariant<?>> implements MEStorage, ItemHandlerSource {
     /**
      * Clamp reported values to avoid overflows when amounts get too close to Long.MAX_VALUE.
      */
@@ -41,6 +43,14 @@ public class StorageAdapter<V extends TransferVariant<?>> implements MEStorage {
 
     public void setExtractableOnly(boolean extractableOnly) {
         this.extractableOnly = extractableOnly;
+    }
+
+    @Override
+    public void visitItemHandlers(Consumer<Object> action, Set<MEStorage> visited) {
+        var storage = storageSupplier.get();
+        if (storage != null) {
+            action.accept(storage);
+        }
     }
 
     /**

@@ -66,6 +66,7 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ResourceCells;
 import appeng.core.definitions.ResourceContent;
+import appeng.core.definitions.connector.ConnectorModule;
 import appeng.core.definitions.infinity.InfinityCells;
 import appeng.core.definitions.machines.MachinesModule;
 import appeng.core.definitions.spawner.ExperienceFluids;
@@ -96,6 +97,7 @@ import appeng.integration.Integrations;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.OccultismEvents;
 import appeng.items.spawner.MonsterDiskItem;
+import appeng.me.storage.connector.ConnectorEvents;
 import appeng.me.transceiver.TransceiverRegistry;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
@@ -173,6 +175,9 @@ public abstract class AppEngBase implements AppEng {
         ResourceContent.init();
         if (OccultismCompat.isActive()) {
             OccultismEvents.init(modEventBus);
+        }
+        if (ConnectorModule.init()) {
+            ConnectorEvents.init();
         }
 
         modEventBus.addListener(this::registerRegistries);

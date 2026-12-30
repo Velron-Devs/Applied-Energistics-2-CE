@@ -22,7 +22,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.NavigableMap;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Consumer;
 
 import com.google.common.base.Preconditions;
 
@@ -40,7 +42,7 @@ import appeng.core.localization.GuiText;
 /**
  * Manages all available {@link MEStorage} on the network.
  */
-public class NetworkStorage implements MEStorage {
+public class NetworkStorage implements MEStorage, ItemHandlerSource {
     private static final Comparator<Integer> PRIORITY_SORTER = (o1, o2) -> Integer.compare(o2, o1);
 
     // This flag prevents both concurrent modifications of the mounted storage while
@@ -236,6 +238,15 @@ public class NetworkStorage implements MEStorage {
             mountsInUse = false;
         }
         return total;
+    }
+
+    @Override
+    public void visitItemHandlers(Consumer<Object> action, Set<MEStorage> visited) {
+        for (var storages : priorityInventory.values()) {
+            for (var mounted : storages) {
+                ItemHandlerSource.visit(mounted, action, visited);
+            }
+        }
     }
 
     @Override

@@ -319,6 +319,22 @@
     {
       "id": "ae2:spirit_quartz_cluster",
       "required": false
+    },
+    {
+      "id": "ae2:me_toms_storage_connector",
+      "required": false
+    },
+    {
+      "id": "ae2:me_sophisticated_storage_connector",
+      "required": false
+    },
+    {
+      "id": "ae2:me_sophisticated_backpack_connector",
+      "required": false
+    },
+    {
+      "id": "ae2:me_functional_storage_connector",
+      "required": false
     }
   ]
 }

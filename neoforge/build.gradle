@@ -11,6 +11,7 @@ sourceSets {
     compattest {
         // Those that Fabric runs too
         java.srcDir(new File(common, 'src/compattest/java'))
+        java.srcDir(new File(common, 'src/storagetest/java'))
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.output
     }
@@ -170,6 +171,9 @@ dependencies {
     compattestImplementation "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
     compattestImplementation "curse.maven:sophisticated-backpacks-${sophisticatedbackpacks_id}:${sophisticatedbackpacks_file_id}"
     compattestImplementation "curse.maven:sophisticated-storage-${sophisticatedstorage_id}:${sophisticatedstorage_file_id}"
+    compattestImplementation "maven.modrinth:toms-storage:${toms_storage_version}"
+    compattestImplementation "maven.modrinth:storagedrawers:${storagedrawers_version}"
+    compattestImplementation "curse.maven:functional-storage-${functionalstorage_id}:${functionalstorage_file_id}"
     compattestImplementation("com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}") { transitive = false }
     compattestImplementation "curse.maven:botania-revived-${botania_id}:${botania_file_id}"
     compattestImplementation "maven.modrinth:neovitae:${neovitae_version}"
@@ -215,6 +219,9 @@ dependencies {
     compileOnly "curse.maven:smartbrainlib-${smartbrainlib_id}:${smartbrainlib_file_id}"
     compileOnly "maven.modrinth:modonomicon:${modonomicon_version}"
     compileOnly "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
+    // Their inventories in the network, and compacting drawers in autocrafting
+    compileOnly "maven.modrinth:storagedrawers:${storagedrawers_version}"
+    compileOnly "curse.maven:functional-storage-${functionalstorage_id}:${functionalstorage_file_id}"
 
     // The ones the dev runs load: see gradle.properties.
     switch (runtime_itemlist_mod) {

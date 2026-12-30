@@ -12,6 +12,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEEntities;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.ButtonToolTips;
+import appeng.core.localization.ConnectorText;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.InGameTooltip;
 import appeng.core.localization.ItemModText;
@@ -43,6 +44,7 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         }
 
         addEnum(GuiText.class);
+        addEnum(ConnectorText.class);
         addEnum(appeng.core.localization.TierText.class);
         addEnum(appeng.core.localization.InfinityText.class);
         addEnum(appeng.core.localization.UploadText.class);
@@ -402,6 +404,10 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("advancements.ae2.occultism.ascension_marid.desc", "Make the seal of the Marid");
         add("advancements.ae2.occultism.conclave", "The Empty Seat");
         add("advancements.ae2.occultism.conclave.desc", "Make a Conclave Throne");
+        add("block.ae2.me_toms_storage_connector", "ME Tom's Storage Connector");
+        add("block.ae2.me_sophisticated_storage_connector", "ME Sophisticated Storage Connector");
+        add("block.ae2.me_sophisticated_backpack_connector", "ME Sophisticated Backpack Connector");
+        add("block.ae2.me_functional_storage_connector", "ME Functional Storage Connector");
         for (var type : java.util.List.of("Mana", "Source", "Spell")) {
             var tunnel = type.toLowerCase(java.util.Locale.ROOT) + "_p2p_tunnel";
             add("item.ae2." + tunnel, type + " P2P Tunnel");

@@ -365,6 +365,31 @@ public final class AEConfig {
         return common.lampWardenSpares.get();
     }
 
+    /** How far from an ME connector its inventories can be. */
+    public int getConnectorScanRange() {
+        return common.connectorScanRange.get();
+    }
+
+    public int getConnectorMaxScannedBlocks() {
+        return common.connectorMaxScannedBlocks.get();
+    }
+
+    public boolean isConnectorOnlyThroughTrims() {
+        return common.connectorOnlyThroughTrims.get();
+    }
+
+    public double getConnectorIdlePower() {
+        return common.connectorIdlePower.get();
+    }
+
+    public int getConnectorSafetyRefreshTicks() {
+        return common.connectorSafetyRefreshTicks.get();
+    }
+
+    public List<String> getConnectorBlacklist() {
+        return List.copyOf(common.connectorBlacklist.get());
+    }
+
     public List<String> getLampWardenRanking() {
         return List.copyOf(common.lampWardenRanking.get());
     }
@@ -961,6 +986,12 @@ public final class AEConfig {
         public final DoubleValue lampWardenWear;
         public final IntValue lampWardenSpares;
         public final ModConfigSpec.ConfigValue<List<? extends String>> lampWardenRanking;
+        public final IntValue connectorScanRange;
+        public final IntValue connectorMaxScannedBlocks;
+        public final BooleanValue connectorOnlyThroughTrims;
+        public final DoubleValue connectorIdlePower;
+        public final IntValue connectorSafetyRefreshTicks;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> connectorBlacklist;
         public final IntValue conclaveTributeInterval;
         public final IntValue conclaveMaxKings;
         public final IntValue conclaveMaxLesser;
@@ -1156,6 +1187,21 @@ public final class AEConfig {
                     "Blocks that Glasya-Labolas adds to the radius of the Soul Altars");
             this.conclaveZaganCapacity = define(builder, "conclaveZaganCapacity", 4096, 64, 1_000_000,
                     "Smelted items that Zagan can hold before the network takes them. More ore is stored as it is");
+            this.connectorScanRange = define(builder, "connectorScanRange", 16, 1, 64,
+                    "How many blocks away from an ME connector, such as the one for Tom's Storage, its inventories can be");
+            this.connectorMaxScannedBlocks = define(builder, "connectorMaxScannedBlocks", 8192, 64, 1_000_000,
+                    "The most blocks an ME connector looks at when it searches for inventories");
+            this.connectorOnlyThroughTrims = define(builder, "connectorOnlyThroughTrims", false,
+                    "ME connectors only reach further through trims, and not through inventories");
+            this.connectorIdlePower = define(builder, "connectorIdlePower", 1.0, 0.0, 1000.0,
+                    "AE per tick that each ME connector uses");
+            this.connectorSafetyRefreshTicks = define(builder, "connectorSafetyRefreshTicks", 200, 0, 72000,
+                    "Ticks after which ME connectors read all inventories again, for those that do not tell about changes. 0 turns it off");
+            this.connectorBlacklist = builder
+                    .comment("Blocks that ME connectors never use, on top of the tag ae2:inventory_connector_skip. "
+                            + "A block (minecraft:furnace), a tag of blocks (#c:barrels) or all blocks of a mod (@toms_storage)")
+                    .defineListAllowEmpty("connectorBlacklist", List.of(), () -> "minecraft:furnace",
+                            o -> o instanceof String);
             this.spawnerEnergyCost = define(builder, "spawnerEnergyCost", 100000, 0, Integer.MAX_VALUE,
                     "AE used by the ME Spawner per mob and work cycle");
             this.wirelessTransceiverPowerDrain = define(builder, "wirelessTransceiverPowerDrain", 10.0, 0.0, 100_000.0,

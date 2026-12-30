@@ -53,7 +53,8 @@ dependencies {
             "curse.maven:jade-324717:${jade_file_id}",
             "mcjty.theoneprobe:theoneprobe:${top_version}",
             "curse.maven:occultism-${occultism_id}:${occultism_file_id}",
-            "maven.modrinth:modonomicon:${modonomicon_version}"
+            "maven.modrinth:modonomicon:${modonomicon_version}",
+            "maven.modrinth:storagedrawers:${storagedrawers_version}"
     ].each {
         compileOnly(it) { transitive = false }
     }

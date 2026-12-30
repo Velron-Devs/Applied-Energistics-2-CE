@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_11",
   "plugin": "appeng.mixins.ConfigPlugin",
   "mixins": [
+    "connector.BlockEntityChangedMixin",
+    "connector.BlockStateChangedMixin",
     "arsnouveau.EffectNameMixin",
     "arsnouveau.EffectWololoMixin",
     "arsnouveau.InvUtilMixin",

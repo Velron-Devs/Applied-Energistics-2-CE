@@ -1376,6 +1376,18 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
         add("advancements.ae2.occultism.conclave", "O Assento Vazio");
         add("advancements.ae2.occultism.conclave.desc", "Faça um Trono do Conclave");
 
+        // ME connectors for storage mods
+        add("block.ae2.me_toms_storage_connector", "Conector ME do Tom's Storage");
+        add("block.ae2.me_sophisticated_storage_connector", "Conector ME do Sophisticated Storage");
+        add("block.ae2.me_sophisticated_backpack_connector", "Conector ME do Sophisticated Backpacks");
+        add("block.ae2.me_functional_storage_connector", "Conector ME do Functional Storage");
+        add("gui.ae2.inventory_connector.Tooltip",
+                "Monta o armazenamento de %s ao redor como armazenamento ME. Precisa de um canal.");
+        add("gui.ae2.inventory_connector.Usage",
+                "Espaços usados: %s/%s, inventários: %s, tipos de itens: %s");
+        add("gui.ae2.inventory_connector.UsageOffline", "Desconectado, sem energia ou canal");
+        add("gui.ae2.inventory_connector.Duplicates", "%s ignorados, já conectados em outro lugar");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Gerador de Criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de Geradores");

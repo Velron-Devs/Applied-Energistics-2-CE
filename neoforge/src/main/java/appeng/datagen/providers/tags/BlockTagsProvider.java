@@ -182,7 +182,8 @@ public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> implem
                 "ritual_terminal", "spirit_mill", "spirit_furnace", "spirit_crystallizer", "spirit_trader",
                 "lamp_warden", "conclave_stone", "conclave_pillar", "conclave_throne", "spirit_geode",
                 "small_spirit_quartz_bud", "medium_spirit_quartz_bud", "large_spirit_quartz_bud",
-                "spirit_quartz_cluster")) {
+                "spirit_quartz_cluster", "me_toms_storage_connector", "me_sophisticated_storage_connector",
+                "me_sophisticated_backpack_connector", "me_functional_storage_connector")) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(AppEng.makeId(id));
         }
 

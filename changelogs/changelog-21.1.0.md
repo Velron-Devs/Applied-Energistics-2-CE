@@ -75,6 +75,14 @@
 - With Occultism, a chapter in its Dictionary of Spirits and 15 advancements lead through all of this.
 - Fixed wireless restock wasting arrows of the network when the bow uses arrows that are not in the inventory, such as those of a quiver.
 - The guide uses GuideME Community Edition 22.0.1. On Fabric, its key no longer keeps other mods or Minecraft from using the same key.
+- ME connectors for Tom's Storage, Sophisticated Storage, Sophisticated Backpacks and Functional Storage: one block mounts all the
+  inventories of that mod around it, up to 16 blocks away and with a single channel. Each needs its mod, and its options are the
+  `connector` ones in the config.
+- Autocrafting counts what is in a compacting drawer, of Storage Drawers or Functional Storage, only once. Before, it could plan with the
+  same iron as nuggets, ingots and blocks, and then get stuck.
+- Fabric: storage buses on drawers and other blocks that announce each change no longer lose their contents for a moment.
+- Fabric: with the unofficial port of Functional Storage, compacting drawers no longer lose their items when a network, or anything else,
+  checks whether all of them can be taken out.
 
 ### NeoForge
 

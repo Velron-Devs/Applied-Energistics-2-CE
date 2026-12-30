@@ -29,6 +29,8 @@ import appeng.api.networking.security.IActionSource;
 import appeng.api.networking.storage.IStorageService;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.KeyCounter;
+import appeng.crafting.compacting.PoolCollector;
+import appeng.crafting.compacting.PoolSnapshot;
 
 /**
  * Currently, extracts the whole network contents when the job starts. Lazily extracting is unfortunately not possible
@@ -37,8 +39,12 @@ import appeng.api.stacks.KeyCounter;
  */
 public class NetworkCraftingSimulationState extends CraftingSimulationState {
     private final KeyCounter list;
+    private final PoolSnapshot poolSnapshot;
 
     public NetworkCraftingSimulationState(IStorageService storage, @Nullable IActionSource src) {
+        // Taken here, on the server thread, before the calculation moves to its own thread
+        this.poolSnapshot = PoolCollector.collect(storage.getInventory());
+
         if (src != null && src.player().isPresent()) {
             // We choose to re-query the available stacks every time a crafting simulation is started by a player.
             // Using getCachedInventory causes issues with our "CTRL+click to craft" integration with EMI, which submits
@@ -57,6 +63,11 @@ public class NetworkCraftingSimulationState extends CraftingSimulationState {
                 }
             }
         }
+    }
+
+    @Override
+    protected PoolSnapshot getPoolSnapshot() {
+        return poolSnapshot;
     }
 
     @Override

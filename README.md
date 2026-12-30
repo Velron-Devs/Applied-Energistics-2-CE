@@ -36,6 +36,8 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | EU energy unit and colored controllers | No | Yes |
 | Sky stone variants | No | Yes |
 | Sophisticated Storage and Backpacks Remote upgrades | No | On NeoForge |
+| Whole walls of Tom's, Sophisticated and Functional Storage through one block | With an add-on | Yes |
+| Compacting drawers counted once in autocrafting | With an add-on | Yes |
 | MEGA interface, pattern provider, molecular assembler and co-processing unit | With an add-on | Yes, and an upgrade that turns placed machines into them |
 | Advanced Inscriber and Crystal Growth Chamber | With an add-on | Yes, also in x8 and x16 or MEGA size |
 | Wireless transceiver (network without cables) | No | Yes |

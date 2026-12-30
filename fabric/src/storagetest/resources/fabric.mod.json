@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "ae2_storagetest",
+  "version": "1.0.0",
+  "name": "AE2 storage mod tests",
+  "description": "Tests of AE2 together with storage mods. Development only, not shipped.",
+  "license": "LGPL-3.0-only",
+  "environment": "*",
+  "depends": {
+    "ae2": "*",
+    "functionalstorage": "*",
+    "sophisticatedbackpacks": "*",
+    "sophisticatedstorage": "*",
+    "storagedrawers": "*",
+    "toms_storage": "*"
+  }
+}

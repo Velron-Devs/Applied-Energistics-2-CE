@@ -1807,6 +1807,18 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
         add("advancements.ae2.occultism.conclave", "El asiento vacío");
         add("advancements.ae2.occultism.conclave.desc", "Haz un Trono del cónclave");
 
+        // ME connectors for storage mods
+        add("block.ae2.me_toms_storage_connector", "Conector ME de Tom's Storage");
+        add("block.ae2.me_sophisticated_storage_connector", "Conector ME de Sophisticated Storage");
+        add("block.ae2.me_sophisticated_backpack_connector", "Conector ME de Sophisticated Backpacks");
+        add("block.ae2.me_functional_storage_connector", "Conector ME de Functional Storage");
+        add("gui.ae2.inventory_connector.Tooltip",
+                "Monta como almacenamiento ME lo que %s guarda a su alrededor. Necesita un canal.");
+        add("gui.ae2.inventory_connector.Usage",
+                "Ranuras usadas: %s/%s, inventarios: %s, tipos de objetos: %s");
+        add("gui.ae2.inventory_connector.UsageOffline", "Sin conexión, falta energía o canal");
+        add("gui.ae2.inventory_connector.Duplicates", "%s omitidos, ya conectados en otro lado");
+
         // ME Spawner
         add("block.ae2.me_spawner", "Generador de criaturas ME");
         add("block.ae2.spawner_controller", "Controlador de generadores");

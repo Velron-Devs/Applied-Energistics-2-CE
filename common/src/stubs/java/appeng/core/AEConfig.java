@@ -194,6 +194,30 @@ public final class AEConfig {
         throw new AssertionError();
     }
 
+    public int getConnectorScanRange() {
+        throw new AssertionError();
+    }
+
+    public int getConnectorMaxScannedBlocks() {
+        throw new AssertionError();
+    }
+
+    public boolean isConnectorOnlyThroughTrims() {
+        throw new AssertionError();
+    }
+
+    public double getConnectorIdlePower() {
+        throw new AssertionError();
+    }
+
+    public int getConnectorSafetyRefreshTicks() {
+        throw new AssertionError();
+    }
+
+    public java.util.List<String> getConnectorBlacklist() {
+        throw new AssertionError();
+    }
+
     public java.util.List<String> getLampWardenRanking() {
         throw new AssertionError();
     }

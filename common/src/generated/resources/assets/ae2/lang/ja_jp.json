@@ -698,6 +698,16 @@
   "advancements.ae2.occultism.conclave": "空の玉座",
   "advancements.ae2.occultism.conclave.desc": "コンクラーベの玉座を作る",
 
+  "_comment.storage_connectors": "ME connectors for storage mods",
+  "block.ae2.me_toms_storage_connector": "MEコネクター (Tom's Storage)",
+  "block.ae2.me_sophisticated_storage_connector": "MEコネクター (Sophisticated Storage)",
+  "block.ae2.me_sophisticated_backpack_connector": "MEコネクター (Sophisticated Backpacks)",
+  "block.ae2.me_functional_storage_connector": "MEコネクター (Functional Storage)",
+  "gui.ae2.inventory_connector.Tooltip": "周囲にある%sのストレージをMEストレージとしてマウントする。チャンネルが1つ必要。",
+  "gui.ae2.inventory_connector.Usage": "使用スロット: %s/%s、インベントリ: %s、アイテムの種類: %s",
+  "gui.ae2.inventory_connector.UsageOffline": "オフライン: 電力またはチャンネルがありません",
+  "gui.ae2.inventory_connector.Duplicates": "%s個は別の場所で接続済みのため除外",
+
   "_comment.spawner": "ME Spawner",
   "block.ae2.me_spawner": "MEスポナー",
   "block.ae2.spawner_controller": "スポナーコントローラー",

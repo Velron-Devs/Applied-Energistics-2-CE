@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ae2:block/me_functional_storage_connector"
+    }
+  }
+}

@@ -253,9 +253,15 @@ public class StorageBusPart extends UpgradeablePart
     @Override
     public final void onNeighborChanged(BlockGetter level, BlockPos pos, BlockPos neighbor) {
         if (pos.relative(getSide()).equals(neighbor)) {
-            // FABRIC: Stand-in for NeoForge's capability invalidation listener
+            // FABRIC: Stand-in for NeoForge's capability invalidation listener. External storages are looked up on each
+            // use, so they can stay until the update: drawers notify their neighbors each time their contents change,
+            // and would otherwise be missing from the network for a tick.
             if (!isClientSide()) {
-                this.onCapabilityInvalidation();
+                if (this.handler.getDelegate() instanceof CompositeStorage) {
+                    this.scheduleUpdate();
+                } else {
+                    this.onCapabilityInvalidation();
+                }
             }
             // Tick again to update the monitor.
             if (!isClientSide()) {

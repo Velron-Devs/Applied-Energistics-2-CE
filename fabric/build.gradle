@@ -25,9 +25,17 @@ sourceSets {
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.runtimeClasspath + main.output
     }
+    // The same for storage mods, apart: their Fabric ports and the one of
+    // Occultism crash each other. NeoForge runs both together.
+    storagetest {
+        java.srcDir(new File(common, 'src/storagetest/java'))
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
 }
 
 loom.createRemapConfigurations(sourceSets.compattest)
+loom.createRemapConfigurations(sourceSets.storagetest)
 
 // The libraries inside Modonomicon's jar, which dev runs do not look into.
 configurations {
@@ -41,6 +49,28 @@ def modonomiconLibraries = tasks.register('modonomiconLibraries', Sync) {
     includeEmptyDirs = false
     into layout.buildDirectory.dir('modonomiconLibraries')
 }
+
+// Sophisticated Core extends classes of Porting Lib, which is only inside its
+// jar. Loom does not look into it, and has to remap them, so they are taken out
+// before.
+def portingLib = {
+    def core = dependencies.create("maven.modrinth:sophisticated-core-unofficial-fabric-port:${sophisticatedcore_fabric_version}")
+    core.transitive = false
+    def jar = configurations.detachedConfiguration(core).singleFile
+    def folder = file(".gradle/porting-lib/${sophisticatedcore_fabric_version}")
+    if (!folder.exists()) {
+        copy {
+            from zipTree(jar)
+            include 'META-INF/jars/*.jar'
+            // Those are there anyway
+            exclude '**/energy-*.jar', '**/mixinextras-*.jar'
+            eachFile { it.path = it.name }
+            includeEmptyDirs = false
+            into folder
+        }
+    }
+    fileTree(folder)
+}()
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
@@ -90,6 +120,11 @@ dependencies {
     modCompileOnly("maven.modrinth:smartbrainlib:${smartbrainlib_fabric_version}") { transitive = false }
     modCompileOnly("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
     modCompileOnly("maven.modrinth:modonomicon:${modonomicon_fabric_version}") { transitive = false }
+    // Their inventories in the network, and compacting drawers in autocrafting.
+    modCompileOnly("maven.modrinth:sophisticated-core-unofficial-fabric-port:${sophisticatedcore_fabric_version}") { transitive = false }
+    modCompileOnly portingLib
+    modCompileOnly("maven.modrinth:storagedrawers:${storagedrawers_fabric_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:functional-storage-fabric:${functionalstorage_fabric_version}") { transitive = false }
     // Opens the config screen.
     modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
 
@@ -141,6 +176,21 @@ dependencies {
     modCompattestImplementation("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
     // Inside that mod's jar, which dev runs do not look into.
     compattestRuntimeOnly "com.electronwill.night-config:toml:3.8.0"
+    // What runStorageTest loads: storage mods, for the ME connectors and compacting
+    // drawers.
+    modStoragetestImplementation("maven.modrinth:sophisticated-core-unofficial-fabric-port:${sophisticatedcore_fabric_version}") { transitive = false }
+    modStoragetestImplementation("maven.modrinth:sophisticated-storage-unofficial-fabric-port:${sophisticatedstorage_fabric_version}") { transitive = false }
+    modStoragetestImplementation("maven.modrinth:sophisticated-backpacks-unoffical-fabric-port:${sophisticatedbackpacks_fabric_version}") { transitive = false }
+    modStoragetestImplementation portingLib
+    modStoragetestImplementation("maven.modrinth:storagedrawers:${storagedrawers_fabric_version}") { transitive = false }
+    modStoragetestImplementation("maven.modrinth:functional-storage-fabric:${functionalstorage_fabric_version}") { transitive = false }
+    modStoragetestImplementation("maven.modrinth:toms-storage:${toms_storage_fabric_version}") { transitive = false }
+    // Inside the jar of Tom's Storage.
+    modStoragetestImplementation("org.ladysnake.cardinal-components-api:cardinal-components-base:6.1.0") { transitive = false }
+    modStoragetestImplementation("org.ladysnake.cardinal-components-api:cardinal-components-block:6.1.0") { transitive = false }
+    modStoragetestImplementation("me.shedaniel.cloth:cloth-config-fabric:15.0.127") { transitive = false }
+    modStoragetestImplementation("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
+    storagetestRuntimeOnly "com.electronwill.night-config:toml:3.8.0"
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation platform("org.assertj:assertj-bom:${assertj_version}")
@@ -255,6 +305,9 @@ loom {
         "${mod_id}_compattest" {
             sourceSet sourceSets.compattest
         }
+        "${mod_id}_storagetest" {
+            sourceSet sourceSets.storagetest
+        }
         "${mod_id}-playtest" {
             sourceSet sourceSets.playtest
         }
@@ -328,6 +381,18 @@ loom {
             runDirectory = file("../run/${minecraft_version}/fabric/compattest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"
+        }
+
+        // The game tests with storage mods, and the tests of
+        // common/src/storagetest: ./gradlew :fabric:runStorageTest
+        storageTest {
+            server()
+            displayName = 'Fabric Storage Mod Tests'
+            source sourceSets.storagetest
+            property 'appeng.testPlots', 'appeng.compattest.StorageModTestPlots'
+            runDirectory = file("../run/${minecraft_version}/fabric/storagetest")
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/storagetest/report.xml"
         }
 
         // Opens the game, builds a small network, takes screenshots of it and

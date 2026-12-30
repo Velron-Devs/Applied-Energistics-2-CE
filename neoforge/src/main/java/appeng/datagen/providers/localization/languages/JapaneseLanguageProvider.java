@@ -1295,6 +1295,19 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
         add("advancements.ae2.occultism.conclave", "空の玉座");
         add("advancements.ae2.occultism.conclave.desc", "コンクラーベの玉座を作る");
 
+        // ME connectors for storage mods
+        add("block.ae2.me_toms_storage_connector", "MEコネクター (Tom's Storage)");
+        add("block.ae2.me_sophisticated_storage_connector", "MEコネクター (Sophisticated Storage)");
+        add("block.ae2.me_sophisticated_backpack_connector", "MEコネクター (Sophisticated Backpacks)");
+        add("block.ae2.me_functional_storage_connector", "MEコネクター (Functional Storage)");
+        add("gui.ae2.inventory_connector.Tooltip",
+                "周囲にある%sのストレージをMEストレージとしてマウントする。チャンネルが1つ必要。");
+        add("gui.ae2.inventory_connector.Usage",
+                "使用スロット: %s/%s、インベントリ: %s、アイテムの種類: %s");
+        add("gui.ae2.inventory_connector.UsageOffline",
+                "オフライン: 電力またはチャンネルがありません");
+        add("gui.ae2.inventory_connector.Duplicates", "%s個は別の場所で接続済みのため除外");
+
         // ME Spawner
         add("block.ae2.me_spawner", "MEスポナー");
         add("block.ae2.spawner_controller", "スポナーコントローラー");

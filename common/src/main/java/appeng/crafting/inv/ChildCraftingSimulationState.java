@@ -18,6 +18,8 @@
 
 package appeng.crafting.inv;
 
+import org.jetbrains.annotations.Nullable;
+
 import appeng.api.config.Actionable;
 import appeng.api.stacks.AEKey;
 
@@ -26,6 +28,12 @@ public class ChildCraftingSimulationState extends CraftingSimulationState {
 
     public ChildCraftingSimulationState(ICraftingInventory parent) {
         this.parent = parent;
+    }
+
+    @Nullable
+    @Override
+    protected CraftingSimulationState getParentState() {
+        return parent instanceof CraftingSimulationState state ? state : null;
     }
 
     @Override

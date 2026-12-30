@@ -1349,6 +1349,16 @@
   "advancements.ae2.occultism.conclave": "The Empty Seat",
   "advancements.ae2.occultism.conclave.desc": "Make a Conclave Throne",
 
+  "_comment.storage_connectors": "ME connectors for storage mods",
+  "block.ae2.me_toms_storage_connector": "ME Tom's Storage Connector",
+  "block.ae2.me_sophisticated_storage_connector": "ME Sophisticated Storage Connector",
+  "block.ae2.me_sophisticated_backpack_connector": "ME Sophisticated Backpack Connector",
+  "block.ae2.me_functional_storage_connector": "ME Functional Storage Connector",
+  "gui.ae2.inventory_connector.Tooltip": "Mounts the %s storage around it as ME storage. Needs a channel.",
+  "gui.ae2.inventory_connector.Usage": "Slots used: %s/%s, inventories: %s, item types: %s",
+  "gui.ae2.inventory_connector.UsageOffline": "Offline, no power or channel",
+  "gui.ae2.inventory_connector.Duplicates": "%s skipped, already connected elsewhere",
+
   "_comment.spawner": "ME Spawner",
   "block.ae2.me_spawner": "ME Spawner",
   "block.ae2.spawner_controller": "Spawner Controller",

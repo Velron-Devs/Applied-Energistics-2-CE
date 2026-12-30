@@ -887,6 +887,17 @@ public final class AE2LanguageOrder {
                 "advancements.ae2.occultism.conclave",
                 "advancements.ae2.occultism.conclave.desc");
 
+        ORDER.section("storage_connectors", "ME connectors for storage mods");
+        ORDER.group(
+                "block.ae2.me_toms_storage_connector",
+                "block.ae2.me_sophisticated_storage_connector",
+                "block.ae2.me_sophisticated_backpack_connector",
+                "block.ae2.me_functional_storage_connector",
+                "gui.ae2.inventory_connector.Tooltip",
+                "gui.ae2.inventory_connector.Usage",
+                "gui.ae2.inventory_connector.UsageOffline",
+                "gui.ae2.inventory_connector.Duplicates");
+
         ORDER.section("spawner", "ME Spawner");
         ORDER.group(
                 "block.ae2.me_spawner",
