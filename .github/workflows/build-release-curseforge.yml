@@ -1,0 +1,198 @@
+name: Build and Release
+
+on:
+  push:
+    branches:
+      - "Multi/1.21.1"
+    paths:
+      - "**/*.java"
+      - "gradle.properties"
+      - ".github/workflows/build-release-curseforge.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Read Version
+        id: gradle_props
+        run: |
+          set -euo pipefail
+          prop() { grep -E "^$1=" gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]'; }
+          JAVA_VERSION=$(prop java_version)
+          DAEMON_JAVA_VERSION=$(grep -E "^toolchainVersion=" gradle/gradle-daemon-jvm.properties | cut -d= -f2 | tr -d "[:space:]")
+          MOD_NAME=$(grep -E "^mod_name=" gradle.properties | head -n1 | cut -d= -f2- | sed 's/[[:space:]]*$//')
+          {
+            echo "java_version=$JAVA_VERSION"
+            echo "daemon_java_version=${DAEMON_JAVA_VERSION:-$JAVA_VERSION}"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "MOD_ID=$(prop mod_id)"
+            echo "MOD_NAME=$MOD_NAME"
+            echo "MOD_VERSION=$(prop mod_version)"
+            echo "MC_VERSION=$(prop minecraft_version)"
+            echo "GROUP_PATH=$(prop mod_group_id | tr . /)"
+            echo "JAVA_VERSION=$JAVA_VERSION"
+            echo "GRADLE_JDK=-Porg.gradle.java.installations.fromEnv=JAVA_HOME_${JAVA_VERSION}_${RUNNER_ARCH}"
+          } >> "$GITHUB_ENV"
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: |
+            ${{ steps.gradle_props.outputs.java_version }}
+            ${{ steps.gradle_props.outputs.daemon_java_version }}
+          distribution: "temurin"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew build -x test "$GRADLE_JDK"
+
+      # One changelog file per version: the release notes and the CurseForge changelog
+      - name: Create Tag
+        id: tag
+        run: |
+          set -euo pipefail
+          notes="changelogs/changelog-${MOD_VERSION}.md"
+          [ -s "$notes" ] || { echo "::error::$notes is missing or empty"; exit 1; }
+          echo "NOTES_PATH=$notes" >> "$GITHUB_ENV"
+          TAG="v${MOD_VERSION}+mc${MC_VERSION}"
+          echo "name=$TAG" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code origin "refs/tags/$TAG" > /dev/null; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            git tag "$TAG"
+            git push origin "$TAG"
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A release that already exists is left as it was
+      - name: Create GitHub Release
+        if: ${{ steps.tag.outputs.new == 'true' }}
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: ${{ env.MOD_NAME }} ${{ env.MOD_VERSION }} for Minecraft ${{ env.MC_VERSION }}
+          body_path: ${{ env.NOTES_PATH }}
+          files: |
+            neoforge/build/libs/${{ env.MOD_ID }}-neoforge-${{ env.MOD_VERSION }}+mc${{ env.MC_VERSION }}.jar
+            fabric/build/libs/${{ env.MOD_ID }}-fabric-${{ env.MOD_VERSION }}+mc${{ env.MC_VERSION }}.jar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish to Maven
+        if: ${{ vars.MAVEN_URL != '' }}
+        env:
+          ORG_GRADLE_PROJECT_modMavenUrl: ${{ vars.MAVEN_URL }}
+          ORG_GRADLE_PROJECT_modMavenUsername: ${{ secrets.MAVEN_USERNAME }}
+          ORG_GRADLE_PROJECT_modMavenPassword: ${{ secrets.MAVEN_PASSWORD }}
+        run: ./gradlew publish "$GRADLE_JDK"
+
+      # The maven branch is a Maven repository kept as plain files, served by GitHub Pages
+      - name: Publish to the maven branch
+        run: |
+          set -euo pipefail
+          ./gradlew publish "-PmodMavenUrl=file://$GITHUB_WORKSPACE/maven-new" "$GRADLE_JDK"
+          git fetch -q origin maven
+          git worktree add -q maven-branch FETCH_HEAD
+          cd maven-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          version="$MOD_VERSION+mc$MC_VERSION"
+
+          for dir in "$GROUP_PATH/$MOD_ID"-*/"$version"; do
+            if [ -d "$dir" ]; then
+              echo "$version is already in the maven branch ($dir): left as it was"
+              exit 0
+            fi
+          done
+
+          for new in ../maven-new/"$GROUP_PATH/$MOD_ID"-*/; do
+            module="$GROUP_PATH/$(basename "$new")"
+            mkdir -p "$module"
+            cp -r "$new$version" "$module/"
+            metadata="$module/maven-metadata.xml"
+            if [ -f "$metadata" ]; then
+              sed -i \
+                -e "s|<latest>.*</latest>|<latest>$version</latest>|" \
+                -e "s|<release>.*</release>|<release>$version</release>|" \
+                -e "s|<lastUpdated>.*</lastUpdated>|<lastUpdated>$(date -u +%Y%m%d%H%M%S)</lastUpdated>|" \
+                -e "s|^\( *\)</versions>|\1  <version>$version</version>\n&|" \
+                "$metadata"
+            else
+              cp "$new/maven-metadata.xml" "$metadata"
+            fi
+            for sum in md5 sha1 sha256 sha512; do
+              printf '%s' "$("${sum}sum" < "$metadata" | cut -d' ' -f1)" > "$metadata.$sum"
+            done
+          done
+
+          git add -A
+          git commit -q -m "Publish $MOD_NAME $MOD_VERSION for Minecraft $MC_VERSION"
+          git push origin HEAD:maven
+
+      # Publishes the jar of every loader to CurseForge only when the pushed commit message contains [curseforge],
+      # optionally with a release type: [curseforge], [curseforge beta] or [curseforge alpha].
+      # Needs the CURSEFORGE_TOKEN secret and the CURSEFORGE_PROJECT_ID variable (or secret).
+      - name: Publish to CurseForge
+        if: ${{ contains(github.event.head_commit.message, '[curseforge') }}
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || secrets.CURSEFORGE_PROJECT_ID }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          : "${CURSEFORGE_TOKEN:?Add the CURSEFORGE_TOKEN secret to the repository}"
+          : "${CURSEFORGE_PROJECT_ID:?Add the CURSEFORGE_PROJECT_ID variable to the repository}"
+          RELEASE_TYPE=release
+          if [[ "$COMMIT_MESSAGE" =~ \[curseforge\ (alpha|beta|release)\] ]]; then RELEASE_TYPE="${BASH_REMATCH[1]}"; fi
+          CHANGELOG=$(cat "$NOTES_PATH")
+
+          for loader in neoforge fabric; do
+            # A version that is already on CurseForge (marked with a ref once it was uploaded) is not uploaded again
+            marker="refs/curseforge/$MC_VERSION-$MOD_VERSION-$loader"
+            if git ls-remote --exit-code origin "$marker" > /dev/null; then
+              echo "$loader $MOD_VERSION is already on CurseForge ($marker), not uploading it again"
+              continue
+            fi
+
+            jar="$loader/build/libs/$MOD_ID-$loader-$MOD_VERSION+mc$MC_VERSION.jar"
+            [ -f "$jar" ] || { echo "No jar $jar found"; exit 1; }
+            if [ "$loader" = fabric ]; then
+              LOADER_NAME=Fabric
+              relations='{"projects":[{"slug":"fabric-api","type":"requiredDependency"}]}'
+            else
+              LOADER_NAME=NeoForge
+              relations=null
+            fi
+
+            metadata=$(jq -nc \
+              --arg changelog "$CHANGELOG" --arg type "$RELEASE_TYPE" --arg name "$(basename "$jar" .jar)" \
+              --arg mc "$MC_VERSION" --arg loader "$LOADER_NAME" --arg java "Java $JAVA_VERSION" \
+              --argjson relations "$relations" \
+              '{changelog: $changelog, changelogType: "markdown", releaseType: $type, displayName: $name,
+                gameVersionNames: [$mc, $loader, $java, "Client", "Server"]}
+               + (if $relations == null then {} else {relations: $relations} end)')
+
+            echo "Uploading $jar to CurseForge project $CURSEFORGE_PROJECT_ID as a $RELEASE_TYPE"
+            curl -sS --fail-with-body -X POST \
+              "https://minecraft.curseforge.com/api/projects/$CURSEFORGE_PROJECT_ID/upload-file" \
+              -H "X-Api-Token: $CURSEFORGE_TOKEN" \
+              --form-string "metadata=$metadata" -F "file=@$jar"
+            echo
+            git push origin "HEAD:$marker"
+          done
