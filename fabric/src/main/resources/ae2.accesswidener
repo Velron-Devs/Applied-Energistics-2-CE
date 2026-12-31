@@ -108,3 +108,6 @@ accessible field net/minecraft/world/level/storage/loot/entries/NestedLootTable 
 accessible field net/minecraft/world/level/storage/loot/entries/CompositeEntryBase children Ljava/util/List;
 accessible field net/minecraft/world/level/storage/loot/entries/LootPoolSingletonContainer functions Ljava/util/List;
 accessible field net/minecraft/world/level/storage/loot/functions/SetItemCountFunction value Lnet/minecraft/world/level/storage/loot/providers/number/NumberProvider;
+
+# For mixins.mekanismoccultism
+accessible class net/minecraft/world/item/crafting/Ingredient$Value

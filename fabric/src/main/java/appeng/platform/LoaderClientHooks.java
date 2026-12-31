@@ -1,7 +1,10 @@
 package appeng.platform;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -16,12 +19,20 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
-import appeng.core.AppEngClient;
-
 /**
  * What shared client code asks of the loader. The other loader has the same methods.
  */
 public final class LoaderClientHooks {
+    // Filled by AppEngClient. Not read from its fields: that would load it, which creates more keys, while another mod
+    // that starts before AE2 goes through all of them, and the game would close.
+    private static final Set<KeyMapping> SHARED_KEYS = Collections.newSetFromMap(new IdentityHashMap<>());
+    private static final Set<KeyMapping> GUI_KEYS = Collections.newSetFromMap(new IdentityHashMap<>());
+
+    public static void setKeys(Set<KeyMapping> shared, Set<KeyMapping> gui) {
+        SHARED_KEYS.addAll(shared);
+        GUI_KEYS.addAll(gui);
+    }
+
     private LoaderClientHooks() {
     }
 
@@ -56,16 +67,14 @@ public final class LoaderClientHooks {
      * Keys that AE2 checks on its own, so that they never take the key away from another mapping.
      */
     public static boolean isSharedKey(KeyMapping mapping) {
-        return mapping == AppEngClient.MOUSE_WHEEL_ITEM_MODIFIER || mapping == AppEngClient.PART_PLACEMENT_OPPOSITE
-                || isGuiKey(mapping);
+        return SHARED_KEYS.contains(mapping) || isGuiKey(mapping);
     }
 
     /**
      * Keys that only do something in a terminal.
      */
     public static boolean isGuiKey(KeyMapping mapping) {
-        return mapping == AppEngClient.PIN_ENTRY || mapping == AppEngClient.FAVORITE_ENTRY
-                || mapping == AppEngClient.SEARCH_VIEWER_INGREDIENT;
+        return GUI_KEYS.contains(mapping);
     }
 
     public static boolean matches(KeyMapping mapping, int keyCode, int scanCode) {

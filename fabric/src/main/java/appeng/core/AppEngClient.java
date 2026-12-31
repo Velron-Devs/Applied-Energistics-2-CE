@@ -21,6 +21,7 @@ package appeng.core;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Objects;
+import java.util.Set;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -198,6 +199,11 @@ public class AppEngClient extends AppEngBase {
     public static final KeyMapping FAVORITE_ENTRY = new KeyMapping(
             "key.ae2.favorite_entry", InputConstants.Type.KEYSYM,
             InputConstants.KEY_LCONTROL, "key.ae2.category");
+
+    static {
+        LoaderClientHooks.setKeys(Set.of(MOUSE_WHEEL_ITEM_MODIFIER, PART_PLACEMENT_OPPOSITE),
+                Set.of(PIN_ENTRY, SEARCH_VIEWER_INGREDIENT, FAVORITE_ENTRY));
+    }
 
     private final Guide guide;
 

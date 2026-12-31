@@ -9,12 +9,22 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 import net.fabricmc.loader.api.FabricLoader;
 
+import appeng.integration.modules.mekanism.occultism.RepeatedMixinRemover;
+
 /**
- * Disables the Create compatibility mixin if create isn't loaded.
+ * Disables the mixins for other mods if those are not loaded.
  */
 public class ConfigPlugin implements IMixinConfigPlugin {
     @Override
     public void onLoad(String mixinPackage) {
+        if (isMekanismWithOccultism()) {
+            RepeatedMixinRemover.register();
+        }
+    }
+
+    private static boolean isMekanismWithOccultism() {
+        var instance = FabricLoader.getInstance();
+        return instance.isModLoaded("mekanism_fabric") && instance.isModLoaded("occultism");
     }
 
     @Override
@@ -27,6 +37,9 @@ public class ConfigPlugin implements IMixinConfigPlugin {
         if ("appeng.mixins.PonderWorldMixin".equals(mixinClassName)) {
             var instance = FabricLoader.getInstance();
             return instance.isModLoaded("create");
+        }
+        if (mixinClassName.startsWith("appeng.mixins.mekanismoccultism.")) {
+            return isMekanismWithOccultism();
         }
         if (mixinClassName.startsWith("appeng.mixins.occultism.")) {
             return FabricLoader.getInstance().isModLoaded("occultism");

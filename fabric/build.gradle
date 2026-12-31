@@ -33,6 +33,11 @@ sourceSets {
     // one of Occultism crash each other. NeoForge runs both together.
     storagetest {
         java.srcDir(new File(common, 'src/storagetest/java'))
+        if (storagetest_occultism == "true") {
+            java.srcDir(new File(common, "src/compattest/java"))
+            java.srcDir("src/storagetest_occultism/java")
+            resources.srcDir(new File(common, "src/compattest/resources"))
+        }
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.runtimeClasspath + main.output
     }
@@ -244,11 +249,15 @@ dependencies {
     modStoragetestImplementation("me.shedaniel.cloth:cloth-config-fabric:15.0.127") { transitive = false }
     modStoragetestImplementation("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
     storagetestRuntimeOnly "com.electronwill.night-config:toml:3.8.0"
-    // Here and not with Occultism, as the two mods crash each other.
+    // Alone here. With storagetest_occultism, together with Occultism and all of runCompatTest:
+    // mixins.mekanismoccultism keeps the two mods from crashing each other.
     modStoragetestImplementation("curse.maven:mekanism-fabricated-${mekanism_fabric_id}:${mekanism_fabric_file_id}") { transitive = false }
     // Inside its jar.
     storagetestRuntimeOnly "net.jodah:typetools:0.6.3"
     storagetestRuntimeOnly("org.apache.maven:maven-artifact:3.9.9") { transitive = false }
+    if (storagetest_occultism == "true") {
+        configurations.modStoragetestImplementation.extendsFrom(configurations.modCompattestImplementation)
+    }
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation platform("org.assertj:assertj-bom:${assertj_version}")
@@ -351,6 +360,8 @@ sourceSets.main.resources.srcDir(convertGeneratedData)
 
 def serverRunDirectory = file("../run/${minecraft_version}/fabric/server")
 
+def occultismPlots = 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots,appeng.compattest.OritechTestPlots,appeng.compattest.AgricultureTestPlots,appeng.compattest.TableAssemblerTestPlots'
+
 loom {
     // The Fabric twin of neoforge/'s META-INF/accesstransformer.cfg: a change
     // to one usually needs the same change in the other.
@@ -435,7 +446,7 @@ loom {
             displayName = 'Fabric Compat Tests'
             source sourceSets.compattest
             // They are not found by themselves on Fabric
-            property 'appeng.testPlots', 'appeng.compattest.OccultismTestPlots,appeng.compattest.RitualChamberTestPlots,appeng.compattest.SummonerTestPlots,appeng.compattest.SpiritMachineTestPlots,appeng.compattest.InfusionTestPlots,appeng.compattest.ConclaveTestPlots,appeng.compattest.SpiritGeodeTestPlots,appeng.compattest.OritechTestPlots,appeng.compattest.AgricultureTestPlots,appeng.compattest.TableAssemblerTestPlots'
+            property 'appeng.testPlots', occultismPlots
             runDirectory = file("../run/${minecraft_version}/fabric/compattest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"
@@ -447,7 +458,7 @@ loom {
             server()
             displayName = 'Fabric Storage Mod Tests'
             source sourceSets.storagetest
-            property 'appeng.testPlots', 'appeng.compattest.StorageModTestPlots,appeng.compattest.RemoteUpgradeTestPlots,appeng.compattest.MekanismTestPlots,appeng.compattest.ToolItemTestPlots'
+            property 'appeng.testPlots', 'appeng.compattest.StorageModTestPlots,appeng.compattest.RemoteUpgradeTestPlots,appeng.compattest.MekanismTestPlots,appeng.compattest.ToolItemTestPlots' + (storagetest_occultism == "true" ? ",appeng.compattest.MekanismOccultismTestPlots," + occultismPlots : "")
             runDirectory = file("../run/${minecraft_version}/fabric/storagetest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/storagetest/report.xml"

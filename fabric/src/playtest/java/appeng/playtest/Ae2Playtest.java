@@ -360,6 +360,9 @@ public class Ae2Playtest implements ClientModInitializer {
         if (step("mekanism") && MekanismSupport.isModLoaded()) {
             mekanism();
         }
+        if (step("mekanism_occultism") && MekanismSupport.isModLoaded()) {
+            mekanismOccultism();
+        }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
                 plot(plot);
@@ -1289,6 +1292,31 @@ public class Ae2Playtest implements ClientModInitializer {
                 closeScreen();
             }
         }
+    }
+
+    /** Each mod opens its menus in its own way: see mixins.mekanismoccultism. */
+    private static void mekanismOccultism() {
+        var origin = onServer(srv -> {
+            var level = srv.overworld();
+            var pos = new BlockPos(60, level.getMinBuildHeight() + 5, 160);
+            level.setBlockAndUpdate(pos, BuiltInRegistries.BLOCK
+                    .get(ResourceLocation.fromNamespaceAndPath("mekanism", "personal_barrel")).defaultBlockState());
+            level.setBlockAndUpdate(pos.offset(-2, 0, 0), BuiltInRegistries.BLOCK
+                    .get(ResourceLocation.fromNamespaceAndPath("mekanism", "basic_chemical_tank")).defaultBlockState());
+            level.setBlockAndUpdate(pos.offset(2, 0, 0), BuiltInRegistries.BLOCK
+                    .get(ResourceLocation.fromNamespaceAndPath("occultism", "storage_controller")).defaultBlockState());
+            return pos;
+        });
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 1.5, origin.getY() + 1, origin.getZ() - 3, Set.of(),
+                    0, 25);
+            return null;
+        });
+        waitTicks(40);
+        screenshot("mekanism_occultism_blocks");
+        openGuiAt(origin, be -> be.getBlockPos().equals(origin), "gui_personal_barrel");
+        openGuiAt(origin, be -> be.getBlockPos().equals(origin.offset(-2, 0, 0)), "gui_chemical_tank");
+        openGuiAt(origin, be -> be.getBlockPos().equals(origin.offset(2, 0, 0)), "gui_storage_actuator");
     }
 
     private static void agriculture() {
