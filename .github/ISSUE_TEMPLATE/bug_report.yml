@@ -45,7 +45,7 @@ body:
     attributes:
       label: Mod version
       description: Shown in the mod list, or in the jar's name.
-      placeholder: "19.2.20-ce.1"
+      placeholder: "21.1.1"
     validations:
       required: true
 

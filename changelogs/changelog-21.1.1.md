@@ -1,7 +1,32 @@
 ## 21.1.1
 
+The first version of Applied Energistics 2 Community Edition, for NeoForge and Fabric. It has everything in Applied Energistics 2
+19.2.20, with the fixes made after it for Minecraft 1.21.1, and the following.
+
+A world cannot be moved from one loader to the other: fluids are counted in different units.
+
 ### Both loaders
 
+- Storage sizes from 1M to 256Q, with their processors, presses, components and crafting storages. Every cell, component, crafting
+  storage and terminal has its own texture.
+- Cells without a type limit in every size, next to the normal ones. `/ae2 typelesscell recover` gives operators a lost one back,
+  with its content.
+- Energy and experience cells. Both resources are in the item lists of JEI, EMI and REI, and can be dragged into filters.
+  Right-clicking a filter with an empty container of a resource works too. Cells for a single resource do not show types.
+- Bulk cells hold any amount of one item. With a Compression Card they convert between nuggets, ingots and blocks, and with a
+  Decompression Module on the network autocrafting does too.
+- ME Cell Dock, a drive for one cell on the side of a cable, and Portable Cell Workbench.
+- Superdense Energy Cell and Greater Energy Card.
+- Advanced Inscriber, Crystal Growth Chamber and Universal Inscriber Press.
+- The Dense Upgrade turns placed machines into Dense ones, keeping their contents.
+- Wireless universal terminal, and the wireless features of AE2WTLib. Infinite and dimensional range cards for the Wireless Access
+  Point, import and export cards, and a drive terminal.
+- Terminals have a row of favorites, recent searches, search autocomplete, better sorting and craft tags.
+- Channel modes from x5 to x20.
+- Sky stone variants of blocks and cable parts.
+- Certus quartz ore, and more config options for meteorites.
+- Dark mode, with its own button.
+- New guide pages, and the tools always have the same order in the creative tabs.
 - Storage cells and their parts are together in the creative tab, sorted by what they store, by kind and by size.
 - Item, fluid, energy and experience cells have a housing for each unit: k, M, B, T and Q. Each is crafted from the one before
   it, and costs more: from Sky Stone for M to Nether Stars for Q. The recipe for a whole cell around a component is only left for
@@ -16,9 +41,6 @@
 - Dense, Hyperdense, Quantum and Interstellar Interfaces, as blocks and on cables, with 36, 72, 108 and 144 slots in pages of 18.
 - Dense, Hyperdense, Quantum and Interstellar Crafting Co-Processing Units, which count as 10, 40, 70 and 200 co-processors.
 - Dense, Hyperdense, Quantum and Interstellar Crystal Growth Chambers, with 6, 12, 18 and 24 rows in pages of 6.
-- The MEGA interface, pattern provider, molecular assembler, co-processing unit and crystal growth chamber were removed. Those in a
-  world, on cables and in inventories become the Dense ones and keep their contents and settings. The MEGA Upgrade is now the Dense
-  Upgrade, and turns placed machines into Dense ones.
 - Matter Condensers from Mk1 to Mk8, where each item counts as 2 up to 256.
 - Data packs, and KubeJS on NeoForge, can add outputs to the Matter Condenser. A new button lists all of them.
 - ME Spawner: puts the drops of a mob into the network without spawning it, from a spawn egg or a Monster Disk with up to 256 mobs.
@@ -28,8 +50,6 @@
 - Inscribers x8 and x64, and Advanced Inscribers x8 and x64: they do up to 8 or 64 operations at once, for the time and energy of one.
 - All inscribers can lock their presses, so that automation does not take them out. The presses start unlocked in the normal ones and
   locked in the advanced ones.
-- The MEGA Advanced Inscriber was removed. Those in a world become Advanced Inscribers x8 and keep their cards and settings. What does
-  not fit goes to the next player who opens the inscriber.
 - Extra machines, off by default: AE Enchanting Table, AE Fishing Machine, AE Brewing Machine and AE Container Protection.
   Turn them on with `enableExtraMachines` in `config/ae2-machines-startup.toml`, on the server and on its players.
 - Infinity cells for 39 materials, such as water, lava, cobblestone, sand and dyes: they supply it without limit, and destroy what is
@@ -80,7 +100,7 @@
   ritual asks an open Summoner for it, in JEI and EMI. Jade, WTHIT and The One Probe show what the machines are doing.
 - With Occultism, a chapter in its Dictionary of Spirits and 15 advancements lead through all of this.
 - Fixed wireless restock wasting arrows of the network when the bow uses arrows that are not in the inventory, such as those of a quiver.
-- The guide uses GuideME Community Edition 22.0.1. On Fabric, its key no longer keeps other mods or Minecraft from using the same key.
+- The guide uses GuideME Community Edition 22.0.1, which is inside the jar: GuideME does not have to be installed.
 - ME connectors for Tom's Storage, Sophisticated Storage, Sophisticated Backpacks and Functional Storage: one block mounts all the
   inventories of that mod around it, up to 16 blocks away and with a single channel. Each needs its mod, and its options are the
   `connector` ones in the config.
@@ -108,6 +128,12 @@
 
 ### NeoForge
 
+- With Botania, mana in the network: mana cells, also portable and creative, a Fluix Mana Pool, a mana P2P tunnel, and crafting with its
+  blocks from pattern providers. Corporea can request items from the network.
+- With Ars Nouveau, source in the network: source cells, also portable, ME Source Jar, Source Acceptor, and P2P tunnels for source and
+  spells. Spells, machines and golems can use the network.
+- With Industrial Foregoing Souls, soul cells, Soul Collector, Soul Broadcast and Soul Card.
+- With Neo Vitae, blood cells. Its tanks and orbs are filled and emptied in terminals.
 - With Occultism, mobs made from a soul no longer drop what other mods add, such as the essence of Mystical Agriculture.
 - With Create, 81 recipes make processors, cards, cells, cables and more in its machines. One more, with Create Crafts & Additions,
   charges the meteorite compass.
@@ -133,3 +159,21 @@
 - Comparators next to a Fluix Mana Pool follow the mana in the network.
 - The Fluix Mana Pool is shown for mana infusion in JEI, EMI and REI, and Jade shows the state of its network.
 - With Applied Botanics installed, connecting Botania to interfaces and corporea is left to it.
+
+### Fabric
+
+- Everything NeoForge has, except what is listed for NeoForge above.
+- Config screen, opened from Mod Menu.
+- Wireless terminals and portable cells can be worn with Curios Fabric, Trinkets or Accessories.
+
+### For addon developers
+
+- Both loaders have an API jar, with the classifier `api`, at https://velron-devs.github.io/Maven/.
+
+### For worlds of the versions before this one
+
+- The MEGA interface, pattern provider, molecular assembler, co-processing unit and crystal growth chamber were removed. Those in a
+  world, on cables and in inventories become the Dense ones and keep their contents and settings. The MEGA Upgrade is now the Dense
+  Upgrade, and turns placed machines into Dense ones.
+- The MEGA Advanced Inscriber was removed. Those in a world become Advanced Inscribers x8 and keep their cards and settings. What does
+  not fit goes to the next player who opens the inscriber.
