@@ -1,0 +1,36 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["mekanism"] },
+    {
+      "condition": "fabric:not",
+      "value": { "condition": "fabric:all_mods_loaded", "values": ["appmek"] }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "appmek"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:pattern_provider"
+    },
+    {
+      "item": "mekanism:steel_casing"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:mekanistic_pattern_provider"
+  }
+}

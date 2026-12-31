@@ -94,7 +94,7 @@ item_ids:
 
 # Mekanismの化学物質
 
-MekanismまたはModern Mekanismを導入すると、MEネットワークは化学物質をアイテムや液体と同じように扱えます。Applied Mekanisticsを導入している場合は、これらすべてをそちらが受け持ちます。
+MekanismまたはModern Mekanism（FabricではMekanism Fabricated）を導入すると、MEネットワークは化学物質をアイテムや液体と同じように扱えます。Applied Mekanisticsを導入している場合は、これらすべてをそちらが受け持ちます。
 
 ## 保管と搬送
 

@@ -29,8 +29,8 @@ sourceSets {
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.runtimeClasspath + main.output
     }
-    // The same for storage mods, apart: their Fabric ports and the one of
-    // Occultism crash each other. NeoForge runs both together.
+    // The same for storage mods and Mekanism, apart: their Fabric ports and the
+    // one of Occultism crash each other. NeoForge runs both together.
     storagetest {
         java.srcDir(new File(common, 'src/storagetest/java'))
         compileClasspath += main.output + main.compileClasspath
@@ -40,6 +40,7 @@ sourceSets {
 
 loom.createRemapConfigurations(sourceSets.compattest)
 loom.createRemapConfigurations(sourceSets.storagetest)
+loom.createRemapConfigurations(sourceSets.playtest)
 
 // The libraries inside Modonomicon's jar, which dev runs do not look into.
 configurations {
@@ -135,6 +136,8 @@ dependencies {
     modCompileOnly("maven.modrinth:geckolib:${geckolib_fabric_version}") { transitive = false }
     // Molecular assemblers for its tables.
     modCompileOnly("curse.maven:extended-crafting-fabric-${extendedcrafting_fabric_id}:${extendedcrafting_fabric_file_id}") { transitive = false }
+    // Chemicals in the network, and the crystal machines.
+    modCompileOnly("curse.maven:mekanism-fabricated-${mekanism_fabric_id}:${mekanism_fabric_file_id}") { transitive = false }
     // Opens the config screen.
     modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
 
@@ -181,9 +184,30 @@ dependencies {
         modLocalRuntime("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
         localRuntime "com.electronwill.night-config:toml:3.8.0"
     }
+    // Only runPlaytest can load it. It gives the classes of Minecraft methods with the names of ours, and in the
+    // configuration of the other clients Loom adds them when it compiles AE2, which fails then.
+    if (runtime_mekanism == 'true') {
+        modPlaytestRuntimeOnly("curse.maven:mekanism-fabricated-${mekanism_fabric_id}:${mekanism_fabric_file_id}") { transitive = false }
+        modPlaytestRuntimeOnly("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
+        playtestRuntimeOnly "com.electronwill.night-config:toml:3.8.0"
+        playtestRuntimeOnly "net.jodah:typetools:0.6.3"
+        playtestRuntimeOnly("org.apache.maven:maven-artifact:3.9.9") { transitive = false }
+    }
     if (runtime_curio == 'true') {
         modLocalRuntime "io.github.fromthearakiel:curiosfabric:${curios_fabric_version}"
-        modLocalRuntime "curse.maven:geminilib-1758873:${geminilib_file_id}"
+        def geminiLib = "curse.maven:geminilib-1758873:${geminilib_file_id}"
+        modLocalRuntime geminiLib
+        // Its modules are jars inside the jar, which Loom does not load in dev.
+        def geminiModules = layout.buildDirectory.dir("geminilib/${geminilib_file_id}").get().asFile
+        copy {
+            from zipTree(configurations.detachedConfiguration(dependencies.create(geminiLib)).singleFile)
+            include "META-INF/jars/gemini-*.jar"
+            eachFile { path = name }
+            includeEmptyDirs = false
+            into geminiModules
+        }
+        modLocalRuntime fileTree(geminiModules) { include "*.jar" }
+        localRuntime "com.electronwill.night-config:toml:3.8.0"
     }
     modLocalRuntime "com.terraformersmc:modmenu:${modmenu_version}"
 
@@ -220,6 +244,11 @@ dependencies {
     modStoragetestImplementation("me.shedaniel.cloth:cloth-config-fabric:15.0.127") { transitive = false }
     modStoragetestImplementation("maven.modrinth:forge-config-api-port:${forge_config_api_port_version}") { transitive = false }
     storagetestRuntimeOnly "com.electronwill.night-config:toml:3.8.0"
+    // Here and not with Occultism, as the two mods crash each other.
+    modStoragetestImplementation("curse.maven:mekanism-fabricated-${mekanism_fabric_id}:${mekanism_fabric_file_id}") { transitive = false }
+    // Inside its jar.
+    storagetestRuntimeOnly "net.jodah:typetools:0.6.3"
+    storagetestRuntimeOnly("org.apache.maven:maven-artifact:3.9.9") { transitive = false }
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation platform("org.assertj:assertj-bom:${assertj_version}")
@@ -412,13 +441,13 @@ loom {
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/compattest/report.xml"
         }
 
-        // The game tests with storage mods, and the tests of
+        // The game tests with storage mods and Mekanism, and the tests of
         // common/src/storagetest: ./gradlew :fabric:runStorageTest
         storageTest {
             server()
             displayName = 'Fabric Storage Mod Tests'
             source sourceSets.storagetest
-            property 'appeng.testPlots', 'appeng.compattest.StorageModTestPlots,appeng.compattest.RemoteUpgradeTestPlots'
+            property 'appeng.testPlots', 'appeng.compattest.StorageModTestPlots,appeng.compattest.RemoteUpgradeTestPlots,appeng.compattest.MekanismTestPlots,appeng.compattest.ToolItemTestPlots'
             runDirectory = file("../run/${minecraft_version}/fabric/storagetest")
             vmArg '-Dfabric-api.gametest'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/storagetest/report.xml"

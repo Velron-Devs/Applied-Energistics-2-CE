@@ -43,7 +43,7 @@ It keeps AE2's mod id (`ae2`) and its API (`appeng.api`), so it replaces AE2 ins
 | Crops and mob materials from Mystical Agriculture without a farm | With an add-on | Yes |
 | Recipes for the machines of Create, and patterns from its schematicannon | With add-ons | On NeoForge |
 | Machines of Oritech as part of the network | With an add-on | Yes |
-| Chemicals of Mekanism in the network, and machines that multiply crystals | With add-ons | On NeoForge |
+| Chemicals of Mekanism in the network, and machines that multiply crystals | With add-ons | Yes |
 | Fusion crafting of Draconic Evolution as autocrafting | With an add-on | On NeoForge |
 | Lumen of Astral Sorcery in the network, and ME versions of its machines | With an add-on | On NeoForge |
 | Interface, pattern provider, molecular assembler and co-processing unit in four bigger tiers | With an add-on | Yes, and an upgrade that turns placed machines into Dense ones |

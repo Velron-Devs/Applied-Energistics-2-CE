@@ -104,9 +104,12 @@ import appeng.integration.modules.avaritia.AvaritiaRecipes;
 import appeng.integration.modules.avaritia.NeutronCompressorPatternInputs;
 import appeng.integration.modules.create.CreateTransitionalItems;
 import appeng.integration.modules.draconicevolution.DraconicContent;
+import appeng.integration.modules.mekanism.MekanismClient;
 import appeng.integration.modules.mekanism.MekanismContent;
+import appeng.integration.modules.mekanism.MekanismEvents;
 import appeng.integration.modules.mekanism.MekanismIntegration;
 import appeng.integration.modules.mekanism.MekanismSupport;
+import appeng.integration.modules.mekanism.multiplier.MultiplierClient;
 import appeng.integration.modules.mekanism.multiplier.MultiplierModule;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.OccultismEvents;
@@ -209,12 +212,16 @@ public abstract class AppEngBase implements AppEng {
         }
         CreateTransitionalItems.init();
         if (MekanismSupport.isAvailable()) {
-            MekanismContent.init(modEventBus);
+            MekanismContent.init();
+            MekanismEvents.init(modEventBus);
+            if (FMLEnvironment.dist.isClient()) {
+                MekanismClient.register(modEventBus);
+            }
         }
-        if (MekanismSupport.isModLoaded()) {
-            MekanismIntegration.init(modEventBus);
+        MultiplierModule.init();
+        if (MultiplierModule.isActive() && FMLEnvironment.dist.isClient()) {
+            MultiplierClient.register(modEventBus);
         }
-        MultiplierModule.init(modEventBus);
         if (AstralModule.isActive()) {
             AstralModule.init(modEventBus, container);
         }
@@ -350,6 +357,9 @@ public abstract class AppEngBase implements AppEng {
         }
         if (MekanismSupport.isModLoaded()) {
             MekanismIntegration.setup();
+        }
+        if (MultiplierModule.isActive()) {
+            MultiplierModule.setup();
         }
     }
 

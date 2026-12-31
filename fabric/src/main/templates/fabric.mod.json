@@ -27,17 +27,21 @@
     ],
     "emi": [
       "appeng.integration.modules.emi.AppEngEmiPlugin",
+      "appeng.integration.modules.mekanism.ChemicalEmiPlugin",
+      "appeng.integration.modules.mekanism.multiplier.MultiplierEmiPlugin",
       "appeng.integration.modules.sophisticated.recipeviewers.SophisticatedEmiPlugin"
     ],
     "jei_mod_plugin": [
       "appeng.integration.modules.jei.AppEngJeiPlugin",
-      "appeng.integration.modules.agriculture.AgricultureJeiPlugin"
+      "appeng.integration.modules.agriculture.AgricultureJeiPlugin",
+      "appeng.integration.modules.mekanism.multiplier.MultiplierJeiPlugin"
     ],
     "rei_client": [
       "appeng.integration.modules.rei.ReiPlugin"
     ],
     "jade": [
-      "appeng.integration.modules.jade.JadeModule"
+      "appeng.integration.modules.jade.JadeModule",
+      "appeng.integration.modules.mekanism.ChemicalJadePlugin"
     ],
     "theoneprobe": [
       "appeng.integration.modules.theoneprobe.TOP"

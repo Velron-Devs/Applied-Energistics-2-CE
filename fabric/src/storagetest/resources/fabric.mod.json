@@ -6,9 +6,11 @@
   "description": "Tests of AE2 together with storage mods. Development only, not shipped.",
   "license": "LGPL-3.0-only",
   "environment": "*",
+  "mixins": ["ae2_storagetest.mixins.json"],
   "depends": {
     "ae2": "*",
     "functionalstorage": "*",
+    "mekanism": "*",
     "sophisticatedbackpacks": "*",
     "sophisticatedstorage": "*",
     "storagedrawers": "*",

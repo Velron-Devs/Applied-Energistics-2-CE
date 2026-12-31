@@ -94,8 +94,8 @@ item_ids:
 
 # Químicos de Mekanism
 
-Con Mekanism o Modern Mekanism instalado, la red ME maneja los químicos igual que los objetos y los fluidos. Si está instalado
-Applied Mekanistics, él se encarga de todo esto.
+Con Mekanism o Modern Mekanism instalado, o Mekanism Fabricated en Fabric, la red ME maneja los químicos igual que los objetos y
+los fluidos. Si está instalado Applied Mekanistics, él se encarga de todo esto.
 
 ## Guardar y mover
 

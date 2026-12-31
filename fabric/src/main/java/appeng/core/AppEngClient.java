@@ -135,6 +135,9 @@ import appeng.init.client.InitScreens;
 import appeng.init.client.InitStackRenderHandlers;
 import appeng.init.client.agriculture.AgricultureClient;
 import appeng.init.client.crafting.CraftingAssemblerClient;
+import appeng.integration.modules.mekanism.MekanismClient;
+import appeng.integration.modules.mekanism.MekanismSupport;
+import appeng.integration.modules.mekanism.multiplier.MultiplierModule;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.client.OccultismClientEvents;
 import appeng.integration.modules.sophisticated.client.SophisticatedClientInit;
@@ -230,6 +233,12 @@ public class AppEngClient extends AppEngBase {
         }
         if (AgricultureModule.isActive()) {
             AgricultureClient.init();
+        }
+        if (MekanismSupport.isAvailable()) {
+            MekanismClient.initChemicals();
+        }
+        if (MultiplierModule.isActive()) {
+            MekanismClient.initMachines();
         }
         InitItemModelsProperties.init();
         HudRenderCallback.EVENT.register(RestockCounterOverlay::render);

@@ -87,6 +87,11 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitOres;
 import appeng.init.worldgen.InitStructures;
+import appeng.integration.modules.mekanism.MekanismContent;
+import appeng.integration.modules.mekanism.MekanismIntegration;
+import appeng.integration.modules.mekanism.MekanismLookups;
+import appeng.integration.modules.mekanism.MekanismSupport;
+import appeng.integration.modules.mekanism.multiplier.MultiplierModule;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.OccultismContent;
 import appeng.integration.modules.occultism.OccultismEvents;
@@ -168,6 +173,10 @@ public abstract class AppEngBase implements AppEng {
         }
         CraftingAssemblers.init();
         AgricultureModule.init();
+        if (MekanismSupport.isAvailable()) {
+            MekanismContent.init();
+        }
+        MultiplierModule.init();
         if (LoaderInfo.isModLoaded("sophisticatedcore")) {
             SophisticatedInit.init();
         }
@@ -201,6 +210,9 @@ public abstract class AppEngBase implements AppEng {
 
         ItemGroupEvents.MODIFY_ENTRIES_ALL.register(MainCreativeTab::initExternal);
         InitNetwork.init();
+        if (MekanismSupport.isModLoaded()) {
+            MekanismLookups.init();
+        }
         InitApiLookup.init();
         if (OritechCompat.isActive()) {
             OritechLookups.init();
@@ -239,6 +251,7 @@ public abstract class AppEngBase implements AppEng {
         InitOres.init();
 
         HotkeyActions.init();
+        MekanismContent.registerHotkeys();
 
         // FABRIC: There is no separate common-setup phase; everything above has already been registered.
         postRegistrationInitialization();
@@ -275,6 +288,12 @@ public abstract class AppEngBase implements AppEng {
         if (AgricultureModule.isActive()) {
             AgricultureModule.setup();
         }
+        if (MekanismSupport.isModLoaded()) {
+            MekanismIntegration.setup();
+        }
+        if (MultiplierModule.isActive()) {
+            MultiplierModule.setup();
+        }
     }
 
     public void registerKeyTypes(Registry<AEKeyType> registry) {
@@ -283,6 +302,9 @@ public abstract class AppEngBase implements AppEng {
         ResourceCellsSetup.registerKeyTypes(registry);
         if (OccultismCompat.isActive()) {
             OccultismCompat.registerKeyTypes(registry);
+        }
+        if (MekanismSupport.isModLoaded()) {
+            MekanismIntegration.registerKeyType(registry);
         }
     }
 

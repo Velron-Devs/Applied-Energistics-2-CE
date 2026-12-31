@@ -11,11 +11,11 @@ import appeng.items.storage.BasicStorageCell;
 import appeng.items.tools.powered.PortableCellItem;
 import appeng.menu.me.common.MEStorageMenu;
 
-final class MekanismClient {
+public final class MekanismClient {
     private MekanismClient() {
     }
 
-    static void register(IEventBus modEventBus) {
+    public static void register(IEventBus modEventBus) {
         modEventBus.addListener((RegisterMenuScreensEvent event) -> InitScreens
                 .<MEStorageMenu, MEStorageScreen<MEStorageMenu>>register(event, ChemicalCells.Menu.TYPE,
                         MEStorageScreen::new, "/screens/terminals/portable_chemical_cell.json"));

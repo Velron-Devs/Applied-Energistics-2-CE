@@ -94,6 +94,7 @@ import net.minecraft.world.phys.Vec3;
 
 import dev.arakiel.curiosfabric.api.CuriosApi;
 import dev.emi.trinkets.api.TrinketItem;
+import mekanism.api.MekanismAPI;
 
 import appeng.api.config.Actionable;
 import appeng.api.events.AEEvents;
@@ -157,6 +158,16 @@ import appeng.hotkeys.HotkeyActions;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.integration.modules.accessories.WornItems;
 import appeng.integration.modules.jei.transfer.JeiRecipeCategories;
+import appeng.integration.modules.mekanism.ChemicalCells;
+import appeng.integration.modules.mekanism.ChemicalKey;
+import appeng.integration.modules.mekanism.MekanismContent;
+import appeng.integration.modules.mekanism.MekanismSupport;
+import appeng.integration.modules.mekanism.MekanisticPatternProviderBlockEntity;
+import appeng.integration.modules.mekanism.multiplier.CrystalCraftingBlockEntity;
+import appeng.integration.modules.mekanism.multiplier.CrystalMultiplierBlockEntity;
+import appeng.integration.modules.mekanism.multiplier.CrystalProcessingBlockEntity;
+import appeng.integration.modules.mekanism.multiplier.MultiplierModule;
+import appeng.integration.modules.mekanism.multiplier.MultiplierTier;
 import appeng.integration.modules.occultism.MobSoulKey;
 import appeng.integration.modules.occultism.OccultismCompat;
 import appeng.integration.modules.occultism.OccultismContent;
@@ -181,6 +192,7 @@ import appeng.integration.modules.occultism.summoner.SoulEmitterBlockEntity;
 import appeng.integration.modules.occultism.summoner.SummonTarget;
 import appeng.integration.modules.occultism.summoner.SummonerBlockEntity;
 import appeng.items.parts.FacadeItem;
+import appeng.items.tools.powered.PortableCellItem;
 import appeng.items.tools.powered.UniversalTerminalItem;
 import appeng.me.helpers.BaseActionSource;
 import appeng.menu.MenuOpener;
@@ -344,6 +356,9 @@ public class Ae2Playtest implements ClientModInitializer {
         }
         if (step("agriculture") && AgricultureModule.isActive()) {
             agriculture();
+        }
+        if (step("mekanism") && MekanismSupport.isModLoaded()) {
+            mekanism();
         }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
@@ -1145,6 +1160,135 @@ public class Ae2Playtest implements ClientModInitializer {
                 && assembler.machine().hasCatalyst(), "gui_assembler_quantum_compressor");
         openGuiAt(origin, be -> be instanceof CraftingAssemblerBlockEntity assembler
                 && !assembler.machine().hasCatalyst(), "gui_assembler_basic_table");
+    }
+
+    /** Chemicals in a terminal, the blocks and screens, and the pages in JEI. */
+    private static void mekanism() {
+        var origin = onServer(srv -> {
+            var level = srv.overworld();
+            var pos = new BlockPos(60, level.getMinBuildHeight() + 4, 120);
+            var plot = new Plot(AppEng.makeId("playtest_mekanism"));
+            plot.creativeEnergyCell("0 0 0");
+            plot.cable("1 0 0");
+            plot.part("1 0 0", Direction.NORTH, AEParts.TERMINAL);
+            plot.block("2 0 0", AEBlocks.DRIVE);
+            plot.block("3 0 0", MekanismContent.providerBlock());
+            plot.cable("4 0 0");
+            plot.part("4 0 0", Direction.NORTH, MekanismContent.providerPart());
+            plot.cable("4 1 0");
+            plot.part("4 1 0", Direction.NORTH, MekanismContent.p2pTunnel());
+            plot.block("5 0 0", MultiplierModule.crafter());
+            for (int i = 0; i < 4; i++) {
+                plot.block(new BlockPos(i, 1, 1), MultiplierModule.multipliers().get(i));
+                plot.block(new BlockPos(i, 2, 1), MultiplierModule.processors().get(i));
+            }
+            plot.build(level, player(srv), pos);
+            var cells = ((DriveBlockEntity) level.getBlockEntity(pos.offset(2, 0, 0))).getInternalInventory();
+            ChemicalCells.cells().stream().limit(10).forEach(cell -> cells.addItems(cell.typelessCell().stack()));
+            var chemicals = StorageCells.getCellInventory(cells.getStackInSlot(4), null);
+            var amount = 500L;
+            for (var chemical : MekanismAPI.CHEMICAL_REGISTRY) {
+                var key = ChemicalKey.of(chemical);
+                if (key != null) {
+                    chemicals.insert(key, amount, Actionable.MODULATE, new BaseActionSource());
+                    amount += 750;
+                }
+            }
+            chemicals.persist();
+            var inventory = player(srv).getInventory();
+            inventory.clearContent();
+            for (var cell : ChemicalCells.cells()) {
+                inventory.add(cell.portableCell().stack());
+            }
+            return pos;
+        });
+        waitTicks(60);
+        onServer(srv -> {
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 2.5, origin.getY() + 1, origin.getZ() - 3.5,
+                    Set.of(), 0, 10);
+            return null;
+        });
+        waitTicks(40);
+        screenshot("mekanism_blocks");
+        onServer(srv -> lookFrom(srv, origin.getX() + 1.5, 0.1, origin.getZ() - 1.6, 0, 0));
+        waitTicks(20);
+        rightClick(origin.offset(1, 0, 0));
+        screenshot("gui_terminal_with_chemicals");
+        closeScreen();
+        openGuiAt(origin, be -> be instanceof DriveBlockEntity, "gui_drive_chemical_cells");
+        openGuiAt(origin, be -> be instanceof MekanisticPatternProviderBlockEntity, "gui_mekanistic_provider");
+        openGuiAt(origin, be -> {
+            if (!(be instanceof CrystalCraftingBlockEntity machine)) {
+                return false;
+            }
+            machine.grid().setItemDirect(4, new ItemStack(Items.OAK_LOG));
+            return true;
+        }, "gui_crystal_crafting");
+        // Those behind are only reached with the ones in front gone
+        onServer(srv -> {
+            for (int x = 0; x <= 5; x++) {
+                srv.overworld().setBlockAndUpdate(origin.offset(x, 0, 0), Blocks.AIR.defaultBlockState());
+                srv.overworld().setBlockAndUpdate(origin.offset(x, 1, 0), Blocks.AIR.defaultBlockState());
+            }
+            return null;
+        });
+        openGuiAt(origin, be -> {
+            if (!(be instanceof CrystalMultiplierBlockEntity machine) || machine.tier() != MultiplierTier.ULTIMATE) {
+                return false;
+            }
+            machine.getInternalInventory().setItemDirect(0, AEItems.FLUIX_CRYSTAL.stack(64));
+            return true;
+        }, "gui_crystal_multiplier");
+        openGuiAt(origin, be -> {
+            if (!(be instanceof CrystalProcessingBlockEntity machine) || machine.tier() != MultiplierTier.BASIC) {
+                return false;
+            }
+            machine.getInternalInventory().setItemDirect(0, new ItemStack(Items.GOLD_INGOT, 16));
+            return true;
+        }, "gui_crystal_processing");
+        onServer(srv -> {
+            var stack = ChemicalCells.cells().get(4).portableCell().stack();
+            ((PortableCellItem) stack.getItem()).injectAEPower(stack, 100000, Actionable.MODULATE);
+            StorageCells.getCellInventory(stack, null).insert(
+                    ChemicalKey.of(MekanismAPI.CHEMICAL_REGISTRY
+                            .get(ResourceLocation.fromNamespaceAndPath("mekanism", "hydrogen"))),
+                    1234567, Actionable.MODULATE, new BaseActionSource());
+            player(srv).getInventory().selected = 0;
+            player(srv).setItemInHand(InteractionHand.MAIN_HAND, stack);
+            player(srv).teleportTo(srv.overworld(), origin.getX() + 2.5, origin.getY() + 1, origin.getZ() - 12,
+                    Set.of(),
+                    180, 0);
+            return null;
+        });
+        onClient(mc -> {
+            mc.player.getInventory().selected = 0;
+            return null;
+        });
+        waitTicks(20);
+        onClient(mc -> {
+            KeyMapping.click(InputConstants.Type.MOUSE.getOrCreate(GLFW.GLFW_MOUSE_BUTTON_RIGHT));
+            return null;
+        });
+        waitTicks(40);
+        screenshot("gui_portable_chemical_cell");
+        closeScreen();
+        if (FabricLoader.getInstance().isModLoaded("jei")) {
+            for (var name : List.of("crystal_multiplication", "crystal_processing")) {
+                onClient(mc -> {
+                    mc.setScreen(new InventoryScreen(mc.player));
+                    return null;
+                });
+                waitTicks(20);
+                onClient(mc -> {
+                    JeiPlaytestPlugin.getTypes().stream().filter(type -> type.getUid().getPath().equals(name))
+                            .forEach(JeiPlaytestPlugin::open);
+                    return null;
+                });
+                waitTicks(20);
+                screenshot("jei_" + name);
+                closeScreen();
+            }
+        }
     }
 
     private static void agriculture() {

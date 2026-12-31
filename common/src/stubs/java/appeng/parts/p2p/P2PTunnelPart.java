@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 
 import appeng.api.parts.IPartCollisionHelper;
 import appeng.api.parts.IPartItem;
+import appeng.api.stacks.AEKeyType;
 import appeng.api.util.AECableType;
 import appeng.parts.AEBasePart;
 import appeng.util.SettingsFrom;
@@ -80,4 +81,6 @@ public abstract class P2PTunnelPart<T extends P2PTunnelPart<T>> extends AEBasePa
     void setOutput(boolean output) {
     }
 
+    protected void deductTransportCost(long amountTransported, AEKeyType typeTransported) {
+    }
 }

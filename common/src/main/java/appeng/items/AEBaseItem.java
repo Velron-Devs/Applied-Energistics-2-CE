@@ -20,10 +20,16 @@ package appeng.items;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.LevelReader;
 
 public abstract class AEBaseItem extends Item {
 
@@ -39,6 +45,20 @@ public abstract class AEBaseItem extends Item {
 
     public void addToMainCreativeTab(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         output.accept(this);
+    }
+
+    /*
+     * The next two do the same as their defaults in AEToolItem on Fabric and in NeoForge's Item. Mods made with a copy
+     * of NeoForge's methods, like Mekanism Fabricated, give them to every item too: with two defaults and none in the
+     * class, the game would crash when a tool is used.
+     */
+
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        return InteractionResult.PASS;
+    }
+
+    public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player) {
+        return false;
     }
 
     @Override

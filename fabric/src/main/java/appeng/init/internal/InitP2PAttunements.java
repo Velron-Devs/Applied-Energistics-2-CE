@@ -25,6 +25,7 @@ import team.reborn.energy.api.EnergyStorage;
 import appeng.api.features.P2PTunnelAttunement;
 import appeng.core.definitions.AEParts;
 import appeng.core.localization.GuiText;
+import appeng.integration.modules.mekanism.MekanismContent;
 
 public final class InitP2PAttunements {
 
@@ -38,6 +39,9 @@ public final class InitP2PAttunements {
         P2PTunnelAttunement.registerAttunementTag(AEParts.FLUID_P2P_TUNNEL);
         P2PTunnelAttunement.registerAttunementTag(AEParts.ITEM_P2P_TUNNEL);
         P2PTunnelAttunement.registerAttunementTag(AEParts.LIGHT_P2P_TUNNEL);
+        if (MekanismContent.p2pTunnel() != null) {
+            P2PTunnelAttunement.registerAttunementTag(MekanismContent.p2pTunnel());
+        }
 
         P2PTunnelAttunement.registerAttunementApi(P2PTunnelAttunement.ENERGY_TUNNEL, EnergyStorage.ITEM,
                 GuiText.P2PAttunementEnergy.text());

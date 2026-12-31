@@ -15,6 +15,8 @@ public final class ConventionTags {
 
     public static TagKey<Item> FLUIX_CRYSTAL;
 
+    public static TagKey<Item> INSCRIBER_PRESSES;
+
     public static TagKey<Biome> METEORITE_OCEAN;
     public static TagKey<Item> WRENCH;
 

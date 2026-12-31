@@ -94,8 +94,8 @@ item_ids:
 
 # Mekanism Chemicals
 
-With Mekanism or Modern Mekanism installed, the ME network handles chemicals like items and fluids. If Applied Mekanistics is
-installed, it takes care of all of this instead.
+With Mekanism or Modern Mekanism installed, or Mekanism Fabricated on Fabric, the ME network handles chemicals like items and
+fluids. If Applied Mekanistics is installed, it takes care of all of this instead.
 
 ## Storing and moving
 

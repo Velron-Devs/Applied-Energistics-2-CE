@@ -166,7 +166,7 @@ repositories {
             ['CurseMaven', 'https://www.cursemaven.com', ['curse.maven']],
             ['TOP', 'https://maven.k-4u.nl/', ['mcjty.theoneprobe']],
             ['Curios', 'https://maven.theillusivec4.top/', ['top.theillusivec4.curios']],
-            ['BlameJared', 'https://maven.blamejared.com/', ['mezz.jei', 'com.hollingsworth.ars_nouveau', 'vazkii.patchouli']],
+            ['BlameJared', 'https://maven.blamejared.com/', ['mezz.jei', 'net.mezzdev.config', 'com.hollingsworth.ars_nouveau', 'vazkii.patchouli']],
             ['GeckoLib', 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/', ['software.bernie.geckolib']],
             ['JitPack', 'https://jitpack.io', ['com.github.Modern-Mods']]
     ].each { repoName, repoUrl, groups ->
