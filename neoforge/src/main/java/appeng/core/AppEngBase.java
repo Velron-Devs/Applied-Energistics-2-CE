@@ -26,9 +26,13 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -38,10 +42,12 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -234,6 +240,13 @@ public abstract class AppEngBase implements AppEng {
         }
 
         modEventBus.addListener(this::registerRegistries);
+        if (ModList.get().isLoaded("occultism")) {
+            // Modonomicon stops every world from loading if the blocks of a multiblock are missing, and NeoForge has no
+            // conditions for its files. See processResources in neoforge/build.gradle.
+            modEventBus.addListener((AddPackFindersEvent event) -> event.addPackFinders(
+                    AppEng.makeId("resourcepacks/occultism"), PackType.SERVER_DATA,
+                    Component.literal("AE2: Occultism"), PackSource.BUILT_IN, true, Pack.Position.TOP));
+        }
         modEventBus.addListener(MainCreativeTab::initExternal);
         modEventBus.addListener(InitNetwork::init);
         if (ResourceType.MANA.isModLoaded()) {

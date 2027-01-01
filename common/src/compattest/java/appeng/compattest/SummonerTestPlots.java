@@ -142,6 +142,28 @@ public final class SummonerTestPlots {
     }
 
     /**
+     * Nor what other mods drop by chance, such as the essence of Mystical Agriculture.
+     */
+    @TestPlot("occultism_soul_mobs_drop_nothing")
+    public static void soulMobsDropNothing(PlotBuilder plot) {
+        plot.block("[-2,2] -1 [-2,2]", Blocks.STONE);
+        plot.test(helper -> helper.startSequence()
+                .thenExecute(() -> {
+                    for (int i = 0; i < 60; i++) {
+                        var cow = helper.spawn(EntityType.COW, BlockPos.ZERO);
+                        cow.addTag(SoulMobs.FROM_SOUL);
+                        cow.hurt(cow.damageSources().playerAttack(helper.makeMockPlayer(GameType.SURVIVAL)), 1000);
+                    }
+                })
+                .thenIdle(25)
+                .thenExecute(() -> {
+                    var drops = getEntities(helper, entity -> !(entity instanceof LivingEntity));
+                    helper.check(drops.isEmpty(), "dropped " + drops);
+                })
+                .thenSucceed());
+    }
+
+    /**
      * Mobs from souls: once, kept, by redstone, at an anchor, and without room.
      */
     @TestPlot("occultism_summoner_souls")

@@ -13,6 +13,7 @@
     "mekanismoccultism.ItemPropertiesMixin",
     "mekanismoccultism.ItemStackMixin",
     "mekanismoccultism.PlayerMenuMixin",
+    "mysticalagriculture.MobDropHandlerMixin",
     "oritech.MachineAddonControllerMixin",
     "oritech.ShrinkerBlockEntityMixin",
     "functionalstorage.CompactingInventoryHandlerMixin",

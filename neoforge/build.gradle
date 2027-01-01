@@ -385,3 +385,11 @@ neoForge.ideSyncTask tasks.named('generateModMetadata')
 // The mcgradleconventions loader attribute (see multiloader-common.gradle)
 // on ModDevGradle's jar-in-jar configurations too.
 sourceSets.configureEach { markLoader(it.getTaskName(null, 'jarJar')) }
+
+// A data pack that is only there with Occultism (see AppEngBase). On Fabric the
+// conditions in the files do the same.
+tasks.named('processResources', ProcessResources) {
+    filesMatching('data/ae2/modonomicon/multiblocks/*.json') {
+        path = "resourcepacks/occultism/${path}"
+    }
+}
