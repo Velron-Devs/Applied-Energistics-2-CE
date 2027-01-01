@@ -1282,6 +1282,11 @@
   "gui.ae2.occultism.ConclaveKeepsVault": "Keeps the vault of Bune",
 
   "_comment.occultism_book": "Geode, recipe viewers, book and advancements, with Occultism",
+  "block.ae2.spirit_geode": "Spirit Geode",
+  "block.ae2.small_spirit_quartz_bud": "Small Spirit Quartz Bud",
+  "block.ae2.medium_spirit_quartz_bud": "Medium Spirit Quartz Bud",
+  "block.ae2.large_spirit_quartz_bud": "Large Spirit Quartz Bud",
+  "block.ae2.spirit_quartz_cluster": "Spirit Quartz Cluster",
   "gui.ae2.occultism.GeodeHint": "Grows Spirit Quartz while spirit fire burns within %s blocks",
   "gui.ae2.occultism.ViewerCategory": "Ritual Chamber Lines",
   "gui.ae2.occultism.ViewerTitle": "%s %s/%s: %s",

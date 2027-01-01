@@ -200,6 +200,11 @@ public class LocalizationProvider extends OrderedLanguageProvider {
         add("item.ae2.mob_soul_storage_cell_16k", "16k ME Mob Soul Storage Cell");
         add("item.ae2.mob_soul_storage_cell_64k", "64k ME Mob Soul Storage Cell");
         add("item.ae2.spirit_quartz", "Spirit Quartz");
+        add("block.ae2.spirit_geode", "Spirit Geode");
+        add("block.ae2.small_spirit_quartz_bud", "Small Spirit Quartz Bud");
+        add("block.ae2.medium_spirit_quartz_bud", "Medium Spirit Quartz Bud");
+        add("block.ae2.large_spirit_quartz_bud", "Large Spirit Quartz Bud");
+        add("block.ae2.spirit_quartz_cluster", "Spirit Quartz Cluster");
         add("item.ae2.anima_alloy_ingot", "Anima Alloy");
         add("item.ae2.anima_press", "Inscriber Anima Press");
         add("item.ae2.printed_anima_circuit", "Printed Anima Circuit");
